@@ -38,7 +38,7 @@ Think of it as a friend with a notebook 📓 looking over your shoulder. You use
 
 ### 🌐 Step 1: Show it the website
 
-In the **Browser** tab, type the site's address and tap **Go**. Then do these four things:
+In the **Browser** tab, type the site's address and press **Go** on your keyboard. Then do these four things:
 
 | | Do this | Why |
 |:-:|---|---|
@@ -47,7 +47,7 @@ In the **Browser** tab, type the site's address and tap **Go**. Then do these fo
 | 🎬 | **Open a movie or show** (and an episode, if it has them) | So it learns where the details are |
 | ▶️ | **Press play** and let the video really start | So it learns where the video comes from |
 
-The bar at the bottom ticks off **Home · Search · Title · Play** as you go. ✅
+The bar under the address box ticks off **Home · Search · Title · Play** as you go. ✅
 
 > 💡 **Golden rule:** it only knows what you show it. Skip "play", and it can't learn how to play!
 
