@@ -143,6 +143,7 @@ class LoggingWebViewClient(
 
     fun snapshotDom(view: WebView, url: String = view.url ?: "") {
         view.evaluateJavascript(CaptureScripts.DOM_SNAPSHOT) { raw ->
+            if (raw.length > 12_000_000) return@evaluateJavascript
             val html = try { gson.fromJson(raw, String::class.java) } catch (_: Exception) { null }
             if (html.isNullOrBlank()) return@evaluateJavascript
             LogRepository.upsertDom(
@@ -174,6 +175,7 @@ class LoggingWebViewClient(
     inner class JSBridge {
         @JavascriptInterface
         fun onRequestComplete(json: String) {
+            if (json.length > 24_000_000) return
             try {
                 val data: Map<String, Any?> = gson.fromJson(json, object : TypeToken<Map<String, Any?>>() {}.type) ?: return
                 val url = data["url"] as? String ?: return
@@ -216,7 +218,7 @@ class LoggingWebViewClient(
                         responseSize = (data["size"] as? Number)?.toLong() ?: (body?.length?.toLong() ?: -1L)
                     )
                 )
-            } catch (_: Exception) { }
+            } catch (_: Throwable) { }
         }
     }
 }

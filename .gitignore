@@ -1,4 +1,4 @@
-*.iml
+﻿*.iml
 .gradle
 /local.properties
 /.idea
@@ -8,3 +8,13 @@
 .externalNativeBuild
 .cxx
 local.properties
+# Captured traffic / credentials must never be committed
+*.log
+*.har
+*.pcap
+*.pcapng
+captures/
+uploads/
+local.properties
+*.keystore
+*.jks

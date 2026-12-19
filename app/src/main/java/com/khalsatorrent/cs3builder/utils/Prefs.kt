@@ -49,6 +49,21 @@ class Prefs(context: Context) {
         get() = sp.getString("last_url", null)
         set(v) = sp.edit().putString("last_url", v).apply()
 
+    /** Wall-clock time of the last successful GitHub release check. */
+    var lastUpdateCheck: Long
+        get() = sp.getLong("last_update_check", 0L)
+        set(v) = sp.edit().putLong("last_update_check", v).apply()
+
+    /** Release version the user chose to skip. */
+    var skippedUpdateVersion: String?
+        get() = sp.getString("skipped_update_version", null)
+        set(v) = sp.edit().putString("skipped_update_version", v).apply()
+
+    /** Downloaded update APK waiting for the "install unknown apps" permission. */
+    var pendingUpdateApk: String?
+        get() = sp.getString("pending_update_apk", null)
+        set(v) = sp.edit().putString("pending_update_apk", v).apply()
+
     /** Most-recent-first list of sites (origins) visited. */
     val recentSites: List<String>
         get() = sp.getString("recent_sites", "")!!.split('\n').filter { it.isNotBlank() }

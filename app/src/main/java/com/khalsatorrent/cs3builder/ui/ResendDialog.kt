@@ -1,5 +1,6 @@
 package com.khalsatorrent.cs3builder.ui
 
+import android.app.Activity
 import android.app.AlertDialog
 import android.content.Context
 import android.graphics.Typeface
@@ -59,7 +60,8 @@ object ResendDialog {
             log.requestHeaders.filterKeys { it.lowercase() !in SKIP }.entries.joinToString("\n") { "${it.key}: ${it.value}" },
             4, "Header: value (one per line)"
         )
-        val body = field(log.requestBody.orEmpty(), 2, "Request body (optional)")
+        val originalBody = log.requestBody.orEmpty()
+        val bodyField = field(originalBody.take(MAX_EDITOR_BODY), 2, "Request body (optional)")
 
         val form = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
@@ -67,14 +69,16 @@ object ResendDialog {
             addView(label("Method")); addView(method)
             addView(label("URL")); addView(url)
             addView(label("Headers — delete one to see if the API still answers")); addView(headers)
-            addView(label("Body")); addView(body)
+            val bodyLabel = if (originalBody.length > MAX_EDITOR_BODY)
+                "Body (showing first $MAX_EDITOR_BODY of ${originalBody.length} chars)" else "Body"
+            addView(label(bodyLabel)); addView(bodyField)
         }
         AlertDialog.Builder(context)
             .setTitle("Edit & resend")
             .setView(ScrollView(context).apply { addView(form) })
             .setPositiveButton("Send") { _, _ ->
                 send(context, method.text.toString().trim().uppercase().ifBlank { "GET" }, url.text.toString().trim(),
-                    parseHeaders(headers.text.toString()), body.text.toString().takeIf { it.isNotBlank() }, log)
+                    parseHeaders(headers.text.toString()), bodyField.text.toString().takeIf { it.isNotBlank() }, log)
             }
             .setNegativeButton("Cancel", null)
             .show()
@@ -105,7 +109,19 @@ object ResendDialog {
                     method(verb, reqBody)
                 }.build()
                 client.newCall(req).execute().use { r ->
-                    val text = r.body?.string().orEmpty()
+                    // Bound the replayed response so a huge media/binary reply cannot fill the heap.
+                    val text = r.body?.byteStream()?.use { input ->
+                        val out = java.io.ByteArrayOutputStream(64 * 1024)
+                        val buf = ByteArray(32 * 1024)
+                        var total = 0
+                        while (total < MAX_REPLAY_BYTES) {
+                            val n = input.read(buf, 0, minOf(buf.size, MAX_REPLAY_BYTES - total))
+                            if (n <= 0) break
+                            out.write(buf, 0, n)
+                            total += n
+                        }
+                        out.toString(Charsets.UTF_8.name()) + if (total >= MAX_REPLAY_BYTES) "\n…[truncated at ${MAX_REPLAY_BYTES / 1_000_000} MB]" else ""
+                    }.orEmpty()
                     val respHeaders = r.headers.names().associateWith { r.headers(it).joinToString(", ") }
                     val mime = r.header("Content-Type")?.substringBefore(';')?.trim()
                     val entry = NetworkLog(
@@ -119,23 +135,29 @@ object ResendDialog {
                     LogRepository.addLog(entry)
                     "HTTP ${r.code} ${r.message} · ${text.length} chars · ${entry.duration} ms\n\n" + LogExporter.prettyBody(text.take(60_000))
                 }
-            } catch (e: Exception) {
-                "Request failed: ${e.javaClass.simpleName}: ${e.message}"
+            } catch (t: Throwable) {
+                "Request failed: ${t.javaClass.simpleName}: ${t.message}"
             }
             main.post {
-                AlertDialog.Builder(context)
-                    .setTitle("Response")
-                    .setMessage(result.take(30_000))
-                    .setPositiveButton("Close", null)
-                    .setNeutralButton("Copy") { _, _ -> ShareUtils.copyToClipboard(context, result, "Response") }
-                    .setNegativeButton("Edit again") { _, _ ->
-                        show(context, original.copy(method = verb, url = url, requestHeaders = headers, requestBody = body))
-                    }
-                    .show()
+                if (context is Activity && (context.isFinishing || context.isDestroyed)) return@post
+                try {
+                    AlertDialog.Builder(context)
+                        .setTitle("Response")
+                        .setMessage(result.take(30_000))
+                        .setPositiveButton("Close", null)
+                        .setNeutralButton("Copy") { _, _ -> ShareUtils.copyToClipboard(context, result, "Response") }
+                        .setNegativeButton("Edit again") { _, _ ->
+                            show(context, original.copy(method = verb, url = url, requestHeaders = headers, requestBody = body))
+                        }
+                        .show()
+                } catch (_: Throwable) { }
             }
         }.start()
     }
 
     private fun toastLike(context: Context, msg: String) =
         android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show()
+
+    private const val MAX_EDITOR_BODY = 400_000
+    private const val MAX_REPLAY_BYTES = 2_000_000
 }

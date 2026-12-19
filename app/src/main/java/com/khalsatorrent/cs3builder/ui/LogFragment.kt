@@ -26,13 +26,13 @@ import com.khalsatorrent.cs3builder.codegen.SiteAnalyzer
 import com.khalsatorrent.cs3builder.databinding.FragmentLogBinding
 import com.khalsatorrent.cs3builder.export.LogExporter
 import com.khalsatorrent.cs3builder.export.LogImporter
-import com.khalsatorrent.cs3builder.export.PcapImporter
 import com.khalsatorrent.cs3builder.model.LogKind
 import com.khalsatorrent.cs3builder.model.NetworkLog
 import com.khalsatorrent.cs3builder.network.LogRepository
 import com.khalsatorrent.cs3builder.utils.Prefs
 import com.khalsatorrent.cs3builder.utils.ShareUtils
 import com.google.gson.Gson
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -92,7 +92,7 @@ class LogFragment : Fragment() {
         val b = _binding ?: return
         val mainHost = mainHost()
         val chip = b.chipFilters.checkedChipId
-        val q = filterText.lowercase()
+        val q = filterText
         val filtered = allLogs.filter { l ->
             if (b.cbHideNoise.isChecked && LogKind.isNoise(l.kind)) return@filter false
             val chipOk = when (chip) {
@@ -105,10 +105,11 @@ class LogFragment : Fragment() {
             }
             if (!chipOk) return@filter false
             if (q.isEmpty()) true
-            else l.url.lowercase().contains(q) ||
-                l.requestHeaders.any { (k, v) -> k.lowercase().contains(q) || v.lowercase().contains(q) } ||
-                l.requestBody?.lowercase()?.contains(q) == true ||
-                (l.responseBody?.length ?: 0) < 300_000 && l.responseBody?.lowercase()?.contains(q) == true
+            // contains(ignoreCase = true) avoids allocating lowercased copies of large bodies on the main thread.
+            else l.url.contains(q, true) ||
+                l.requestHeaders.any { (k, v) -> k.contains(q, true) || v.contains(q, true) } ||
+                ((l.requestBody?.length ?: 0) < BODY_FILTER_MAX && l.requestBody?.contains(q, true) == true) ||
+                ((l.responseBody?.length ?: 0) < BODY_FILTER_MAX && l.responseBody?.contains(q, true) == true)
         }
         adapter.submitList(filtered)
         b.tvCount.text = if (filtered.size == allLogs.size) "${allLogs.size} requests" else "Showing ${filtered.size} of ${allLogs.size}"
@@ -136,6 +137,7 @@ class LogFragment : Fragment() {
                 R.id.action_clear_logs -> { confirmClear(); true }
                 R.id.action_generate_cs3 -> { generateAndNavigate(); true }
                 R.id.action_pause -> { LogRepository.setPaused(!LogRepository.isPaused); requireActivity().invalidateOptionsMenu(); true }
+                R.id.action_check_updates -> { (activity as? MainActivity)?.checkForUpdates(manual = true); true }
                 else -> false
             }
         }, viewLifecycleOwner, Lifecycle.State.RESUMED)
@@ -183,7 +185,9 @@ class LogFragment : Fragment() {
                             val t = CS3CodeGenerator.generate(logs, null, author)
                             t to LogExporter.claudeLog(logs, t.logSummary)
                         }
-                        ShareUtils.shareWithClaude(requireContext(), template, log)
+                        val prep = withContext(Dispatchers.IO) { ShareUtils.prepareClaudeShare(ctx, template, log) }
+                        ShareUtils.copyToClipboard(requireContext(), prep.prompt, "Claude prompt")
+                        ShareUtils.shareFiles(requireContext(), prep.files, prep.prompt, "CS3 extension — ${template.providerName}")
                     }
                     1 -> {
                         val text = withContext(Dispatchers.Default) {
@@ -193,23 +197,36 @@ class LogFragment : Fragment() {
                         ShareUtils.shareFiles(requireContext(), listOf(f), null, "Network log — $host")
                     }
                     2 -> {
-                        val har = withContext(Dispatchers.Default) { LogExporter.har(logs, BuildConfig.VERSION_NAME) }
-                        val f = withContext(Dispatchers.IO) { ShareUtils.writeExport(ctx, "${host}_$ts.har", har) }
+                        // Stream the HAR straight to disk; building it as one giant String can OOM on large captures.
+                        val f = withContext(Dispatchers.IO) {
+                            val out = ShareUtils.exportFile(ctx, "${host}_$ts.har")
+                            try {
+                                LogExporter.writeHar(out, logs, BuildConfig.VERSION_NAME)
+                            } catch (t: Throwable) {
+                                out.delete()
+                                throw t
+                            }
+                            out
+                        }
                         ShareUtils.shareFiles(requireContext(), listOf(f), null, "HAR — $host")
                     }
                     3 -> {
-                        val json = withContext(Dispatchers.Default) { Gson().toJson(logs) }
-                        val f = withContext(Dispatchers.IO) { ShareUtils.writeExport(ctx, "${host}_session_$ts.json", json) }
+                        val f = withContext(Dispatchers.IO) {
+                            val out = ShareUtils.exportFile(ctx, "${host}_session_$ts.json")
+                            out.bufferedWriter(Charsets.UTF_8).use { w -> Gson().toJson(logs, w) }
+                            out
+                        }
                         ShareUtils.shareFiles(requireContext(), listOf(f), null, "Session — $host")
                     }
                     4 -> {
                         val text = withContext(Dispatchers.Default) { LogExporter.claudeLog(logs, null) }
-                        if (text.length > 900_000) Toast.makeText(ctx, "Log is too big for the clipboard — use the .txt export", Toast.LENGTH_LONG).show()
+                        if (text.length > 150_000) Toast.makeText(ctx, "Log is too big for the clipboard — use the .txt export", Toast.LENGTH_LONG).show()
                         else ShareUtils.copyToClipboard(requireContext(), text, "Network log")
                     }
                 }
-            } catch (e: Exception) {
-                Toast.makeText(ctx, "Export failed: ${e.message}", Toast.LENGTH_LONG).show()
+            } catch (e: Throwable) {
+                if (e is CancellationException) throw e
+                Toast.makeText(ctx, "Export failed: ${e.message ?: e.javaClass.simpleName}", Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -219,14 +236,9 @@ class LogFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val result = withContext(Dispatchers.IO) {
-                    val bytes = ctx.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-                        ?: throw IllegalArgumentException("Could not read the file")
-                    if (PcapImporter.isPcap(bytes)) {
-                        val r = PcapImporter.parse(bytes)
-                        LogImporter.Result(r.logs, r.format)
-                    } else {
-                        LogImporter.import(bytes.toString(Charsets.UTF_8), "import")
-                    }
+                    ctx.contentResolver.openInputStream(uri)?.use { input ->
+                        LogImporter.importStream(input, "import")
+                    } ?: throw IllegalArgumentException("Could not read the file")
                 }
                 if (result.logs.isEmpty()) {
                     Toast.makeText(ctx, "No requests found in that file", Toast.LENGTH_LONG).show()
@@ -234,13 +246,16 @@ class LogFragment : Fragment() {
                 }
                 val wasPaused = LogRepository.isPaused
                 LogRepository.setPaused(false)
-                result.logs.forEach { LogRepository.addLog(it) }
+                LogRepository.addLogs(result.logs)
                 LogRepository.setPaused(wasPaused)
                 Toast.makeText(ctx, "Imported ${result.logs.size} requests (${result.format})", Toast.LENGTH_LONG).show()
-            } catch (e: Exception) {
-                AlertDialog.Builder(requireContext())
+            } catch (t: Throwable) {
+                if (t is CancellationException) throw t
+                val activity = activity
+                if (activity == null || !isAdded) return@launch
+                AlertDialog.Builder(activity)
                     .setTitle("Import failed")
-                    .setMessage("${e.message}\n\nSupported: .pcap / .pcapng (PCAPdroid, tcpdump, Wireshark), .har exports (Reqable, HttpCanary, Chrome DevTools, Charles, mitmproxy) and session .json files from this app.")
+                    .setMessage("${t.message ?: t.javaClass.simpleName}\n\nSupported: .pcap / .pcapng (PCAPdroid, tcpdump, Wireshark), .har exports (Reqable, HttpCanary, Chrome DevTools, Charles, mitmproxy) and session .json files from this app.")
                     .setPositiveButton("OK", null)
                     .show()
             }
@@ -271,5 +286,10 @@ class LogFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    companion object {
+        /** Bodies larger than this are not searched on every keystroke. */
+        private const val BODY_FILTER_MAX = 300_000
     }
 }

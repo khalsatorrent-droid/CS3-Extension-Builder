@@ -18,4 +18,9 @@
         android:title="@string/menu_clear_logs"
         app:showAsAction="never" />
 
+    <item
+        android:id="@+id/action_check_updates"
+        android:title="Check for updates"
+        app:showAsAction="never" />
+
 </menu>

@@ -47,15 +47,28 @@ class CodeFragment : Fragment() {
         }
         binding.btnShare.setOnClickListener {
             val t = template ?: return@setOnClickListener toast("Generate first")
-            val zip = ShareUtils.moduleZip(requireContext(), t)
-            ShareUtils.shareFiles(requireContext(), listOf(zip), null, "${t.providerName} CloudStream module")
+            try {
+                val zip = ShareUtils.moduleZip(requireContext(), t)
+                ShareUtils.shareFiles(requireContext(), listOf(zip), null, "${t.providerName} CloudStream module")
+            } catch (e: Throwable) {
+                toast("Share failed: ${e.message ?: e.javaClass.simpleName}")
+            }
         }
         binding.btnShareClaude.setOnClickListener {
             val t = template ?: return@setOnClickListener toast("Generate first")
             val logs = LogRepository.getSnapshot()
+            val ctx = requireContext().applicationContext
             viewLifecycleOwner.lifecycleScope.launch {
-                val log = withContext(Dispatchers.Default) { LogExporter.claudeLog(logs, t.logSummary) }
-                ShareUtils.shareWithClaude(requireContext(), t, log)
+                try {
+                    val log = withContext(Dispatchers.Default) { LogExporter.claudeLog(logs, t.logSummary) }
+                    val prep = withContext(Dispatchers.IO) { ShareUtils.prepareClaudeShare(ctx, t, log) }
+                    if (!isAdded) return@launch
+                    ShareUtils.copyToClipboard(requireContext(), prep.prompt, "Claude prompt")
+                    ShareUtils.shareFiles(requireContext(), prep.files, prep.prompt, "CS3 extension — ${t.providerName}")
+                } catch (e: Throwable) {
+                    if (e is kotlinx.coroutines.CancellationException) throw e
+                    if (isAdded) toast("Share failed: ${e.message ?: e.javaClass.simpleName}")
+                }
             }
         }
         template?.let { show(it) }

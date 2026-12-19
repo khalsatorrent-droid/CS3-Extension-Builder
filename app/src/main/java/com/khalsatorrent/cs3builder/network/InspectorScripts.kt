@@ -129,9 +129,23 @@ object InspectorScripts {
 })();
 """.trimIndent()
 
-    const val PICK_PARENT = "window.__cs3Picker && window.__cs3Picker.parent()"
+    val PICK_PARENT = "window.__cs3Picker && window.__cs3Picker.parent()"
     const val PICK_CHILD = "window.__cs3Picker && window.__cs3Picker.child()"
     const val PICK_STOP = "window.__cs3Picker && window.__cs3Picker.stop()"
+
+    /**
+     * Collects every script URL and inline script on the live page (including bundles injected
+     * after load and config objects that hold API endpoints/keys). Returns a JSON string.
+     */
+    const val PAGE_SCRIPTS = """(function(){try{
+var srcs=[],inline=[],ss=document.querySelectorAll('script'),total=0;
+for(var i=0;i<ss.length;i++){
+  var s=ss[i],src=s.src||'';
+  if(src){ if(srcs.length<40&&srcs.indexOf(src)<0) srcs.push(src); }
+  else { var t=s.textContent||''; if(t.length>40&&inline.length<20&&total<2000000){ t=t.substring(0,Math.min(1000000,2000000-total)); total+=t.length; inline.push(t); } }
+}
+return JSON.stringify({srcs:srcs,inline:inline});
+}catch(e){return JSON.stringify({srcs:[],inline:[],error:String(e)});}})()"""
 
     /** JS that counts matches for [selectorJson] (a JSON string literal) and returns samples. */
     fun testSelector(selectorJson: String) = """

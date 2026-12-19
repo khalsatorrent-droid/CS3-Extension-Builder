@@ -21,6 +21,9 @@ import java.util.Locale
 /** Full-height bottom sheet with every detail of one request plus copy actions. */
 object LogDetailSheet {
 
+    /** Upper bound for the body rendered inside the detail sheet (copying/sharing can still get the whole thing). */
+    private const val DISPLAY_BODY_MAX = 60_000
+
     fun show(context: Context, log: NetworkLog) {
         val dialog = BottomSheetDialog(context)
         val dp = context.resources.displayMetrics.density
@@ -140,10 +143,11 @@ object LogDetailSheet {
             appendLine()
         }
         if (!log.responseBody.isNullOrBlank()) {
+            // Never hand a multi-megabyte body to a TextView: building/measuring it freezes or OOMs the app.
+            val shown = minOf(log.responseBody.length, DISPLAY_BODY_MAX)
             appendLine("── Response body (${log.responseBody.length} chars) ──")
-            val shown = if (LogExporter.fullBodies) log.responseBody.length else 60_000
             appendLine(LogExporter.prettyBody(log.responseBody.take(shown)))
-            if (log.responseBody.length > shown) appendLine("…[use Response to copy all]")
+            if (log.responseBody.length > shown) appendLine("…[${log.responseBody.length - shown} more chars — use Response to copy/share the full body]")
         } else if (log.responseCode == 0 && log.source == "webview") {
             appendLine("(Only the URL was visible for this request. Turn on Deep capture in the browser menu to record status, headers and body.)")
         }

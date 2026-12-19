@@ -19,9 +19,11 @@ import com.khalsatorrent.cs3builder.ui.AppsFragment
 import com.khalsatorrent.cs3builder.ui.BrowserFragment
 import com.khalsatorrent.cs3builder.ui.CodeFragment
 import com.khalsatorrent.cs3builder.ui.LogFragment
+import com.khalsatorrent.cs3builder.updates.UpdateChecker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 
 class MainActivity : AppCompatActivity() {
 
@@ -116,6 +118,27 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (savedInstanceState == null && LogRepository.size() == 0) restoreLastSession()
+
+        // Silent background check for a newer release (respects cooldown / skipped version).
+        if (savedInstanceState == null) UpdateChecker.check(this, manual = false)
+    }
+
+    fun checkForUpdates(manual: Boolean = true) {
+        UpdateChecker.check(this, manual)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Returning from the "install unknown apps" settings screen? Finish the pending update.
+        val prefs = Prefs(applicationContext)
+        val pending = prefs.pendingUpdateApk ?: return
+        if (isFinishing || isDestroyed) return
+        lifecycleScope.launch {
+            val canInstall = try { packageManager.canRequestPackageInstalls() } catch (_: Throwable) { false }
+            if (!canInstall) return@launch
+            val file = File(pending)
+            if (file.exists()) UpdateChecker.installApk(this@MainActivity, prefs, file) else prefs.pendingUpdateApk = null
+        }
     }
 
     private fun restoreLastSession() {

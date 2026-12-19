@@ -29,10 +29,15 @@ object CS3CodeGenerator {
         val pkg = "com." + a.providerName.lowercase().replace(Regex("[^a-z0-9]"), "")
         val date = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
 
-        val provider = buildProvider(a, pkg, date)
+        // When a full JSON API flow (list -> detail/episode -> stream) was captured, generate the
+        // API-driven provider; otherwise keep the HTML/selector template as the fallback.
+        val flow = a.apiFlow?.takeIf { ApiProviderGenerator.canGenerate(it) }
+        val apiGen = flow?.let { runCatching { ApiProviderGenerator.generate(a, it, pkg, date) }.getOrNull() }
+        val provider = apiGen?.provider ?: buildProvider(a, pkg, date)
         val plugin = buildPlugin(a, pkg)
-        val gradle = buildGradle(a, author)
-        val models = buildApiModels(a, pkg)
+        val gradleTypes = if (flow != null) ApiProviderGenerator.resolveTypes(a, flow) else a.tvTypes
+        val gradle = buildGradle(a, author, gradleTypes)
+        val models = if (apiGen != null) null else buildApiModels(a, pkg)
         val summary = buildSummary(logs, a)
 
         val dir = "src/main/kotlin/" + pkg.replace('.', '/')
@@ -44,6 +49,9 @@ object CS3CodeGenerator {
                 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest package=\"$pkg\" />\n")
         )
         if (models != null) files += GeneratedFile("${a.providerName}Models.kt", "$dir/${a.providerName}Models.kt", models)
+        if (apiGen?.proxy != null && apiGen.proxyFileName != null) {
+            files += GeneratedFile(apiGen.proxyFileName, "$dir/${apiGen.proxyFileName}", apiGen.proxy)
+        }
         files += GeneratedFile("CAPTURE_NOTES.md", "CAPTURE_NOTES.md", summary)
 
         return CS3Template(
@@ -71,8 +79,8 @@ object CS3CodeGenerator {
             if (k.equals("Referer", true)) "\"Referer\" to \"§mainUrl/\"" else "${lit(k)} to ${lit(v)}"
         }
         val cookieComment = if (a.cookies.isEmpty()) "" else
-            "\n    // Cookies seen while capturing — add to defaultHeaders as \"Cookie\" if the site needs them:\n" +
-                a.cookies.take(10).joinToString("\n") { "    //   ${it.take(120)}" } + "\n"
+            "\n    // Cookie names seen while capturing (values are intentionally not embedded):\n" +
+                a.cookies.take(10).distinctBy { it.substringBefore('=') }.joinToString("\n") { "    //   ${it.substringBefore('=').take(48)}" } + "\n"
 
         val sections = (a.sections.ifEmpty { listOf(a.baseUrl + "/" to "Latest") })
             .joinToString(",\n") { (u, t) ->
@@ -555,7 +563,7 @@ class {{name}}Plugin : Plugin() {
         "pkg" to pkg, "name" to a.providerName
     )
 
-    private fun buildGradle(a: SiteAnalysis, author: String): String = fill(
+    private fun buildGradle(a: SiteAnalysis, author: String, types: List<String>): String = fill(
         """
 // use an integer for version numbers
 version = 1
@@ -582,7 +590,7 @@ cloudstream {
         "lang" to lit(a.language),
         "desc" to lit("${a.providerName} (${a.host}) — generated with CS3 Extension Builder"),
         "author" to lit(author.ifBlank { "CS3 Extension Builder" }),
-        "types" to a.tvTypes.joinToString(", ") { lit(it) },
+        "types" to types.joinToString(", ") { lit(it) },
         "icon" to lit("https://www.google.com/s2/favicons?domain=${a.host}&sz=%size%")
     )
 
@@ -612,6 +620,31 @@ cloudstream {
         appendLine("${ok(a.embeds.isNotEmpty())} Embeds: ${a.embeds.joinToString { e -> e.host + (e.knownAs?.let { " ($it)" } ?: "") }.ifBlank { "none" }}")
         appendLine("  JSON APIs: ${a.apis.count { it.shape != null }}")
         a.apis.filter { it.shape != null }.take(6).forEach { appendLine("    ${it.method} ${it.url.take(110)}") }
+        a.apiFlow?.let { f ->
+            val used = ApiProviderGenerator.canGenerate(f)
+            appendLine()
+            appendLine("## JSON API flow " + (if (used) "✓ (used for the generated provider)" else "— incomplete, HTML provider generated"))
+            appendLine("- List: ${f.list.endpoint.method} ${f.list.endpoint.urlTemplate}  (${f.list.itemCount} items at ${f.list.items.itemsPath.joinToString(".").ifBlank { "root" }}, page start ${f.list.pageStart})")
+            f.detail?.let { d ->
+                appendLine("- Detail: ${d.endpoint.method} ${d.endpoint.urlTemplate}  " +
+                    (d.episodesPath?.let { "episodes at ${it.joinToString(".")} ×${d.episodeCount}" } ?: "no episode list"))
+            }
+            f.episodeLookup?.let { d ->
+                appendLine("- Episode lookup: ${d.endpoint.method} ${d.endpoint.urlTemplate}  " +
+                    (d.episodesPath?.let { "playlist at ${it.joinToString(".")} ×${d.episodeCount}" } ?: "single episode"))
+            }
+            f.search?.let { s ->
+                appendLine("- Search: ${s.endpoint.method} ${s.endpoint.urlTemplate}" + (s.endpoint.bodyTemplate?.let { "  body=$it" } ?: ""))
+            } ?: appendLine("- Search: not captured (fallback filters the first catalogue page)")
+            f.stream?.let { s ->
+                appendLine("- Playback: ${s.start.method} ${s.start.urlTemplate}" + (if (s.imageWrapped) "  (image-wrapped HLS → localhost proxy ${a.providerName}Proxy)" else ""))
+                s.metadata?.let { m -> appendLine("  · metadata: ${m.method} ${m.urlTemplate}") }
+                s.startBodyTemplate?.let { b -> appendLine("  · start body template: ${b.take(160)}") }
+            }
+            appendLine("- Card link: ${f.detailUrlTemplate ?: f.cardUrlTemplate ?: "not determined"}" +
+                (f.idField?.let { "  (id field: $it)" } ?: "") +
+                (f.cardField?.let { "  (card field: $it)" } ?: ""))
+        }
         if (a.headers.size > 1) appendLine("  Custom headers: ${a.headers.keys.filter { it != "Referer" }.joinToString()}")
         if (a.cookies.isNotEmpty()) appendLine("  Cookies: ${a.cookies.joinToString { it.substringBefore('=') }.take(200)}")
         if (a.notes.isNotEmpty()) {

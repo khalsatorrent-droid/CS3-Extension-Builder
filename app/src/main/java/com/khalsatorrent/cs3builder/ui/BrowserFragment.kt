@@ -2,23 +2,31 @@ package com.khalsatorrent.cs3builder.ui
 
 import android.annotation.SuppressLint
 import android.app.AlertDialog
+import android.app.DownloadManager
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.net.Uri
 import android.os.Bundle
+import android.os.Environment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.webkit.CookieManager
 import android.webkit.PermissionRequest
+import android.webkit.URLUtil
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebStorage
 import android.webkit.WebView
+import android.widget.EditText
 import android.widget.FrameLayout
+import android.widget.LinearLayout
 import android.widget.PopupMenu
+import android.widget.TextView
 import android.widget.Toast
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
@@ -52,7 +60,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import org.jsoup.Jsoup
 
 class BrowserFragment : Fragment() {
 
@@ -73,6 +80,11 @@ class BrowserFragment : Fragment() {
     private var picking = false
     private var pickSheet: PickSheet? = null
     private val gson = Gson()
+
+    /** True while the active tab is loading (progress 1..99). */
+    private var loadingPage = false
+    /** Original cache mode while a "reload without cache" is in flight, restored when it finishes. */
+    private var restoreCacheMode: Int? = null
 
     private var customView: View? = null
     private var customViewCallback: WebChromeClient.CustomViewCallback? = null
@@ -95,7 +107,8 @@ class BrowserFragment : Fragment() {
         updateModes()
         if (savedInstanceState != null) {
             binding.webView.restoreState(savedInstanceState)
-            if (binding.webView.url != null) binding.startPanel.visibility = View.GONE
+            val restored = binding.webView.url
+            if (restored != null && restored != "about:blank") binding.startPanel.visibility = View.GONE
         }
     }
 
@@ -143,8 +156,9 @@ class BrowserFragment : Fragment() {
                         val b = _binding ?: return@runOnUiThread
                         if (webView !== web) return@runOnUiThread
                         if (picking) setPicking(false, runJs = false)
-                        if (!b.etUrl.hasFocus()) b.etUrl.setText(url)
-                        b.startPanel.visibility = View.GONE
+                        val home = url == "about:blank"
+                        if (!b.etUrl.hasFocus()) b.etUrl.setText(if (home) "" else url)
+                        b.startPanel.visibility = if (home) View.VISIBLE else View.GONE
                         b.btnBack.isEnabled = canGoBackAnywhere()
                     }
                 }
@@ -153,9 +167,17 @@ class BrowserFragment : Fragment() {
                         val b = _binding ?: return@runOnUiThread
                         updateTabButton()
                         if (webView !== web) return@runOnUiThread
-                        if (!b.etUrl.hasFocus()) b.etUrl.setText(url)
+                        loadingPage = false
+                        val home = url == "about:blank"
+                        if (!b.etUrl.hasFocus()) b.etUrl.setText(if (home) "" else url)
+                        b.startPanel.visibility = if (home) View.VISIBLE else View.GONE
+                        if (home) renderRecents()
                         b.btnBack.isEnabled = canGoBackAnywhere()
-                        if (prefs.scrollFix) webView.evaluateJavascript(CaptureScripts.SCROLL_FIX, null)
+                        restoreCacheMode?.let { mode ->
+                            restoreCacheMode = null
+                            webView.settings.cacheMode = mode
+                        }
+                        if (prefs.scrollFix && !home) webView.evaluateJavascript(CaptureScripts.SCROLL_FIX, null)
                         if (url.startsWith("http")) {
                             prefs.lastUrl = url
                             prefs.addRecentSite(url)
@@ -173,6 +195,7 @@ class BrowserFragment : Fragment() {
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 val b = _binding ?: return
                 if (view !== web) return
+                loadingPage = newProgress in 1..99
                 b.progressBar.visibility = if (newProgress in 1..99) View.VISIBLE else View.INVISIBLE
                 b.progressBar.setProgressCompat(newProgress, true)
             }
@@ -236,8 +259,8 @@ class BrowserFragment : Fragment() {
             } catch (_: Exception) { documentStartHook = false }
         }
 
-        // Direct download links are often the real media URL — log them
-        webView.setDownloadListener { url, userAgent, _, mimetype, contentLength ->
+        // Direct download links are often the real media URL — log them, and offer to download
+        webView.setDownloadListener { url, userAgent, contentDisposition, mimetype, contentLength ->
             LogRepository.addLog(
                 NetworkLog(
                     id = UUID.randomUUID().toString(), timestamp = System.currentTimeMillis(), method = "GET",
@@ -248,7 +271,14 @@ class BrowserFragment : Fragment() {
                     pageUrl = webView.url
                 )
             )
-            context?.let { Toast.makeText(it, "Download link captured in Logs", Toast.LENGTH_SHORT).show() }
+            val act = activity ?: return@setDownloadListener
+            val name = URLUtil.guessFileName(url, contentDisposition, mimetype)
+            AlertDialog.Builder(act)
+                .setTitle("Download file?")
+                .setMessage("$name\n\nThe link was also saved to Logs.")
+                .setPositiveButton("Download") { _, _ -> downloadLink(url, mimetype) }
+                .setNegativeButton("Close", null)
+                .show()
         }
     }
 
@@ -262,10 +292,14 @@ class BrowserFragment : Fragment() {
 
     private fun setupControls() {
         binding.btnBack.setOnClickListener { handleBack() }
+        binding.btnBack.setOnLongClickListener { showHistory(); true }
         binding.btnReload.setOnClickListener {
-            if (web.url == null) loadUrl() else web.reload()
+            val url = web.url
+            if (url == null || url == "about:blank") loadUrl() else web.reload()
         }
+        binding.btnReload.setOnLongClickListener { showReloadMenu(); true }
         binding.btnTabs.setOnClickListener { showTabs() }
+        binding.btnTabs.setOnLongClickListener { openNewTab(); true }
         binding.etUrl.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_GO || actionId == EditorInfo.IME_ACTION_DONE) { loadUrl(); true } else false
         }
@@ -279,37 +313,54 @@ class BrowserFragment : Fragment() {
     private fun showMenu(anchor: View) {
         val popup = PopupMenu(requireContext(), anchor)
         val m = popup.menu
-        m.add(0, M_DEEP, 0, "Deep capture (status, headers, bodies)").setCheckable(true).isChecked = prefs.deepCapture
-        m.add(0, M_DOM, 1, "Save rendered page HTML").setCheckable(true).isChecked = prefs.domSnapshots
-        m.add(0, M_ADS, 2, "Block ads & popups").setCheckable(true).isChecked = prefs.adBlock
-        m.add(0, M_SCROLLFIX, 2, "Make clipped pages scrollable").setCheckable(true).isChecked = prefs.scrollFix
-        m.add(1, M_FORCE_SCROLL, 0, "⇵ Force scroll (page stuck / cut off)")
-        m.add(1, M_PICK, 0, "🎯 Pick element → CSS selector")
-        m.add(1, M_CONSOLE, 0, "⌨ JS console")
-        m.add(1, M_CHECKLIST, 0, "✓ Capture checklist")
-        m.add(0, M_UA, 3, "User agent: ${uaLabel()}…")
-        m.add(0, M_PAUSE, 4, "Pause capture").setCheckable(true).isChecked = LogRepository.isPaused
-        m.add(0, M_FULL_BODIES, 5, "Full response bodies (no truncation)")
-            .setCheckable(true).isChecked = prefs.fullBodies
+        val isHome = web.url == null || web.url == "about:blank"
+        m.add(0, M_HOME, 0, "🏠 Home / start page")
+        m.add(0, M_NEW_TAB, 0, "＋ New tab")
+        m.add(0, M_DESKTOP, 0, "🖥 Desktop site").setCheckable(true).isChecked = prefs.uaPreset == "desktop"
+        m.add(0, M_FIND, 0, "🔍 Find in page")
+        if (!isHome) {
+            m.add(0, M_SHARE, 0, "📤 Share page")
+            m.add(0, M_EXTERNAL, 0, "🌐 Open in external browser")
+        }
+        if (currentTab > 0) {
+            m.add(0, M_CLOSE_TAB, 0, "✕ Close this tab")
+        }
+        m.add(0, M_DEEP, 1, "Deep capture (status, headers, bodies)").setCheckable(true).isChecked = prefs.deepCapture
+        m.add(0, M_DOM, 2, "Save rendered page HTML").setCheckable(true).isChecked = prefs.domSnapshots
+        m.add(0, M_ADS, 3, "Block ads & popups").setCheckable(true).isChecked = prefs.adBlock
+        m.add(0, M_SCROLLFIX, 4, "Make clipped pages scrollable").setCheckable(true).isChecked = prefs.scrollFix
+        m.add(1, M_FORCE_SCROLL, 5, "⇵ Force scroll (page stuck / cut off)")
+        m.add(0, M_PAUSE, 6, "Pause capture").setCheckable(true).isChecked = LogRepository.isPaused
+        m.add(0, M_FULL_BODIES, 7, "Full response bodies (no truncation)").setCheckable(true).isChecked = prefs.fullBodies
+        m.add(0, M_SCRIPTS, 8, "Capture JavaScript bodies (encrypted APIs)").setCheckable(true).isChecked = prefs.captureScripts
+        m.add(1, M_GRAB_SCRIPTS, 9, "Grab this page's scripts now")
+        m.add(1, M_PICK, 10, "🎯 Pick element → CSS selector")
+        m.add(1, M_CONSOLE, 11, "⌨ JS console")
+        m.add(1, M_CHECKLIST, 12, "✓ Capture checklist")
+        m.add(0, M_UA, 13, "User agent: ${uaLabel()}…")
+        m.add(1, M_PLAY_MEDIA, 14, "▶ Play captured media")
+        m.add(1, M_SNAPSHOT, 15, "Snapshot this page now")
+        m.add(1, M_COPY_URL, 16, "Copy page URL")
+        m.add(1, M_COOKIES, 17, "Show cookies for this site")
         val recents = prefs.recentSites
         if (recents.isNotEmpty()) {
-            val sub = m.addSubMenu(1, M_RECENT, 5, "Recent sites")
+            val sub = m.addSubMenu(2, M_RECENT, 18, "Recent sites")
             recents.forEachIndexed { i, site -> sub.add(2, M_RECENT_BASE + i, i, site) }
+            sub.add(2, M_CLEAR_RECENTS, recents.size, "Clear recent sites")
         }
-        m.add(1, M_PLAY_MEDIA, 5, "▶ Play captured media")
-        m.add(0, M_SCRIPTS, 6, "Capture JavaScript bodies (encrypted APIs)")
-            .setCheckable(true).isChecked = prefs.captureScripts
-        m.add(1, M_GRAB_SCRIPTS, 6, "Grab this page's scripts now")
-        m.add(1, M_FIND, 7, "Find in page")
-        m.add(1, M_FORWARD, 7, "Forward")
-        m.add(1, M_SNAPSHOT, 8, "Snapshot this page now")
-        m.add(1, M_COPY_URL, 7, "Copy page URL")
-        m.add(1, M_COOKIES, 8, "Show cookies for this site")
-        m.add(1, M_PICKS, 9, "Saved selector picks")
-        m.add(1, M_CLEAR_LOGS, 9, "Clear captured logs")
-        m.add(1, M_CLEAR_DATA, 10, "Clear cookies & site data")
+        m.add(1, M_FORWARD, 19, "Forward")
+        m.add(1, M_PICKS, 20, "Saved selector picks")
+        m.add(1, M_CLEAR_LOGS, 21, "Clear captured logs")
+        m.add(1, M_CLEAR_DATA, 22, "Clear cookies & site data")
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
+                M_HOME -> goHome()
+                M_NEW_TAB -> openNewTab()
+                M_DESKTOP -> toggleDesktop()
+                M_FIND -> showFindBar()
+                M_SHARE -> sharePage()
+                M_EXTERNAL -> openExternal()
+                M_CLOSE_TAB -> { if (currentTab > 0) closeTab(web) }
                 M_DEEP -> { prefs.deepCapture = !prefs.deepCapture; updateModes()
                     toast(if (prefs.deepCapture) "Deep capture on — reload the page" else "Deep capture off (use if a site breaks)") }
                 M_DOM -> { prefs.domSnapshots = !prefs.domSnapshots; updateModes() }
@@ -345,14 +396,14 @@ class BrowserFragment : Fragment() {
                     )
                 }
                 M_GRAB_SCRIPTS -> capturePageScripts()
-                M_FIND -> findInPage()
                 M_FORWARD -> if (web.canGoForward()) web.goForward() else toast("Nothing to go forward to")
                 M_SNAPSHOT -> { val url = web.url
-                    if (url != null) { loggingClient.snapshotDom(web, url); toast("Page HTML saved to Logs") } }
-                M_COPY_URL -> web.url?.let { ShareUtils.copyToClipboard(requireContext(), it, "URL") }
+                    if (url != null && url != "about:blank") { loggingClient.snapshotDom(web, url); toast("Page HTML saved to Logs") } }
+                M_COPY_URL -> web.url?.takeIf { it.startsWith("http") }?.let { ShareUtils.copyToClipboard(requireContext(), it, "URL") } ?: toast("Open a page first")
                 M_COOKIES -> showCookies()
                 M_CLEAR_LOGS -> LogRepository.clearLogs()
                 M_CLEAR_DATA -> confirmClearData()
+                M_CLEAR_RECENTS -> { prefs.clearRecentSites(); renderRecents(); toast("Recent sites cleared") }
                 else -> if (item.itemId >= M_RECENT_BASE) {
                     prefs.recentSites.getOrNull(item.itemId - M_RECENT_BASE)?.let { open(it) }
                 } else return@setOnMenuItemClickListener false
@@ -360,6 +411,134 @@ class BrowserFragment : Fragment() {
             true
         }
         popup.show()
+    }
+
+    // ---- browser conveniences ----
+
+    private fun goHome() {
+        val b = _binding ?: return
+        b.etUrl.setText("")
+        b.etUrl.clearFocus()
+        (requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
+            .hideSoftInputFromWindow(b.etUrl.windowToken, 0)
+        b.startPanel.visibility = View.VISIBLE
+        renderRecents()
+        // about:blank keeps history usable: Back returns to the page you were on.
+        web.loadUrl("about:blank")
+    }
+
+    private fun toggleDesktop() {
+        val next = if (prefs.uaPreset == "desktop") "mobile" else "desktop"
+        applyUserAgent(next)
+    }
+
+    private fun sharePage() {
+        val url = web.url?.takeIf { it.startsWith("http") } ?: run { toast("Open a page first"); return }
+        val title = web.title?.takeIf { it.isNotBlank() } ?: url
+        try {
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_SUBJECT, title)
+                putExtra(Intent.EXTRA_TEXT, "$title\n$url")
+            }
+            startActivity(Intent.createChooser(intent, "Share page"))
+        } catch (t: Throwable) {
+            toast("Could not share: ${t.message ?: t.javaClass.simpleName}")
+        }
+    }
+
+    private fun openExternal() {
+        val url = web.url?.takeIf { it.startsWith("http") } ?: run { toast("Open a page first"); return }
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (t: Throwable) {
+            toast("No app can open this link")
+        }
+    }
+
+    /** Long-press Back: jump straight to any entry in this tab's history. */
+    private fun showHistory() {
+        val list = try { web.copyBackForwardList() } catch (_: Throwable) { null } ?: return
+        val size = list.size
+        if (size <= 1) { toast("No history in this tab yet"); return }
+        val entries = (0 until size).map { list.getItemAtIndex(it) }
+        val labels = entries.mapIndexed { i, e ->
+            val title = e.title?.takeIf { it.isNotBlank() } ?: e.url
+            (if (i == list.currentIndex) "● " else "   ") + title.take(80)
+        }.toTypedArray()
+        AlertDialog.Builder(requireContext())
+            .setTitle("History")
+            .setItems(labels) { _, i ->
+                val delta = i - list.currentIndex
+                if (delta != 0) {
+                    try { web.goBackOrForward(delta) } catch (_: Throwable) { }
+                }
+            }
+            .setNegativeButton("Close", null)
+            .show()
+    }
+
+    /** Long-press Reload: refresh options including a cache-bypassing reload for fresh captures. */
+    private fun showReloadMenu() {
+        val options = mutableListOf("Reload", "Reload without cache (fresh capture)")
+        if (loadingPage) options += "Stop loading"
+        val hasPage = web.url?.startsWith("http") == true
+        if (hasPage) { options += "Open in external browser"; options += "Share page" }
+        AlertDialog.Builder(requireContext())
+            .setTitle("Page")
+            .setItems(options.toTypedArray()) { _, i ->
+                when (options[i]) {
+                    "Reload" -> { if (web.url == null || web.url == "about:blank") loadUrl() else web.reload() }
+                    "Reload without cache (fresh capture)" -> reloadNoCache()
+                    "Stop loading" -> { try { web.stopLoading() } catch (_: Throwable) { }; loadingPage = false }
+                    "Open in external browser" -> openExternal()
+                    "Share page" -> sharePage()
+                }
+            }
+            .setNegativeButton("Close", null)
+            .show()
+    }
+
+    private fun reloadNoCache() {
+        val url = web.url
+        if (url.isNullOrBlank() || url == "about:blank") { loadUrl(); return }
+        try {
+            val old = web.settings.cacheMode
+            restoreCacheMode = old
+            web.settings.cacheMode = WebSettings.LOAD_NO_CACHE
+            web.reload()
+            // Safety net: if the load never finishes, still restore the user's cache mode.
+            binding.root.postDelayed({
+                val mode = restoreCacheMode ?: return@postDelayed
+                restoreCacheMode = null
+                _binding?.let { tabs.forEach { it.settings.cacheMode = mode } }
+            }, 8000)
+            toast("Reloading without cache…")
+        } catch (t: Throwable) {
+            restoreCacheMode = null
+            toast("Reload failed: ${t.message ?: t.javaClass.simpleName}")
+        }
+    }
+
+    /** Hands a link to Android's DownloadManager with the browser's cookies and referer. */
+    private fun downloadLink(url: String, mime: String? = null) {
+        val ctx = requireContext().applicationContext
+        try {
+            val name = URLUtil.guessFileName(url, null, mime).ifBlank { "download.bin" }
+            val req = DownloadManager.Request(Uri.parse(url))
+                .setTitle(name)
+                .setDescription("Downloaded with CS3 Extension Builder")
+                .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                .setDestinationInExternalFilesDir(ctx, Environment.DIRECTORY_DOWNLOADS, name)
+            if (!mime.isNullOrBlank()) req.setMimeType(mime)
+            CookieManager.getInstance().getCookie(url)?.takeIf { it.isNotBlank() }?.let { req.addRequestHeader("Cookie", it) }
+            web.url?.takeIf { it.startsWith("http") }?.let { req.addRequestHeader("Referer", it) }
+            val dm = ctx.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+            dm.enqueue(req)
+            toast("Download started: $name")
+        } catch (t: Throwable) {
+            toast("Download failed: ${t.message ?: t.javaClass.simpleName}")
+        }
     }
 
     /** Keeps DeepCapture and the exporter in step with the setting. */
@@ -402,6 +581,8 @@ class BrowserFragment : Fragment() {
         items += "Open in a new tab"
         items += "Open in a background tab"
         items += "Copy link"
+        items += "Share link"
+        items += "⬇ Download link"
         items += "Open in another browser"
 
         AlertDialog.Builder(requireContext())
@@ -412,9 +593,14 @@ class BrowserFragment : Fragment() {
                         requireContext(), url, web.url,
                         mapOf("Referer" to (web.url ?: ""))
                     )
-                    "Open in a new tab" -> openUrlInNewTab(url, switch = true)
+                    "Open in a new tab" -> openNewTab(url)
                     "Open in a background tab" -> openUrlInNewTab(url, switch = false)
                     "Copy link" -> ShareUtils.copyToClipboard(requireContext(), url, "Link")
+                    "Share link" -> try {
+                        val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, url) }
+                        startActivity(Intent.createChooser(send, "Share link"))
+                    } catch (t: Throwable) { toast("Could not share link") }
+                    "⬇ Download link" -> downloadLink(url)
                     "Open in another browser" -> runCatching {
                         startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                     }.onFailure { toast("No app can open this link") }
@@ -423,32 +609,83 @@ class BrowserFragment : Fragment() {
             .show()
     }
 
-    /** Find on page, the way any browser has it. */
-    private fun findInPage() {
-        val input = android.widget.EditText(requireContext()).apply {
+    /** Find on page with Find / Prev / Next and a live match counter. */
+    private fun showFindBar() {
+        val ctx = requireContext()
+        val dp = resources.displayMetrics.density
+        val input = EditText(ctx).apply {
             hint = "Text to find"
             setSingleLine()
+            setSelectAllOnFocus(true)
         }
-        AlertDialog.Builder(requireContext())
-            .setTitle("Find in page")
-            .setView(input)
-            .setPositiveButton("Find") { _, _ ->
+        val status = TextView(ctx).apply {
+            textSize = 12f
+            setPadding(0, (6 * dp).toInt(), 0, 0)
+        }
+        fun button(label: String, onClick: () -> Unit) = android.widget.Button(ctx).apply {
+            text = label
+            isAllCaps = false
+            textSize = 12f
+            minWidth = 0
+            minimumWidth = 0
+            setPadding((8 * dp).toInt(), 0, (8 * dp).toInt(), 0)
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            setOnClickListener { onClick() }
+        }
+        // FindListener params: (activeMatchOrdinal, numberOfMatches, isDoneCounting)
+        val listener = WebView.FindListener { active, total, _ ->
+            activity?.runOnUiThread {
+                if (_binding == null) return@runOnUiThread
+                status.text = if (total > 0) "${active + 1} of $total matches" else "No matches"
+            }
+        }
+        var lastQuery = ""
+        fun search(q: String) {
+            if (q.isBlank()) return
+            lastQuery = q
+            status.text = "Searching…"
+            // The listener must be installed before findAllAsync or the first result can be missed.
+            web.setFindListener(listener)
+            web.findAllAsync(q)
+        }
+        val row = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(button("Find") { search(input.text.toString().trim()) })
+            addView(button("‹ Prev") {
                 val q = input.text.toString().trim()
-                if (q.isBlank()) return@setPositiveButton
-                web.findAllAsync(q)
-                web.setFindListener { total, index, _ ->
-                    activity?.runOnUiThread {
-                        if (total > 0) toast("${index + 1} of $total")
-                        else toast("Not found on this page")
-                    }
-                }
-            }
-            .setNeutralButton("Clear") { _, _ ->
-                web.clearMatches()
-                web.setFindListener(null)
-            }
+                if (q != lastQuery) search(q) else if (q.isNotBlank()) web.findNext(false)
+            })
+            addView(button("Next ›") {
+                val q = input.text.toString().trim()
+                if (q != lastQuery) search(q) else if (q.isNotBlank()) web.findNext(true)
+            })
+        }
+        val box = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            val pad = (20 * dp).toInt()
+            setPadding(pad, (8 * dp).toInt(), pad, 0)
+            addView(input)
+            addView(row)
+            addView(status)
+        }
+        val dialog = AlertDialog.Builder(ctx)
+            .setTitle("Find in page")
+            .setView(box)
             .setNegativeButton("Close", null)
-            .show()
+            .setOnDismissListener {
+                try {
+                    web.clearMatches()
+                    web.setFindListener(null)
+                } catch (_: Throwable) { }
+            }
+            .create()
+        input.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_GO || actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE) {
+                search(input.text.toString().trim()); true
+            } else false
+        }
+        dialog.show()
+        input.requestFocus()
     }
 
     private val scriptClient by lazy {
@@ -468,45 +705,41 @@ class BrowserFragment : Fragment() {
      */
     private fun capturePageScripts() {
         val pageUrl = web.url
-        if (pageUrl == null) { toast("Open a page first"); return }
+        if (pageUrl == null || !pageUrl.startsWith("http")) { toast("Open a page first"); return }
         toast("Fetching this page's scripts…")
+        val ua = currentUserAgent()
+        val cookie = try { CookieManager.getInstance().getCookie(pageUrl) } catch (_: Throwable) { null }
+        // Read the scripts from the live page (not a fresh fetch of the HTML): SPA bundles, the
+        // Cloudflare-cleared document and inline config objects are all included this way.
+        web.evaluateJavascript(InspectorScripts.PAGE_SCRIPTS) { raw ->
+            if (!isAdded || _binding == null) return@evaluateJavascript
+            val data = try {
+                val inner = gson.fromJson(raw, String::class.java) ?: "{}"
+                com.google.gson.JsonParser.parseString(inner).asJsonObject
+            } catch (_: Throwable) { null }
+            val srcs = data?.getAsJsonArray("srcs")
+                ?.mapNotNull { el -> runCatching { el.asString }.getOrNull() }
+                ?.filter { it.startsWith("http") }?.distinct()?.take(MAX_SCRIPT_FETCH).orEmpty()
+            val inline = data?.getAsJsonArray("inline")
+                ?.mapNotNull { el -> runCatching { el.asString }.getOrNull() }.orEmpty()
 
-        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
-            val ua = currentUserAgent()
-            val html = runCatching {
-                scriptClient.newCall(
-                    Request.Builder().url(pageUrl).header("User-Agent", ua).build()
-                ).execute().use { r -> if (r.isSuccessful) r.body?.string() else null }
-            }.getOrNull()
-
-            if (html == null) {
-                withContext(Dispatchers.Main) { toast("Could not read the page") }
-                return@launch
-            }
-
-            val srcs = Jsoup.parse(html, pageUrl).select("script[src]")
-                .mapNotNull { it.absUrl("src").ifBlank { null } }
-                .filter { it.startsWith("http") }
-                .distinct()
-
-            var saved = 0
-            for (src in srcs) {
-                val body = runCatching {
-                    scriptClient.newCall(
-                        Request.Builder().url(src)
-                            .header("User-Agent", ua)
-                            .header("Referer", pageUrl)
-                            .build()
-                    ).execute().use { r -> if (r.isSuccessful) r.body?.string() else null }
-                }.getOrNull() ?: continue
-
-                LogRepository.addLog(
-                    NetworkLog(
+            viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+                val captured = ArrayList<NetworkLog>()
+                var inlineChars = 0
+                var inlineCount = 0
+                for (text in inline) {
+                    if (text.length < 40 || inlineCount >= MAX_INLINE_SCRIPTS) continue
+                    if (inlineChars >= MAX_INLINE_TOTAL_CHARS) break
+                    val body = text.take(minOf(MAX_INLINE_CHARS, MAX_INLINE_TOTAL_CHARS - inlineChars))
+                    if (body.isBlank()) continue
+                    inlineChars += body.length
+                    inlineCount++
+                    captured += NetworkLog(
                         id = UUID.randomUUID().toString(),
                         timestamp = System.currentTimeMillis(),
                         method = "GET",
-                        url = src,
-                        requestHeaders = mapOf("User-Agent" to ua, "Referer" to pageUrl),
+                        url = "${pageUrl.substringBefore('#')}#inline-script-$inlineCount",
+                        requestHeaders = mapOf("User-Agent" to ua),
                         requestBody = null,
                         responseCode = 200,
                         responseHeaders = emptyMap(),
@@ -519,19 +752,102 @@ class BrowserFragment : Fragment() {
                         kind = LogKind.SCRIPT,
                         isMainFrame = false,
                         pageUrl = pageUrl,
+                        responseSize = text.length.toLong()
+                    )
+                }
+
+                for (src in srcs) {
+                    val fetched = try {
+                        scriptClient.newCall(
+                            Request.Builder().url(src)
+                                .header("User-Agent", ua)
+                                .header("Referer", pageUrl)
+                                .apply { if (!cookie.isNullOrBlank()) header("Cookie", cookie) }
+                                .build()
+                        ).execute().use { r ->
+                            val respHeaders = LinkedHashMap<String, String>()
+                            r.headers.names().forEach { n -> respHeaders[n] = r.headers(n).joinToString(", ") }
+                            if (r.isSuccessful) {
+                                val text = r.body?.byteStream()?.use { readLimited(it, MAX_SCRIPT_BYTES) } ?: ""
+                                Triple(r.code, respHeaders, text)
+                            } else Triple(r.code, respHeaders, null)
+                        }
+                    } catch (_: Throwable) { continue }
+                    val status = fetched.first
+                    val headers = fetched.second
+                    val body = fetched.third
+                    if (status !in 200..299 || body == null || body.isEmpty()) continue
+                    captured += NetworkLog(
+                        id = UUID.randomUUID().toString(),
+                        timestamp = System.currentTimeMillis(),
+                        method = "GET",
+                        url = src,
+                        requestHeaders = mapOf("User-Agent" to ua, "Referer" to pageUrl),
+                        requestBody = null,
+                        responseCode = status,
+                        responseHeaders = headers,
+                        responseBody = body,
+                        cookies = emptyList(),
+                        mimeType = "application/javascript",
+                        isXHR = false,
+                        duration = 0L,
+                        source = "scripts",
+                        kind = LogKind.SCRIPT,
+                        isMainFrame = false,
+                        pageUrl = pageUrl,
                         responseSize = body.length.toLong()
                     )
-                )
-                saved++
-            }
+                }
 
-            withContext(Dispatchers.Main) {
-                toast(
-                    if (saved > 0) "Captured $saved script(s) — export the log now"
-                    else "No scripts found on this page"
-                )
+                if (captured.isNotEmpty()) LogRepository.addLogs(captured)
+                withContext(Dispatchers.Main) {
+                    if (!isAdded) return@withContext
+                    val external = captured.size - inlineCount
+                    toast(
+                        if (captured.isEmpty()) "No scripts found on this page"
+                        else "Captured $external script(s)" + (if (inlineCount > 0) " + $inlineCount inline" else "") + " — export the log now"
+                    )
+                }
             }
         }
+    }
+
+    /** Reads at most [maxBytes] from a stream so a multi-megabyte bundle cannot exhaust memory. */
+    private fun readLimited(input: java.io.InputStream, maxBytes: Int): String {
+        val out = java.io.ByteArrayOutputStream(minOf(maxBytes, 64 * 1024))
+        val buf = ByteArray(16 * 1024)
+        var total = 0
+        while (total < maxBytes) {
+            val n = try { input.read(buf, 0, minOf(buf.size, maxBytes - total)) } catch (_: Throwable) { -1 }
+            if (n <= 0) break
+            out.write(buf, 0, n)
+            total += n
+        }
+        return out.toString(Charsets.UTF_8.name())
+    }
+
+    private fun openNewTab(url: String? = null) {
+        val b = _binding ?: return
+        if (tabs.size >= MAX_TABS) closeTab(tabs[1])
+        val tab = WebView(requireContext())
+        configureTab(tab)
+        tab.settings.setSupportMultipleWindows(true)
+        b.webContainer.addView(
+            tab,
+            b.webContainer.indexOfChild(b.startPanel),
+            FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        )
+        tabs += tab
+        tabOpener[tab] = web
+        tab.visibility = View.INVISIBLE
+        switchTo(tabs.lastIndex)
+        if (url != null) {
+            tab.loadUrl(url)
+            toast("Opened in a new tab")
+        } else {
+            toast("New tab")
+        }
+        updateTabButton()
     }
 
     private fun openUrlInNewTab(url: String, switch: Boolean) {
@@ -547,7 +863,7 @@ class BrowserFragment : Fragment() {
         )
         tabs += tab
         tabOpener[tab] = web
-        if (switch) switchTo(tabs.lastIndex)
+        if (switch) switchTo(tabs.lastIndex) else tab.visibility = View.INVISIBLE
         tab.loadUrl(url)
         updateTabButton()
         toast(if (switch) "Opened in a new tab" else "Opened in a background tab")
@@ -808,7 +1124,8 @@ class BrowserFragment : Fragment() {
         prefs.uaPreset = preset
         tabs.forEach { it.settings.userAgentString = currentUserAgent() }
         updateModes()
-        web.reload()
+        val url = web.url
+        if (url != null && url != "about:blank") web.reload()
         toast("User agent: ${uaLabel()}")
     }
 
@@ -875,8 +1192,10 @@ class BrowserFragment : Fragment() {
             // Pages that wait for you to "come back" from an ad listen for focus / visibility
             now.evaluateJavascript(RETURN_EVENTS, null)
         }
-        b.startPanel.visibility = if (now.url == null && tabs.size == 1) View.VISIBLE else View.GONE
-        b.etUrl.setText(now.url ?: "")
+        val home = now.url == null || now.url == "about:blank"
+        b.startPanel.visibility = if (home) View.VISIBLE else View.GONE
+        if (home) renderRecents()
+        b.etUrl.setText(if (home) "" else now.url ?: "")
         b.btnBack.isEnabled = canGoBackAnywhere()
         updateTabButton()
     }
@@ -897,17 +1216,23 @@ class BrowserFragment : Fragment() {
     }
 
     private fun showTabs() {
-        if (tabs.size <= 1) { toast("Only one tab — popups from the page open here as new tabs"); return }
         val labels = tabs.mapIndexed { i, t ->
-            val title = t.title?.takeIf { it.isNotBlank() } ?: t.url ?: "New tab"
+            val url = t.url
+            val title = t.title?.takeIf { it.isNotBlank() }
+                ?: if (url.isNullOrBlank() || url == "about:blank") "New tab" else url
             (if (i == currentTab) "● " else "") + "${i + 1}. " + title.take(60)
         }.toTypedArray()
-        AlertDialog.Builder(requireContext())
-            .setTitle("Tabs")
+        val builder = AlertDialog.Builder(requireContext())
+            .setTitle("Tabs (${tabs.size}/$MAX_TABS)")
             .setItems(labels) { _, i -> switchTo(i) }
-            .setNeutralButton("Close this tab") { _, _ -> closeTab(web) }
-            .setNegativeButton("Close all popups") { _, _ -> tabs.drop(1).forEach { closeTab(it) } }
-            .show()
+            .setPositiveButton("Close", null)
+            .setNeutralButton("＋ New tab") { _, _ -> openNewTab() }
+        if (tabs.size > 1) {
+            builder.setNegativeButton("Close popups") { _, _ ->
+                tabs.drop(1).forEach { closeTab(it) }
+            }
+        }
+        builder.show()
     }
 
     private fun updateTabButton() {
@@ -929,6 +1254,7 @@ class BrowserFragment : Fragment() {
         (activity.window.decorView as FrameLayout).addView(
             view, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         )
+        activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         WindowInsetsControllerCompat(activity.window, activity.window.decorView).apply {
             hide(WindowInsetsCompat.Type.systemBars())
             systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
@@ -937,21 +1263,28 @@ class BrowserFragment : Fragment() {
     }
 
     private fun exitFullscreen() {
-        val activity = activity ?: return
-        val view = customView ?: return
-        (activity.window.decorView as FrameLayout).removeView(view)
+        val activity = activity
+        val view = customView
+        val callback = customViewCallback
         customView = null
-        WindowInsetsControllerCompat(activity.window, activity.window.decorView).show(WindowInsetsCompat.Type.systemBars())
-        WindowCompat.setDecorFitsSystemWindows(activity.window, false)
-        activity.requestedOrientation = originalOrientation
-        customViewCallback?.onCustomViewHidden()
         customViewCallback = null
+        if (activity != null) {
+            activity.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            if (view != null) {
+                (activity.window.decorView as FrameLayout).removeView(view)
+                WindowInsetsControllerCompat(activity.window, activity.window.decorView).show(WindowInsetsCompat.Type.systemBars())
+                WindowCompat.setDecorFitsSystemWindows(activity.window, false)
+                activity.requestedOrientation = originalOrientation
+            }
+        }
+        try { callback?.onCustomViewHidden() } catch (_: Throwable) { }
     }
 
     /** Returns true when the back press was consumed by the browser. */
     fun handleBack(): Boolean {
-        if (customView != null) { exitFullscreen(); return true }
         if (_binding == null) return false
+        if (customView != null) { exitFullscreen(); return true }
+        if (picking) { setPicking(false); return true }
         if (web.canGoBack()) { web.goBack(); return true }
         if (currentTab > 0) { closeTab(web); return true }
         return false
@@ -968,6 +1301,8 @@ class BrowserFragment : Fragment() {
         exitFullscreen()
         tabs.forEach { it.stopLoading(); it.destroy() }
         tabs.clear(); tabClients.clear(); tabOpener.clear()
+        restoreCacheMode = null
+        loadingPage = false
         super.onDestroyView()
         _binding = null
     }
@@ -996,9 +1331,21 @@ class BrowserFragment : Fragment() {
         private const val M_PICKS = 22
         private const val M_SCROLLFIX = 23
         private const val M_FORCE_SCROLL = 24
+        private const val M_HOME = 30
+        private const val M_NEW_TAB = 31
+        private const val M_DESKTOP = 32
+        private const val M_SHARE = 33
+        private const val M_EXTERNAL = 34
+        private const val M_CLEAR_RECENTS = 35
+        private const val M_CLOSE_TAB = 36
         private val SEGMENT_EXT = listOf(".ts", ".m4s", ".aac", ".vtt", ".srt", ".key", ".jpg", ".png")
         private const val M_RECENT_BASE = 100
         private const val MAX_TABS = 6
+        private const val MAX_SCRIPT_FETCH = 40
+        private const val MAX_SCRIPT_BYTES = 2_500_000
+        private const val MAX_INLINE_SCRIPTS = 20
+        private const val MAX_INLINE_CHARS = 1_500_000
+        private const val MAX_INLINE_TOTAL_CHARS = 4_000_000
 
         private const val RETURN_EVENTS = "(function(){try{window.dispatchEvent(new Event('focus'));" +
             "document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('pageshow'));}catch(e){}})()"

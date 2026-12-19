@@ -1,11 +1,12 @@
 package com.khalsatorrent.cs3builder.export
 
 import com.google.gson.GsonBuilder
-import com.google.gson.JsonArray
-import com.google.gson.JsonObject
 import com.google.gson.JsonParser
+import com.google.gson.stream.JsonWriter
 import com.khalsatorrent.cs3builder.model.LogKind
 import com.khalsatorrent.cs3builder.model.NetworkLog
+import java.io.File
+import java.io.StringWriter
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -30,7 +31,13 @@ object LogExporter {
     var fullBodies: Boolean = true
 
     /** Generous ceiling so one huge export cannot run the device out of memory. */
-    private const val FULL_MAX_TOTAL = 60_000_000
+    private const val FULL_MAX_TOTAL = 12_000_000
+
+    /** Per-request ceiling for full-body exports; bigger bodies are cut with a marker. */
+    private const val FULL_BODY_MAX = 2_000_000
+
+    /** Gson pretty-printing doubles memory; only pretty-print moderately sized bodies. */
+    private const val PRETTY_MAX = 300_000
 
     /**
      * A readable log meant to be pasted/uploaded to Claude (or any reviewer) to build an extension:
@@ -82,7 +89,7 @@ object LogExporter {
             val body = l.responseBody
             if (!body.isNullOrBlank()) {
                 val limit = if (fullBodies) {
-                    Int.MAX_VALUE
+                    FULL_BODY_MAX
                 } else {
                     when (l.kind) {
                         LogKind.DOC, LogKind.DOM -> 20_000
@@ -90,8 +97,11 @@ object LogExporter {
                         else -> 8_000
                     }
                 }
-                sb.appendLine("Response body (${body.length} chars${if (body.length > limit) ", first $limit" else ""}):")
-                sb.appendLine(prettyIfJson(body.take(limit)))
+                val shown = body.take(limit)
+                val cut = body.length > shown.length
+                sb.appendLine("Response body (${body.length} chars${if (cut) ", first $limit" else ""}):")
+                sb.appendLine(prettyIfJson(shown))
+                if (cut) sb.appendLine("…[${body.length - shown.length} more chars omitted from this export]")
             }
             sb.appendLine("-".repeat(72))
         }
@@ -114,75 +124,98 @@ object LogExporter {
     }
 
     private fun prettyIfJson(s: String): String {
+        if (s.length > PRETTY_MAX) return s
         val t = s.trim()
         if (!(t.startsWith("{") || t.startsWith("["))) return s
-        return try { GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(JsonParser.parseString(t)) } catch (_: Exception) { s }
+        return try { GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(JsonParser.parseString(t)) } catch (_: Throwable) { s }
     }
 
     fun prettyBody(s: String): String = prettyIfJson(s)
 
     /** HTTP Archive 1.2 — opens in Chrome DevTools, Charles, Fiddler, HAR viewers, etc. */
     fun har(logs: List<NetworkLog>, appVersion: String): String {
-        val iso = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }
-        val entries = JsonArray()
-        logs.sortedBy { it.timestamp }.filter { it.kind != LogKind.DOM && it.url.startsWith("http") }.forEach { l ->
-            val req = JsonObject().apply {
-                addProperty("method", l.method)
-                addProperty("url", l.url)
-                addProperty("httpVersion", "HTTP/1.1")
-                add("headers", headerArray(l.requestHeaders))
-                add("queryString", JsonArray().apply {
-                    l.url.substringAfter('?', "").substringBefore('#').split('&').filter { it.isNotEmpty() }.forEach { p ->
-                        add(JsonObject().apply { addProperty("name", p.substringBefore('=')); addProperty("value", p.substringAfter('=', "")) })
-                    }
-                })
-                add("cookies", JsonArray())
-                addProperty("headersSize", -1)
-                addProperty("bodySize", l.requestBody?.length ?: 0)
-                if (l.requestBody != null) add("postData", JsonObject().apply {
-                    addProperty("mimeType", l.header("Content-Type") ?: "application/x-www-form-urlencoded")
-                    addProperty("text", l.requestBody)
-                })
-            }
-            val resp = JsonObject().apply {
-                addProperty("status", l.responseCode)
-                addProperty("statusText", "")
-                addProperty("httpVersion", "HTTP/1.1")
-                add("headers", headerArray(l.responseHeaders))
-                add("cookies", JsonArray())
-                add("content", JsonObject().apply {
-                    addProperty("size", if (l.responseSize >= 0) l.responseSize else (l.responseBody?.length ?: 0).toLong())
-                    addProperty("mimeType", l.mimeType ?: "")
-                    if (l.responseBody != null) addProperty("text", l.responseBody)
-                })
-                addProperty("redirectURL", l.responseHeader("Location") ?: "")
-                addProperty("headersSize", -1)
-                addProperty("bodySize", -1)
-            }
-            entries.add(JsonObject().apply {
-                addProperty("startedDateTime", iso.format(Date(l.timestamp)))
-                addProperty("time", l.duration.coerceAtLeast(0))
-                add("request", req)
-                add("response", resp)
-                add("cache", JsonObject())
-                add("timings", JsonObject().apply { addProperty("send", 0); addProperty("wait", l.duration.coerceAtLeast(0)); addProperty("receive", 0) })
-                addProperty("_source", l.source)
-                addProperty("_kind", l.kind)
-            })
-        }
-        val root = JsonObject().apply {
-            add("log", JsonObject().apply {
-                addProperty("version", "1.2")
-                add("creator", JsonObject().apply { addProperty("name", "CS3 Extension Builder"); addProperty("version", appVersion) })
-                add("pages", JsonArray())
-                add("entries", entries)
-            })
-        }
-        return GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(root)
+        val sw = StringWriter()
+        val jw = JsonWriter(sw)
+        jw.setIndent("  ")
+        writeHar(jw, logs, appVersion)
+        jw.close()
+        return sw.toString()
     }
 
-    private fun headerArray(h: Map<String, String>) = JsonArray().apply {
-        h.forEach { (k, v) -> v.split('\n').forEach { line -> add(JsonObject().apply { addProperty("name", k); addProperty("value", line) }) } }
+    /** Streams the HAR straight to disk so a big log never needs a second full copy in memory. */
+    fun writeHar(file: File, logs: List<NetworkLog>, appVersion: String) {
+        file.bufferedWriter(Charsets.UTF_8).use { w ->
+            val jw = JsonWriter(w)
+            jw.setIndent("  ")
+            writeHar(jw, logs, appVersion)
+            jw.flush()
+        }
+    }
+
+    private fun writeHar(jw: JsonWriter, logs: List<NetworkLog>, appVersion: String) {
+        val iso = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }
+        jw.beginObject().name("log").beginObject()
+        jw.name("version").value("1.2")
+        jw.name("creator").beginObject().name("name").value("CS3 Extension Builder").name("version").value(appVersion).endObject()
+        jw.name("pages").beginArray().endArray()
+        jw.name("entries").beginArray()
+        logs.sortedBy { it.timestamp }.filter { it.kind != LogKind.DOM && it.url.startsWith("http") }.forEach { l ->
+            jw.beginObject()
+            jw.name("startedDateTime").value(iso.format(Date(l.timestamp)))
+            jw.name("time").value(l.duration.coerceAtLeast(0))
+            jw.name("request").beginObject()
+            jw.name("method").value(l.method)
+            jw.name("url").value(l.url)
+            jw.name("httpVersion").value("HTTP/1.1")
+            jw.name("headers")
+            writeHeaderArray(jw, l.requestHeaders)
+            jw.name("queryString").beginArray()
+            l.url.substringAfter('?', "").substringBefore('#').split('&').filter { it.isNotEmpty() }.forEach { p ->
+                jw.beginObject().name("name").value(p.substringBefore('=')).name("value").value(p.substringAfter('=', "")).endObject()
+            }
+            jw.endArray()
+            jw.name("cookies").beginArray().endArray()
+            jw.name("headersSize").value(-1)
+            jw.name("bodySize").value((l.requestBody?.length ?: 0).toLong())
+            if (l.requestBody != null) {
+                jw.name("postData").beginObject()
+                jw.name("mimeType").value(l.header("Content-Type") ?: "application/x-www-form-urlencoded")
+                jw.name("text").value(l.requestBody)
+                jw.endObject()
+            }
+            jw.endObject() // request
+            jw.name("response").beginObject()
+            jw.name("status").value(l.responseCode)
+            jw.name("statusText").value("")
+            jw.name("httpVersion").value("HTTP/1.1")
+            jw.name("headers")
+            writeHeaderArray(jw, l.responseHeaders)
+            jw.name("cookies").beginArray().endArray()
+            jw.name("content").beginObject()
+            jw.name("size").value(if (l.responseSize >= 0) l.responseSize else (l.responseBody?.length ?: 0).toLong())
+            jw.name("mimeType").value(l.mimeType ?: "")
+            if (l.responseBody != null) jw.name("text").value(l.responseBody)
+            jw.endObject()
+            jw.name("redirectURL").value(l.responseHeader("Location") ?: "")
+            jw.name("headersSize").value(-1)
+            jw.name("bodySize").value(-1)
+            jw.endObject() // response
+            jw.name("cache").beginObject().endObject()
+            jw.name("timings").beginObject().name("send").value(0).name("wait").value(l.duration.coerceAtLeast(0)).name("receive").value(0).endObject()
+            jw.name("_source").value(l.source)
+            jw.name("_kind").value(l.kind)
+            jw.endObject()
+        }
+        jw.endArray()
+        jw.endObject().endObject()
+    }
+
+    private fun writeHeaderArray(jw: JsonWriter, h: Map<String, String>) {
+        jw.beginArray()
+        h.forEach { (k, v) -> v.split('\n').forEach { line ->
+            jw.beginObject().name("name").value(k).name("value").value(line).endObject()
+        } }
+        jw.endArray()
     }
 
     /** curl command that replays the request. */

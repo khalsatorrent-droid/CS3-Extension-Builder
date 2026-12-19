@@ -107,7 +107,7 @@ class AppsFragment : Fragment() {
         AppMonitorService.start(requireContext(), app.pkg, app.label)
         toast("Monitoring ${app.label} — use it now, then come back to see its servers")
         // Give the tunnel a moment so the app's first lookups are caught
-        view?.postDelayed({ launch(app.pkg) }, 700)
+        view?.postDelayed({ if (isAdded) launch(app.pkg) }, 700)
     }
 
     private fun renderMonitor() {
@@ -204,21 +204,23 @@ class AppsFragment : Fragment() {
         val self = requireContext().packageName
         viewLifecycleOwner.lifecycleScope.launch {
             val list = withContext(Dispatchers.IO) {
-                val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-                @Suppress("DEPRECATION")
-                pm.queryIntentActivities(launcher, 0)
-                    .map { it.activityInfo.applicationInfo }
-                    .distinctBy { it.packageName }
-                    .filter { it.packageName != self && tools.none { t -> it.packageName in t.packages } }
-                    .map { ai ->
-                        AppEntry(
-                            label = ai.loadLabel(pm).toString(),
-                            pkg = ai.packageName,
-                            icon = try { ai.loadIcon(pm) } catch (_: Exception) { null },
-                            system = ai.flags and ApplicationInfo.FLAG_SYSTEM != 0 && ai.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP == 0
-                        )
-                    }
-                    .sortedWith(compareBy<AppEntry> { it.system }.thenBy { it.label.lowercase() })
+                try {
+                    val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+                    @Suppress("DEPRECATION")
+                    pm.queryIntentActivities(launcher, 0)
+                        .mapNotNull { it.activityInfo?.applicationInfo }
+                        .distinctBy { it.packageName }
+                        .filter { it.packageName != self && tools.none { t -> it.packageName in t.packages } }
+                        .map { ai ->
+                            AppEntry(
+                                label = runCatching { ai.loadLabel(pm).toString() }.getOrDefault(ai.packageName),
+                                pkg = ai.packageName,
+                                icon = try { ai.loadIcon(pm) } catch (_: Throwable) { null },
+                                system = ai.flags and ApplicationInfo.FLAG_SYSTEM != 0 && ai.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP == 0
+                            )
+                        }
+                        .sortedWith(compareBy<AppEntry> { it.system }.thenBy { it.label.lowercase() })
+                } catch (_: Throwable) { emptyList() }
             }
             apps = list
             val bb = _binding ?: return@launch
@@ -297,19 +299,25 @@ class AppsFragment : Fragment() {
             else
                 "Confirm in PCAPdroid — no certificate needed. Use the app, stop, then export the PCAP and Import it here."
             Toast.makeText(requireContext(), msg, Toast.LENGTH_LONG).show()
-        } catch (e: Exception) {
-            Toast.makeText(requireContext(), "Could not start PCAPdroid: ${e.message}", Toast.LENGTH_LONG).show()
+        } catch (e: Throwable) {
+            Toast.makeText(requireContext(), "Could not start PCAPdroid: ${e.message ?: e.javaClass.simpleName}", Toast.LENGTH_LONG).show()
         }
     }
 
     private fun launch(pkg: String) {
-        val intent = requireContext().packageManager.getLaunchIntentForPackage(pkg)
-        if (intent == null) { Toast.makeText(requireContext(), "Can't launch $pkg", Toast.LENGTH_SHORT).show(); return }
-        startActivity(intent)
+        try {
+            val intent = requireContext().packageManager.getLaunchIntentForPackage(pkg)
+            if (intent == null) { Toast.makeText(requireContext(), "Can't launch $pkg", Toast.LENGTH_SHORT).show(); return }
+            startActivity(intent)
+        } catch (t: Throwable) {
+            Toast.makeText(requireContext(), "Could not open $pkg: ${t.message ?: t.javaClass.simpleName}", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun openAppInfo(pkg: String) {
-        startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$pkg")))
+        try {
+            startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$pkg")))
+        } catch (_: Throwable) { }
     }
 
     private fun openUrl(url: String) {

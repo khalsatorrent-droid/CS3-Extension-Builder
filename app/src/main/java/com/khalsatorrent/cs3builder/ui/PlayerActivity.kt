@@ -48,7 +48,9 @@ class PlayerActivity : Activity() {
             if (headers.isNotEmpty()) {
                 intent.putExtra(EXTRA_HEADERS, HashMap(headers))
             }
-            context.startActivity(intent)
+            try {
+                context.startActivity(intent)
+            } catch (_: Throwable) { }
         }
     }
 
@@ -93,7 +95,11 @@ class PlayerActivity : Activity() {
             .setConnectTimeoutMs(20_000)
             .setReadTimeoutMs(30_000)
 
-        val exo = ExoPlayer.Builder(this).build()
+        val exo = try { ExoPlayer.Builder(this).build() } catch (t: Throwable) {
+            android.widget.Toast.makeText(this, "Could not start the player: ${t.message ?: t.javaClass.simpleName}", android.widget.Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
         player = exo
 
         val mediaItem = MediaItem.fromUri(url)
@@ -114,10 +120,15 @@ class PlayerActivity : Activity() {
             )
         }
 
-        setContentView(view)
-        exo.setMediaSource(source)
-        exo.prepare()
-        exo.playWhenReady = true
+        try {
+            setContentView(view)
+            exo.setMediaSource(source)
+            exo.prepare()
+            exo.playWhenReady = true
+        } catch (t: Throwable) {
+            android.widget.Toast.makeText(this, "Could not play this stream: ${t.message ?: t.javaClass.simpleName}", android.widget.Toast.LENGTH_LONG).show()
+            finish()
+        }
     }
 
     private fun isHls(url: String): Boolean {

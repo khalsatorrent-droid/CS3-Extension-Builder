@@ -46,7 +46,9 @@ data class SiteAnalysis(
     val apis: List<ApiInfo>,
     val frameworks: List<String>,
     val pagesAnalyzed: Int,
-    val notes: List<String>
+    val notes: List<String>,
+    /** JSON API flow (catalogue -> detail -> stream) reconstructed from the capture, when recognised. */
+    val apiFlow: ApiFlow? = null
 )
 
 object SiteAnalyzer {
@@ -79,6 +81,14 @@ object SiteAnalyzer {
     private val SEARCH_PARAMS = listOf("s", "q", "query", "keyword", "keywords", "search", "term", "k", "key", "searchword", "search_query", "title", "name", "wd")
     private val STRONG_PARAMS = setOf("s", "q", "query", "keyword", "keywords", "search", "term", "searchword", "search_query", "wd")
 
+    // Bounds that keep analysis of very large captures safe on a phone.
+    private const val MAX_PAGES = 24
+    private const val MAX_PAGE_CHARS = 2_000_000
+    private const val MAX_API_BODY_CHARS = 1_000_000
+    private const val MAX_API_CANDIDATES = 60
+    private const val MAX_SEARCH_CANDIDATES = 400
+    private const val MAX_SEARCH_BODY_CHARS = 1_500_000
+
     fun analyze(allLogs: List<NetworkLog>, nameOverride: String? = null): SiteAnalysis {
         // oldest first is easier to reason about
         val logs = allLogs.sortedBy { it.timestamp }.filter { l -> NOISE_HOSTS.none { l.url.contains(it, true) } }
@@ -89,11 +99,23 @@ object SiteAnalyzer {
         val name = nameOverride?.takeIf { it.isNotBlank() }?.let { KotlinText.typeName(it, "Generated") } ?: providerName(host)
 
         // ---- HTML pages (prefer rendered DOM; fall back to raw HTML from deep capture)
+        // Bounded so a capture full of gigantic pages cannot exhaust memory or freeze the generator.
         val pages = LinkedHashMap<String, Document>()
-        logs.filter { it.kind == LogKind.DOC && it.responseCode in 200..299 && looksLikeHtml(it.responseBody) }
-            .forEach { l -> HtmlAnalyzer.parse(l.responseBody!!, l.url)?.let { pages[norm(l.url)] = it } }
-        logs.filter { it.kind == LogKind.DOM && looksLikeHtml(it.responseBody) }
-            .forEach { l -> HtmlAnalyzer.parse(l.responseBody!!, l.url)?.let { pages[norm(l.url)] = it } }
+        fun addPage(l: NetworkLog) {
+            val body = l.responseBody ?: return
+            if (body.length > MAX_PAGE_CHARS || !looksLikeHtml(body)) return
+            val parsed = try { HtmlAnalyzer.parse(body, l.url) } catch (_: Throwable) { null } ?: return
+            val key = norm(l.url)
+            pages.remove(key)
+            pages[key] = parsed
+            while (pages.size > MAX_PAGES) {
+                // Keep the home page pinned; evict the oldest other page.
+                val victim = pages.keys.firstOrNull { pathOf(it).trim('/').isNotEmpty() } ?: pages.keys.first()
+                pages.remove(victim)
+            }
+        }
+        logs.filter { it.kind == LogKind.DOC && it.responseCode in 200..299 }.forEach { addPage(it) }
+        logs.filter { it.kind == LogKind.DOM }.forEach { addPage(it) }
         val sitePages = pages.filterKeys { HtmlAnalyzer.sameSite(it, host) }
 
         val home = sitePages.entries.firstOrNull { (u, _) -> pathOf(u).trim('/').isEmpty() }?.value
@@ -155,7 +177,7 @@ object SiteAnalyzer {
         // url - behind a key that lives in its javascript. Saying so here saves a wasted capture:
         // the fix is the scripts toggle, not another press of play.
         val encryptedApi = logs.any { l ->
-            val b = l.responseBody ?: return@any false
+            val b = l.responseBody?.take(1_000_000) ?: return@any false
             b.contains("\"payload\"") && b.contains("U2FsdGVkX1")
         }
         if (encryptedApi) {
@@ -179,8 +201,14 @@ object SiteAnalyzer {
 
         val apis = logs.filter { it.kind == LogKind.XHR && it.responseBody != null }
             .distinctBy { it.method + it.url.substringBefore('?') }
-            .map { ApiInfo(it.method, it.url, it.responseCode, JsonShape.analyze(it.responseBody), it.requestBody) }
+            .mapNotNull { l ->
+                val body = l.responseBody ?: return@mapNotNull null
+                if (body.length > MAX_API_BODY_CHARS) return@mapNotNull null
+                val shape = try { JsonShape.analyze(body) } catch (_: Throwable) { null }
+                ApiInfo(l.method, l.url, l.responseCode, shape, l.requestBody?.take(20_000))
+            }
             .sortedByDescending { (if (HtmlAnalyzer.sameSite(it.url, host)) 2 else 0) + (if (it.shape != null) 1 else 0) }
+            .take(MAX_API_CANDIDATES)
 
         // ---- headers & cookies
         val headers = LinkedHashMap<String, String>()
@@ -228,12 +256,16 @@ object SiteAnalyzer {
         val (pickedCards, pickedDetail) = SelectorHints.apply(host, listingCards, detail)
         if (SelectorHints.get(host).isNotEmpty()) notes += "Using ${SelectorHints.get(host).size} selector(s) you picked in the browser."
 
+        // ---- JSON API flow (catalogue list -> detail/episodes -> stream pipeline)
+        val apiFlow = try { ApiFlowAnalyzer.analyze(logs, host, baseUrl) } catch (_: Throwable) { null }
+        if (apiFlow != null) notes += apiFlow.notes
+
         return SiteAnalysis(
             baseUrl = baseUrl, host = host, providerName = name, language = language, tvTypes = types,
             headers = headers, cookies = cookies, usesCloudflare = cloudflare, search = search,
             listingCards = pickedCards, sections = sections, pagination = pagination,
             detail = pickedDetail, detailUrl = detailEntry?.key, streams = streams, embeds = embeds, apis = apis,
-            frameworks = frameworks, pagesAnalyzed = sitePages.size, notes = notes
+            frameworks = frameworks, pagesAnalyzed = sitePages.size, notes = notes, apiFlow = apiFlow
         )
     }
 
@@ -243,6 +275,7 @@ object SiteAnalyzer {
         data class Cand(val log: NetworkLog, val param: String?, val value: String, val score: Int, val pathStyle: Boolean)
         val cands = mutableListOf<Cand>()
         for (l in logs) {
+            if (cands.size >= MAX_SEARCH_CANDIDATES) break
             if (l.kind !in setOf(LogKind.DOC, LogKind.XHR, LogKind.DOM, LogKind.OTHER)) continue
             if (l.method != "GET" && l.method != "POST" && l.method != "DOM") continue
             val onSite = HtmlAnalyzer.sameSite(l.url, host)
@@ -263,12 +296,12 @@ object SiteAnalyzer {
                 val v = decode(m.groupValues[1])
                 if (v.isNotBlank() && v.length < 60) cands += Cand(l, null, v, 6 + (if (onSite) 2 else 0) + (if (l.responseBody != null) 2 else 0), true)
             }
-            if (l.method == "POST" && !l.requestBody.isNullOrBlank() && l.requestBody.trimStart().startsWith("{")) {
-                val obj = try { com.google.gson.JsonParser.parseString(l.requestBody).asJsonObject } catch (_: Exception) { null }
+            if (l.method == "POST" && !l.requestBody.isNullOrBlank() && l.requestBody.length <= 200_000 && l.requestBody.trimStart().startsWith("{")) {
+                val obj = try { com.google.gson.JsonParser.parseString(l.requestBody).asJsonObject } catch (_: Throwable) { null }
                 obj?.entrySet()?.firstOrNull { (k, v) -> k.lowercase() in SEARCH_PARAMS && v.isJsonPrimitive && v.asJsonPrimitive.isString && v.asString.isNotBlank() }
                     ?.let { (k, v) -> cands += Cand(l, k, v.asString, 6 + (if (onSite) 2 else 0) + (if (hasSearchPath) 3 else 0) + (if (l.responseBody != null) 2 else 0), false) }
             }
-            if (l.method == "POST" && !l.requestBody.isNullOrBlank() && !l.requestBody.trimStart().startsWith("{")) {
+            if (l.method == "POST" && !l.requestBody.isNullOrBlank() && l.requestBody.length <= 200_000 && !l.requestBody.trimStart().startsWith("{")) {
                 val body = formParams(l.requestBody)
                 body.entries.firstOrNull { (k, v) -> k.lowercase() in SEARCH_PARAMS && v.isNotBlank() && v.length < 60 }?.let { (k, v) ->
                     cands += Cand(l, k, v, 5 + (if (onSite) 2 else 0) + (if (hasSearchPath || l.requestBody.contains("search", true)) 2 else 0), false)
@@ -276,12 +309,14 @@ object SiteAnalyzer {
             }
         }
         // Prefer requests that came back with a body; the most specific/highest score wins.
-        val best = cands.maxWithOrNull(compareBy<Cand> { it.score }.thenBy { it.log.responseBody?.length ?: 0 }) ?: return null
+        val best = cands.maxWithOrNull(compareBy<Cand> { it.score }.thenBy { minOf(it.log.responseBody?.length ?: 0, 1_500_000) }) ?: return null
         val l = best.log
-        val body = l.responseBody ?: pages[norm(l.url)]?.outerHtml()
-        val json = JsonShape.analyze(body)
-        val cards = if (json == null) (pages[norm(l.url)] ?: body?.takeIf { looksLikeHtml(it) }?.let { HtmlAnalyzer.parse(it, l.url) })
-            ?.let { HtmlAnalyzer.detectCards(it, host) } else null
+        val rawBody = l.responseBody ?: pages[norm(l.url)]?.outerHtml()
+        val body = rawBody?.takeIf { it.length <= MAX_SEARCH_BODY_CHARS }
+        val json = try { JsonShape.analyze(body) } catch (_: Throwable) { null }
+        val cards = if (json == null) (pages[norm(l.url)] ?: body?.takeIf { looksLikeHtml(it) }?.let {
+            try { HtmlAnalyzer.parse(it, l.url) } catch (_: Throwable) { null }
+        })?.let { HtmlAnalyzer.detectCards(it, host) } else null
 
         val extra = l.requestHeaders.filterKeys { k ->
             val lk = k.lowercase()

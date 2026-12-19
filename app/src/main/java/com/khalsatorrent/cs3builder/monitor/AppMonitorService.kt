@@ -61,7 +61,11 @@ class AppMonitorService : VpnService() {
                 shutdown()
                 pkg = p
                 label = intent.getStringExtra(EXTRA_LABEL) ?: p
-                if (!startTunnel()) stopSelf()
+                val ok = try { startTunnel() } catch (t: Throwable) {
+                    error.postValue("Could not start the monitor: ${t.message ?: t.javaClass.simpleName}")
+                    false
+                }
+                if (!ok) stopSelf()
             }
         }
         return START_NOT_STICKY
@@ -90,7 +94,14 @@ class AppMonitorService : VpnService() {
         } ?: return false
 
         tun = fd
-        out = FileOutputStream(fd.fileDescriptor)
+        try {
+            out = FileOutputStream(fd.fileDescriptor)
+        } catch (t: Throwable) {
+            error.postValue("Could not open the monitor: ${t.message ?: t.javaClass.simpleName}")
+            try { fd.close() } catch (_: Throwable) { }
+            tun = null
+            return false
+        }
         pool = Executors.newFixedThreadPool(8)
         running = true
         seen.clear()
@@ -105,18 +116,18 @@ class AppMonitorService : VpnService() {
         val input = FileInputStream(fd.fileDescriptor)
         val buf = ByteArray(32767)
         while (running) {
-            val n = try { input.read(buf) } catch (_: Exception) { -1 }
+            val n = try { input.read(buf) } catch (_: Throwable) { -1 }
             if (n < 0) break
             if (n == 0) continue
-            val q = DnsPacket.parseIpv4Udp(buf, n) ?: continue   // only DNS is routed here; drop the rest
+            val q = try { DnsPacket.parseIpv4Udp(buf, n) } catch (_: Throwable) { null } ?: continue   // only DNS is routed here; drop the rest
             if (q.dstPort != 53) continue
-            pool?.execute { answer(q) }
+            try { pool?.execute { answer(q) } } catch (_: Throwable) { }
         }
     }
 
     private fun answer(q: DnsPacket.Query) {
-        val dst = InetAddress.getByAddress(q.dstIp).hostAddress ?: return
-        val upstreams = if (dst == TUN_DNS) systemResolvers() else listOf(InetAddress.getByAddress(q.dstIp))
+        val dst = try { InetAddress.getByAddress(q.dstIp).hostAddress } catch (_: Throwable) { null } ?: return
+        val upstreams = if (dst == TUN_DNS) systemResolvers() else listOf(try { InetAddress.getByAddress(q.dstIp) } catch (_: Throwable) { return })
         var reply: ByteArray? = null
         for (server in upstreams) {
             reply = try {
@@ -220,14 +231,20 @@ class AppMonitorService : VpnService() {
         val error = MutableLiveData<String?>(null)
 
         fun start(context: Context, pkg: String, label: String) {
-            context.startService(
-                Intent(context, AppMonitorService::class.java)
-                    .setAction(ACTION_START).putExtra(EXTRA_PKG, pkg).putExtra(EXTRA_LABEL, label)
-            )
+            try {
+                context.startService(
+                    Intent(context, AppMonitorService::class.java)
+                        .setAction(ACTION_START).putExtra(EXTRA_PKG, pkg).putExtra(EXTRA_LABEL, label)
+                )
+            } catch (t: Throwable) {
+                error.postValue("Could not start the monitor: ${t.message ?: t.javaClass.simpleName}")
+            }
         }
 
         fun stop(context: Context) {
-            context.startService(Intent(context, AppMonitorService::class.java).setAction(ACTION_STOP))
+            try {
+                context.startService(Intent(context, AppMonitorService::class.java).setAction(ACTION_STOP))
+            } catch (_: Throwable) { }
         }
     }
 }

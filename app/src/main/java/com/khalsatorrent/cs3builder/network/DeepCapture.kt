@@ -145,18 +145,55 @@ class DeepCapture(private val packageName: String) {
             return Result(wr, baseLog("[${mime ?: "binary"} — ${if (declaredLength >= 0) "$declaredLength bytes" else "streamed"}, body not stored]", declaredLength))
         }
 
-        val bytes = try { body.bytes() } catch (_: Exception) { response.close(); return null }
+        val rawStream = body.byteStream()
+        // Read with a hard byte ceiling: chunked/unknown-length responses must not be buffered whole.
+        val out = java.io.ByteArrayOutputStream(minOf(maxBuffer, 1L shl 20).toInt())
+        val tmp = ByteArray(64 * 1024)
+        var overflow = false
+        var totalRead = 0L
+        try {
+            while (true) {
+                val n = rawStream.read(tmp)
+                if (n < 0) break
+                val room = maxBuffer - totalRead
+                if (n > room) {
+                    if (room > 0) {
+                        out.write(tmp, 0, room.toInt())
+                        totalRead += room
+                    }
+                    overflow = true
+                    break
+                }
+                out.write(tmp, 0, n)
+                totalRead += n
+            }
+        } catch (_: Throwable) {
+            try { response.close() } catch (_: Throwable) { }
+            return null
+        }
+        val bytes = out.toByteArray()
         val charset = try { charsetName?.let { Charset.forName(it) } ?: Charsets.UTF_8 } catch (_: Exception) { Charsets.UTF_8 }
         val text = String(bytes, charset)
         val maxStored = if (storeFullBodies) FULL_MAX_STORED else MAX_STORED
-        val stored = if (text.length > maxStored) {
-            text.substring(0, maxStored) + "\n…[TRUNCATED ${text.length - maxStored} chars]"
-        } else {
-            text
+        val stored = when {
+            text.length > maxStored -> text.substring(0, maxStored) + "\n…[TRUNCATED ${text.length - maxStored} chars]"
+            overflow -> text + "\n…[TRUNCATED — response larger than ${maxBuffer / (1024 * 1024)} MB, remainder streamed unrecorded]"
+            else -> text
         }
 
-        val wr = WebResourceResponse(mime ?: "text/plain", charset.name(), code, reason, passHeaders, ByteArrayInputStream(bytes))
-        return Result(wr, baseLog(stored, bytes.size.toLong()))
+        if (!overflow) response.close()
+        val stream: java.io.InputStream = if (overflow) {
+            // The WebView reads the rest of the body itself; close releases the OkHttp connection.
+            object : java.io.SequenceInputStream(ByteArrayInputStream(bytes), rawStream) {
+                override fun close() {
+                    try { super.close() } catch (_: Throwable) { } finally {
+                        try { response.close() } catch (_: Throwable) { }
+                    }
+                }
+            }
+        } else ByteArrayInputStream(bytes)
+        val wr = WebResourceResponse(mime ?: "text/plain", charset.name(), code, reason, passHeaders, stream)
+        return Result(wr, baseLog(stored, if (overflow) -1 else bytes.size.toLong()))
     }
 
     private fun isTextual(mime: String?, url: String): Boolean {
@@ -180,10 +217,10 @@ class DeepCapture(private val packageName: String) {
         /**
          * With full bodies on, a page's HTML/JSON is kept whole - reverse engineering a site needs
          * the part that sits past the first 400 KB, and that is usually where the player config is.
-         * The ceiling is high rather than absent so one runaway response cannot exhaust memory.
+         * The ceilings are high rather than absent so one runaway response cannot exhaust memory.
          */
-        private const val FULL_MAX_BUFFER = 64L * 1024 * 1024
-        private const val FULL_MAX_STORED = 32_000_000
+        private const val FULL_MAX_BUFFER = 24L * 1024 * 1024
+        private const val FULL_MAX_STORED = 4_000_000
 
         @Volatile
         var storeFullBodies: Boolean = true

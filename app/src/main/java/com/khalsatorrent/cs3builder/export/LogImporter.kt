@@ -5,8 +5,18 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.google.gson.reflect.TypeToken
+import com.google.gson.stream.JsonReader
 import com.khalsatorrent.cs3builder.model.LogKind
 import com.khalsatorrent.cs3builder.model.NetworkLog
+import java.io.BufferedInputStream
+import java.io.BufferedReader
+import java.io.ByteArrayOutputStream
+import java.io.FilterInputStream
+import java.io.InputStream
+import java.io.InputStreamReader
+import java.io.PushbackReader
+import java.io.Reader
+import java.io.StringReader
 import java.text.SimpleDateFormat
 import java.util.Base64
 import java.util.Locale
@@ -16,19 +26,63 @@ import java.util.UUID
 /**
  * Imports traffic captured elsewhere — HAR files from Reqable, HttpCanary, PCAPdroid (with TLS
  * decryption), Chrome DevTools, Charles, mitmproxy… — or a session JSON exported by this app.
+ *
+ * All entry points are bounded: giant capture files are rejected with a readable error instead of
+ * exhausting the heap, and per-request bodies are capped.
  */
 object LogImporter {
 
     class Result(val logs: List<NetworkLog>, val format: String)
 
-    fun import(text: String, source: String = "import"): Result {
-        val root = try { JsonParser.parseString(text.trim().removePrefix("﻿")) } catch (e: Exception) {
-            throw IllegalArgumentException("Not a HAR or JSON file (${e.message?.take(80)})")
+    /** Text (HAR / session JSON) import ceiling. JSON trees take several times the file size in RAM. */
+    const val MAX_TEXT_IMPORT_BYTES = 24L * 1024 * 1024
+
+    /** PCAP import ceiling (bytes kept in memory while parsing). */
+    const val MAX_PCAP_IMPORT_BYTES = 96L * 1024 * 1024
+
+    /** Per-body cap for imported requests. */
+    const val MAX_IMPORTED_BODY_CHARS = 400_000
+
+    /** Matches LogRepository.MAX_LOGS; keeps one giant HAR from exceeding the in-memory store. */
+    const val MAX_IMPORTED_LOGS = 5000
+
+    /**
+     * Streaming import entry point: sniffs PCAP vs. HAR/session JSON without loading the whole file
+     * twice, and enforces size limits while reading. Blocking — call on a background thread.
+     */
+    fun importStream(input: InputStream, source: String = "import"): Result {
+        val buf = BufferedInputStream(input, 64 * 1024)
+        buf.mark(16)
+        val head = ByteArray(16)
+        val n = buf.read(head)
+        buf.reset()
+        if (n > 0 && PcapImporter.isPcap(if (n == head.size) head else head.copyOf(n))) {
+            val bytes = readUpTo(buf, MAX_PCAP_IMPORT_BYTES, "Capture file")
+            val r = PcapImporter.parse(bytes)
+            return Result(r.logs, r.format)
+        }
+        val limited = LimitedInputStream(buf, MAX_TEXT_IMPORT_BYTES)
+        return import(InputStreamReader(limited, Charsets.UTF_8), source)
+    }
+
+    fun import(text: String, source: String = "import"): Result = import(StringReader(text), source)
+
+    fun import(reader: Reader, source: String = "import"): Result {
+        val root = try {
+            JsonParser.parseReader(JsonReader(skipBomAndWhitespace(reader)))
+        } catch (e: IllegalArgumentException) {
+            throw e
+        } catch (t: Throwable) {
+            throw IllegalArgumentException("Not a HAR or JSON file (${t.message?.take(80)})")
         }
         if (root.isJsonObject && root.asJsonObject.has("log")) return Result(fromHar(root.asJsonObject, source), "HAR")
         if (root.isJsonArray) {
             val type = object : TypeToken<List<NetworkLog>>() {}.type
-            val list: List<NetworkLog> = Gson().fromJson(root, type) ?: emptyList()
+            val list: List<NetworkLog> = try {
+                Gson().fromJson(root, type) ?: emptyList()
+            } catch (t: Throwable) {
+                throw IllegalArgumentException("Unreadable session file (${t.message?.take(80)})")
+            }
             @Suppress("SENSELESS_COMPARISON")
             val clean = list.filter { it.url != null && it.method != null }.map { l ->
                 l.copy(
@@ -37,17 +91,24 @@ object LogImporter {
                     responseHeaders = l.responseHeaders ?: emptyMap(),
                     cookies = l.cookies ?: emptyList(),
                     source = l.source ?: source,
-                    kind = l.kind ?: LogKind.classify(l.url, l.mimeType)
+                    kind = l.kind ?: LogKind.classify(l.url, l.mimeType),
+                    requestBody = capBody(l.requestBody),
+                    responseBody = capBody(l.responseBody)
                 )
-            }
+            }.take(MAX_IMPORTED_LOGS)
             return Result(clean, "session")
         }
         throw IllegalArgumentException("Unrecognised file — expected a .har export or a session .json")
     }
 
+    private fun capBody(body: String?): String? {
+        if (body == null || body.length <= MAX_IMPORTED_BODY_CHARS) return body
+        return body.substring(0, MAX_IMPORTED_BODY_CHARS) + "\n…[TRUNCATED]"
+    }
+
     private fun fromHar(root: JsonObject, source: String): List<NetworkLog> {
         val entries = root.getAsJsonObject("log")?.getAsJsonArray("entries") ?: return emptyList()
-        val out = ArrayList<NetworkLog>(entries.size())
+        val out = ArrayList<NetworkLog>(minOf(entries.size(), MAX_IMPORTED_LOGS))
         var fallbackTime = System.currentTimeMillis() - entries.size() * 10L
         for (e in entries) {
             val o = e.asObj() ?: continue
@@ -61,15 +122,15 @@ object LogImporter {
             val mime = (content?.str("mimeType") ?: respHeaders.ci("content-type"))?.substringBefore(';')?.trim()?.ifBlank { null }
             var body = content?.str("text")
             if (body != null && content?.str("encoding").equals("base64", true)) {
-                body = if (isTextual(mime)) try { String(Base64.getDecoder().decode(body.trim()), Charsets.UTF_8) } catch (_: Exception) { null }
+                body = if (isTextual(mime)) try { String(Base64.getDecoder().decode(body.trim()), Charsets.UTF_8) } catch (_: Throwable) { null }
                 else "[binary ${mime ?: "content"}, base64 not imported]"
             }
-            if (body != null && body.length > 400_000) body = body.substring(0, 400_000) + "\n…[TRUNCATED]"
-            val reqBody = req.getAsJsonObject("postData")?.let { pd ->
+            body = capBody(body)
+            val reqBody = capBody(req.getAsJsonObject("postData")?.let { pd ->
                 pd.str("text") ?: pd.getAsJsonArray("params")?.joinToString("&") { p ->
                     val po = p.asJsonObject; "${po.str("name")}=${po.str("value") ?: ""}"
                 }
-            }
+            })
             val cookieHeader = reqHeaders.ci("cookie")
             val setCookies = respHeaders.entries.filter { it.key.equals("set-cookie", true) }.flatMap { it.value.split('\n') }
             val time = parseTime(o.str("startedDateTime")) ?: fallbackTime.also { fallbackTime += 10 }
@@ -95,6 +156,8 @@ object LogImporter {
                 isMainFrame = kind == LogKind.DOC && reqHeaders.ci("sec-fetch-dest")?.equals("document", true) == true,
                 responseSize = content?.get("size")?.takeIf { it.isJsonPrimitive }?.asLong ?: -1L
             )
+            // Keep memory bounded while streaming a very long HAR: retain the most recent entries.
+            if (out.size > MAX_IMPORTED_LOGS) out.removeAt(0)
         }
         return out
     }
@@ -135,5 +198,51 @@ object LogImporter {
             } catch (_: Exception) { }
         }
         return null
+    }
+
+    /** Skips a UTF-8 BOM and leading whitespace so JsonReader sees the first real token. */
+    private fun skipBomAndWhitespace(reader: Reader): PushbackReader {
+        val pr = PushbackReader(BufferedReader(reader, 64 * 1024), 4)
+        while (true) {
+            val c = pr.read()
+            if (c == -1) break
+            if (c == 0xFEFF || Character.isWhitespace(c)) continue
+            pr.unread(c)
+            break
+        }
+        return pr
+    }
+
+    private fun readUpTo(input: InputStream, max: Long, what: String): ByteArray {
+        val out = ByteArrayOutputStream()
+        val buf = ByteArray(64 * 1024)
+        var total = 0L
+        while (true) {
+            val n = input.read(buf)
+            if (n < 0) break
+            total += n
+            if (total > max) throw IllegalArgumentException("$what is too large to import (max ${max / (1024 * 1024)} MB)")
+            out.write(buf, 0, n)
+        }
+        return out.toByteArray()
+    }
+
+    /** Throws [IllegalArgumentException] as soon as more than [max] bytes are read. */
+    private class LimitedInputStream(private val inner: InputStream, private val max: Long) : FilterInputStream(inner) {
+        private var count = 0L
+        private fun check(n: Int) {
+            count += n
+            if (count > max) throw IllegalArgumentException("File is too large to import (max ${max / (1024 * 1024)} MB)")
+        }
+        override fun read(): Int {
+            val b = super.read()
+            if (b >= 0) check(1)
+            return b
+        }
+        override fun read(b: ByteArray, off: Int, len: Int): Int {
+            val n = super.read(b, off, len)
+            if (n > 0) check(n)
+            return n
+        }
     }
 }

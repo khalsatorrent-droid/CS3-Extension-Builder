@@ -130,18 +130,18 @@ class PickSheet(
         }
 
         val details = StringBuilder()
-        o.str("text").takeIf { it.isNotBlank() }?.let { details.appendLine("Text: $it").appendLine() }
+        o.str("text").takeIf { it.isNotBlank() }?.let { details.appendLine("Text: ${it.take(2000)}").appendLine() }
         if (attrs.size() > 0) {
             details.appendLine("Attributes:")
-            attrs.entrySet().forEach { (k, v) -> details.appendLine("  $k = ${v.asString.take(200)}") }
+            attrs.entrySet().take(60).forEach { (k, v) -> details.appendLine("  $k = ${v.asString.take(200)}") }
             details.appendLine()
         }
         o.getAsJsonArray("samples")?.takeIf { it.size() > 1 }?.let { arr ->
             details.appendLine("Similar elements:")
-            arr.forEach { details.appendLine("  • ${it.asString}") }
+            arr.take(10).forEach { details.appendLine("  • ${it.asString.take(160)}") }
             details.appendLine()
         }
-        details.appendLine("HTML:").appendLine(o.str("html"))
+        details.appendLine("HTML:").appendLine(o.str("html").take(30_000))
         root.addView(NestedScrollView(context).apply {
             addView(TextView(context).apply {
                 text = details.toString()
