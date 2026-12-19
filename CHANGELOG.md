@@ -4,6 +4,14 @@ All notable changes to CS3 Extension Builder will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- **API-flow generator**: when the detail answer carries no episodes, the module now fetches them from the separate episode endpoint; a captured embed player chain (episode embed page -> player id -> source JSON) generates the resolution code with subtitles; wrapper arrays like `{"data":[{...}]}` are followed for detail objects
+- **Catalogue paging**: when the captured API ignores page parameters, the provider pages the full list client-side instead of inventing a `?page=` parameter
+
+### Fixed
+- **Giant JSON responses**: bodies cut off at the capture cap are repaired (complete prefix + closed containers) instead of being dropped, so huge catalogues can still be analysed
+- **List detection**: episode/playlist arrays and endpoints are no longer mistaken for the catalogue, and repeated requests of the catalogue endpoint are no longer treated as detail pages
+
 ## [2.0.16] - 2026-12-19
 
 ### Changed

@@ -25,7 +25,7 @@ The generator analyses the capture and builds a full plugin module:
 - `XxxProvider.kt` — `mainPage`, `getMainPage`, `search`, `load`, `loadLinks` using `newExtractorLink`
 - `XxxPlugin.kt`, `build.gradle.kts`, `AndroidManifest.xml`, JSON models, and `CAPTURE_NOTES.md` (what was detected and what to capture next)
 
-It detects card / title / poster selectors from the captured HTML, search requests (GET, form POST, JSON POST, `/search/<q>`), JSON response shapes (typed data classes with the real field names), detail & episode selectors, home sections and pagination, DooPlay (WordPress) players, server buttons, known embed hosts (FileMoon, StreamWish, VidHide, MegaCloud…) and the Referer/Origin each stream needs.
+It detects card / title / poster selectors from the captured HTML, search requests (GET, form POST, JSON POST, `/search/<q>`), JSON response shapes (typed data classes with the real field names), detail & episode selectors, home sections and pagination, DooPlay (WordPress) players, server buttons, known embed hosts (FileMoon, StreamWish, VidHide, MegaCloud…) and the Referer/Origin each stream needs. It also follows wrapper arrays (`{"data":[{…}]}`), reads episodes from a second endpoint when the detail answer has none, resolves a captured embed player chain (embed page → player id → source JSON) and pages the catalogue client-side when the API ignores page parameters.
 
 Share it as a **.zip** module, copy individual files, or **→ Claude** to send the log, module and a review prompt together.
 

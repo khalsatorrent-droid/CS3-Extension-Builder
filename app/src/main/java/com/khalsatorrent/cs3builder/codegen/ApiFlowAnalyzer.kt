@@ -84,10 +84,38 @@ data class ApiSearch(
     val sameShapeAsList: Boolean
 )
 
+/** The separate endpoint that lists a title's episodes (e.g. /api/video/{id} next to /api/anime?id={id}). */
+data class ApiEpisodeList(
+    val endpoint: ApiEndpoint,
+    val path: List<String>,
+    val idKeys: List<String>,
+    val numberKeys: List<String>,
+    val titleKeys: List<String>,
+    val thumbKey: String?
+)
+
+/** A captured embed-player chain: episode embed page -> player id -> JSON with stream url and tracks. */
+data class ApiEmbed(
+    /** Path inside an episode object that holds the embed page URL, e.g. ["embed_url", "sub"]. */
+    val embedField: List<String>,
+    /** Attribute in the embed page HTML whose value is the player id, e.g. "data-id". */
+    val playerIdAttr: String,
+    /** Player JSON endpoint; the player id is the {id} token. */
+    val sources: ApiEndpoint,
+    val tracksPath: List<String>?,
+    val encKey: String?,
+    /** Referer the stream host expects. */
+    val referer: String?
+)
+
 data class ApiFlow(
     val list: ApiList,
     val detail: ApiDetail?,
     val episodeLookup: ApiDetail?,
+    /** Episode array on its own request when the detail API does not carry the episodes. */
+    val episodeList: ApiEpisodeList? = null,
+    /** Embed player chain (page -> player id -> sources), when it was captured. */
+    val embed: ApiEmbed? = null,
     val search: ApiSearch?,
     val stream: ApiStream?,
     /** Absolute URL template for a list card link (detail flow). Contains `{id}` and optionally `{slug}`. */
@@ -217,8 +245,10 @@ object ApiFlowAnalyzer {
         // ---- detail / episode lookup
         val detailPicks = mutableListOf<DetailPick>()
         val lookupPicks = mutableListOf<DetailPick>()
+        val listEndpointKey = canonicalEndpoint(listPick.log)
         for (jl in jsonLogs) {
-            if (jl.log === listPick.log) continue
+            // the catalogue endpoint (even a repeated request of it) is never the detail
+            if (jl.log === listPick.log || canonicalEndpoint(jl.log) == listEndpointKey) continue
             val epArr = findEpisodeArray(jl.root)
             val candidates = objectCandidates(jl.root)
             var bestForLog: DetailPick? = null
@@ -370,6 +400,40 @@ object ApiFlowAnalyzer {
             notes += "No detail/episode API was recognised. Open a title (and an episode) while capturing, then regenerate."
         }
 
+        // ---- separate episode-list endpoint
+        var episodeList: ApiEpisodeList? = null
+        var episodeSrc: Pair<JsonElement, List<String>>? = null
+        if (detailPick != null && detailPick.detail.episodesPath == null && !detailPick.detail.isEpisodeLookup) {
+            val detailTokens = (uriTokens(detailPick.log.url) + contextTokensOf(detailPick.log)).toSet()
+            for (jl in jsonLogs) {
+                if (jl.log === listPick.log || jl.log === detailPick.log) continue
+                if (jl.log.method !in setOf("GET", "POST")) continue
+                val epArr = findEpisodeArray(jl.root) ?: continue
+                if (uriTokens(jl.log.url).none { it in detailTokens }) continue
+                episodeList = ApiEpisodeList(
+                    endpoint = ApiEndpoint(cleanTemplate(jl.log.url, detailTokens.toList()), jl.log.method),
+                    path = epArr.path,
+                    idKeys = epArr.idKeys,
+                    numberKeys = epArr.numberKeys,
+                    titleKeys = epArr.titleKeys,
+                    thumbKey = epArr.thumbKey
+                )
+                episodeSrc = jl.root to epArr.path
+                notes += "Episodes come from a second request (${pathOf(jl.log.url)}) - the module fetches it after the detail."
+                break
+            }
+        }
+        if (episodeSrc == null && detailPick?.detail?.episodesPath != null) {
+            val root = parseJson(detailPick.log.responseBody)
+            if (root != null) episodeSrc = root to detailPick.detail.episodesPath
+        }
+
+        // ---- embed player chain (page -> player id -> sources JSON)
+        val embed = episodeSrc?.let { (root, path) -> detectEmbed(logs, root, path) }
+        if (embed != null) {
+            notes += "Embed player captured: the module opens the episode embed page, reads the player id and calls the player JSON for the stream and subtitles."
+        }
+
         // ---- search
         val search = detectSearch(jsonLogs, host, list)
 
@@ -385,6 +449,8 @@ object ApiFlowAnalyzer {
             list = list,
             detail = detailPick?.detail,
             episodeLookup = lookupPick?.detail,
+            episodeList = episodeList,
+            embed = embed,
             search = search,
             stream = stream,
             detailUrlTemplate = detailUrlTemplate,
@@ -428,11 +494,16 @@ object ApiFlowAnalyzer {
             if (jl.log.method == "GET") score += 2.0
             if (Regex("(anime|movie|series|show|film|catalog|explore|list|popular|latest|trending|discover|home|browse|media)").containsMatchIn(pathLower)) score += 4.0
             if (Regex("(comments?|episode|detail|info|metadata|servers?|resolutions?|health)").containsMatchIn(pathLower)) score -= 12.0
+            // an episode/playlist array is not the catalogue
+            val arrayKey = shape.path.lastOrNull()?.lowercase().orEmpty()
+            if (arrayKey in setOf("episodes", "episode", "eps", "playlist", "servers", "sources", "resolutions", "seasons", "tracks")) score -= 15.0
+            if (fields.keys.any { it.lowercase() in setOf("embed_url", "episode_embed_id", "embed_id", "episode_number", "season_number") }) score -= 10.0
             if (titleKeys.any { it.lowercase() in setOf("english_title", "title", "name", "title_english") }) score += 2.0
             if (posterKey != null) score += 2.0
             val pageInfo = pageParamOf(jl.log, pathLower)
             if (pageInfo.second != null) score += 6.0
             if (findPath(jl.root, Regex("^(total_pages|totalPages|last_page|lastPage|total_page|pages)$", RegexOption.IGNORE_CASE)) != null) score += 5.0
+            if (findPath(jl.root, Regex("^(total_results|totalItems|total_count|totalCount|count|total)$", RegexOption.IGNORE_CASE)) != null) score += 4.0
             if (searchEndpointInfo(jl.log) != null) score -= if (pageInfo.second != null) 0.0 else 6.0
 
             if (score < 14.0) continue
@@ -522,10 +593,8 @@ object ApiFlowAnalyzer {
     }
 
     private fun listUrlTemplate(url: String, pageParam: String?, pageInUrl: Boolean): String {
-        if (pageParam == null) {
-            val sep = if (url.contains('?')) "&" else "?"
-            return url + sep + "page={page}"
-        }
+        // No pagination was seen: the API returns everything at once, so the provider slices it.
+        if (pageParam == null) return url
         if (!pageInUrl) return url
         // path style: /page/2 or /p/2
         val pathRx = Regex("(/(?:page|p|pg)/)(\\d+)(?=[/?#]|$)", RegexOption.IGNORE_CASE)
@@ -669,8 +738,14 @@ object ApiFlowAnalyzer {
             if (depth == 2) return
             for ((k, v) in o.entrySet()) {
                 val kl = k.lowercase()
-                if (kl in setOf("related", "recommendations", "comments", "servers", "resolutions", "pagination", "meta", "config")) continue
+                if (kl in setOf("related", "recommendations", "comments", "servers", "resolutions", "pagination", "meta", "config", "episodes", "episode", "playlist", "sources", "tracks", "seasons")) continue
                 if (v.isJsonObject) visit(v, path + k, depth + 1)
+                // wrapper arrays: {"data":[{"id":...}]} - the first object is the detail object
+                if (v.isJsonArray) {
+                    val first = v.asJsonArray.firstOrNull { it.isJsonObject } ?: continue
+                    val idx = (0 until v.asJsonArray.size()).first { v.asJsonArray.get(it) === first }
+                    visit(first, path + k + idx.toString(), depth + 1)
+                }
             }
         }
         visit(root, emptyList(), 0)
@@ -880,6 +955,62 @@ object ApiFlowAnalyzer {
             if (decode(k).equals(param, true)) "$k=$token" else p
         }
         return url.substring(0, q) + "?" + parts.joinToString("&") + tail
+    }
+
+    // =================================================================== stream pipeline
+
+    // =================================================================== embed chain
+
+    /**
+     * Episode object -> embed page URL -> player id in the page -> player JSON.
+     * Only follows a page that was actually captured, so nothing is invented.
+     */
+    private fun detectEmbed(logs: List<NetworkLog>, epRoot: JsonElement, epPath: List<String>): ApiEmbed? {
+        val arr = getAt(epRoot, epPath)?.takeIf { it.isJsonArray }?.asJsonArray ?: return null
+        val sample = objectsOf(arr).firstOrNull() ?: return null
+        val fields = ArrayList<Pair<List<String>, String>>()
+        fun add(path: List<String>, v: JsonElement) {
+            if (!v.isJsonPrimitive || !v.asJsonPrimitive.isString) return
+            val s = v.asString
+            if (s.startsWith("http")) fields += path to s
+        }
+        for ((k, v) in sample.entrySet()) {
+            add(listOf(k), v)
+            if (v.isJsonObject) for ((k2, v2) in v.asJsonObject.entrySet()) add(listOf(k, k2), v2)
+        }
+        for ((field, embedUrl) in fields) {
+            val pageLog = logs.firstOrNull { l ->
+                l.responseBody != null && l.kind == LogKind.DOC &&
+                    (l.url == embedUrl || (hostOf(l.url) == hostOf(embedUrl) && pathOf(l.url) == pathOf(embedUrl)))
+            } ?: continue
+            val body = pageLog.responseBody ?: continue
+            val idMatch = Regex("""([\w-]*id[\w-]*)=["'](\d{3,})["']""", RegexOption.IGNORE_CASE).find(body) ?: continue
+            val attr = idMatch.groupValues[1]
+            val pid = idMatch.groupValues[2]
+            val srcLog = logs.firstOrNull { l ->
+                l.kind == LogKind.XHR && l.responseBody != null && tokenInUrl(l.url, pid) &&
+                    parseJson(l.responseBody)?.let { r ->
+                        r.isJsonObject && r.asJsonObject.entrySet().any { (k, _) ->
+                            k.lowercase() in setOf("enc", "file", "sources", "tracks")
+                        }
+                    } == true
+            } ?: continue
+            val root = parseJson(srcLog.responseBody!!)?.takeIf { it.isJsonObject }?.asJsonObject ?: continue
+            val tracksPath = findPath(root, Regex("^tracks$", RegexOption.IGNORE_CASE))
+            val encKey = root.keySet().firstOrNull { it.equals("enc", true) }
+            val referer = logs.firstOrNull { l ->
+                l.kind == LogKind.STREAM && l.url.lowercase().contains(".m3u8") && l.header("Referer") != null
+            }?.header("Referer")
+            return ApiEmbed(
+                embedField = field,
+                playerIdAttr = attr,
+                sources = ApiEndpoint(cleanTemplate(srcLog.url, listOf(pid)), srcLog.method),
+                tracksPath = tracksPath,
+                encKey = encKey,
+                referer = referer
+            )
+        }
+        return null
     }
 
     // =================================================================== stream pipeline
@@ -1377,7 +1508,7 @@ object ApiFlowAnalyzer {
         val t = body.trim()
         if (!(t.startsWith("{") || t.startsWith("["))) return null
         if (t.length > MAX_JSON_BODY * 2) return null
-        return try { com.google.gson.JsonParser.parseString(t) } catch (_: Throwable) { null }
+        return JsonShape.parse(body)
     }
 
     private fun stringOf(el: JsonElement?): String? {

@@ -31,7 +31,49 @@ data class JsonShape(
             if (body.isNullOrBlank()) return null
             val t = body.trim()
             if (!(t.startsWith("{") || t.startsWith("["))) return null
-            return try { JsonParser.parseString(t) } catch (_: Exception) { null }
+            return try {
+                JsonParser.parseString(t)
+            } catch (_: Exception) {
+                // giant captures are cut off at a size cap - keep the complete prefix
+                try { JsonParser.parseString(repairTruncated(t)) } catch (_: Exception) { null }
+            }
+        }
+
+        /**
+         * A body that was cut off mid-document is repaired by keeping everything up to the last
+         * complete element of an array and closing the containers that are still open. This is
+         * what makes a 2 MB-capped catalogue response usable at all.
+         */
+        fun repairTruncated(t: String): String {
+            val stack = ArrayList<Char>()
+            var inStr = false
+            var esc = false
+            var bestPos = -1
+            var bestStack: List<Char> = emptyList()
+            for (i in t.indices) {
+                val c = t[i]
+                if (inStr) {
+                    if (esc) esc = false else if (c == '\\') esc = true else if (c == '"') inStr = false
+                    continue
+                }
+                when (c) {
+                    '"' -> inStr = true
+                    '{', '[' -> stack.add(c)
+                    '}', ']' -> {
+                        if (stack.isEmpty()) continue
+                        stack.removeAt(stack.size - 1)
+                        // a value just closed inside an array: a good place to cut
+                        if (stack.lastOrNull() == '[') {
+                            bestPos = i + 1
+                            bestStack = ArrayList(stack)
+                        }
+                    }
+                }
+            }
+            if (bestPos < 0) return t
+            val sb = StringBuilder(t.substring(0, bestPos))
+            for (k in bestStack.indices.reversed()) sb.append(if (bestStack[k] == '[') ']' else '}')
+            return sb.toString()
         }
 
         fun analyze(body: String?): JsonShape? {

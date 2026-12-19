@@ -28,7 +28,7 @@ object ApiProviderGenerator {
     fun canGenerate(flow: ApiFlow): Boolean {
         val hasDetail = flow.detail != null && flow.detailUrlTemplate != null
         val hasLookup = flow.episodeLookup != null && flow.cardUrlTemplate != null && flow.cardField != null
-        return flow.stream != null && (hasDetail || hasLookup)
+        return (flow.stream != null || flow.embed != null) && (hasDetail || hasLookup)
     }
 
     /** TvTypes the generated provider should advertise (also used for build.gradle.kts). */
@@ -36,7 +36,7 @@ object ApiProviderGenerator {
         val out = LinkedHashSet<String>()
         out += a.tvTypes.filter { it in setOf("Movie", "TvSeries", "Anime", "AsianDrama", "Music", "NSFW", "Live", "Others") }
         val anime = "Anime" in out || a.baseUrl.contains("anime", true) || a.host.contains("anime", true)
-        val hasEpisodes = flow.detail?.episodesPath != null || flow.episodeLookup != null
+        val hasEpisodes = flow.detail?.episodesPath != null || flow.episodeLookup != null || flow.episodeList != null
         if (anime) {
             out += "Anime"
             out += "AnimeMovie"
@@ -47,7 +47,7 @@ object ApiProviderGenerator {
     }
 
     fun generate(a: SiteAnalysis, flow: ApiFlow, pkg: String, date: String): ApiGeneration {
-        val stream = requireNotNull(flow.stream) { "ApiProviderGenerator.generate called without a stream flow" }
+        val stream = flow.stream
         val detail = flow.detail
         val detailTpl = flow.detailUrlTemplate
         val useDetail = detail != null && detailTpl != null
@@ -124,7 +124,7 @@ object ApiProviderGenerator {
         val loadParts = buildLoadFn(flow, baseUrl, useDetail, lookup, lookupReady, detailRx, lookupRx, primaryType, movieFallbackType, lookupType)
 
         // ---- loadLinks
-        val imageWrapped = stream.imageWrapped
+        val imageWrapped = stream?.imageWrapped == true
         val proxyName = if (imageWrapped) "${name}Proxy" else null
         val loadLinks = buildLoadLinks(a, flow, baseUrl, stream, proxyName, cfArg, lookupReady)
 
@@ -174,18 +174,28 @@ object ApiProviderGenerator {
         sb.append("    private suspend fun fetchList(page: Int): Pair<List<SearchResponse>, Boolean>? {\n")
         sb.append("        val url = ").append(urlExpr).append("\n")
         sb.append(buildListFetch(ep, pageExpr))
+        val clientPaged = flow.list.pageParam == null
 
         if (itemsPath.isEmpty()) {
             sb.append("        val arr = runCatching { JSONArray(text) }.getOrNull() ?: return null\n")
             sb.append("        val items = arr.objects().mapNotNull { ").append(mapper).append("(it) }.distinctBy { it.url }\n")
-            sb.append("        return items to (items.isNotEmpty() && page < 500)\n")
+            if (clientPaged) {
+                sb.append("        val slice = items.drop((page - 1) * 30).take(30)\n")
+                sb.append("        return slice to (items.size > page * 30)\n")
+            } else {
+                sb.append("        return items to (items.isNotEmpty() && page < 500)\n")
+            }
             sb.append("    }\n\n")
         } else {
             sb.append("        val root = runCatching { JSONObject(text) }.getOrNull() ?: return null\n")
             sb.append("        val items = root.arrAt(").append(qargs(itemsPath)).append(")?.objects().orEmpty().mapNotNull { ")
                 .append(mapper).append("(it) }.distinctBy { it.url }\n")
             val totalPath = flow.list.totalPagesPath
-            if (totalPath != null) {
+            if (clientPaged) {
+                // the API ignores page params and returns the whole catalogue - page it here
+                sb.append("        val slice = items.drop((page - 1) * 30).take(30)\n")
+                sb.append("        return slice to (items.size > page * 30)\n")
+            } else if (totalPath != null) {
                 sb.append("        val totalPages = root.strAt(").append(qargs(totalPath)).append(")?.toIntOrNull()\n")
                 sb.append("        return items to (items.isNotEmpty() && (totalPages == null || page < totalPages))\n")
             } else {
@@ -374,11 +384,41 @@ object ApiProviderGenerator {
                 sb.append("            val episodes = root.arrAt(").append(qargs(detail.episodesPath!!)).append(").objects().mapIndexedNotNull { index, e ->\n")
                 sb.append("                val epId = e.strOf(").append(qargs(epIdKeys)).append(") ?: return@mapIndexedNotNull null\n")
                 sb.append("                val no = ").append(noExpr).append("\n")
-                sb.append("                val ep = newEpisode(epId, fix = false)\n")
+                sb.append("                val ep = newEpisode(").append(embedDataExpr(flow.embed?.embedField)?.let { "$it ?: epId" } ?: "epId").append(", fix = false)\n")
                 sb.append("                ep.name = ").append(nameExpr).append("\n")
                 sb.append("                ep.episode = no\n")
                 sb.append("                ep.season = 1\n")
                 detail.episodeThumbKey?.let { tk ->
+                    sb.append("                ep.posterUrl = e.strOf(").append(lit(tk)).append(")?.let { fixUrlNull(it) }\n")
+                }
+                sb.append("                ep\n")
+                sb.append("            }\n")
+                sb.append("            return if (episodes.isNotEmpty()) {\n")
+                sb.append("                newTvSeriesLoadResponse(title, url, ").append(primaryType).append(", episodes) {\n")
+                props.forEach { sb.append(it).append("\n") }
+                sb.append("                }\n")
+                sb.append("            } else {\n")
+                sb.append("                newMovieLoadResponse(title, url, ").append(movieFallbackType).append(", id) {\n")
+                props.forEach { sb.append(it).append("\n") }
+                sb.append("                }\n")
+                sb.append("            }\n")
+            } else if (flow.episodeList != null) {
+                // Episodes live on their own request: detail -> /api/video/{id} -> episodes[]
+                val el = flow.episodeList
+                val elUrl = interp(el.endpoint.urlTemplate, baseUrl, mapOf("id" to "id", "slug" to "id"))
+                sb.append("            val epText = runCatching { getText(").append(elUrl).append(") }.getOrNull()\n")
+                sb.append("            val epRoot = epText?.let { runCatching { JSONObject(it) }.getOrNull() }\n")
+                val epIdKeys = el.idKeys.ifEmpty { listOf("id") }
+                val noExpr = if (el.numberKeys.isNotEmpty()) "e.intOf(${qargs(el.numberKeys)}) ?: (index + 1)" else "(index + 1)"
+                val nameExpr = if (el.titleKeys.isNotEmpty()) "e.strOf(${qargs(el.titleKeys)}) ?: \"Episode \$no\"" else "\"Episode \$no\""
+                sb.append("            val episodes = epRoot.arrAt(").append(qargs(el.path)).append(").objects().mapIndexedNotNull { index, e ->\n")
+                sb.append("                val epId = e.strOf(").append(qargs(epIdKeys)).append(") ?: return@mapIndexedNotNull null\n")
+                sb.append("                val no = ").append(noExpr).append("\n")
+                sb.append("                val ep = newEpisode(").append(embedDataExpr(flow.embed?.embedField)?.let { "$it ?: epId" } ?: "epId").append(", fix = false)\n")
+                sb.append("                ep.name = ").append(nameExpr).append("\n")
+                sb.append("                ep.episode = no\n")
+                sb.append("                ep.season = 1\n")
+                el.thumbKey?.let { tk ->
                     sb.append("                ep.posterUrl = e.strOf(").append(lit(tk)).append(")?.let { fixUrlNull(it) }\n")
                 }
                 sb.append("                ep\n")
@@ -453,11 +493,14 @@ object ApiProviderGenerator {
         a: SiteAnalysis,
         flow: ApiFlow,
         baseUrl: String,
-        stream: ApiStream,
+        stream: ApiStream?,
         proxyName: String?,
         cfArg: String,
         lookupReady: Boolean
     ): String {
+        if (stream == null) {
+            return flow.embed?.let { buildEmbedLoadLinks(it, baseUrl) } ?: ""
+        }
         val meta = stream.metadata
         val defaultQuality = stream.defaultQuality.ifBlank { "1080p" }
         val defaultQualities = (listOf(defaultQuality) + listOf("1080p", "720p", "480p", "360p").filter { it != defaultQuality })
@@ -577,8 +620,57 @@ object ApiProviderGenerator {
         return sb.toString()
     }
 
-    // =========================================================================== mappers / regex
+    /** loadLinks for a captured embed chain: page -> player id -> source JSON (+ subtitles). */
+    private fun buildEmbedLoadLinks(embed: ApiEmbed, baseUrl: String): String {
+        val srcUrl = interp(embed.sources.urlTemplate, baseUrl, mapOf("id" to "playerId"))
+        val srcCall = if (embed.sources.method == "POST") {
+            "postText($srcUrl, \"{}\", extra = mapOf(\"Referer\" to embedUrl))"
+        } else {
+            "getText($srcUrl, mapOf(\"Referer\" to embedUrl))"
+        }
+        // raw string in the generated code: Regex("""data-id=["'](\d+)["']""")
+        val idRx = "Regex(\"\"\"" + embed.playerIdAttr + "=[\"'](\\d+)[\"']\"\"\")"
+        val tracks = embed.tracksPath?.let { "j.arrAt(${qargs(it)})" } ?: "j.optJSONArray(\"tracks\")"
+        val referer = embed.referer?.takeIf { it.isNotBlank() } ?: "$baseUrl/"
 
+        val sb = StringBuilder()
+        sb.append("    override suspend fun loadLinks(\n")
+        sb.append("        data: String,\n")
+        sb.append("        isCasting: Boolean,\n")
+        sb.append("        subtitleCallback: (SubtitleFile) -> Unit,\n")
+        sb.append("        callback: (ExtractorLink) -> Unit\n")
+        sb.append("    ): Boolean {\n")
+        sb.append("        val embedUrl = data.trim()\n")
+        sb.append("        if (!embedUrl.startsWith(\"http\")) return false\n")
+        sb.append("        val page = runCatching { getText(embedUrl) }.getOrNull() ?: return false\n")
+        sb.append("        val playerId = ").append(idRx).append(".find(page)?.groupValues?.get(1) ?: return false\n")
+        sb.append("        val srcText = runCatching { ").append(srcCall).append(" }.getOrNull() ?: return false\n")
+        sb.append("        val j = runCatching { JSONObject(srcText) }.getOrNull() ?: return false\n")
+        sb.append("        ").append(tracks).append("?.objects()?.forEach { t ->\n")
+        sb.append("            val kind = t.strOf(\"kind\")\n")
+        sb.append("            if (kind != null && kind != \"captions\" && kind != \"subtitles\") return@forEach\n")
+        sb.append("            val sub = t.strOf(\"file\", \"url\") ?: return@forEach\n")
+        sb.append("            subtitleCallback.invoke(newSubtitleFile(t.strOf(\"label\") ?: \"Subtitle\", sub))\n")
+        sb.append("        }\n")
+        sb.append("        val file = j.strOf(\"file\")\n")
+        sb.append("            ?: j.optJSONArray(\"sources\")?.objects()?.firstNotNullOfOrNull { it.strOf(\"file\") }\n")
+        if (embed.encKey != null) {
+            sb.append("        // TODO: the player encrypts the video url in \"").append(embed.encKey)
+                .append("\" - decrypt it here (the key is in the player's javascript)\n")
+        }
+        sb.append("        if (file == null) return false\n")
+        sb.append("        callback.invoke(\n")
+        sb.append("            newExtractorLink(name, name, file, ExtractorLinkType.M3U8) {\n")
+        sb.append("                this.referer = ").append(lit(referer)).append("\n")
+        sb.append("                this.headers = mapOf(\"Referer\" to ").append(lit(referer)).append(", \"User-Agent\" to UA)\n")
+        sb.append("            }\n")
+        sb.append("        )\n")
+        sb.append("        return true\n")
+        sb.append("    }\n")
+        return sb.toString()
+    }
+
+    // =========================================================================== mappers / regex
     private fun buildMapper(
         fnName: String,
         spec: ApiItemSpec,
@@ -655,6 +747,16 @@ object ApiProviderGenerator {
 
     private fun qargs(keys: List<String>): String = keys.joinToString(", ") { lit(it) }
 
+    /** Reads the embed page url out of an episode object, e.g. e.optJSONObject("embed_url")?.strOf("sub"). */
+    private fun embedDataExpr(field: List<String>?): String? {
+        if (field == null) return null
+        return when (field.size) {
+            1 -> "e.strOf(${lit(field[0])})"
+            2 -> "e.optJSONObject(${lit(field[0])})?.strOf(${lit(field[1])})"
+            else -> "e.strOf(${lit(field.last())})"
+        }
+    }
+
     /** Escapes literal chunks and splices `${expr}` for `{token}` placeholders. */
     private fun interp(tpl: String, baseUrl: String?, subs: Map<String, String>): String {
         val sb = StringBuilder("\"")
@@ -696,9 +798,16 @@ object ApiProviderGenerator {
     }
 
     private fun JSONObject?.objAt(vararg path: String): JSONObject? {
-        var cur: JSONObject? = this
-        for (k in path) cur = cur?.optJSONObject(k) ?: return null
-        return cur
+        var cur: Any? = this
+        for (k in path) {
+            cur = when (val c = cur) {
+                is JSONObject -> c.opt(k)
+                is JSONArray -> k.toIntOrNull()?.let { c.opt(it) }
+                else -> null
+            }
+            if (cur == null || cur == JSONObject.NULL) return null
+        }
+        return cur as? JSONObject
     }
 
     private fun JSONObject?.strAt(vararg path: String): String? {
