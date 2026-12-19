@@ -200,6 +200,26 @@ app/src/main/java/com/khalsatorrent/cs3builder/
 
 Respect the rules of the sites and apps you capture, and the people who make the things you watch. 💛
 
+---
+
 ## 📄 License
 
-MIT
+This project is free and open source under the **[MIT License](LICENSE)**. In plain words:
+
+| | |
+|:-:|---|
+| ✅ | **Use it** for anything, personal or commercial |
+| ✅ | **Change it** and make it your own |
+| ✅ | **Share it**, or even sell your version |
+| 📌 | **Keep the copyright and license text** in any copy you share |
+| ⚠️ | **No warranty:** it comes as it is, and the author isn't liable if something goes wrong |
+
+> 🧩 This covers the app itself, not the websites, apps or videos you use it with. Those belong to their owners.
+
+<sub>This is just a friendly summary. The [LICENSE](LICENSE) file is what counts.</sub>
+
+<div align="center">
+
+**Copyright © 2026 [khalsatorrent-droid](https://github.com/khalsatorrent-droid)**
+
+</div>
