@@ -4,6 +4,11 @@ All notable changes to CS3 Extension Builder will be documented in this file.
 
 ## [Unreleased]
 
+## [2.0.16] - 2026-12-19
+
+### Changed
+- See commit log for details
+
 ## [2.0.15] - 2026-11-18
 
 ### Changed
