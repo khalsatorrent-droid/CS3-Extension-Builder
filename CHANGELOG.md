@@ -4,6 +4,11 @@ All notable changes to CS3 Extension Builder will be documented in this file.
 
 ## [Unreleased]
 
+## [2.0.18] - 2026-12-19
+
+### Changed
+- See commit log for details
+
 ### Added
 - **Every generated extension gets a settings screen**: a `<Name>Settings.kt` with a Cloudflare bypass switch, a *Test the site connection* button and a debug log (requests, answers and errors) that can be read or cleared - wired to the extension's gear icon.
 - **Debug logging in the provider**: when the debug log is on, every GET / POST is written with its status code and size, and the Cloudflare interceptor follows the settings switch.
