@@ -35,6 +35,7 @@ object CS3CodeGenerator {
         val apiGen = flow?.let { runCatching { ApiProviderGenerator.generate(a, it, pkg, date) }.getOrNull() }
         val provider = apiGen?.provider ?: buildProvider(a, pkg, date)
         val plugin = buildPlugin(a, pkg)
+        val settings = buildSettings(a, pkg)
         val gradleTypes = if (flow != null) ApiProviderGenerator.resolveTypes(a, flow) else a.tvTypes
         val gradle = buildGradle(a, author, gradleTypes)
         val models = if (apiGen != null) null else buildApiModels(a, pkg)
@@ -44,6 +45,7 @@ object CS3CodeGenerator {
         val files = mutableListOf(
             GeneratedFile("${a.providerName}Provider.kt", "$dir/${a.providerName}Provider.kt", provider),
             GeneratedFile("${a.providerName}Plugin.kt", "$dir/${a.providerName}Plugin.kt", plugin),
+            GeneratedFile("${a.providerName}Settings.kt", "$dir/${a.providerName}Settings.kt", settings),
             GeneratedFile("build.gradle.kts", "build.gradle.kts", gradle),
             GeneratedFile("AndroidManifest.xml", "src/main/AndroidManifest.xml",
                 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest package=\"$pkg\" />\n")
@@ -75,9 +77,18 @@ object CS3CodeGenerator {
         val cardSel = a.listingCards?.container ?: GENERIC_CARDS
         val searchCardSel = a.search?.cards?.container ?: cardSel
 
-        val headers = a.headers.entries.joinToString(",\n") { (k, v) ->
-            if (k.equals("Referer", true)) "\"Referer\" to \"§mainUrl/\"" else "${lit(k)} to ${lit(v)}"
-        }
+        val capturedHeaders = ArrayList<Pair<String, String>>()
+        val headers = a.headers.entries.mapNotNull { (k, v) ->
+            if (k.equals("Referer", true)) return@mapNotNull "\"Referer\" to \"§mainUrl/\""
+            if (ApiProviderGenerator.looksEphemeralHeader(k, v)) {
+                capturedHeaders += k to v
+                return@mapNotNull null
+            }
+            "${lit(k)} to ${lit(v)}"
+        }.joinToString(",\n") +
+            capturedHeaders.joinToString("") { (k, v) ->
+                "\n        // captured once, may expire: ${lit(k)} = ${lit(v.take(120))}"
+            }
         val cookieComment = if (a.cookies.isEmpty()) "" else
             "\n    // Cookie names seen while capturing (values are intentionally not embedded):\n" +
                 a.cookies.take(10).distinctBy { it.substringBefore('=') }.joinToString("\n") { "    //   ${it.substringBefore('=').take(48)}" } + "\n"
@@ -99,6 +110,7 @@ package {{pkg}}
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.utils.*
+import com.lagradost.cloudstream3.network.CloudflareKiller
 import com.lagradost.cloudstream3.utils.AppUtils.toJson
 import com.lagradost.cloudstream3.utils.AppUtils.tryParseJson
 import okhttp3.MediaType.Companion.toMediaType
@@ -118,6 +130,14 @@ class {{name}}Provider : MainAPI() {
 {{headers}}
     )
 {{cookies}}
+    private val cf by lazy { CloudflareKiller() }
+    private fun log(message: String) = {{name}}Settings.log(message)
+    private val httpInterceptor = okhttp3.Interceptor { chain ->
+        log(chain.request().method + " " + chain.request().url)
+        val res = if ({{name}}Settings.useCloudflare) cf.intercept(chain) else chain.proceed(chain.request())
+        log("  -> " + res.code)
+        res
+    }
     override val mainPage = mainPageOf(
 {{sections}}
     )
@@ -154,7 +174,7 @@ class {{name}}Provider : MainAPI() {
         preloaded: String? = null
     ): Boolean {
         val html = preloaded
-            ?: runCatching { app.get(pageUrl, referer = referer, headers = defaultHeaders).text }.getOrNull()
+            ?: runCatching { app.get(pageUrl, referer = referer, headers = defaultHeaders, interceptor = httpInterceptor).text }.getOrNull()
             ?: return false
         val links = STREAM_REGEX.findAll(html)
             .map { it.groupValues[1].replace("\\/", "/") }
@@ -231,7 +251,7 @@ class {{name}}Provider : MainAPI() {
         val hasNext = if (a.pagination == null) "false" else "items.isNotEmpty()"
         return """
 $urlExpr
-val doc = app.get(url, headers = defaultHeaders).document
+val doc = app.get(url, headers = defaultHeaders, interceptor = httpInterceptor).document
 val items = doc.select(${lit(cardSel)}).mapNotNull { it.toSearchResult() }
 return newHomePageResponse(request.name, items, hasNext = $hasNext)
 """.trim()
@@ -240,7 +260,7 @@ return newHomePageResponse(request.name, items, hasNext = $hasNext)
     private fun searchBody(a: SiteAnalysis, cardSel: String): String {
         val s = a.search ?: return """
 // TODO: no search was captured. WordPress-style "?s=" is a common default.
-val doc = app.get("§mainUrl/?s=§{query.enc()}", headers = defaultHeaders).document
+val doc = app.get("§mainUrl/?s=§{query.enc()}", headers = defaultHeaders, interceptor = httpInterceptor).document
 return doc.select(${lit(cardSel)}).mapNotNull { it.toSearchResult() }
 """.trim()
 
@@ -256,7 +276,7 @@ return doc.select(${lit(cardSel)}).mapNotNull { it.toSearchResult() }
             val form = s.formBody.joinToString(", ") { (k, v) -> "${lit(k)} to " + (v?.let { lit(it) } ?: "query") }
             "app.post(\"$tpl\", headers = $headerExpr, data = mapOf($form))"
         } else {
-            "app.get(\"$tpl\", headers = $headerExpr)"
+            "app.get(\"$tpl\", headers = $headerExpr, interceptor = httpInterceptor)"
         }
         val captured = "// Captured: ${s.method} ${s.sampleUrl.take(150)}  (query was \"${s.query.take(40)}\")"
 
@@ -303,7 +323,7 @@ return doc.select(${lit(cardSel)}).mapNotNull { it.toSearchResult() }
 
         return """
 $urlNote
-val doc = app.get(url, headers = defaultHeaders).document
+val doc = app.get(url, headers = defaultHeaders, interceptor = httpInterceptor).document
 val title = $title
 val poster = fixUrlNull(
     $poster
@@ -375,6 +395,7 @@ doc.select("li.dooplay_player_option, [data-post][data-nume]").forEach { opt ->
     val res = app.post(
         "§mainUrl/wp-admin/admin-ajax.php",
         headers = defaultHeaders + mapOf("X-Requested-With" to "XMLHttpRequest"),
+        interceptor = httpInterceptor,
         data = mapOf("action" to "doo_player_ajax", "post" to post, "nume" to nume, "type" to opt.attr("data-type"))
     ).parsedSafe<DooPlayResponse>()
     val embed = res?.embedUrl?.let { e ->
@@ -404,7 +425,7 @@ doc.select(${lit(serverSel)}).forEach { el ->
 """.trimStart() else ""
 
         return """
-val doc = app.get(data, headers = defaultHeaders).document
+val doc = app.get(data, headers = defaultHeaders, interceptor = httpInterceptor).document
 var found = false
 
 $dooplay${serverPart}// Embedded players: CloudStream's built-in extractors handle the known hosts
@@ -556,11 +577,185 @@ import com.lagradost.cloudstream3.plugins.Plugin
 @CloudstreamPlugin
 class {{name}}Plugin : Plugin() {
     override fun load(context: Context) {
+        {{name}}Settings.init(context)
         registerMainAPI({{name}}Provider())
+        openSettings = { ctx -> {{name}}Settings.show(ctx) }
     }
 }
 """.trimStart(),
         "pkg" to pkg, "name" to a.providerName
+    )
+
+    /**
+     * The extension's own settings screen: the Cloudflare bypass switch, a connection test and a
+     * debug log. Shown from the gear icon (Plugin.openSettings).
+     */
+    private fun buildSettings(a: SiteAnalysis, pkg: String): String = fill(
+        """
+package {{pkg}}
+
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.Context
+import android.content.SharedPreferences
+import android.graphics.Typeface
+import android.text.method.ScrollingMovementMethod
+import android.widget.Button
+import android.widget.CheckBox
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import com.lagradost.cloudstream3.CommonActivity
+import com.lagradost.cloudstream3.app
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/**
+ * Settings of the {{name}} extension: the Cloudflare bypass, a connection test and a debug log.
+ * Open it from Extensions -> {{name}} -> the gear icon.
+ */
+object {{name}}Settings {
+    private const val SITE = {{baseUrlLit}}
+    private const val MAX_LINES = 400
+    private var prefs: SharedPreferences? = null
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val lines = ArrayDeque<String>()
+
+    fun init(context: Context) {
+        if (prefs == null) {
+            prefs = context.applicationContext.getSharedPreferences("{{prefs}}", Context.MODE_PRIVATE)
+        }
+    }
+
+    private fun get(key: String, def: Boolean): Boolean = prefs?.getBoolean(key, def) ?: def
+    private fun set(key: String, value: Boolean) {
+        prefs?.edit()?.putBoolean(key, value)?.apply()
+    }
+
+    /** Send the requests through CloudflareKiller. On when the capture showed a challenge. */
+    var useCloudflare: Boolean
+        get() = get("use_cloudflare", {{cfDefault}})
+        set(value) = set("use_cloudflare", value)
+
+    /** Keep a log of the requests, answers and errors. */
+    var debugLog: Boolean
+        get() = get("debug_log", false)
+        set(value) = set("debug_log", value)
+
+    fun log(message: String) {
+        if (!debugLog) return
+        synchronized(lines) {
+            if (lines.size >= MAX_LINES) lines.removeFirst()
+            lines.addLast(SimpleDateFormat("HH:mm:ss", Locale.US).format(Date()) + "  " + message)
+        }
+    }
+
+    fun logs(): String = synchronized(lines) {
+        if (lines.isEmpty()) "Nothing logged yet. Turn the debug log on and use the extension."
+        else lines.joinToString("\n")
+    }
+
+    fun clearLogs() = synchronized(lines) { lines.clear() }
+
+    private fun dp(context: Context, value: Int): Int =
+        (value * context.resources.displayMetrics.density).toInt()
+
+    fun show(context: Context) {
+        val act = (context as? Activity)
+            ?: try { CommonActivity.activity } catch (_: Throwable) { null }
+            ?: return
+        init(act)
+        val root = LinearLayout(act).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(act, 16), dp(act, 16), dp(act, 16), dp(act, 16))
+        }
+        fun header(text: String) = TextView(act).apply {
+            this.text = text
+            setTypeface(typeface, Typeface.BOLD)
+            textSize = 15f
+            setPadding(0, dp(act, 12), 0, dp(act, 4))
+        }
+        fun button(text: String, onClick: () -> Unit) = Button(act).apply {
+            this.text = text
+            isAllCaps = false
+            setOnClickListener { onClick() }
+        }
+
+        root.addView(TextView(act).apply {
+            text = "{{name}} settings"
+            textSize = 18f
+            setTypeface(typeface, Typeface.BOLD)
+        })
+
+        root.addView(header("Cloudflare"))
+        val cbCf = CheckBox(act).apply {
+            text = "Use the Cloudflare bypass (CloudflareKiller)"
+            isChecked = useCloudflare
+        }
+        root.addView(cbCf)
+        val cfStatus = TextView(act).apply {
+            text = "When the site shows a challenge, the bypass solves it in a hidden web view."
+            textSize = 12f
+        }
+        root.addView(cfStatus)
+        root.addView(button("Test the site connection") {
+            cfStatus.text = "Testing..."
+            scope.launch {
+                val message = try {
+                    val res = app.get(SITE, timeout = 25L)
+                    "HTTP " + res.code + " - " + res.text.length + " chars" +
+                        if (res.code in 200..299) "" else " (blocked?)"
+                } catch (e: Throwable) {
+                    "Failed: " + (e.message ?: e.javaClass.simpleName)
+                }
+                withContext(Dispatchers.Main) { cfStatus.text = message }
+            }
+        })
+
+        root.addView(header("Debug log"))
+        val cbLog = CheckBox(act).apply {
+            text = "Keep a debug log (requests, answers, errors)"
+            isChecked = debugLog
+        }
+        root.addView(cbLog)
+        root.addView(button("View the log") {
+            val view = TextView(act).apply {
+                text = logs()
+                textSize = 10f
+                setTypeface(Typeface.MONOSPACE)
+                setTextIsSelectable(true)
+                movementMethod = ScrollingMovementMethod()
+            }
+            AlertDialog.Builder(act)
+                .setTitle("Debug log")
+                .setView(ScrollView(act).apply { addView(view) })
+                .setPositiveButton("Close", null)
+                .setNeutralButton("Clear") { _, _ -> clearLogs() }
+                .show()
+        })
+
+        AlertDialog.Builder(act)
+            .setView(root)
+            .setPositiveButton("Save") { _, _ ->
+                useCloudflare = cbCf.isChecked
+                debugLog = cbLog.isChecked
+            }
+            .setNegativeButton("Close", null)
+            .show()
+    }
+}
+""".trimStart(),
+        "pkg" to pkg,
+        "name" to a.providerName,
+        "baseUrlLit" to lit(a.baseUrl),
+        "prefs" to (a.providerName.lowercase().replace(Regex("[^a-z0-9]"), "") + "_settings"),
+        "cfDefault" to a.usesCloudflare.toString()
     )
 
     private fun buildGradle(a: SiteAnalysis, author: String, types: List<String>): String = fill(
@@ -636,6 +831,9 @@ cloudstream {
             f.search?.let { s ->
                 appendLine("- Search: ${s.endpoint.method} ${s.endpoint.urlTemplate}" + (s.endpoint.bodyTemplate?.let { "  body=$it" } ?: ""))
             } ?: appendLine("- Search: not captured (fallback filters the first catalogue page)")
+            if (f.stream == null && f.embed == null) {
+                appendLine("- Playback: not captured - loadLinks is a stub. Play an episode while capturing, then regenerate.")
+            }
             f.stream?.let { s ->
                 appendLine("- Playback: ${s.start.method} ${s.start.urlTemplate}" + (if (s.imageWrapped) "  (image-wrapped HLS → localhost proxy ${a.providerName}Proxy)" else ""))
                 s.metadata?.let { m -> appendLine("  · metadata: ${m.method} ${m.urlTemplate}") }

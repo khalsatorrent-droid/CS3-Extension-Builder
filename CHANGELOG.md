@@ -4,6 +4,16 @@ All notable changes to CS3 Extension Builder will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- **Every generated extension gets a settings screen**: a `<Name>Settings.kt` with a Cloudflare bypass switch, a *Test the site connection* button and a debug log (requests, answers and errors) that can be read or cleared - wired to the extension's gear icon.
+- **Debug logging in the provider**: when the debug log is on, every GET / POST is written with its status code and size, and the Cloudflare interceptor follows the settings switch.
+
+### Fixed
+- **Signed headers are no longer baked into the code**: a captured header that is made per request (a signature, a session token, a timestamp) is written as a comment instead of a constant that works once and then silently fails.
+- **Home-feed style APIs no longer produce a nonsense list path**: JSON keys that are really an address (`/anime/top-watched?range=month`) are not followed.
+- **The search endpoint is no longer picked as a title's detail page.**
+- **Episode ids that end in `id` are recognised** (`routeId`), so arrays that name their id that way are no longer skipped.
+
 ## [2.0.17] - 2026-12-19
 
 ### Changed

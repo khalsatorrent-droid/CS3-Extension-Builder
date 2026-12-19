@@ -27,6 +27,9 @@ data class JsonShape(
         private val ID = listOf("id", "_id", "tmdb_id", "tmdbid", "movie_id", "anime_id", "show_id", "vod_id", "slug")
         private val TYPE = listOf("type", "media_type", "mediatype", "kind", "category", "format")
 
+        /** A JSON key that is really an address, e.g. "https://site/genre?view=rail" or "/anime/top-watched?range=month". */
+        val URL_KEY = Regex("^(https?:)?//|^/[^/]+/|[?&][\\w-]+=", RegexOption.IGNORE_CASE)
+
         fun parse(body: String?): JsonElement? {
             if (body.isNullOrBlank()) return null
             val t = body.trim()
@@ -87,7 +90,11 @@ data class JsonShape(
                         val objs = arr.count { it.isJsonObject && it.asJsonObject.size() >= 2 }
                         if (objs > 0 && objs >= arr.size() / 2 && (best == null || arr.size() > best!!.second.size())) best = path to arr
                     }
-                    el.isJsonObject -> el.asJsonObject.entrySet().forEach { (k, v) -> visit(v, path + k, depth + 1) }
+                    el.isJsonObject -> el.asJsonObject.entrySet().forEach { (k, v) ->
+                        // keys that are really a URL ("https://...?range=month") lead to rail objects, not to the catalogue
+                        if (URL_KEY.containsMatchIn(k)) return@forEach
+                        visit(v, path + k, depth + 1)
+                    }
                 }
             }
             visit(root, emptyList(), 0)

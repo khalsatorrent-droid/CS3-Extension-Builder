@@ -28,7 +28,9 @@ object ApiProviderGenerator {
     fun canGenerate(flow: ApiFlow): Boolean {
         val hasDetail = flow.detail != null && flow.detailUrlTemplate != null
         val hasLookup = flow.episodeLookup != null && flow.cardUrlTemplate != null && flow.cardField != null
-        return (flow.stream != null || flow.embed != null) && (hasDetail || hasLookup)
+        // playback may be missing (a JS-only player): the provider is still worth generating, with a
+        // loadLinks that says what to capture next
+        return hasDetail || hasLookup
     }
 
     /** TvTypes the generated provider should advertise (also used for build.gradle.kts). */
@@ -102,13 +104,24 @@ object ApiProviderGenerator {
         if (lookupRx != null) urlRxs.append("    private val lookupUrlRx = ${lookupRx.expr}\n")
 
         // ---- request pieces
-        val cfField = if (a.usesCloudflare) "    private val cf by lazy { CloudflareKiller() }\n\n" else ""
-        val cfArg = if (a.usesCloudflare) ", interceptor = cf" else ""
+        // the Cloudflare bypass is always available; the settings screen turns it on or off
+        val cfField = "    private val cf by lazy { CloudflareKiller() }\n\n"
+        val cfArg = ", interceptor = if (${name}Settings.useCloudflare) cf else null"
         val extraHeaders = StringBuilder()
+        val capturedHeaders = ArrayList<Pair<String, String>>()
         a.headers.forEach { (k, v) ->
             val lk = k.lowercase()
             if (lk in setOf("referer", "origin", "user-agent", "accept", "x-requested-with", "content-type", "accept-language", "accept-encoding", "connection", "cookie", "host", "content-length")) return@forEach
+            if (looksEphemeralHeader(k, v)) {
+                capturedHeaders += k to v
+                return@forEach
+            }
             extraHeaders.append(",\n        ").append(lit(k)).append(" to ").append(lit(v))
+        }
+        // A value made per request (a signature, a session token, a timestamp) must not be frozen into the code:
+        // it works once and then silently fails. It is kept as a comment instead.
+        capturedHeaders.forEach { (k, v) ->
+            extraHeaders.append("\n        // captured once, may expire: ").append(lit(k)).append(" = ").append(lit(v.take(120)))
         }
         // Extra headers with unusual names (x-*) captured in the request are kept above; cookies are
         // intentionally never embedded in generated code.
@@ -499,7 +512,18 @@ object ApiProviderGenerator {
         lookupReady: Boolean
     ): String {
         if (stream == null) {
-            return flow.embed?.let { buildEmbedLoadLinks(it, baseUrl) } ?: ""
+            val embed = flow.embed
+            if (embed != null) return buildEmbedLoadLinks(embed, baseUrl)
+            return "    override suspend fun loadLinks(\n" +
+                "        data: String,\n" +
+                "        isCasting: Boolean,\n" +
+                "        subtitleCallback: (SubtitleFile) -> Unit,\n" +
+                "        callback: (ExtractorLink) -> Unit\n" +
+                "    ): Boolean {\n" +
+                "        // TODO: no playback was captured - play an episode on the site while capturing, then regenerate.\n" +
+                "        log(\"loadLinks: no player was captured for \" + data)\n" +
+                "        return false\n" +
+                "    }\n"
         }
         val meta = stream.metadata
         val defaultQuality = stream.defaultQuality.ifBlank { "1080p" }
@@ -747,6 +771,27 @@ object ApiProviderGenerator {
 
     private fun qargs(keys: List<String>): String = keys.joinToString(", ") { lit(it) }
 
+    /** A header value that was made for one request: a signature, a session token, a timestamp. */
+    internal fun looksEphemeralHeader(name: String, value: String): Boolean {
+        if (Regex("(sign|signature|token|csrf|xsrf|nonce|auth|session|timestamp|expiry|expires)").containsMatchIn(name.lowercase())) return true
+        // a unix time in seconds or milliseconds
+        if (Regex("(?<![0-9])(1[6-9][0-9]{8}|1[6-9][0-9]{11})(?![0-9])").containsMatchIn(value)) return true
+        // a dotted, long value is a signed payload (v1.xxx.yyy.zzz)
+        if (value.length >= 40 && value.count { it == '.' } >= 2) return true
+        // a base64 part that decodes to JSON encodes the request itself (ids, timestamps, a signature)
+        return value.split('.').any { part -> decodesToJson(part) }
+    }
+
+    private fun decodesToJson(part: String): Boolean {
+        if (part.length < 12) return false
+        return runCatching {
+            val n = part.replace('-', '+').replace('_', '/')
+            val padded = n.padEnd((n.length + 3) / 4 * 4, '=')
+            val text = String(java.util.Base64.getDecoder().decode(padded), Charsets.UTF_8).trimStart()
+            text.startsWith("{") || text.startsWith("[")
+        }.getOrDefault(false)
+    }
+
     /** Reads the embed page url out of an episode object, e.g. e.optJSONObject("embed_url")?.strOf("sub"). */
     private fun embedDataExpr(field: List<String>?): String? {
         if (field == null) return null
@@ -920,19 +965,25 @@ class {{name}}Provider : MainAPI() {
 
     // ---------------------------------------------------------------- HTTP
 
+    private fun log(message: String) = {{name}}Settings.log(message)
+
     private suspend fun getText(url: String, extra: Map<String, String> = emptyMap()): String {
+        log("GET " + url)
         val res = app.get(url, headers = defaultHeaders + extra, timeout = 60L{{cfArg}})
+        log("GET " + url + " -> " + res.code + " (" + res.text.length + " chars)")
         if (res.code !in 200..299) throw ErrorLoadingException("§name §{res.code}: §url")
         return res.text
     }
 
     private suspend fun postText(url: String, body: String, contentType: String = "application/json", extra: Map<String, String> = emptyMap()): String {
+        log("POST " + url + " " + body.take(300))
         val res = app.post(
             url,
             headers = defaultHeaders + ("Content-Type" to contentType) + extra,
             requestBody = body.toRequestBody(contentType.toMediaType()),
             timeout = 60L{{cfArg}}
         )
+        log("POST " + url + " -> " + res.code + " (" + res.text.length + " chars)")
         if (res.code !in 200..299) throw ErrorLoadingException("§name §{res.code}: §url")
         return res.text
     }

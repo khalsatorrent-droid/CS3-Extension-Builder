@@ -249,6 +249,8 @@ object ApiFlowAnalyzer {
         for (jl in jsonLogs) {
             // the catalogue endpoint (even a repeated request of it) is never the detail
             if (jl.log === listPick.log || canonicalEndpoint(jl.log) == listEndpointKey) continue
+            // neither is the site's search endpoint - its items are the same catalogue again
+            if (searchEndpointInfo(jl.log) != null) continue
             val epArr = findEpisodeArray(jl.root)
             val candidates = objectCandidates(jl.root)
             var bestForLog: DetailPick? = null
@@ -478,7 +480,7 @@ object ApiFlowAnalyzer {
             val (fields, sample) = fieldTypes(objs)
             if (fields.isEmpty()) continue
             val titleKeys = keyOrder(fields.keys, TITLE_PREFS).filter { fields[it] == "String" }
-            val idKeys = keyOrder(fields.keys, ID_PREFS).filter { fields[it] in setOf("String", "Int", "Long") }
+            val idKeys = keyOrderLoose(fields.keys, ID_PREFS).filter { fields[it] in setOf("String", "Int", "Long") }
             if (titleKeys.isEmpty()) continue
             val slugKey = fields.keys.firstOrNull { it.equals("slug", true) && fields[it] == "String" }
             val posterKey = pickKey(fields.keys, POSTER_PREFS)?.takeIf { fields[it] == "String" }
@@ -706,13 +708,22 @@ object ApiFlowAnalyzer {
 
     private fun pickKey(keys: Collection<String>, prefs: List<String>): String? = keyOrder(keys, prefs).firstOrNull()
 
+    /** Exact names first, then names that end in one ("routeId" for "id") - some APIs only have those. */
+    private fun keyOrderLoose(keys: Collection<String>, prefs: List<String>): List<String> {
+        val out = ArrayList(keyOrder(keys, prefs))
+        for (p in prefs) {
+            keys.filter { it.lowercase().endsWith(p.lowercase()) && it !in out }.forEach { out += it }
+        }
+        return out
+    }
+
     private fun titleKeysOf(fields: Map<String, String>, prefs: List<String>): List<String> =
         keyOrder(fields.keys, prefs).filter { fields[it] == "String" }
 
     private fun objectSpec(obj: JsonObject, path: List<String>, lookup: Boolean): ApiItemSpec {
         val (fields, sample) = fieldTypes(listOf(obj))
         val titleKeys = titleKeysOf(fields, if (lookup) LOOKUP_TITLE_PREFS else TITLE_PREFS)
-        val idKeys = keyOrder(fields.keys, ID_PREFS).filter { fields[it] in setOf("String", "Int", "Long") }
+        val idKeys = keyOrderLoose(fields.keys, ID_PREFS).filter { fields[it] in setOf("String", "Int", "Long") }
         val slugKey = fields.keys.firstOrNull { it.equals("slug", true) && fields[it] == "String" }
         val urlField = rootUrlField(fields, sample)
         val posterKey = pickKey(fields.keys, POSTER_PREFS)?.takeIf { fields[it] == "String" }
@@ -739,6 +750,7 @@ object ApiFlowAnalyzer {
             for ((k, v) in o.entrySet()) {
                 val kl = k.lowercase()
                 if (kl in setOf("related", "recommendations", "comments", "servers", "resolutions", "pagination", "meta", "config", "episodes", "episode", "playlist", "sources", "tracks", "seasons")) continue
+                if (JsonShape.URL_KEY.containsMatchIn(k)) continue
                 if (v.isJsonObject) visit(v, path + k, depth + 1)
                 // wrapper arrays: {"data":[{"id":...}]} - the first object is the detail object
                 if (v.isJsonArray) {
@@ -809,7 +821,7 @@ object ApiFlowAnalyzer {
                         val (fields, _) = fieldTypes(objs)
                         val lastKey = path.lastOrNull()?.lowercase().orEmpty()
                         val nameHint = lastKey.contains("episode") || lastKey.contains("playlist") || lastKey == "ep_list" || lastKey == "eps"
-                        val idKeys = keyOrder(fields.keys, EPISODE_ID_PREFS).filter { fields[it] == "String" || fields[it] in setOf("Int", "Long") }
+                        val idKeys = keyOrderLoose(fields.keys, EPISODE_ID_PREFS).filter { fields[it] == "String" || fields[it] in setOf("Int", "Long") }
                         val numKeys = keyOrder(fields.keys, EPISODE_NUMBER_PREFS)
                         val titleKeys = keyOrder(fields.keys, EPISODE_TITLE_PREFS).filter { fields[it] == "String" }
                         val thumbKey = pickKey(fields.keys, EPISODE_THUMB_PREFS)?.takeIf { fields[it] == "String" }
@@ -876,7 +888,7 @@ object ApiFlowAnalyzer {
             if (objs.isEmpty()) continue
             val (fields, sample) = fieldTypes(objs)
             val titleKeys = titleKeysOf(fields, TITLE_PREFS)
-            val idKeys = keyOrder(fields.keys, ID_PREFS).filter { fields[it] in setOf("String", "Int", "Long") }
+            val idKeys = keyOrderLoose(fields.keys, ID_PREFS).filter { fields[it] in setOf("String", "Int", "Long") }
             if (titleKeys.isEmpty() || (idKeys.isEmpty() && fields.keys.none { it.equals("slug", true) })) continue
             val slugKey = fields.keys.firstOrNull { it.equals("slug", true) && fields[it] == "String" }
             val posterKey = pickKey(fields.keys, POSTER_PREFS)?.takeIf { fields[it] == "String" }
