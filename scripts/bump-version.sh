@@ -53,16 +53,32 @@ sed -i "s/^android.versionCode=.*/android.versionCode=${NEW_CODE}/" "$PROPS_FILE
 DATE=$(date +%Y-%m-%d)
 TEMP_FILE=$(mktemp)
 
-awk -v ver="$NEW_NAME" -v date="$DATE" '
+# The notes written under "Unreleased" move into the new version's section (they are what the
+# in-app update popup shows). Only when nothing was written there does the generic line go in.
+UNRELEASED_BODY=$(awk '
+  /^## \[Unreleased\]/ { f=1; next }
+  f && /^## \[/ { exit }
+  f { print }
+' "$CHANGELOG_FILE")
+if [[ -n "$(printf '%s' "$UNRELEASED_BODY" | tr -d '[:space:]')" ]]; then
+  BODY="$UNRELEASED_BODY"
+else
+  BODY=$'### Changed\n- See commit log for details'
+fi
+
+awk -v ver="$NEW_NAME" -v date="$DATE" -v body="$BODY" '
   /^## \[Unreleased\]/ {
     print $0
     print ""
     print "## [" ver "] - " date
     print ""
-    print "### Changed"
-    print "- See commit log for details"
+    print body
+    print ""
+    skip = 1
     next
   }
+  skip && /^## \[/ { skip = 0 }
+  skip { next }
   { print }
 ' "$CHANGELOG_FILE" > "$TEMP_FILE"
 

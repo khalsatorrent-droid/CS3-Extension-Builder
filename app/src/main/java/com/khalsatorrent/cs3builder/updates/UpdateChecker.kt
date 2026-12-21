@@ -145,8 +145,32 @@ object UpdateChecker {
         }
     }
 
+    /** Turns the release body's Markdown into something readable in a plain dialog. */
+    private fun prettyNotes(raw: String): String {
+        val out = StringBuilder()
+        var blanks = 0
+        for (line in raw.lineSequence()) {
+            var l = line.trimEnd()
+            if (l.trim() == "---") continue
+            l = when {
+                l.startsWith("### ") -> l.removePrefix("### ").uppercase()
+                l.startsWith("## ") -> l.removePrefix("## ")
+                l.startsWith("# ") -> l.removePrefix("# ")
+                else -> l
+            }
+            if (l.isBlank()) {
+                blanks++
+                if (blanks > 1) continue
+            } else {
+                blanks = 0
+            }
+            out.appendLine(l)
+        }
+        return out.toString().trim()
+    }
+
     private fun showUpdateDialog(activity: ComponentActivity, prefs: Prefs, latest: ReleaseInfo) {
-        val notes = latest.notes.ifBlank { "Bug fixes and improvements." }
+        val notes = prettyNotes(latest.notes).ifBlank { "Bug fixes and improvements." }
         val message = buildString {
             appendLine("A new version is available: v${latest.version} (installed: v${BuildConfig.VERSION_NAME}).")
             appendLine()

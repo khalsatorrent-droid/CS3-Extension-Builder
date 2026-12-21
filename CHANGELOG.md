@@ -4,10 +4,14 @@ All notable changes to CS3 Extension Builder will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- **Update notes that say what changed**: the release body is built from the changelog summary written here (moved into the new version by the release workflow) and a commit list grouped into Features / Fixes / Improvements / Documentation instead of raw one-liners. The in-app update popup shows the same cleaned text.
+
 ## [2.0.21] - 2026-12-21
 
 ### Changed
-- See commit log for details
+- **More room to browse**: the Browser tab hides the app toolbar (the URL bar is its own top bar) and the status-bar inset moves to the content, so the page gets the full height.
+- **Slimmer chrome**: 36dp URL controls, 30dp capture-status and element-picker bars, 24dp buttons, smaller text and a compact bottom navigation.
 
 ## [2.0.20] - 2026-12-21
 
