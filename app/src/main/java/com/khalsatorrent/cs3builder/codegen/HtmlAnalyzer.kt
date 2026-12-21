@@ -41,7 +41,7 @@ object HtmlAnalyzer {
     private val SKIP_TAGS = setOf("html", "body", "main", "header", "footer", "nav", "form", "table", "tbody", "thead", "select", "option", "script", "style", "noscript")
     private val BAD_CLASS = Regex("^(active|current|selected|show|hide|hidden|open|clearfix|row|col|col-.*|d-.*|p-.*|m-.*|mb-.*|mt-.*|lazy|lazyload(ed)?|loaded|swiper-slide-.*|slick-.*|owl-.*|js-.*)$")
     private val VALID_CLASS = Regex("^-?[_a-zA-Z][_a-zA-Z0-9-]{0,40}$")
-    private val EPISODE_RX = Regex("(episode|/ep[-/_]?\\d|[?&]ep=|-ep-|/eps?/|season|/watch/.+\\d)", RegexOption.IGNORE_CASE)
+    private val EPISODE_RX = Regex("(episode|/ep[-/_.]?\\d|[?&]ep=|-ep-|/eps?/|season|/watch/.+\\d|/e\\d+|cap[ií]tulo|capitulo|/s\\d+e\\d+|temporada)", RegexOption.IGNORE_CASE)
 
     fun parse(html: String, baseUrl: String): Document? = try {
         Jsoup.parse(if (html.length > 1_500_000) html.substring(0, 1_500_000) else html, baseUrl)
@@ -85,7 +85,7 @@ object HtmlAnalyzer {
         var best: CardSelectors? = null
         var bestScore = -1.0
         for ((sig, els) in groups) {
-            if (els.size < 3) continue
+            if (els.size < 2) continue
             val hrefs = els.mapNotNull { e -> linkOf(e)?.absUrl("href") }
             val sameHost = hrefs.count { sameSite(it, host) }
             if (sameHost < hrefs.size * 0.5) continue
@@ -145,12 +145,21 @@ object HtmlAnalyzer {
             has("[itemprop=name]") -> "[itemprop=name]"
             else -> null
         }
-        val posterSel = listOf(".poster img", "[class*=poster] img", ".thumb img", ".cover img", "[itemprop=image]", ".film-poster img")
-            .firstOrNull { has(it) }
-        val plotSel = listOf("[itemprop=description]", ".description", "[class*=synopsis]", "[class*=description]", "[class*=plot]", "[class*=overview]", "[class*=storyline]", ".wp-content p", ".entry-content p")
-            .firstOrNull { sel -> doc.select(sel).text().length > 40 }
-        val tagsSel = listOf("a[rel=tag]", "[class*=genre] a", "a[href*=/genre/]", "a[href*=/genres/]", "[class*=categor] a")
-            .firstOrNull { has(it) }
+        val posterSel = listOf(
+            ".poster img", "[class*=poster] img", ".thumb img", ".cover img", "[itemprop=image]",
+            ".film-poster img", ".movie-poster img", ".detail-poster img", ".anime-poster img",
+            "[class*=thumbnail] img", "[class*=cover] img", ".main-poster img", ".show-poster img",
+            ".post-thumbnail img", ".featured-img img", "figure img"
+        ).firstOrNull { has(it) }
+        val plotSel = listOf(
+            "[itemprop=description]", ".description", "[class*=synopsis]", "[class*=description]",
+            "[class*=plot]", "[class*=overview]", "[class*=storyline]", "[class*=summary]",
+            ".wp-content p", ".entry-content p", ".detail-text", ".anime-desc", ".text-content p"
+        ).firstOrNull { sel -> doc.select(sel).text().length > 40 }
+        val tagsSel = listOf(
+            "a[rel=tag]", "[class*=genre] a", "a[href*=/genre/]", "a[href*=/genres/]",
+            "[class*=categor] a", "a[href*=/category/]", ".genres a", ".tags a"
+        ).firstOrNull { has(it) }
         val iframes = doc.select("iframe")
         val iframeAttr = when {
             iframes.any { it.attr("data-src").startsWith("http") || it.attr("data-src").startsWith("//") } -> "data-src"
@@ -158,7 +167,8 @@ object HtmlAnalyzer {
             else -> null
         }
         val dooPlay = has("li.dooplay_player_option") || has("[data-post][data-nume]")
-        val serverAttrs = listOf("data-embed", "data-link", "data-video", "data-url", "data-src", "data-hash")
+        val serverAttrs = listOf("data-embed", "data-link", "data-video", "data-url", "data-src", "data-hash",
+            "data-href", "data-player", "data-id", "data-lazy-src", "data-load", "data-film")
         var serverSel: String? = null
         var serverAttr: String? = null
         for (a in serverAttrs) {

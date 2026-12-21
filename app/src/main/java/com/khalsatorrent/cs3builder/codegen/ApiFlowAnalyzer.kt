@@ -1098,7 +1098,7 @@ object ApiFlowAnalyzer {
             val streamValue = stringOf(getAt(root, streamPath)) ?: continue
             if (!looksPlayable(streamValue)) continue
             val pathLower = pathOf(l.url).lowercase()
-            if (!Regex("(stream|source|resolve|play|video|watch|episode|file|m3u8|hls)").containsMatchIn(pathLower)) continue
+            if (!Regex("(stream|source|resolve|play|video|watch|episode|file|m3u8|hls|embed|player|media|link|load|fetch|get|api)").containsMatchIn(pathLower)) continue
             val startUrl = cleanTemplate(l.url, contextTokensOf(l) + idTokens)
             val bodyInfo = buildStartBody(l.requestBody, contextTokensOf(l) + idTokens)
             return ApiStream(
@@ -1283,8 +1283,8 @@ object ApiFlowAnalyzer {
                         if (s.startsWith("http://") || s.startsWith("https://") || s.startsWith("//")) {
                             val kl = k.lowercase()
                             var sc = 1
-                            if (kl.contains("stream") || kl.contains("playlist") || kl.contains("m3u8") || kl.contains("hls")) sc += 6
-                            else if (kl.contains("url") || kl.contains("source") || kl.contains("file") || kl.contains("link") || kl.contains("src")) sc += 4
+                            if (kl.contains("stream") || kl.contains("playlist") || kl.contains("m3u8") || kl.contains("hls") || kl.contains("dash") || kl.contains("mpd")) sc += 6
+                            else if (kl.contains("url") || kl.contains("source") || kl.contains("file") || kl.contains("link") || kl.contains("src") || kl.contains("video") || kl.contains("media") || kl.contains("mp4") || kl.contains("play")) sc += 4
                             if (looksPlayable(s)) sc += 4
                             if (Regex("(image|poster|thumb|cover|avatar|icon)", RegexOption.IGNORE_CASE).containsMatchIn(kl)) sc -= 5
                             if (best == null || sc > best!!.score) best = Hit(path + k, sc)
@@ -1300,8 +1300,11 @@ object ApiFlowAnalyzer {
     private fun looksPlayable(url: String): Boolean {
         val u = url.lowercase()
         return u.contains(".m3u8") || u.contains(".mp4") || u.contains(".mkv") || u.contains(".webm") ||
+            u.contains(".ts") || u.contains(".m4s") || u.contains(".mpd") ||
             u.contains("/hls/") || u.contains("/streams/") || u.contains("/playlist") || u.contains("/master") ||
-            u.endsWith(".png") || u.endsWith(".jpg") || u.endsWith(".jpeg") || u.endsWith(".mpd")
+            u.contains("/manifest") || u.contains("/dash/") || u.contains("/video/") || u.contains("/stream") ||
+            u.contains("index.m3u") || u.contains("video.mp4") || u.contains("/media/") ||
+            u.endsWith(".png") || u.endsWith(".jpg") || u.endsWith(".jpeg")
     }
 
     private fun isImageWrapped(streamUrl: String, logs: List<NetworkLog>): Boolean {

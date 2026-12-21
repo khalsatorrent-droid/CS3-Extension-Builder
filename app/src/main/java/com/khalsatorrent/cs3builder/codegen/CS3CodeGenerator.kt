@@ -176,8 +176,13 @@ class {{name}}Provider : MainAPI() {
         val html = preloaded
             ?: runCatching { app.get(pageUrl, referer = referer, headers = defaultHeaders, interceptor = httpInterceptor).text }.getOrNull()
             ?: return false
-        val links = STREAM_REGEX.findAll(html)
-            .map { it.groupValues[1].replace("\\/", "/") }
+        val links = (
+            STREAM_REGEX.findAll(html).map { it.groupValues[1] } +
+            STREAM_REGEX_ESCAPED.findAll(html).map { it.groupValues[1] } +
+            SOURCE_TAG_REGEX.findAll(html).map { it.groupValues[1] } +
+            FILE_URL_REGEX.findAll(html).map { it.groupValues[1] }
+                .filter { it.contains(Regex("\\.(m3u8|mp4|mkv|mpd|ts|m4s|webm)")) }
+        ).map { it.replace("\\/", "/").replace("\\\\", "") }
             .filter { it.startsWith("http") }
             .distinct()
             .toList()
@@ -207,7 +212,13 @@ class {{name}}Provider : MainAPI() {
 {{models}}
     companion object {
         private val STREAM_REGEX =
-            Regex("[\"'](https?:\\\\?/\\\\?/[^\"'\\s]+?\\.(?:m3u8|mp4|mkv|mpd)[^\"'\\s]*)[\"']")
+            Regex("""["'](https?:\\?/\\?/[^"'\s]+?\.(?:m3u8|mp4|mkv|mpd|m4s|ts|webm)[^"'\s]*)["']""")
+        private val STREAM_REGEX_ESCAPED =
+            Regex("""(https?:\\\\?/\\\\?/[^\s"'\\]+?\.(?:m3u8|mp4|mkv|mpd|m4s|ts|webm)[^\s"'\\]*)""")
+        private val SOURCE_TAG_REGEX =
+            Regex("""<(?:source|video)[^>]+src\s*=\s*["']([^"']+\.(?:m3u8|mp4|mkv|mpd|webm)[^"']*)["']""", RegexOption.IGNORE_CASE)
+        private val FILE_URL_REGEX =
+            Regex("""(?:file|source|src|url|video_?url|stream_?url|hls_?url|dash_?url|play_?url|mp4_?url)\s*[:=]\s*["'](https?://[^"'\s]+)["']""", RegexOption.IGNORE_CASE)
     }
 }
 """.trimStart()
@@ -259,9 +270,22 @@ return newHomePageResponse(request.name, items, hasNext = $hasNext)
 
     private fun searchBody(a: SiteAnalysis, cardSel: String): String {
         val s = a.search ?: return """
-// TODO: no search was captured. WordPress-style "?s=" is a common default.
-val doc = app.get("§mainUrl/?s=§{query.enc()}", headers = defaultHeaders, interceptor = httpInterceptor).document
-return doc.select(${lit(cardSel)}).mapNotNull { it.toSearchResult() }
+// No search was captured — trying multiple common patterns
+val results = mutableListOf<SearchResponse>()
+// WordPress-style: ?s=query
+var doc = runCatching { app.get("§mainUrl/?s=§{query.enc()}", headers = defaultHeaders, interceptor = httpInterceptor).document }.getOrNull()
+if (doc != null) results.addAll(doc.select(${lit(cardSel)}).mapNotNull { it.toSearchResult() })
+if (results.isEmpty()) {
+    // Path-style: /search/query
+    doc = runCatching { app.get("§mainUrl/search/§{query.enc()}", headers = defaultHeaders, interceptor = httpInterceptor).document }.getOrNull()
+    if (doc != null) results.addAll(doc.select(${lit(cardSel)}).mapNotNull { it.toSearchResult() })
+}
+if (results.isEmpty()) {
+    // admin-ajax (WordPress/DooPlay): action=ajaxsearchlite_search or similar
+    doc = runCatching { app.get("§mainUrl/?s=§{query.enc()}&post_type=post", headers = defaultHeaders, interceptor = httpInterceptor).document }.getOrNull()
+    if (doc != null) results.addAll(doc.select(${lit(cardSel)}).mapNotNull { it.toSearchResult() })
+}
+return results.distinctBy { it.url }
 """.trim()
 
         val extra = s.extraHeaders.filter { (k, v) -> a.headers.entries.none { it.key.equals(k, true) && it.value == v } }
@@ -429,11 +453,58 @@ val doc = app.get(data, headers = defaultHeaders, interceptor = httpInterceptor)
 var found = false
 
 $dooplay${serverPart}// Embedded players: CloudStream's built-in extractors handle the known hosts
-doc.select("iframe[src], iframe[data-src]").forEach { frame ->
-    val link = fixUrlNull(frame.attr("data-src").ifBlank { frame.attr("src") }) ?: return@forEach
+doc.select("iframe[src], iframe[data-src], iframe[data-lazy-src]").forEach { frame ->
+    val link = fixUrlNull(frame.attr("data-lazy-src").ifBlank { frame.attr("data-src").ifBlank { frame.attr("src") } }) ?: return@forEach
     if (!link.startsWith("http")) return@forEach
     if (loadExtractor(link, data, subtitleCallback, callback) || extractDirect(link, data, callback)) found = true
 }
+
+// <source> and <video> tags with direct stream URLs
+doc.select("source[src], video[src], video source[src]").forEach { el ->
+    val link = fixUrlNull(el.attr("src")) ?: return@forEach
+    if (link.startsWith("http")) {
+        val isM3u8 = link.contains(".m3u8")
+        callback(newExtractorLink(
+            source = name,
+            name = if (isM3u8) "§name HLS" else "§name Video",
+            url = link,
+            type = if (isM3u8) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO
+        ) { this.referer = data; this.quality = getQualityFromName(link) })
+        found = true
+    }
+}
+
+// Download links (many sites offer direct download alongside streaming)
+doc.select("a[href*=download], a[href*=.mp4], a[href*=.mkv], a.download-link, [class*=download] a").forEach { el ->
+    val link = fixUrlNull(el.attr("href")) ?: return@forEach
+    if (link.startsWith("http") && Regex("\\.(mp4|mkv|avi|webm)").containsMatchIn(link)) {
+        callback(newExtractorLink(
+            source = name,
+            name = "§name Download",
+            url = link,
+            type = ExtractorLinkType.VIDEO
+        ) { this.referer = data; this.quality = getQualityFromName(link) })
+        found = true
+    } else if (link.startsWith("http")) {
+        if (loadExtractor(link, data, subtitleCallback, callback)) found = true
+    }
+}
+
+// Links inside script tags (common pattern: file:"url" or sources:[{src:"url"}])
+val scripts = doc.select("script").map { it.data() }.joinToString("\n")
+Regex("""(?:file|source|src|url|video_?url|stream_?url|hls_?url|play_?url)\s*[:=]\s*["'](https?://[^"'\s]+)["']""", RegexOption.IGNORE_CASE)
+    .findAll(scripts).map { it.groupValues[1].replace("\\/", "/") }
+    .filter { it.contains(Regex("\\.(m3u8|mp4|mkv|mpd|webm)")) }
+    .distinct().forEach { link ->
+        val isM3u8 = link.contains(".m3u8")
+        callback(newExtractorLink(
+            source = name,
+            name = if (isM3u8) "§name HLS" else "§name Video",
+            url = link,
+            type = if (isM3u8) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO
+        ) { this.referer = data; this.quality = getQualityFromName(link) })
+        found = true
+    }
 
 // Direct .m3u8 / .mp4 links in the page itself
 if (!found) found = extractDirect(data, "§mainUrl/", callback, doc.html())

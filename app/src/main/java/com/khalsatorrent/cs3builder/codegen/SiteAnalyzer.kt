@@ -58,23 +58,80 @@ object SiteAnalyzer {
         "twitter.", "recaptcha", "gstatic.com", "hotjar", "disqus", "cloudflareinsights", "sentry.io",
         "clarity.ms", "yandex", "histats", "statcounter", "onesignal", "jsdelivr.net", "cdnjs.", "unpkg.com",
         "fonts.googleapis", "googleapis.com/ajax", "jquery.com", "bootstrapcdn", "fontawesome", "amazon-adsystem",
-        "duckduckgo.com", "google.com/search", "gravatar", "wp.com", "pinterest", "tiktok", "scorecardresearch"
+        "duckduckgo.com", "google.com/search", "gravatar", "wp.com", "pinterest", "tiktok", "scorecardresearch",
+        "adservice.google", "pagead2.googlesyndication", "adsense", "adclick", "adform", "smartadserver",
+        "taboola", "outbrain", "pushwoosh", "pushnami", "pushly", "cookiebot", "cookielaw", "cookieconsent",
+        "quantserve", "moatads", "adsrvr.org", "bidswitch", "rubiconproject", "pubmatic", "appnexus",
+        "criteo", "popads", "popcash", "juicyads", "exoclick", "trafficstars", "trafficjunky",
+        "segment.io", "amplitude.com", "mixpanel", "bugsnag", "newrelic", "datadoghq",
+        "turnstile.cloudflare", "hcaptcha", "google.com/recaptcha"
     )
 
     val KNOWN_EXTRACTORS = linkedMapOf(
-        "streamtape" to "StreamTape", "dood" to "DoodStream", "d000d" to "DoodStream", "ds2play" to "DoodStream",
-        "filemoon" to "FileMoon", "mixdrop" to "MixDrop", "voe." to "Voe", "streamwish" to "StreamWish",
-        "wishembed" to "StreamWish", "vidhide" to "VidHide", "filelions" to "FileLions", "mp4upload" to "Mp4Upload",
-        "ok.ru" to "Odnoklassniki", "vidmoly" to "Vidmoly", "megacloud" to "MegaCloud", "rabbitstream" to "RabbitStream",
-        "dokicloud" to "DokiCloud", "gogocdn" to "GogoCDN", "embtaku" to "Gogo", "streamsb" to "StreamSB", "sbembed" to "StreamSB",
-        "uqload" to "Uqload", "upstream" to "UpStream", "vidguard" to "VidGuard", "listeamed" to "VidGuard",
-        "lulustream" to "LuluStream", "abyss" to "Abyss", "kwik" to "Kwik", "vtube" to "Vtube", "streamlare" to "Streamlare",
-        "fembed" to "Fembed", "vidplay" to "VidPlay", "mcloud" to "MyCloud", "chillx" to "Chillx", "boosterx" to "Chillx",
-        "rapid-cloud" to "RapidCloud", "youtube" to "YouTube", "dailymotion" to "Dailymotion", "vimeo" to "Vimeo",
-        "sendvid" to "SendVid", "yourupload" to "YourUpload", "vidoza" to "Vidoza", "hqq" to "Netu", "waaw" to "Netu",
-        "supervideo" to "SuperVideo", "dropload" to "DropLoad", "pixeldrain" to "PixelDrain", "gofile" to "GoFile",
-        "krakenfiles" to "Krakenfiles", "streamhub" to "StreamHub", "vixcloud" to "VixCloud", "savefiles" to "SaveFiles",
-        "drive.google" to "GDrive", "vidsrc" to "VidSrc (needs custom code)", "2embed" to "2Embed (needs custom code)",
+        "streamtape" to "StreamTape", "tape.com" to "StreamTape", "strtape" to "StreamTape", "stape" to "StreamTape",
+        "dood" to "DoodStream", "d000d" to "DoodStream", "ds2play" to "DoodStream", "d0000d" to "DoodStream", "do0od" to "DoodStream",
+        "filemoon" to "FileMoon", "moonplayer" to "FileMoon",
+        "mixdrop" to "MixDrop", "mixdroop" to "MixDrop",
+        "voe." to "Voe", "voeun" to "Voe", "voe-network" to "Voe",
+        "streamwish" to "StreamWish", "wishembed" to "StreamWish", "swish" to "StreamWish", "strwish" to "StreamWish",
+        "cwish" to "StreamWish", "awish" to "StreamWish", "dwish" to "StreamWish", "ewish" to "StreamWish", "swdyu" to "StreamWish",
+        "vidhide" to "VidHide", "vid-hide" to "VidHide",
+        "filelions" to "FileLions", "filelion" to "FileLions", "alions" to "FileLions",
+        "mp4upload" to "Mp4Upload",
+        "ok.ru" to "Odnoklassniki",
+        "vidmoly" to "Vidmoly",
+        "megacloud" to "MegaCloud", "megaf" to "MegaCloud",
+        "rabbitstream" to "RabbitStream",
+        "dokicloud" to "DokiCloud",
+        "gogocdn" to "GogoCDN", "embtaku" to "Gogo", "ajax.gogocdn" to "GogoCDN",
+        "streamsb" to "StreamSB", "sbembed" to "StreamSB", "sbplay" to "StreamSB", "sbfull" to "StreamSB", "sblongvu" to "StreamSB",
+        "cloudembed" to "StreamSB", "tubesb" to "StreamSB", "embedsb" to "StreamSB", "sbspeed" to "StreamSB",
+        "uqload" to "Uqload",
+        "upstream" to "UpStream",
+        "vidguard" to "VidGuard", "listeamed" to "VidGuard", "vgfplay" to "VidGuard", "v-guard" to "VidGuard",
+        "lulustream" to "LuluStream", "lulu" to "LuluStream",
+        "abyss" to "Abyss", "abysscdn" to "Abyss",
+        "kwik" to "Kwik",
+        "vtube" to "Vtube",
+        "streamlare" to "Streamlare",
+        "fembed" to "Fembed", "fcdn" to "Fembed", "feurl" to "Fembed",
+        "vidplay" to "VidPlay", "vidstream" to "VidPlay", "vid2v" to "VidPlay",
+        "mcloud" to "MyCloud",
+        "chillx" to "Chillx", "boosterx" to "Chillx", "bestx" to "Chillx", "watchx" to "Chillx", "playerx" to "Chillx",
+        "plyrx" to "Chillx", "boltx" to "Chillx",
+        "rapid-cloud" to "RapidCloud", "rapidcloud" to "RapidCloud",
+        "youtube" to "YouTube",
+        "dailymotion" to "Dailymotion",
+        "vimeo" to "Vimeo",
+        "sendvid" to "SendVid",
+        "yourupload" to "YourUpload",
+        "vidoza" to "Vidoza",
+        "hqq" to "Netu", "waaw" to "Netu",
+        "supervideo" to "SuperVideo",
+        "dropload" to "DropLoad",
+        "pixeldrain" to "PixelDrain",
+        "gofile" to "GoFile",
+        "krakenfiles" to "Krakenfiles",
+        "streamhub" to "StreamHub", "shub" to "StreamHub",
+        "vixcloud" to "VixCloud",
+        "savefiles" to "SaveFiles",
+        "drive.google" to "GDrive",
+        "closeload" to "Closeload",
+        "vidcloud" to "VidCloud", "vid-cloud" to "VidCloud",
+        "embedgram" to "Embedgram",
+        "dhtpre" to "DhtPre",
+        "wishonly" to "StreamWish",
+        "hlswish" to "StreamWish",
+        "sfastwish" to "StreamWish",
+        "eplayment" to "StreamWish",
+        "wishfast" to "StreamWish",
+        "jodwish" to "StreamWish",
+        "flaswish" to "StreamWish",
+        "multimovies" to "MultiMovies",
+        "hubcloud" to "HubCloud", "hubdrive" to "HubCloud",
+        "gdmirrorbot" to "GDMirrorBot",
+        "fastdl" to "FastDL",
+        "vidsrc" to "VidSrc (needs custom code)", "2embed" to "2Embed (needs custom code)",
         "multiembed" to "MultiEmbed (needs custom code)"
     )
 
@@ -390,17 +447,22 @@ object SiteAnalyzer {
     private fun detectTypes(urls: List<String>, detail: DetailSelectors?): List<String> {
         val joined = urls.joinToString(" ").lowercase()
         val types = mutableListOf<String>()
-        if (Regex("anime|donghua").containsMatchIn(joined)) types += "Anime"
-        if (Regex("movie|film").containsMatchIn(joined) || types.isEmpty()) types += "Movie"
-        if (Regex("series|/tv|season|episode|drama|show").containsMatchIn(joined) || detail?.episodes != null) types += "TvSeries"
-        if (Regex("drama|kdrama|korean").containsMatchIn(joined)) types += "AsianDrama"
+        if (Regex("anime|donghua|animepahe|gogoanime|aniwatch|zoro").containsMatchIn(joined)) types += "Anime"
+        if (Regex("movie|film|cinema").containsMatchIn(joined) || types.isEmpty()) types += "Movie"
+        if (Regex("series|/tv|season|episode|drama|show|/ep[-/]").containsMatchIn(joined) || detail?.episodes != null) types += "TvSeries"
+        if (Regex("drama|kdrama|korean|asian|cdrama|jdrama|doramas").containsMatchIn(joined)) types += "AsianDrama"
+        if (Regex("\\blive\\b|/live/|iptv|channel").containsMatchIn(joined)) types += "Live"
+        if (Regex("cartoon|toon|nick|disney").containsMatchIn(joined)) types += "Cartoon"
+        if (Regex("documentary|docu").containsMatchIn(joined)) types += "Documentary"
         return types.distinct()
     }
 
     private fun isPlayable(url: String): Boolean {
         val p = url.substringBefore('?').lowercase()
-        return listOf(".m3u8", ".mpd", ".mp4", ".mkv", ".webm", ".m4v").any { p.endsWith(it) } ||
-            (p.contains(".m3u8") || p.contains("/hls/") || p.contains("master"))
+        return listOf(".m3u8", ".mpd", ".mp4", ".mkv", ".webm", ".m4v", ".ts", ".m4s").any { p.endsWith(it) } ||
+            p.contains(".m3u8") || p.contains("/hls/") || p.contains("master.m3u") ||
+            p.contains("/playlist/") || p.contains("/manifest") || p.contains("/dash/") ||
+            p.contains("index.m3u") || p.contains("video.mp4") || p.contains("/stream")
     }
 
     fun looksLikeHtml(s: String?): Boolean {

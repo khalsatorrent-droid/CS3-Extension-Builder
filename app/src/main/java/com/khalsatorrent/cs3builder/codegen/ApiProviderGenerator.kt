@@ -520,9 +520,27 @@ object ApiProviderGenerator {
                 "        subtitleCallback: (SubtitleFile) -> Unit,\n" +
                 "        callback: (ExtractorLink) -> Unit\n" +
                 "    ): Boolean {\n" +
-                "        // TODO: no playback was captured - play an episode on the site while capturing, then regenerate.\n" +
-                "        log(\"loadLinks: no player was captured for \" + data)\n" +
-                "        return false\n" +
+                "        // No playback was captured - trying to find streams from the page\n" +
+                "        log(\"loadLinks: attempting to find streams for \" + data)\n" +
+                "        val pageUrl = if (data.startsWith(\"http\")) data else \"$D" + "mainUrl/$D" + "data\"\n" +
+                "        val html = runCatching { getText(pageUrl) }.getOrNull() ?: return false\n" +
+                "        var found = false\n" +
+                "        // Try iframes on the page\n" +
+                "        Regex(\"\"\"<iframe[^>]+src=[\"']([^\"']+)[\"']\"\"\").findAll(html).forEach { m ->\n" +
+                "            val link = m.groupValues[1].let { if (it.startsWith(\"//\")) \"https:$D" + "it\" else it }\n" +
+                "            if (link.startsWith(\"http\")) {\n" +
+                "                if (loadExtractor(link, pageUrl, subtitleCallback, callback)) found = true\n" +
+                "            }\n" +
+                "        }\n" +
+                "        // Try direct stream URLs in scripts\n" +
+                "        Regex(\"\"\"[\"'](https?://[^\"'\\\\s]+\\\\.(?:m3u8|mp4|mkv|mpd)[^\"'\\\\s]*)[\"']\"\"\").findAll(html).map { it.groupValues[1] }.distinct().forEach { link ->\n" +
+                "            val isM3u8 = link.contains(\".m3u8\")\n" +
+                "            callback.invoke(newExtractorLink(name, \"$D" + "name \" + if (isM3u8) \"HLS\" else \"Video\", link, if (isM3u8) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO) {\n" +
+                "                this.referer = pageUrl\n" +
+                "            })\n" +
+                "            found = true\n" +
+                "        }\n" +
+                "        return found\n" +
                 "    }\n"
         }
         val meta = stream.metadata
