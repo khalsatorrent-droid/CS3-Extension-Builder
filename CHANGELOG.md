@@ -4,6 +4,9 @@ All notable changes to CS3 Extension Builder will be documented in this file.
 
 ## [Unreleased]
 
+## [2.0.22] - 2026-12-21
+
+
 ### Changed
 - **Update notes that say what changed**: the release body is built from the changelog summary written here (moved into the new version by the release workflow) and a commit list grouped into Features / Fixes / Improvements / Documentation instead of raw one-liners. The in-app update popup shows the same cleaned text.
 
