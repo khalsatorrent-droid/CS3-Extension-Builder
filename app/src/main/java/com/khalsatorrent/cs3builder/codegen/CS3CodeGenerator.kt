@@ -212,13 +212,13 @@ class {{name}}Provider : MainAPI() {
 {{models}}
     companion object {
         private val STREAM_REGEX =
-            Regex("""["'](https?:\\?/\\?/[^"'\s]+?\.(?:m3u8|mp4|mkv|mpd|m4s|ts|webm)[^"'\s]*)["']""")
+            Regex("[\"'](https?:\\\\?/\\\\?/[^\"'\\s]+?\\.(?:m3u8|mp4|mkv|mpd|m4s|ts|webm)[^\"'\\s]*)[\"']")
         private val STREAM_REGEX_ESCAPED =
-            Regex("""(https?:\\\\?/\\\\?/[^\s"'\\]+?\.(?:m3u8|mp4|mkv|mpd|m4s|ts|webm)[^\s"'\\]*)""")
+            Regex("(https?:\\\\{0,2}/\\\\{0,2}/[^\\s\"'\\\\]+?\\.(?:m3u8|mp4|mkv|mpd|m4s|ts|webm)[^\\s\"'\\\\]*)")
         private val SOURCE_TAG_REGEX =
-            Regex("""<(?:source|video)[^>]+src\s*=\s*["']([^"']+\.(?:m3u8|mp4|mkv|mpd|webm)[^"']*)["']""", RegexOption.IGNORE_CASE)
+            Regex("<(?:source|video)[^>]+src\\s*=\\s*[\"']([^\"']+\\.(?:m3u8|mp4|mkv|mpd|webm)[^\"']*)[\"']", RegexOption.IGNORE_CASE)
         private val FILE_URL_REGEX =
-            Regex("""(?:file|source|src|url|video_?url|stream_?url|hls_?url|dash_?url|play_?url|mp4_?url)\s*[:=]\s*["'](https?://[^"'\s]+)["']""", RegexOption.IGNORE_CASE)
+            Regex("(?:file|source|src|url|video_?url|stream_?url|hls_?url|dash_?url|play_?url|mp4_?url)\\s*[:=]\\s*[\"'](https?://[^\"'\\s]+)[\"']", RegexOption.IGNORE_CASE)
     }
 }
 """.trimStart()
@@ -492,7 +492,7 @@ doc.select("a[href*=download], a[href*=.mp4], a[href*=.mkv], a.download-link, [c
 
 // Links inside script tags (common pattern: file:"url" or sources:[{src:"url"}])
 val scripts = doc.select("script").map { it.data() }.joinToString("\n")
-Regex("""(?:file|source|src|url|video_?url|stream_?url|hls_?url|play_?url)\s*[:=]\s*["'](https?://[^"'\s]+)["']""", RegexOption.IGNORE_CASE)
+Regex("(?:file|source|src|url|video_?url|stream_?url|hls_?url|play_?url)\\s*[:=]\\s*[\"'](https?://[^\"'\\s]+)[\"']", RegexOption.IGNORE_CASE)
     .findAll(scripts).map { it.groupValues[1].replace("\\/", "/") }
     .filter { it.contains(Regex("\\.(m3u8|mp4|mkv|mpd|webm)")) }
     .distinct().forEach { link ->
