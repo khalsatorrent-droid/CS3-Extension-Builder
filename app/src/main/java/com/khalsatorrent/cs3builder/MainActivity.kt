@@ -1,6 +1,7 @@
 package com.khalsatorrent.cs3builder
 
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
@@ -176,7 +177,7 @@ class MainActivity : AppCompatActivity() {
 
     /** The browser tab draws its own URL bar, so the app toolbar is hidden there to give the page more room. */
     private fun updateChrome() {
-        val wanted = if (activeFragment === browserFragment) android.view.View.GONE else android.view.View.VISIBLE
+        val wanted = if (activeFragment === browserFragment) View.GONE else View.VISIBLE
         if (binding.appBarLayout.visibility != wanted) {
             binding.appBarLayout.visibility = wanted
             ViewCompat.requestApplyInsets(binding.fragmentContainer)
