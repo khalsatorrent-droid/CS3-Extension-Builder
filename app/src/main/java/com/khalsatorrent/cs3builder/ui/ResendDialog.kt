@@ -129,7 +129,7 @@ object ResendDialog {
                         requestHeaders = headers, requestBody = body, responseCode = r.code, responseHeaders = respHeaders,
                         responseBody = text, cookies = r.headers("Set-Cookie"), mimeType = mime,
                         isXHR = true, duration = System.currentTimeMillis() - started, source = "replay",
-                        kind = LogKind.classify(url, mime, headers["Accept"], true), pageUrl = original.pageUrl,
+                        kind = LogKind.classify(url, mime, headers.entries.firstOrNull { it.key.equals("Accept", true) }?.value, true), pageUrl = original.pageUrl,
                         responseSize = text.length.toLong()
                     )
                     LogRepository.addLog(entry)

@@ -1204,12 +1204,22 @@ class BrowserFragment : Fragment() {
         val b = _binding ?: return
         val index = tabs.indexOf(tab)
         if (index <= 0) return // tab 0 is the main browser
+        val wasCurrent = index == currentTab
+        val active = web
         val opener = tabOpener.remove(tab)
+        // Tabs opened from the closed one now return to its opener instead of a destroyed WebView.
+        tabOpener.entries.forEach { e -> if (e.value === tab) e.setValue(opener ?: tabs[0]) }
         tabs.removeAt(index)
         tabClients.remove(tab)
         b.webContainer.removeView(tab)
         tab.stopLoading()
         tab.destroy()
+        if (!wasCurrent) {
+            // A background tab closed (tab limit, or a popup calling window.close()): stay where you are.
+            currentTab = tabs.indexOf(active).coerceAtLeast(0)
+            updateTabButton()
+            return
+        }
         val target = opener?.let { tabs.indexOf(it) }?.takeIf { it >= 0 } ?: (index - 1).coerceAtLeast(0)
         currentTab = -1
         switchTo(target)

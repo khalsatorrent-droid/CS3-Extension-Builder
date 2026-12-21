@@ -107,18 +107,28 @@ object LogImporter {
     }
 
     private fun fromHar(root: JsonObject, source: String): List<NetworkLog> {
-        val entries = root.getAsJsonObject("log")?.getAsJsonArray("entries") ?: return emptyList()
+        val entries = root.objOrNull("log")?.arrOrNull("entries") ?: return emptyList()
         val out = ArrayList<NetworkLog>(minOf(entries.size(), MAX_IMPORTED_LOGS))
         var fallbackTime = System.currentTimeMillis() - entries.size() * 10L
         for (e in entries) {
-            val o = e.asObj() ?: continue
-            val req = o.getAsJsonObject("request") ?: continue
-            val resp = o.getAsJsonObject("response")
-            val url = req.str("url") ?: continue
+            // One malformed entry must not abort the whole import.
+            try { harEntry(e, source, out, { fallbackTime }, { fallbackTime = it }) } catch (_: Exception) { }
+            if (out.size > MAX_IMPORTED_LOGS) out.removeAt(0)
+        }
+        return out
+    }
+
+    private fun harEntry(e: JsonElement, source: String, out: MutableList<NetworkLog>, getFallback: () -> Long, setFallback: (Long) -> Unit) {
+        run {
+            var fallbackTime = getFallback()
+            val o = e.asObj() ?: return
+            val req = o.objOrNull("request") ?: return
+            val resp = o.objOrNull("response")
+            val url = req.str("url") ?: return
             val method = (req.str("method") ?: "GET").uppercase()
             val reqHeaders = headers(req)
             val respHeaders = resp?.let { headers(it) } ?: emptyMap()
-            val content = resp?.getAsJsonObject("content")
+            val content = resp?.objOrNull("content")
             val mime = (content?.str("mimeType") ?: respHeaders.ci("content-type"))?.substringBefore(';')?.trim()?.ifBlank { null }
             var body = content?.str("text")
             if (body != null && content?.str("encoding").equals("base64", true)) {
@@ -126,14 +136,14 @@ object LogImporter {
                 else "[binary ${mime ?: "content"}, base64 not imported]"
             }
             body = capBody(body)
-            val reqBody = capBody(req.getAsJsonObject("postData")?.let { pd ->
-                pd.str("text") ?: pd.getAsJsonArray("params")?.joinToString("&") { p ->
-                    val po = p.asJsonObject; "${po.str("name")}=${po.str("value") ?: ""}"
+            val reqBody = capBody(req.objOrNull("postData")?.let { pd ->
+                pd.str("text") ?: pd.arrOrNull("params")?.joinToString("&") { p ->
+                    val po = p.asObj(); "${po?.str("name")}=${po?.str("value") ?: ""}"
                 }
             })
             val cookieHeader = reqHeaders.ci("cookie")
             val setCookies = respHeaders.entries.filter { it.key.equals("set-cookie", true) }.flatMap { it.value.split('\n') }
-            val time = parseTime(o.str("startedDateTime")) ?: fallbackTime.also { fallbackTime += 10 }
+            val time = parseTime(o.str("startedDateTime")) ?: fallbackTime.also { fallbackTime += 10; setFallback(fallbackTime) }
             val xhr = reqHeaders.ci("x-requested-with")?.equals("XMLHttpRequest", true) == true
             var kind = LogKind.classify(url, mime, reqHeaders.ci("accept"), xhr)
             if (kind == LogKind.OTHER && mime == null && method != "GET") kind = LogKind.XHR
@@ -156,14 +166,11 @@ object LogImporter {
                 isMainFrame = kind == LogKind.DOC && reqHeaders.ci("sec-fetch-dest")?.equals("document", true) == true,
                 responseSize = content?.get("size")?.takeIf { it.isJsonPrimitive }?.asLong ?: -1L
             )
-            // Keep memory bounded while streaming a very long HAR: retain the most recent entries.
-            if (out.size > MAX_IMPORTED_LOGS) out.removeAt(0)
         }
-        return out
     }
 
     private fun headers(o: JsonObject): Map<String, String> {
-        val arr = o.getAsJsonArray("headers") ?: return emptyMap()
+        val arr = o.arrOrNull("headers") ?: return emptyMap()
         val map = LinkedHashMap<String, String>()
         for (h in arr) {
             val ho = h.asObj() ?: continue
@@ -176,6 +183,9 @@ object LogImporter {
         }
         return map
     }
+
+    private fun JsonObject.objOrNull(k: String): JsonObject? = get(k)?.takeIf { it.isJsonObject }?.asJsonObject
+    private fun JsonObject.arrOrNull(k: String): com.google.gson.JsonArray? = get(k)?.takeIf { it.isJsonArray }?.asJsonArray
 
     private fun Map<String, String>.ci(name: String) = entries.firstOrNull { it.key.equals(name, true) }?.value
 

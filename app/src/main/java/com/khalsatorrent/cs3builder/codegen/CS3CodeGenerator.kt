@@ -181,19 +181,20 @@ class {{name}}Provider : MainAPI() {
             STREAM_REGEX_ESCAPED.findAll(html).map { it.groupValues[1] } +
             SOURCE_TAG_REGEX.findAll(html).map { it.groupValues[1] } +
             FILE_URL_REGEX.findAll(html).map { it.groupValues[1] }
-                .filter { it.contains(Regex("\\.(m3u8|mp4|mkv|mpd|ts|m4s|webm)")) }
+                .filter { it.contains(Regex("\\.(m3u8|mp4|mkv|mpd|webm)")) }
         ).map { it.replace("\\/", "/").replace("\\\\", "") }
             .filter { it.startsWith("http") }
             .distinct()
             .toList()
         links.forEach { link ->
             val isM3u8 = link.contains(".m3u8")
+            val isDash = !isM3u8 && link.contains(".mpd")
             callback(
                 newExtractorLink(
                     source = name,
-                    name = if (isM3u8) "§name HLS" else "§name Video",
+                    name = if (isM3u8) "§name HLS" else if (isDash) "§name DASH" else "§name Video",
                     url = link,
-                    type = if (isM3u8) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO
+                    type = if (isM3u8) ExtractorLinkType.M3U8 else if (isDash) ExtractorLinkType.DASH else ExtractorLinkType.VIDEO
                 ) {
                     this.referer = {{streamReferer}}
                     this.quality = getQualityFromName(link)
@@ -212,9 +213,9 @@ class {{name}}Provider : MainAPI() {
 {{models}}
     companion object {
         private val STREAM_REGEX =
-            Regex("[\"'](https?:\\\\?/\\\\?/[^\"'\\s]+?\\.(?:m3u8|mp4|mkv|mpd|m4s|ts|webm)[^\"'\\s]*)[\"']")
+            Regex("[\"'](https?:\\\\?/\\\\?/[^\"'\\s]+?\\.(?:m3u8|mp4|mkv|mpd|webm)[^\"'\\s]*)[\"']")
         private val STREAM_REGEX_ESCAPED =
-            Regex("(https?:\\\\{0,2}/\\\\{0,2}/[^\\s\"'\\\\]+?\\.(?:m3u8|mp4|mkv|mpd|m4s|ts|webm)[^\\s\"'\\\\]*)")
+            Regex("(https?:\\\\{0,2}/\\\\{0,2}/[^\\s\"'\\\\]+?\\.(?:m3u8|mp4|mkv|mpd|webm)[^\\s\"'\\\\]*)")
         private val SOURCE_TAG_REGEX =
             Regex("<(?:source|video)[^>]+src\\s*=\\s*[\"']([^\"']+\\.(?:m3u8|mp4|mkv|mpd|webm)[^\"']*)[\"']", RegexOption.IGNORE_CASE)
         private val FILE_URL_REGEX =
@@ -468,7 +469,7 @@ doc.select("source[src], video[src], video source[src]").forEach { el ->
             source = name,
             name = if (isM3u8) "§name HLS" else "§name Video",
             url = link,
-            type = if (isM3u8) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO
+            type = if (isM3u8) ExtractorLinkType.M3U8 else if (link.contains(".mpd")) ExtractorLinkType.DASH else ExtractorLinkType.VIDEO
         ) { this.referer = data; this.quality = getQualityFromName(link) })
         found = true
     }
@@ -501,7 +502,7 @@ Regex("(?:file|source|src|url|video_?url|stream_?url|hls_?url|play_?url)\\s*[:=]
             source = name,
             name = if (isM3u8) "§name HLS" else "§name Video",
             url = link,
-            type = if (isM3u8) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO
+            type = if (isM3u8) ExtractorLinkType.M3U8 else if (link.contains(".mpd")) ExtractorLinkType.DASH else ExtractorLinkType.VIDEO
         ) { this.referer = data; this.quality = getQualityFromName(link) })
         found = true
     }

@@ -47,7 +47,7 @@ class PickSheet(
         val attrs = o.getAsJsonObject("attrs") ?: JsonObject()
 
         root.addView(TextView(context).apply {
-            text = "<${o.str("tag")}> · ${o.get("generalCount")?.asInt ?: 0} similar on this page"
+            text = "<${o.str("tag")}> · ${o.get("generalCount")?.takeIf { it.isJsonPrimitive }?.asInt ?: 0} similar on this page"
             textSize = 16f
             setTypeface(typeface, Typeface.BOLD)
         })
@@ -102,7 +102,7 @@ class PickSheet(
                 appendLine("/* ${o.str("tag")}  —  computed styles */")
                 cssObj.entrySet()
                     .sortedBy { it.key }
-                    .forEach { (k, v) -> appendLine("  $k: ${v.asString};") }
+                    .forEach { (k, v) -> appendLine("  $k: ${if (v.isJsonPrimitive) v.asString else v.toString()};") }
             }
             root.addView(LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -133,12 +133,12 @@ class PickSheet(
         o.str("text").takeIf { it.isNotBlank() }?.let { details.appendLine("Text: ${it.take(2000)}").appendLine() }
         if (attrs.size() > 0) {
             details.appendLine("Attributes:")
-            attrs.entrySet().take(60).forEach { (k, v) -> details.appendLine("  $k = ${v.asString.take(200)}") }
+            attrs.entrySet().take(60).forEach { (k, v) -> details.appendLine("  $k = ${(if (v.isJsonPrimitive) v.asString else v.toString()).take(200)}") }
             details.appendLine()
         }
         o.getAsJsonArray("samples")?.takeIf { it.size() > 1 }?.let { arr ->
             details.appendLine("Similar elements:")
-            arr.take(10).forEach { details.appendLine("  • ${it.asString.take(160)}") }
+            arr.take(10).forEach { details.appendLine("  • ${(if (it.isJsonPrimitive) it.asString else it.toString()).take(160)}") }
             details.appendLine()
         }
         details.appendLine("HTML:").appendLine(o.str("html").take(30_000))
@@ -190,11 +190,13 @@ class PickSheet(
     private fun posterAttr(attrs: JsonObject): String? {
         val order = listOf("data-src", "data-original", "data-lazy-src", "data-lazy", "src")
         for (a in order) {
-            val v = attrs.get(a)?.asString ?: attrs.get("img $a")?.asString
+            val v = attrs.prim(a) ?: attrs.prim("img $a")
             if (!v.isNullOrBlank() && !v.startsWith("data:")) return a
         }
         return null
     }
 
     private fun JsonObject.str(k: String) = get(k)?.takeIf { it.isJsonPrimitive }?.asString ?: ""
+
+    private fun JsonObject.prim(k: String): String? = get(k)?.takeIf { it.isJsonPrimitive }?.asString
 }

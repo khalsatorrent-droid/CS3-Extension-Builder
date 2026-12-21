@@ -66,7 +66,8 @@ class MainActivity : AppCompatActivity() {
             val nav = binding.bottomNav.height
             // On the browser tab the toolbar is hidden, so the status bar inset moves here.
             val top = if (binding.appBarLayout.visibility == View.VISIBLE) 0 else bars.top
-            v.setPadding(0, top, 0, if (ime.bottom > 0) (ime.bottom - bars.bottom - nav).coerceAtLeast(0) else 0)
+            // bottomNav.height already includes its system-bar padding, so subtract it only once.
+            v.setPadding(0, top, 0, if (ime.bottom > 0) (ime.bottom - nav).coerceAtLeast(0) else 0)
             insets
         }
 

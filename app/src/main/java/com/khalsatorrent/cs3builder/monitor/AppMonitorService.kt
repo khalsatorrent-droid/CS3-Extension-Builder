@@ -161,17 +161,22 @@ class AppMonitorService : VpnService() {
         if (name.isBlank() || name.endsWith(".arpa")) return
         val addrs = reply?.let { DnsPacket.answers(it) }.orEmpty()
         val now = System.currentTimeMillis()
-        val old = seen[name]
-        val host = Host(
-            host = name,
-            kind = old?.kind ?: HostClassifier.classify(name, pkg),
-            count = (old?.count ?: 0) + 1,
-            addresses = ((old?.addresses ?: emptyList()) + addrs).distinct().take(12),
-            firstSeen = old?.firstSeen ?: now,
-            lastSeen = now
-        )
-        seen[name] = host
-        if (old == null) {
+        // Lookups are answered on a thread pool: read-modify-write under one lock so counts are
+        // not lost and a new host is logged exactly once.
+        var isNew = false
+        val host = synchronized(seen) {
+            val old = seen[name]
+            isNew = old == null
+            Host(
+                host = name,
+                kind = old?.kind ?: HostClassifier.classify(name, pkg),
+                count = (old?.count ?: 0) + 1,
+                addresses = ((old?.addresses ?: emptyList()) + addrs).distinct().take(12),
+                firstSeen = old?.firstSeen ?: now,
+                lastSeen = now
+            ).also { seen[name] = it }
+        }
+        if (isNew) {
             LogRepository.addLog(
                 NetworkLog(
                     id = UUID.randomUUID().toString(), timestamp = now, method = "DNS", url = "dns://$name",

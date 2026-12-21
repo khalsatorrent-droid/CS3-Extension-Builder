@@ -9,6 +9,7 @@ import android.widget.FrameLayout
 import androidx.media3.common.MediaItem
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.dash.DashMediaSource
 import androidx.media3.exoplayer.hls.HlsMediaSource
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.media3.ui.PlayerView
@@ -105,6 +106,8 @@ class PlayerActivity : Activity() {
         val mediaItem = MediaItem.fromUri(url)
         val source = if (isHls(url)) {
             HlsMediaSource.Factory(dataSourceFactory).createMediaSource(mediaItem)
+        } else if (isDash(url)) {
+            DashMediaSource.Factory(dataSourceFactory).createMediaSource(mediaItem)
         } else {
             ProgressiveMediaSource.Factory(dataSourceFactory).createMediaSource(mediaItem)
         }
@@ -134,6 +137,11 @@ class PlayerActivity : Activity() {
     private fun isHls(url: String): Boolean {
         val u = url.lowercase()
         return u.contains(".m3u8") || u.contains("/hls/") || u.contains("mpegurl") || u.contains(".m3u")
+    }
+
+    private fun isDash(url: String): Boolean {
+        val u = url.lowercase().substringBefore('?')
+        return u.endsWith(".mpd") || u.contains(".mpd") || u.contains("/dash/")
     }
 
     override fun onStop() {

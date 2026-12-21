@@ -78,7 +78,9 @@ class LogFragment : Fragment() {
             override fun afterTextChanged(s: Editable?) { filterText = s?.toString()?.trim().orEmpty(); applyFilter() }
         })
 
-        LogRepository.logs.observe(viewLifecycleOwner) { logs -> allLogs = logs; applyFilter() }
+        // A hidden tab only stores the list; filtering thousands of entries on every capture
+        // update is done once, when the tab is shown again (onHiddenChanged).
+        LogRepository.logs.observe(viewLifecycleOwner) { logs -> allLogs = logs; if (!isHidden) applyFilter() }
 
         binding.btnExport.setOnClickListener { showExportMenu() }
         binding.btnImport.setOnClickListener { importLauncher.launch(arrayOf("*/*")) }
@@ -280,6 +282,7 @@ class LogFragment : Fragment() {
 
     override fun onHiddenChanged(hidden: Boolean) {
         super.onHiddenChanged(hidden)
+        if (!hidden) applyFilter()
         activity?.invalidateOptionsMenu()
     }
 
