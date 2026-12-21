@@ -13,15 +13,15 @@
         android:orientation="horizontal"
         android:paddingStart="6dp"
         android:paddingEnd="4dp"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp"
+        android:paddingTop="3dp"
+        android:paddingBottom="3dp"
         android:background="?attr/colorSurface"
         android:gravity="center_vertical">
 
         <ImageButton
             android:id="@+id/btnBack"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Back"
             android:src="@drawable/ic_arrow_back"
@@ -43,13 +43,13 @@
             android:background="@drawable/bg_url_bar"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
-            android:paddingTop="9dp"
-            android:paddingBottom="9dp" />
+            android:paddingTop="7dp"
+            android:paddingBottom="7dp" />
 
         <ImageButton
             android:id="@+id/btnReload"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Reload"
             android:src="@drawable/ic_refresh"
@@ -70,8 +70,8 @@
 
         <ImageButton
             android:id="@+id/btnMenu"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Browser options"
             android:src="@drawable/ic_more"
@@ -91,7 +91,7 @@
     <LinearLayout
         android:id="@+id/captureBar"
         android:layout_width="match_parent"
-        android:layout_height="40dp"
+        android:layout_height="30dp"
         android:background="@color/capture_bar_bg"
         android:clickable="true"
         android:focusable="true"
@@ -103,10 +103,10 @@
 
         <View
             android:id="@+id/captureIndicator"
-            android:layout_width="8dp"
-            android:layout_height="8dp"
+            android:layout_width="6dp"
+            android:layout_height="6dp"
             android:background="@drawable/bg_indicator_dot"
-            android:layout_marginEnd="8dp" />
+            android:layout_marginEnd="6dp" />
 
         <TextView
             android:id="@+id/tvCaptureStatus"
@@ -116,7 +116,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="Ready — browse to start capturing"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textColor="@color/white"
             android:textStyle="bold" />
 
@@ -125,14 +125,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="6dp"
-            android:textSize="10sp"
+            android:textSize="9sp"
             android:textColor="#CCFFFFFF" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnStreams"
             style="@style/Widget.Material3.Button"
             android:layout_width="wrap_content"
-            android:layout_height="32dp"
+            android:layout_height="24dp"
             android:layout_marginEnd="6dp"
             android:backgroundTint="#FFD81B60"
             android:insetTop="0dp"
@@ -148,13 +148,13 @@
             android:id="@+id/btnViewLogs"
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="wrap_content"
-            android:layout_height="32dp"
+            android:layout_height="24dp"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:paddingStart="10dp"
             android:paddingEnd="10dp"
             android:text="Logs →"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
 
     </LinearLayout>
 
@@ -162,7 +162,7 @@
     <LinearLayout
         android:id="@+id/pickBar"
         android:layout_width="match_parent"
-        android:layout_height="40dp"
+        android:layout_height="30dp"
         android:background="#FFFF2D55"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -183,11 +183,11 @@
             android:id="@+id/btnPickDone"
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="wrap_content"
-            android:layout_height="32dp"
+            android:layout_height="24dp"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="Done"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
     </LinearLayout>
 
     <FrameLayout

@@ -63,7 +63,9 @@ class MainActivity : AppCompatActivity() {
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val nav = binding.bottomNav.height
-            v.setPadding(0, 0, 0, if (ime.bottom > 0) (ime.bottom - bars.bottom - nav).coerceAtLeast(0) else 0)
+            // On the browser tab the toolbar is hidden, so the status bar inset moves here.
+            val top = if (binding.appBarLayout.visibility == View.VISIBLE) 0 else bars.top
+            v.setPadding(0, top, 0, if (ime.bottom > 0) (ime.bottom - bars.bottom - nav).coerceAtLeast(0) else 0)
             insets
         }
 
@@ -168,6 +170,16 @@ class MainActivity : AppCompatActivity() {
             logFragment -> "Network Logs"
             codeFragment -> "Generated Extension"
             else -> getString(R.string.app_name)
+        }
+        updateChrome()
+    }
+
+    /** The browser tab draws its own URL bar, so the app toolbar is hidden there to give the page more room. */
+    private fun updateChrome() {
+        val wanted = if (activeFragment === browserFragment) android.view.View.GONE else android.view.View.VISIBLE
+        if (binding.appBarLayout.visibility != wanted) {
+            binding.appBarLayout.visibility = wanted
+            ViewCompat.requestApplyInsets(binding.fragmentContainer)
         }
     }
 
