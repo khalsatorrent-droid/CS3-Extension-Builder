@@ -4,6 +4,9 @@ All notable changes to CS3 Extension Builder will be documented in this file.
 
 ## [Unreleased]
 
+## [2.0.28] - 2026-12-23
+
+
 ### Extensions
 - **Much better extensions.** Tested on 15 made-up sites of different kinds: home, search, details, episodes and links work on all of them
 - Works with more sites: APIs on another domain, POST-only and GraphQL APIs, TMDB sites, short-drama sites, and players that open in steps (episodes, servers, link)
