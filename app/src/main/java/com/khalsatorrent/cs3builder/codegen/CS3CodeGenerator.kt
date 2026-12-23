@@ -1,9 +1,7 @@
 package com.khalsatorrent.cs3builder.codegen
 
-import com.khalsatorrent.cs3builder.codegen.KotlinText.esc
 import com.khalsatorrent.cs3builder.codegen.KotlinText.fill
 import com.khalsatorrent.cs3builder.codegen.KotlinText.ident
-import com.khalsatorrent.cs3builder.codegen.KotlinText.indent
 import com.khalsatorrent.cs3builder.codegen.KotlinText.lit
 import com.khalsatorrent.cs3builder.model.CS3Template
 import com.khalsatorrent.cs3builder.model.GeneratedFile
@@ -21,9 +19,6 @@ import java.util.Locale
  */
 object CS3CodeGenerator {
 
-    private const val GENERIC_CARDS = "article, .item, .movie, .post, .card, .flw-item, .ml-item, .film-poster, .TPostMv, .result-item, .items .item"
-    private const val GENERIC_EPISODES = "a[href*=episode], a[href*=/ep-], .episodes a, [class*=episode] a, .eplister a, ul.episodios a"
-
     fun generate(logs: List<NetworkLog>, nameOverride: String? = null, author: String = ""): CS3Template {
         val a = SiteAnalyzer.analyze(logs, nameOverride)
         val pkg = "com." + a.providerName.lowercase().replace(Regex("[^a-z0-9]"), "")
@@ -31,14 +26,15 @@ object CS3CodeGenerator {
 
         // When a full JSON API flow (list -> detail/episode -> stream) was captured, generate the
         // API-driven provider; otherwise keep the HTML/selector template as the fallback.
-        val flow = a.apiFlow?.takeIf { ApiProviderGenerator.canGenerate(it) }
+        val tmdb = a.tmdb
+        val flow = a.apiFlow?.takeIf { tmdb == null && ApiProviderGenerator.canGenerate(it) }
         val apiGen = flow?.let { runCatching { ApiProviderGenerator.generate(a, it, pkg, date) }.getOrNull() }
-        val provider = apiGen?.provider ?: buildProvider(a, pkg, date)
+        val provider = if (tmdb != null) TmdbProviderGenerator.build(a, tmdb, pkg, date) else apiGen?.provider ?: HtmlProviderGenerator.build(a, pkg, date)
         val plugin = buildPlugin(a, pkg)
         val settings = buildSettings(a, pkg)
-        val gradleTypes = if (flow != null) ApiProviderGenerator.resolveTypes(a, flow) else a.tvTypes
+        val gradleTypes = if (tmdb != null) listOf("Movie", "TvSeries", "Anime", "AsianDrama") else if (apiGen != null && flow != null) ApiProviderGenerator.resolveTypes(a, flow) else a.tvTypes
         val gradle = buildGradle(a, author, gradleTypes)
-        val models = if (apiGen != null) null else buildApiModels(a, pkg)
+        val models = if (apiGen != null || tmdb != null) null else buildApiModels(a, pkg)
         val summary = buildSummary(logs, a)
 
         val dir = "src/main/kotlin/" + pkg.replace('.', '/')
@@ -46,6 +42,9 @@ object CS3CodeGenerator {
             GeneratedFile("${a.providerName}Provider.kt", "$dir/${a.providerName}Provider.kt", provider),
             GeneratedFile("${a.providerName}Plugin.kt", "$dir/${a.providerName}Plugin.kt", plugin),
             GeneratedFile("${a.providerName}Settings.kt", "$dir/${a.providerName}Settings.kt", settings),
+            GeneratedFile("${a.providerName}Player.kt", "$dir/${a.providerName}Player.kt", HelperTemplates.player(pkg, a.providerName, originOnlyReferer(a), a.streams.any { it.origin != null })),
+            GeneratedFile("${a.providerName}Links.kt", "$dir/${a.providerName}Links.kt", HelperTemplates.links(pkg, a.providerName)),
+            GeneratedFile("${a.providerName}Meta.kt", "$dir/${a.providerName}Meta.kt", HelperTemplates.meta(pkg, a.providerName)),
             GeneratedFile("build.gradle.kts", "build.gradle.kts", gradle),
             GeneratedFile("AndroidManifest.xml", "src/main/AndroidManifest.xml",
                 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest package=\"$pkg\" />\n")
@@ -71,553 +70,22 @@ object CS3CodeGenerator {
         )
     }
 
-    // =========================================================================== provider
-
-    private fun buildProvider(a: SiteAnalysis, pkg: String, date: String): String {
-        val cardSel = a.listingCards?.container ?: GENERIC_CARDS
-        val searchCardSel = a.search?.cards?.container ?: cardSel
-
-        val capturedHeaders = ArrayList<Pair<String, String>>()
-        val headers = a.headers.entries.mapNotNull { (k, v) ->
-            if (k.equals("Referer", true)) return@mapNotNull "\"Referer\" to \"§mainUrl/\""
-            if (ApiProviderGenerator.looksEphemeralHeader(k, v)) {
-                capturedHeaders += k to v
-                return@mapNotNull null
-            }
-            "${lit(k)} to ${lit(v)}"
-        }.joinToString(",\n") +
-            capturedHeaders.joinToString("") { (k, v) ->
-                "\n        // captured once, may expire: ${lit(k)} = ${lit(v.take(120))}"
-            }
-        val cookieComment = if (a.cookies.isEmpty()) "" else
-            "\n    // Cookie names seen while capturing (values are intentionally not embedded):\n" +
-                a.cookies.take(10).distinctBy { it.substringBefore('=') }.joinToString("\n") { "    //   ${it.substringBefore('=').take(48)}" } + "\n"
-
-        val sections = (a.sections.ifEmpty { listOf(a.baseUrl + "/" to "Latest") })
-            .joinToString(",\n") { (u, t) ->
-                val path = if (u.startsWith(a.baseUrl)) "§mainUrl" + esc(u.removePrefix(a.baseUrl)) else esc(u)
-                "\"$path\" to ${lit(t)}"
-            }
-
-        val types = a.tvTypes.joinToString(", ") { "TvType.$it" }
-
-        val template = """
-// Generated by CS3 Extension Builder on {{date}}
-// Site: {{baseUrl}}
-// Selectors and endpoints were inferred from captured traffic — search for TODO and verify.
-package {{pkg}}
-
-import com.fasterxml.jackson.annotation.JsonProperty
-import com.lagradost.cloudstream3.*
-import com.lagradost.cloudstream3.utils.*
-import com.lagradost.cloudstream3.network.CloudflareKiller
-import com.lagradost.cloudstream3.utils.AppUtils.toJson
-import com.lagradost.cloudstream3.utils.AppUtils.tryParseJson
-import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.RequestBody.Companion.toRequestBody
-import org.jsoup.nodes.Element
-import java.net.URLEncoder
-
-class {{name}}Provider : MainAPI() {
-    override var mainUrl = {{baseUrlLit}}
-    override var name = {{displayName}}
-    override var lang = {{lang}}
-    override val hasMainPage = true
-    override val hasDownloadSupport = true
-    override val supportedTypes = setOf({{types}})
-
-    private val defaultHeaders = mapOf(
-{{headers}}
-    )
-{{cookies}}
-    private val cf by lazy { CloudflareKiller() }
-    private fun log(message: String) = {{name}}Settings.log(message)
-    private val httpInterceptor = okhttp3.Interceptor { chain ->
-        log(chain.request().method + " " + chain.request().url)
-        val res = if ({{name}}Settings.useCloudflare) cf.intercept(chain) else chain.proceed(chain.request())
-        log("  -> " + res.code)
-        res
-    }
-    override val mainPage = mainPageOf(
-{{sections}}
-    )
-
-    override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
-{{mainPage}}
-    }
-
-    override suspend fun search(query: String): List<SearchResponse> {
-{{search}}
-    }
-
-    override suspend fun load(url: String): LoadResponse? {
-{{load}}
-    }
-
-{{streamComment}}
-    override suspend fun loadLinks(
-        data: String,
-        isCasting: Boolean,
-        subtitleCallback: (SubtitleFile) -> Unit,
-        callback: (ExtractorLink) -> Unit
-    ): Boolean {
-{{loadLinks}}
-    }
-
-{{toSearchResult}}
-
-    /** Finds .m3u8 / .mp4 URLs in a page (or the given HTML) and reports them as links. */
-    private suspend fun extractDirect(
-        pageUrl: String,
-        referer: String,
-        callback: (ExtractorLink) -> Unit,
-        preloaded: String? = null
-    ): Boolean {
-        val html = preloaded
-            ?: runCatching { app.get(pageUrl, referer = referer, headers = defaultHeaders, interceptor = httpInterceptor).text }.getOrNull()
-            ?: return false
-        val links = (
-            STREAM_REGEX.findAll(html).map { it.groupValues[1] } +
-            STREAM_REGEX_ESCAPED.findAll(html).map { it.groupValues[1] } +
-            SOURCE_TAG_REGEX.findAll(html).map { it.groupValues[1] } +
-            FILE_URL_REGEX.findAll(html).map { it.groupValues[1] }
-                .filter { it.contains(Regex("\\.(m3u8|mp4|mkv|mpd|webm)")) }
-        ).map { it.replace("\\/", "/").replace("\\\\", "") }
-            .filter { it.startsWith("http") }
-            .distinct()
-            .toList()
-        links.forEach { link ->
-            val isM3u8 = link.contains(".m3u8")
-            val isDash = !isM3u8 && link.contains(".mpd")
-            callback(
-                newExtractorLink(
-                    source = name,
-                    name = if (isM3u8) "§name HLS" else if (isDash) "§name DASH" else "§name Video",
-                    url = link,
-                    type = if (isM3u8) ExtractorLinkType.M3U8 else if (isDash) ExtractorLinkType.DASH else ExtractorLinkType.VIDEO
-                ) {
-                    this.referer = {{streamReferer}}
-                    this.quality = getQualityFromName(link)
-{{streamHeaders}}
-                }
-            )
-        }
-        return links.isNotEmpty()
-    }
-
-    private fun String?.clean(): String? = this?.trim()?.takeIf { it.isNotBlank() }
-
-    private fun String.enc(): String = URLEncoder.encode(this, "UTF-8")
-
-    private fun originOf(url: String): String = Regex("^(https?://[^/]+)").find(url)?.value ?: url
-{{models}}
-    companion object {
-        private val STREAM_REGEX =
-            Regex("[\"'](https?:\\\\?/\\\\?/[^\"'\\s]+?\\.(?:m3u8|mp4|mkv|mpd|webm)[^\"'\\s]*)[\"']")
-        private val STREAM_REGEX_ESCAPED =
-            Regex("(https?:\\\\{0,2}/\\\\{0,2}/[^\\s\"'\\\\]+?\\.(?:m3u8|mp4|mkv|mpd|webm)[^\\s\"'\\\\]*)")
-        private val SOURCE_TAG_REGEX =
-            Regex("<(?:source|video)[^>]+src\\s*=\\s*[\"']([^\"']+\\.(?:m3u8|mp4|mkv|mpd|webm)[^\"']*)[\"']", RegexOption.IGNORE_CASE)
-        private val FILE_URL_REGEX =
-            Regex("(?:file|source|src|url|video_?url|stream_?url|hls_?url|dash_?url|play_?url|mp4_?url)\\s*[:=]\\s*[\"'](https?://[^\"'\\s]+)[\"']", RegexOption.IGNORE_CASE)
-    }
-}
-""".trimStart()
-
-        return fill(
-            template,
-            "date" to date,
-            "baseUrl" to a.baseUrl,
-            "pkg" to pkg,
-            "name" to a.providerName,
-            "baseUrlLit" to lit(a.baseUrl),
-            "displayName" to lit(a.providerName),
-            "lang" to lit(a.language),
-            "types" to types,
-            "headers" to indent(headers, 8),
-            "cookies" to cookieComment,
-            "sections" to indent(sections, 8),
-            "mainPage" to indent(mainPageBody(a, cardSel), 8),
-            "search" to indent(searchBody(a, searchCardSel), 8),
-            "load" to indent(loadBody(a, cardSel), 8),
-            "streamComment" to streamComment(a),
-            "loadLinks" to indent(loadLinksBody(a), 8),
-            "toSearchResult" to indent(toSearchResult(a), 4),
-            "streamReferer" to streamReferer(a),
-            "streamHeaders" to streamHeaders(a),
-            "models" to searchModels(a)
-        )
-    }
-
-    private fun mainPageBody(a: SiteAnalysis, cardSel: String): String {
-        val urlExpr = when {
-            a.pagination == "path" -> "val url = if (page <= 1) request.data else \"§{request.data.trimEnd('/')}/page/§page/\""
-            a.pagination?.startsWith("query:") == true -> {
-                val p = a.pagination.removePrefix("query:")
-                "val url = if (page <= 1) request.data\n    else request.data + (if (request.data.contains(\"?\")) \"&\" else \"?\") + \"${esc(p)}=§page\""
-            }
-            else -> "// TODO: no pagination was captured; only the first page is loaded\n" +
-                "if (page > 1) return newHomePageResponse(request.name, emptyList(), hasNext = false)\n" +
-                "val url = request.data"
-        }
-        val hasNext = if (a.pagination == null) "false" else "items.isNotEmpty()"
-        return """
-$urlExpr
-val doc = app.get(url, headers = defaultHeaders, interceptor = httpInterceptor).document
-val items = doc.select(${lit(cardSel)}).mapNotNull { it.toSearchResult() }
-return newHomePageResponse(request.name, items, hasNext = $hasNext)
-""".trim()
-    }
-
-    private fun searchBody(a: SiteAnalysis, cardSel: String): String {
-        val s = a.search ?: return """
-// No search was captured — trying multiple common patterns
-val results = mutableListOf<SearchResponse>()
-// WordPress-style: ?s=query
-var doc = runCatching { app.get("§mainUrl/?s=§{query.enc()}", headers = defaultHeaders, interceptor = httpInterceptor).document }.getOrNull()
-if (doc != null) results.addAll(doc.select(${lit(cardSel)}).mapNotNull { it.toSearchResult() })
-if (results.isEmpty()) {
-    // Path-style: /search/query
-    doc = runCatching { app.get("§mainUrl/search/§{query.enc()}", headers = defaultHeaders, interceptor = httpInterceptor).document }.getOrNull()
-    if (doc != null) results.addAll(doc.select(${lit(cardSel)}).mapNotNull { it.toSearchResult() })
-}
-if (results.isEmpty()) {
-    // admin-ajax (WordPress/DooPlay): action=ajaxsearchlite_search or similar
-    doc = runCatching { app.get("§mainUrl/?s=§{query.enc()}&post_type=post", headers = defaultHeaders, interceptor = httpInterceptor).document }.getOrNull()
-    if (doc != null) results.addAll(doc.select(${lit(cardSel)}).mapNotNull { it.toSearchResult() })
-}
-return results.distinctBy { it.url }
-""".trim()
-
-        val extra = s.extraHeaders.filter { (k, v) -> a.headers.entries.none { it.key.equals(k, true) && it.value == v } }
-        val headerExpr = if (extra.isEmpty()) "defaultHeaders" else
-            "defaultHeaders + mapOf(" + extra.entries.joinToString(", ") { (k, v) -> "${lit(k)} to ${lit(v)}" } + ")"
-        val baseEsc = esc(a.baseUrl)
-        val tpl = if (s.urlTemplate.startsWith("$baseEsc/") || s.urlTemplate == baseEsc) "§mainUrl" + s.urlTemplate.removePrefix(baseEsc) else s.urlTemplate
-        val request = if (s.jsonBody != null) {
-            "app.post(\"$tpl\", headers = $headerExpr, requestBody = (${s.jsonBody.substringBefore(" // TODO")}).toRequestBody(\"application/json\".toMediaType()))" +
-                (if (s.jsonBody.contains("// TODO")) " // TODO: put the query into this JSON body" else "")
-        } else if (s.formBody != null) {
-            val form = s.formBody.joinToString(", ") { (k, v) -> "${lit(k)} to " + (v?.let { lit(it) } ?: "query") }
-            "app.post(\"$tpl\", headers = $headerExpr, data = mapOf($form))"
-        } else {
-            "app.get(\"$tpl\", headers = $headerExpr, interceptor = httpInterceptor)"
-        }
-        val captured = "// Captured: ${s.method} ${s.sampleUrl.take(150)}  (query was \"${s.query.take(40)}\")"
-
-        val json = s.json
-        if (json != null) {
-            val access = if (json.path.isEmpty()) "" else json.path.joinToString("") { "?.${ident(it)}" }
-            return if (json.path.isEmpty()) """
-$captured
-val items = tryParseJson<List<SearchItem>>($request.text) ?: return emptyList()
-return items.mapNotNull { it.toSearchResponse() }
-""".trim() else """
-$captured
-val res = $request.parsedSafe<SearchRoot>()
-return res$access?.mapNotNull { it.toSearchResponse() } ?: emptyList()
-""".trim()
-        }
-        return """
-$captured
-val doc = $request.document
-return doc.select(${lit(cardSel)}).mapNotNull { it.toSearchResult() }
-""".trim()
-    }
-
-    private fun loadBody(a: SiteAnalysis, cardSel: String): String {
-        val d = a.detail
-        val title = buildList {
-            d?.title?.let { add("doc.selectFirst(${lit(it)})?.text().clean()") }
-            add("doc.selectFirst(\"meta[property=og:title]\")?.attr(\"content\").clean()")
-            if (d?.title == null) add("doc.selectFirst(\"h1, .entry-title, [itemprop=name]\")?.text().clean()")
-        }.joinToString("\n    ?: ") + "\n    ?: return null"
-        val poster = buildList {
-            add("doc.selectFirst(\"meta[property=og:image]\")?.attr(\"content\").clean()")
-            add("doc.selectFirst(${lit(d?.posterSelector ?: ".poster img, [class*=poster] img, .thumb img")})?.let { it.attr(\"data-src\").ifBlank { it.attr(\"src\") } }.clean()")
-        }.joinToString("\n    ?: ")
-        val plot = buildList {
-            d?.plotSelector?.let { add("doc.selectFirst(${lit(it)})?.text().clean()") }
-            add("doc.selectFirst(\"meta[property=og:description], meta[name=description]\")?.attr(\"content\").clean()")
-        }.joinToString("\n    ?: ")
-        val tagsSel = d?.tagsSelector ?: "a[rel=tag], [class*=genre] a"
-        val episodeSel = d?.episodes?.selector ?: GENERIC_EPISODES
-        val epNote = d?.episodes?.let { "// Episodes detected with \"${it.selector}\" (${it.count} links, e.g. ${it.sample.joinToString(" | ")})" }
-            ?: "// TODO: no episode list was captured — verify this selector on a series page"
-        val urlNote = a.detailUrl?.let { "// Detail page analysed: ${it.take(140)}" } ?: "// TODO: no detail page was captured; selectors are generic"
-
-        return """
-$urlNote
-val doc = app.get(url, headers = defaultHeaders, interceptor = httpInterceptor).document
-val title = $title
-val poster = fixUrlNull(
-    $poster
-)
-val plot = $plot
-val tags = doc.select(${lit(tagsSel)}).map { it.text().trim() }.filter { it.isNotEmpty() }.distinct()
-val year = Regex("\\b(19|20)\\d{2}\\b")
-    .find(doc.select("[class*=year], [class*=date], [class*=meta], [class*=info]").text())
-    ?.value?.toIntOrNull()
-val recommendations = doc.select(${lit(cardSel)}).mapNotNull { it.toSearchResult() }.filter { it.url != url }
-
-$epNote
-val episodes = doc.select(${lit(episodeSel)}).mapIndexedNotNull { index, el ->
-    val href = fixUrlNull(el.attr("href")) ?: return@mapIndexedNotNull null
-    val label = el.text().trim()
-    newEpisode(href).apply {
-        this.name = label.takeIf { it.isNotBlank() }
-        this.episode = Regex("(?i)(?:ep(?:isode)?\\.?\\s*)?(\\d+)").find(label)?.groupValues?.get(1)?.toIntOrNull()
-            ?: (index + 1)
-    }
-}.distinctBy { it.data }
-
-return if (episodes.isNotEmpty()) {
-    newTvSeriesLoadResponse(title, url, TvType.TvSeries, episodes) {
-        this.posterUrl = poster
-        this.plot = plot
-        this.tags = tags
-        this.year = year
-        this.recommendations = recommendations
-    }
-} else {
-    newMovieLoadResponse(title, url, TvType.Movie, url) {
-        this.posterUrl = poster
-        this.plot = plot
-        this.tags = tags
-        this.year = year
-        this.recommendations = recommendations
-    }
-}
-""".trim()
-    }
-
-    private fun streamComment(a: SiteAnalysis): String {
-        val lines = mutableListOf<String>()
-        if (a.streams.isNotEmpty()) {
-            lines += "Streams captured:"
-            a.streams.take(5).forEach { s ->
-                lines += "  [${s.type}] ${s.url.take(120)}"
-                if (s.referer != null) lines += "      Referer: ${s.referer.take(100)}"
-                if (s.origin != null) lines += "      Origin: ${s.origin}"
-            }
-        }
-        if (a.embeds.isNotEmpty()) {
-            lines += "Embedded players seen:"
-            a.embeds.take(8).forEach { e -> lines += "  ${e.host}" + (e.knownAs?.let { " → CloudStream extractor: $it" } ?: " → no built-in extractor known (may need custom code)") }
-        }
-        if (lines.isEmpty()) return "    // TODO: no streams were captured — play a video while capturing, then regenerate."
-        return lines.joinToString("\n") { "    // $it" }
-    }
-
-    private fun loadLinksBody(a: SiteAnalysis): String {
-        val d = a.detail
-        val dooplay = if (d?.isDooPlay == true || a.frameworks.contains("DooPlay")) """
-// DooPlay (WordPress) player options -> admin-ajax -> embed URL
-doc.select("li.dooplay_player_option, [data-post][data-nume]").forEach { opt ->
-    val post = opt.attr("data-post")
-    val nume = opt.attr("data-nume")
-    if (post.isBlank() || nume == "trailer") return@forEach
-    val res = app.post(
-        "§mainUrl/wp-admin/admin-ajax.php",
-        headers = defaultHeaders + mapOf("X-Requested-With" to "XMLHttpRequest"),
-        interceptor = httpInterceptor,
-        data = mapOf("action" to "doo_player_ajax", "post" to post, "nume" to nume, "type" to opt.attr("data-type"))
-    ).parsedSafe<DooPlayResponse>()
-    val embed = res?.embedUrl?.let { e ->
-        if (e.contains("<iframe")) Regex("src=[\"']([^\"']+)").find(e)?.groupValues?.get(1) else e
-    }
-    if (embed != null) {
-        val link = fixUrl(embed)
-        if (loadExtractor(link, data, subtitleCallback, callback) || extractDirect(link, data, callback)) found = true
-    }
-}
-
-""".trimStart() else ""
-
-        val serverSel = d?.serverSelector
-        val serverPart = if (serverSel != null && d.serverAttr != null) """
-// Server buttons carrying the embed URL in "${d.serverAttr}"
-doc.select(${lit(serverSel)}).forEach { el ->
-    val raw = el.attr(${lit(d.serverAttr)}).trim()
-    val link = when {
-        raw.startsWith("http") || raw.startsWith("//") -> fixUrl(raw)
-        raw.matches(Regex("[A-Za-z0-9+/=]{16,}")) -> runCatching { base64Decode(raw) }.getOrNull()?.takeIf { it.startsWith("http") }
-        else -> null
-    } ?: return@forEach
-    if (loadExtractor(link, data, subtitleCallback, callback) || extractDirect(link, data, callback)) found = true
-}
-
-""".trimStart() else ""
-
-        return """
-val doc = app.get(data, headers = defaultHeaders, interceptor = httpInterceptor).document
-var found = false
-
-$dooplay${serverPart}// Embedded players: CloudStream's built-in extractors handle the known hosts
-doc.select("iframe[src], iframe[data-src], iframe[data-lazy-src]").forEach { frame ->
-    val link = fixUrlNull(frame.attr("data-lazy-src").ifBlank { frame.attr("data-src").ifBlank { frame.attr("src") } }) ?: return@forEach
-    if (!link.startsWith("http")) return@forEach
-    if (loadExtractor(link, data, subtitleCallback, callback) || extractDirect(link, data, callback)) found = true
-}
-
-// <source> and <video> tags with direct stream URLs
-doc.select("source[src], video[src], video source[src]").forEach { el ->
-    val link = fixUrlNull(el.attr("src")) ?: return@forEach
-    if (link.startsWith("http")) {
-        val isM3u8 = link.contains(".m3u8")
-        callback(newExtractorLink(
-            source = name,
-            name = if (isM3u8) "§name HLS" else "§name Video",
-            url = link,
-            type = if (isM3u8) ExtractorLinkType.M3U8 else if (link.contains(".mpd")) ExtractorLinkType.DASH else ExtractorLinkType.VIDEO
-        ) { this.referer = data; this.quality = getQualityFromName(link) })
-        found = true
-    }
-}
-
-// Download links (many sites offer direct download alongside streaming)
-doc.select("a[href*=download], a[href*=.mp4], a[href*=.mkv], a.download-link, [class*=download] a").forEach { el ->
-    val link = fixUrlNull(el.attr("href")) ?: return@forEach
-    if (link.startsWith("http") && Regex("\\.(mp4|mkv|avi|webm)").containsMatchIn(link)) {
-        callback(newExtractorLink(
-            source = name,
-            name = "§name Download",
-            url = link,
-            type = ExtractorLinkType.VIDEO
-        ) { this.referer = data; this.quality = getQualityFromName(link) })
-        found = true
-    } else if (link.startsWith("http")) {
-        if (loadExtractor(link, data, subtitleCallback, callback)) found = true
-    }
-}
-
-// Links inside script tags (common pattern: file:"url" or sources:[{src:"url"}])
-val scripts = doc.select("script").map { it.data() }.joinToString("\n")
-Regex("(?:file|source|src|url|video_?url|stream_?url|hls_?url|play_?url)\\s*[:=]\\s*[\"'](https?://[^\"'\\s]+)[\"']", RegexOption.IGNORE_CASE)
-    .findAll(scripts).map { it.groupValues[1].replace("\\/", "/") }
-    .filter { it.contains(Regex("\\.(m3u8|mp4|mkv|mpd|webm)")) }
-    .distinct().forEach { link ->
-        val isM3u8 = link.contains(".m3u8")
-        callback(newExtractorLink(
-            source = name,
-            name = if (isM3u8) "§name HLS" else "§name Video",
-            url = link,
-            type = if (isM3u8) ExtractorLinkType.M3U8 else if (link.contains(".mpd")) ExtractorLinkType.DASH else ExtractorLinkType.VIDEO
-        ) { this.referer = data; this.quality = getQualityFromName(link) })
-        found = true
-    }
-
-// Direct .m3u8 / .mp4 links in the page itself
-if (!found) found = extractDirect(data, "§mainUrl/", callback, doc.html())
-return found
-""".trim()
-    }
-
-    private fun streamReferer(a: SiteAnalysis): String {
-        val ref = a.streams.mapNotNull { it.referer }.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
-        return when {
-            ref == null -> "pageUrl"
-            ref.trimEnd('/').count { it == '/' } <= 2 -> "originOf(pageUrl) + \"/\" // captured Referer was ${esc(ref)}"
-            else -> "pageUrl // captured Referer was ${esc(ref.take(100))}"
-        }
-    }
-
-    private fun streamHeaders(a: SiteAnalysis): String =
-        if (a.streams.any { it.origin != null }) "                    this.headers = mapOf(\"Origin\" to originOf(pageUrl))" else ""
-
-    private fun toSearchResult(a: SiteAnalysis): String {
-        val c = a.listingCards ?: a.search?.cards
-        val titles = buildList {
-            c?.titleSelector?.let { add("selectFirst(${lit(it)})?.text().clean()") }
-            if (c?.titleAttr != null) add("selectFirst(\"a[title]\")?.attr(\"title\").clean()")
-            add("attr(\"title\").clean()")
-            add("selectFirst(\"h2, h3, h4, .title, [class*=title]\")?.text().clean()")
-            add("selectFirst(\"img[alt]\")?.attr(\"alt\").clean()")
-        }.distinct()
-        val posterChain = (listOfNotNull(c?.posterAttr) + listOf("data-src", "src")).distinct()
-            .mapIndexed { i, attr -> if (i == 0) "img.attr(${lit(attr)})" else ".ifBlank { img.attr(${lit(attr)}) }" }
-            .joinToString("")
-        val note = c?.let { "// Cards detected: \"${it.container}\" ×${it.count}, e.g. ${it.sampleTitles.take(3).joinToString(" | ") { t -> "\"${t.take(30)}\"" }}" }
-            ?: "// TODO: no card layout was detected — adjust these selectors"
-        return """
-$note
-private fun Element.toSearchResult(): SearchResponse? {
-    val href = fixUrlNull(attr("href").ifBlank { selectFirst("a[href]")?.attr("href") ?: "" }) ?: return null
-    val title = ${titles.joinToString("\n        ?: ")}
-        ?: return null
-    val poster = selectFirst("img")?.let { img ->
-        ${posterChain}.substringBefore(" ")
-    }
-    val type = when {
-        href.contains("anime", true) -> TvType.Anime
-        Regex("/(tv|series|show|drama)", RegexOption.IGNORE_CASE).containsMatchIn(href) -> TvType.TvSeries
-        else -> TvType.Movie
-    }
-    return newMovieSearchResponse(title, href, type) { this.posterUrl = fixUrlNull(poster) }
-}
-""".trim()
-    }
-
-    /** Data classes for a JSON search response plus DooPlay, nested inside the provider. */
-    private fun searchModels(a: SiteAnalysis): String {
-        val out = StringBuilder()
-        val json = a.search?.json
-        if (json != null) {
-            out.append("\n    // ---- search response models (from the captured response)\n")
-            // wrappers along the path
-            json.path.forEachIndexed { i, key ->
-                val cls = if (i == 0) "SearchRoot" else "SearchL$i"
-                val next = if (i == json.path.lastIndex) "List<SearchItem>" else "SearchL${i + 1}"
-                out.append("    data class $cls(@JsonProperty(${lit(key)}) val ${ident(key)}: $next? = null)\n")
-            }
-            out.append(dataClass("SearchItem", json, 4))
-            val f = { k: String? -> k?.let { ident(it) } }
-            val titleExpr = f(json.titleKey)?.let { if (json.fields[json.titleKey] == "String") "$it.clean()" else "$it?.toString()" }
-                ?: json.fields.entries.firstOrNull { it.value == "String" }?.let { "${ident(it.key)}.clean() // TODO: pick the title field" }
-                ?: "null"
-            val urlKey = json.urlKey
-            val hrefExpr = when {
-                urlKey != null && urlKey.lowercase() in setOf("url", "link", "href", "permalink", "detail_url", "watch_url", "uri") ->
-                    "fixUrlNull(${ident(urlKey)}) ?: return null"
-                urlKey != null -> "${ident(urlKey)}?.let { \"§mainUrl/\" + it.trimStart('/') } ?: return null // TODO: confirm the detail URL pattern"
-                json.idKey != null -> "${ident(json.idKey)}?.let { \"§mainUrl/watch/§it\" } ?: return null // TODO: confirm the detail URL pattern"
-                else -> "return null // TODO: no URL/slug/id field found"
-            }
-            val posterExpr = json.posterKey?.let { k ->
-                if (k.contains("_path")) "${ident(k)}?.let { if (it.startsWith(\"/\")) \"https://image.tmdb.org/t/p/w500§it\" else fixUrlNull(it) }"
-                else "fixUrlNull(${ident(k)})"
-            } ?: "null"
-            out.append(
-                """
-    private fun SearchItem.toSearchResponse(): SearchResponse? {
-        val title = $titleExpr ?: return null
-        val href = $hrefExpr
-        return newMovieSearchResponse(title, href, TvType.Movie) { this.posterUrl = $posterExpr }
-    }
-""".trimEnd() + "\n"
-            )
-        }
-        if (a.detail?.isDooPlay == true || a.frameworks.contains("DooPlay")) {
-            out.append("\n    data class DooPlayResponse(\n        @JsonProperty(\"embed_url\") val embedUrl: String? = null,\n        @JsonProperty(\"type\") val type: String? = null\n    )\n")
-        }
-        return out.toString()
+    /** Browsers send only the site as referer to other hosts unless told otherwise. */
+    private fun originOnlyReferer(a: SiteAnalysis): Boolean {
+        val refs = a.streams.mapNotNull { it.referer }.filter { it.startsWith("http") }
+        return refs.isNotEmpty() && refs.count { it.substringAfter("://").trimEnd('/').none { c -> c == '/' } } * 2 >= refs.size
     }
 
     private fun dataClass(name: String, shape: JsonShape, indentBy: Int): String {
         val pad = " ".repeat(indentBy)
         val used = HashSet<String>()
-        val fields = shape.fields.entries.take(40).joinToString(",\n") { (k, t) ->
+        val fields = shape.fields.entries.take(40).joinToString("\n") { (k, t) ->
             var id = ident(k)
             while (!used.add(id)) id += "_"
-            val sample = shape.sample[k]?.let { "  // e.g. ${it.replace("\n", " ").replace("*/", "").take(40)}" } ?: ""
-            "$pad    @JsonProperty(${lit(k)}) val $id: $t? = null$sample"
+            val sample = shape.sample[k]?.let { "  // e.g. ${it.replace("\n", " ").replace("\r", " ").replace("*/", "").take(40)}" } ?: ""
+            "$pad    @JsonProperty(${lit(k)}) val $id: $t? = null,$sample"
         }
-        // trailing comments after commas break nothing, but keep the comma before the comment
-        val fixed = fields.lines().joinToString("\n") { line ->
-            val i = line.indexOf("  // e.g.")
-            if (i > 0 && line.trimEnd().endsWith(",")) line.substring(0, i) + "," + line.substring(i).trimEnd().removeSuffix(",") else line
-        }
-        return "${pad}data class $name(\n$fixed\n$pad)\n"
+        return "${pad}data class $name(\n$fields\n$pad)\n"
     }
 
     // =========================================================================== other files
@@ -887,15 +355,29 @@ cloudstream {
         appendLine("${ok(a.embeds.isNotEmpty())} Embeds: ${a.embeds.joinToString { e -> e.host + (e.knownAs?.let { " ($it)" } ?: "") }.ifBlank { "none" }}")
         appendLine("  JSON APIs: ${a.apis.count { it.shape != null }}")
         a.apis.filter { it.shape != null }.take(6).forEach { appendLine("    ${it.method} ${it.url.take(110)}") }
-        a.apiFlow?.let { f ->
+        a.tmdb?.let { t ->
+            appendLine()
+            appendLine("## TMDB site ✓ (used for the generated provider)")
+            appendLine("- Catalogue: ${t.api}")
+            appendLine("- Movie players: ${t.movie.joinToString().ifBlank { "not captured" }}")
+            appendLine("- Series players: ${t.tv.joinToString().ifBlank { "not captured" }}")
+        }
+        listOfNotNull(a.ajax, a.ajaxMovie).filter { a.tmdb == null && a.apiFlow?.let { ApiProviderGenerator.canGenerate(it) } != true }.forEach { f ->
+            appendLine("✓ Player opened in steps:")
+            f.steps.forEachIndexed { i, s -> appendLine("    ${s.method} ${s.url.take(110)} → ${s.selector} ×${s.count}${if (i == f.episodeStep) "  (episodes)" else ""}") }
+            appendLine("    ${f.finalMethod} ${f.finalUrl.take(110)} → ${f.sampleLink.take(80)}")
+        }
+        a.apiFlow?.takeIf { a.tmdb == null }?.let { f ->
             val used = ApiProviderGenerator.canGenerate(f)
             appendLine()
             appendLine("## JSON API flow " + (if (used) "✓ (used for the generated provider)" else "— incomplete, HTML provider generated"))
             appendLine("- List: ${f.list.endpoint.method} ${f.list.endpoint.urlTemplate}  (${f.list.itemCount} items at ${f.list.items.itemsPath.joinToString(".").ifBlank { "root" }}, page start ${f.list.pageStart})")
             f.detail?.let { d ->
                 appendLine("- Detail: ${d.endpoint.method} ${d.endpoint.urlTemplate}  " +
-                    (d.episodesPath?.let { "episodes at ${it.joinToString(".")} ×${d.episodeCount}" } ?: "no episode list"))
+                    (d.episodesPath?.let { "episodes at ${it.joinToString(".")} ×${d.episodeCount}" }
+                        ?: f.episodeList?.let { "episodes from ${it.endpoint.method} ${it.endpoint.urlTemplate}" } ?: "no episode list"))
             }
+            if (f.lists.size > 1) appendLine("- Home sections: ${f.lists.joinToString { it.label }}")
             f.episodeLookup?.let { d ->
                 appendLine("- Episode lookup: ${d.endpoint.method} ${d.endpoint.urlTemplate}  " +
                     (d.episodesPath?.let { "playlist at ${it.joinToString(".")} ×${d.episodeCount}" } ?: "single episode"))
@@ -903,7 +385,8 @@ cloudstream {
             f.search?.let { s ->
                 appendLine("- Search: ${s.endpoint.method} ${s.endpoint.urlTemplate}" + (s.endpoint.bodyTemplate?.let { "  body=$it" } ?: ""))
             } ?: appendLine("- Search: not captured (fallback filters the first catalogue page)")
-            if (f.stream == null && f.embed == null) {
+            if (f.episodeStream != null || f.detailStream != null) appendLine("- Playback: the video addresses are in the ${if (f.episodeStream != null) "episode list" else "title data"} (${(f.episodeStream ?: f.detailStream)!!.joinToString(".")})")
+            else if (f.stream == null && f.embed == null) {
                 appendLine("- Playback: not captured - loadLinks is a stub. Play an episode while capturing, then regenerate.")
             }
             f.stream?.let { s ->

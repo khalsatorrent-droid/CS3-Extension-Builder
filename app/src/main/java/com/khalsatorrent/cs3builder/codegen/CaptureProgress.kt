@@ -18,12 +18,13 @@ object CaptureProgress {
         fun compact() = steps.joinToString(" ") { (if (it.done) "✓" else "○") + it.name }
     }
 
-    private val SEARCH = Regex("([?&](s|q|query|keyword|keywords|search|term|wd|k)=[^&]+)|/search[/?]|/search$", RegexOption.IGNORE_CASE)
+    private val SEARCH = Regex("([?&](s|q|query|keyword|keywords|search|term|wd|k|story|searchword)=[^&]+)|[?&]do=search|/search[/?]|/search$|/find[/?]", RegexOption.IGNORE_CASE)
+    private val JSON_SEARCH = Regex("\"(q|query|keyword|keywords|search|term|searchTerm|text)\"\\s*:\\s*\"[^\"{]{2,80}\"", RegexOption.IGNORE_CASE)
     private val DETAIL_HINT = Regex("/(movie|movies|film|series|tv|show|drama|anime|title|detail|watch|video|episode|ep|v|play|vod|dramas)[/-]", RegexOption.IGNORE_CASE)
     private val LISTING = Regex("/(page|genre|genres|category|categories|tag|country|year|filter|browse|list|latest|popular|trending)(/|$|\\?)", RegexOption.IGNORE_CASE)
 
     fun compute(logs: List<NetworkLog>): State {
-        val pages = logs.filter { (it.isMainFrame && it.kind == LogKind.DOC) || it.kind == LogKind.DOM }
+        val pages = logs.filter { it.isMainFrame && (it.kind == LogKind.DOC || it.kind == LogKind.DOM) }
         val host = pages.mapNotNull { hostOf(it.url) }.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
         fun onSite(u: String) = host != null && hostOf(u)?.let { it == host || it.endsWith(".$host") || host.endsWith(".$it") } == true
 
@@ -31,7 +32,9 @@ object CaptureProgress {
         val home = sitePages.firstOrNull { pathOf(it.url).trim('/').isEmpty() }
 
         val search = logs.firstOrNull { l ->
-            onSite(l.url) && (SEARCH.containsMatchIn(l.url) || (l.method == "POST" && l.requestBody?.let { b -> SEARCH.containsMatchIn("?$b") } == true))
+            // The search API may live on another domain; then the page that asked is on this one
+            (onSite(l.url) || l.pageUrl?.let { onSite(it) } == true && l.kind == LogKind.XHR) &&
+                (SEARCH.containsMatchIn(l.url) || (l.method == "POST" && l.requestBody?.take(20_000)?.let { b -> SEARCH.containsMatchIn("?$b") || JSON_SEARCH.containsMatchIn(b) } == true))
         }
 
         val detail = sitePages.firstOrNull { p ->
@@ -56,6 +59,6 @@ object CaptureProgress {
         )
     }
 
-    private fun hostOf(u: String) = try { URI(u).host?.lowercase()?.removePrefix("www.") } catch (_: Exception) { null }
+    private fun hostOf(u: String) = com.khalsatorrent.cs3builder.utils.Urls.host(u).removePrefix("www.").ifEmpty { null }
     private fun pathOf(u: String) = try { URI(u).rawPath ?: "" } catch (_: Exception) { "" }
 }

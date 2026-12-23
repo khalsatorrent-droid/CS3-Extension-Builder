@@ -204,6 +204,23 @@ object CaptureScripts {
     window.WebSocket = W;
   }
 
+  /* ---- forms ---- */
+  // A search box that posts a form loads a new page; the app sees that request without its body.
+  function form(f, by) {
+    try {
+      if (String(f.getAttribute('method') || '').toLowerCase() !== 'post') return;
+      var fd = new FormData(f);
+      if (by && by.name) fd.append(by.name, by.value || '');
+      send({ url: abs(f.getAttribute('action') || location.href), method: 'POST', type: 'form', top: window.top === window, responseCode: 0,
+             headers: { 'Content-Type': f.getAttribute('enctype') || 'application/x-www-form-urlencoded' }, body: bodyStr(fd) });
+    } catch (e) {}
+  }
+  window.addEventListener('submit', function (e) { if (!e.defaultPrevented) form(e.target, e.submitter); });
+  try {
+    var _submit = HTMLFormElement.prototype.submit;
+    HTMLFormElement.prototype.submit = function () { form(this, null); return _submit.apply(this, arguments); };
+  } catch (e) {}
+
   /* ---- <video>/<audio> src ---- */
   var seenMedia = {};
   function media(v) {

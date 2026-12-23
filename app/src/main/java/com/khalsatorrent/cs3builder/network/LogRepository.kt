@@ -85,7 +85,7 @@ object LogRepository {
         if (isPaused && !force) return
         val safe = clampBodies(log)
         synchronized(lock) {
-            val idx = list.indexOfFirst { it.kind == LogKind.DOM && it.url == safe.url }
+            val idx = list.indexOfFirst { it.kind == LogKind.DOM && it.url == safe.url && it.responseHeaders == safe.responseHeaders }
             if (idx >= 0) list.removeAt(idx)
             list.add(0, safe)
             while (list.size > MAX_LOGS) list.removeAt(list.size - 1)

@@ -51,6 +51,8 @@ class LoggingWebViewClient(
     private val deep = DeepCapture(packageName)
     @Volatile private var currentPage: String? = null
     @Volatile private var loading = false
+    /** Address of the open page when it is the answer to a posted form (a search, usually). */
+    @Volatile private var postedPage: String? = null
 
     override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest?): WebResourceResponse? {
         request ?: return null
@@ -59,6 +61,7 @@ class LoggingWebViewClient(
         if (settings.adBlock && AdBlocker.isAd(url)) {
             return WebResourceResponse("text/plain", "utf-8", 204, "No Content", emptyMap(), ByteArrayInputStream(ByteArray(0)))
         }
+        if (request.isForMainFrame) postedPage = if (request.method.equals("POST", true)) url else null
         if (LogRepository.isPaused) return null
         val scheme = request.url.scheme?.lowercase()
         if (scheme != "http" && scheme != "https") return null
@@ -202,7 +205,8 @@ class LoggingWebViewClient(
         requestHeaders = emptyMap(),
         requestBody = null,
         responseCode = 0,
-        responseHeaders = emptyMap(),
+        // Results of a posted search often have the address of the home page; they are kept apart
+        responseHeaders = if (mainFrame && postedPage != null && postedPage == url) mapOf(POST_RESULT to "1") else emptyMap(),
         responseBody = html,
         cookies = CookieManager.getInstance().getCookie(url)?.split(";")?.map { it.trim() }?.filter { it.isNotEmpty() } ?: emptyList(),
         mimeType = "text/html",
@@ -218,6 +222,8 @@ class LoggingWebViewClient(
     companion object {
         /** Pseudo response header: where a request that was redirected really ended up. */
         const val REDIRECTED_TO = "X-CS3-Redirected-To"
+        /** Marks a page snapshot that is the answer to a POST. */
+        const val POST_RESULT = "X-CS3-Post-Result"
     }
 
     /** Receives reports from [CaptureScripts.HOOK]. Exposed to every frame as `CS3Bridge`. */
@@ -245,6 +251,7 @@ class LoggingWebViewClient(
                 }
                 val kind = LogKind.sniff(body) ?: when (type) {
                     "websocket" -> LogKind.SOCKET
+                    "form" -> LogKind.DOC
                     "media" -> LogKind.classify(url).let { if (it == LogKind.OTHER) LogKind.MEDIA else it }
                     else -> LogKind.classify(url, mime, null, true).let {
                         if (it == LogKind.OTHER || it == LogKind.DOC) LogKind.XHR else it
@@ -268,7 +275,7 @@ class LoggingWebViewClient(
                         duration = (data["duration"] as? Number)?.toLong() ?: 0L,
                         source = "js",
                         kind = kind,
-                        isMainFrame = false,
+                        isMainFrame = type == "form" && data["top"] == true,
                         pageUrl = data["page"] as? String,
                         responseSize = (data["size"] as? Number)?.toLong() ?: (body?.length?.toLong() ?: -1L)
                     )
