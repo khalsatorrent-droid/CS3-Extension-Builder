@@ -130,7 +130,7 @@ What you have now is a **recipe 📝, not the cooked dish 🍲**. It must be che
 
 **Browser tab — capture a website**
 - **Deep capture** (on by default): page and API requests are fetched by the app on the WebView's behalf, so each log has the real status code, request/response headers, cookies and response body. Redirects, video files and bot challenges (Cloudflare, DDoS-Guard) are handed back to the WebView automatically.
-- A capture script is injected at document start into **every frame**, including embedded players, recording fetch/XHR request + response bodies, response headers, WebSockets and `<video>` sources.
+- A capture script is injected at document start into **every frame**, including embedded players, recording fetch/XHR request + response bodies, response headers, WebSockets, posted forms and `<video>` sources.
 - **Page snapshots** store the rendered HTML of each page (for JS-built sites).
 - **Element picker**: tap any element to get a CSS selector for it and its look-alikes, test it live, and save it as the site's card / title / poster / episodes / plot selector for the generator.
 - **Capture checklist** (Home · Search · Title · Play) in the capture bar, a **▶ stream badge**, a **JS console** with reverse-engineering snippets, and **user-agent presets** (mobile, desktop, iPhone, Android TV, custom).
@@ -144,10 +144,17 @@ Search across URLs, headers and bodies; filter by API / Streams / Pages / Main s
 
 **Code tab — generated extension**
 The generator analyses the capture and builds a full plugin module:
-- `XxxProvider.kt` — `mainPage`, `getMainPage`, `search`, `load`, `loadLinks` using `newExtractorLink`
-- `XxxPlugin.kt`, `build.gradle.kts`, `AndroidManifest.xml`, JSON models, and `CAPTURE_NOTES.md` (what was detected and what to capture next)
+- `XxxProvider.kt`: `mainPage`, `getMainPage`, `search`, `load`, `loadLinks`
+- `XxxPlayer.kt`: turns a player page into links and subtitles (CloudStream's own extractors first, then packed scripts, base64, inner iframes)
+- `XxxLinks.kt`: opens each HLS playlist once, keeps the best working quality with its real label, never offers a link twice
+- `XxxMeta.kt`: fills in missing details from IMDb or AniList (exact title match only) and adds English subtitles
+- `XxxSettings.kt`: Cloudflare bypass switch, connection test and debug log behind the gear icon
+- `XxxPlugin.kt`, `build.gradle.kts`, `AndroidManifest.xml`, and `CAPTURE_NOTES.md` (what was detected and what to capture next)
 
-It detects card / title / poster selectors from the captured HTML, search requests (GET, form POST, JSON POST, `/search/<q>`), JSON response shapes (typed data classes with the real field names), detail & episode selectors, home sections and pagination, DooPlay (WordPress) players, server buttons, known embed hosts (FileMoon, StreamWish, VidHide, MegaCloud…) and the Referer/Origin each stream needs. It also follows wrapper arrays (`{"data":[{…}]}`), reads episodes from a second endpoint when the detail answer has none, resolves a captured embed player chain (embed page → player id → source JSON) and pages the catalogue client-side when the API ignores page parameters.
+There are three kinds of provider, picked from the capture:
+- **HTML sites**: card / title / poster / episode selectors, sections and page addresses, seasons, server buttons, DooPlay, and players that are opened in steps (episode list → servers → link).
+- **JSON APIs**, also on another domain, POST-only or GraphQL: every captured list becomes a home section; page numbers or offsets, seasons, sources, subtitles, picture-disguised HLS.
+- **TMDB sites**: lists, search and episodes from TMDB, videos from the captured players.
 
 Share it as a **.zip** module, copy individual files, or **→ Claude** to send the log, module and a review prompt together.
 
@@ -156,12 +163,12 @@ Share it as a **.zip** module, copy individual files, or **→ Claude** to send 
 <details>
 <summary><b>Build the app yourself</b></summary>
 
-GitHub Actions builds a signed APK on every push to `master` and publishes it under Releases. Pull requests are compile-checked.
+GitHub Actions builds a signed APK on every push to `master` and publishes it under Releases. Pull requests are compiled and run the unit tests, which replay recorded visits to 15 made-up sites through the generator (`app/src/test`).
 
 Locally: JDK 17, Android SDK 34, then
 
 ```bash
-./gradlew assembleDebug
+./gradlew testDebugUnitTest assembleDebug
 adb install app/build/outputs/apk/debug/app-debug.apk
 ```
 
@@ -186,7 +193,12 @@ app/src/main/java/com/khalsatorrent/cs3builder/
 │   ├── SiteAnalyzer.kt          — base URL, search, pages, streams, embeds, APIs
 │   ├── HtmlAnalyzer.kt          — jsoup selector detection (cards, detail, episodes)
 │   ├── JsonShape.kt             — JSON list/field detection
-│   └── CS3CodeGenerator.kt      — plugin module output
+│   ├── AjaxAnalyzer.kt          — players opened in steps
+│   ├── ApiFlowAnalyzer.kt       — JSON APIs: lists, details, episodes, playback
+│   ├── Tmdb.kt                  — sites built on TMDB
+│   ├── HtmlProviderGenerator.kt, ApiProviderGenerator.kt — provider code
+│   ├── HelperTemplates.kt       — Player, Links and Meta helpers of every module
+│   └── CS3CodeGenerator.kt      — puts the module together
 ├── export/                      — Claude log, HAR, cURL export; HAR/session import
 ├── ui/                          — Browser, Apps, Logs (+ detail sheet), Code
 └── utils/                       — share/zip helpers, prefs, code highlighter

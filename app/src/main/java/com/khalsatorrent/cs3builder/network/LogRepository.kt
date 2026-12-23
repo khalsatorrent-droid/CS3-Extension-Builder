@@ -30,7 +30,8 @@ object LogRepository {
 
     /** Rough cap on all request/response body chars held in memory at once. Oldest bodies are dropped first. */
     private const val MAX_TOTAL_BODY_CHARS = 24_000_000L
-    private const val MAX_SESSION_FILE_BYTES = 48L * 1024 * 1024
+    private const val MAX_SESSION_FILE_BYTES = 80L * 1024 * 1024
+    private const val SESSION_BODY_BYTES = 40L * 1024 * 1024
 
     private val lock = Any()
     private val list = ArrayList<NetworkLog>()
@@ -63,9 +64,12 @@ object LogRepository {
         schedulePost()
     }
 
-    /** Bulk insert used by imports and the script grabber: one UI update and one budget pass. */
+    /**
+     * Bulk insert used by imports and the script grabber: one UI update and one budget pass.
+     * The user asked for these, so they are stored even while live capture is paused.
+     */
     fun addLogs(logs: List<NetworkLog>) {
-        if (isPaused || logs.isEmpty()) return
+        if (logs.isEmpty()) return
         val safe = logs.map { clampBodies(it) }
         synchronized(lock) {
             // Repository order is newest first; callers pass oldest first.
@@ -77,11 +81,11 @@ object LogRepository {
     }
 
     /** DOM snapshots replace the previous snapshot of the same page instead of piling up. */
-    fun upsertDom(log: NetworkLog) {
-        if (isPaused) return
+    fun upsertDom(log: NetworkLog, force: Boolean = false) {
+        if (isPaused && !force) return
         val safe = clampBodies(log)
         synchronized(lock) {
-            val idx = list.indexOfFirst { it.kind == LogKind.DOM && it.url == safe.url }
+            val idx = list.indexOfFirst { it.kind == LogKind.DOM && it.url == safe.url && it.responseHeaders == safe.responseHeaders }
             if (idx >= 0) list.removeAt(idx)
             list.add(0, safe)
             while (list.size > MAX_LOGS) list.removeAt(list.size - 1)
@@ -157,13 +161,36 @@ object LogRepository {
             val adds = (o.responseCode == 0 && log.responseCode > 0) ||
                 (o.responseBody == null && log.responseBody != null) ||
                 (o.requestBody == null && log.requestBody != null)
-            if (adds || o.source == "webview") return i
+            if (adds || o.source == "webview" || isPlaceholder(o.responseBody) && log.responseBody != null) return i
         }
         return -1
     }
 
+    /** Notes the capture writes where a body would be ("[video/mp4 — 5 bytes, body not stored]"). */
+    fun isPlaceholder(body: String?): Boolean =
+        body != null && body.length < 200 && body.startsWith("[") && (body.endsWith("body not stored]") || body.startsWith("[bot challenge"))
+
     private fun merge(old: NetworkLog, new: NetworkLog): NetworkLog {
         val better = if (old.source == "webview") new else old
+        // The placeholder entry is what the app's own request got (often a bot-check page); the other
+        // one is what the page really received.
+        if (isPlaceholder(old.responseBody) && new.responseBody != null && !isPlaceholder(new.responseBody)) {
+            return old.copy(
+                requestHeaders = old.requestHeaders + new.requestHeaders.filterKeys { k -> old.requestHeaders.keys.none { it.equals(k, true) } },
+                requestBody = old.requestBody ?: new.requestBody,
+                responseCode = if (new.responseCode > 0) new.responseCode else old.responseCode,
+                responseHeaders = new.responseHeaders.ifEmpty { old.responseHeaders },
+                responseBody = new.responseBody,
+                cookies = (old.cookies + new.cookies).distinct(),
+                mimeType = new.mimeType ?: old.mimeType,
+                isXHR = old.isXHR || new.isXHR,
+                duration = if (new.duration > 0) new.duration else old.duration,
+                source = new.source,
+                kind = if (new.kind == LogKind.STREAM || old.kind == LogKind.OTHER) new.kind else old.kind,
+                pageUrl = old.pageUrl ?: new.pageUrl,
+                responseSize = if (new.responseSize >= 0) new.responseSize else old.responseSize
+            )
+        }
         return old.copy(
             requestHeaders = old.requestHeaders + new.requestHeaders.filterKeys { k ->
                 old.requestHeaders.keys.none { it.equals(k, true) }
@@ -177,7 +204,7 @@ object LogRepository {
             isXHR = old.isXHR || new.isXHR,
             duration = if (old.duration > 0) old.duration else new.duration,
             source = better.source,
-            kind = if (old.kind == LogKind.OTHER) new.kind else old.kind,
+            kind = if (old.kind == LogKind.OTHER || new.kind == LogKind.STREAM && new.responseBody != null) new.kind else old.kind,
             pageUrl = old.pageUrl ?: new.pageUrl,
             responseSize = if (old.responseSize >= 0) old.responseSize else new.responseSize
         )
@@ -198,11 +225,14 @@ object LogRepository {
         // Single-flight: onStop can fire repeatedly while a previous save is still writing.
         if (!saving.compareAndSet(false, true)) return
         try {
-            val snapshot = getSnapshot()
+            val snapshot = fitSession(getSnapshot())
             val file = File(context.filesDir, SESSION_FILE)
-            if (snapshot.isEmpty()) { file.delete(); return }
+            // The app can be closed before last time's session was read back; an empty list then
+            // means "not loaded yet", not "cleared by the user".
+            if (snapshot.isEmpty()) { if (restoreDone) file.delete(); return }
+            if (!restoreDone && file.exists()) return
             val tmp = File(context.filesDir, "$SESSION_FILE.tmp")
-            tmp.bufferedWriter(Charsets.UTF_8).use { Gson().toJson(snapshot, it) }
+            tmp.bufferedWriter(Charsets.UTF_8).use { sessionGson.toJson(snapshot, it) }
             if (file.exists()) file.delete()
             if (!tmp.renameTo(file)) {
                 tmp.copyTo(file, overwrite = true)
@@ -214,13 +244,44 @@ object LogRepository {
         }
     }
 
-    /** Restores the last session if nothing has been captured yet. Returns the number restored. */
+    /** Bytes [s] takes in the session file (UTF-8, with JSON escapes). */
+    private fun jsonBytes(s: String?): Long {
+        if (s == null) return 4
+        var n = 2L
+        for (c in s) n += when {
+            c == '"' || c == '\\' || c == '\n' || c == '\r' || c == '\t' -> 2
+            c.code < 0x20 || c == '\u2028' || c == '\u2029' -> 6
+            c.code < 0x80 -> 1
+            c.code < 0x800 -> 2
+            else -> 3
+        }
+        return n
+    }
+
+    /** Leaves out the bodies of the oldest requests when the file would get too big to read back. */
+    internal fun fitSession(snapshot: List<NetworkLog>): List<NetworkLog> {
+        var total = 0L
+        return snapshot.map { l ->
+            val body = jsonBytes(l.requestBody) + jsonBytes(l.responseBody)
+            if (total + body > SESSION_BODY_BYTES) l.copy(requestBody = null, responseBody = null) else { total += body; l }
+        }
+    }
+
+    /** Set once last time's session has been looked at, so an early save cannot wipe it. */
+    @Volatile private var restoreDone = false
+
+    /** Without HTML escaping: it turns every < > & = ' of a page into six characters. */
+    private val sessionGson: Gson = com.google.gson.GsonBuilder().disableHtmlEscaping().create()
+
+    /**
+     * Restores the last session, once per app start. Anything already captured by then is newer and
+     * stays in front. Returns the number restored.
+     */
     fun restoreSession(context: Context): Int {
+        if (restoreDone) return 0
         val file = File(context.filesDir, SESSION_FILE)
-        if (!file.exists() || size() > 0) return 0
-        // A session file this large cannot be parsed into the heap anyway; start fresh instead of crashing.
-        if (file.length() > MAX_SESSION_FILE_BYTES) {
-            runCatching { file.delete() }
+        if (!file.exists() || file.length() > MAX_SESSION_FILE_BYTES) {
+            restoreDone = true
             return 0
         }
         return try {
@@ -239,12 +300,12 @@ object LogRepository {
                 ))
             }
             synchronized(lock) {
-                if (list.isNotEmpty()) return 0
-                val kept = clean.take(MAX_LOGS)
+                val have = list.mapTo(HashSet()) { it.id }
+                val kept = clean.filter { it.id !in have }.take((MAX_LOGS - list.size).coerceAtLeast(0))
                 list.addAll(kept)
                 trimBodyBudget()
                 kept.size
             }.also { schedulePost() }
-        } catch (_: Throwable) { 0 }
+        } catch (_: Throwable) { 0 } finally { restoreDone = true }
     }
 }

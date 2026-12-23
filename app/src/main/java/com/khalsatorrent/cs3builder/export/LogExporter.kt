@@ -26,6 +26,12 @@ object LogExporter {
     )
     private const val MAX_TOTAL = 1_800_000
 
+    /** Private HAR field for rendered page snapshots, read back by [LogImporter]. */
+    const val HAR_DOM = "_cs3Pages"
+
+    /** Entries that are not HTTP requests ("DNS", "DOM"…) are replayed as a plain GET. */
+    private fun httpMethod(l: NetworkLog) = l.method.uppercase().takeIf { it in setOf("GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS") } ?: "GET"
+
     /** Whole bodies instead of the old per-kind caps. Set from Prefs at startup. */
     @Volatile
     var fullBodies: Boolean = true
@@ -204,7 +210,16 @@ object LogExporter {
             jw.name("timings").beginObject().name("send").value(0).name("wait").value(l.duration.coerceAtLeast(0)).name("receive").value(0).endObject()
             jw.name("_source").value(l.source)
             jw.name("_kind").value(l.kind)
+            jw.name("_mainFrame").value(l.isMainFrame)
+            if (l.pageUrl != null) jw.name("_pageUrl").value(l.pageUrl)
             jw.endObject()
+        }
+        jw.endArray()
+        // The rendered pages have no place in the HAR format; other tools skip names with "_"
+        jw.name(HAR_DOM).beginArray()
+        logs.sortedBy { it.timestamp }.filter { it.kind == LogKind.DOM && it.responseBody != null }.forEach { l ->
+            jw.beginObject().name("url").value(l.url).name("time").value(l.timestamp).name("mainFrame").value(l.isMainFrame)
+            jw.name("pageUrl").value(l.pageUrl).name("html").value(l.responseBody).endObject()
         }
         jw.endArray()
         jw.endObject().endObject()
@@ -218,7 +233,6 @@ object LogExporter {
         jw.endArray()
     }
 
-    /** curl command that replays the request. */
     /**
      * The same request as a fetch() call, ready to paste into a browser console on the site.
      * curl replays from a shell; this replays from the page itself, which is what you want when
@@ -226,7 +240,7 @@ object LogExporter {
      */
     fun fetchSnippet(l: NetworkLog): String = buildString {
         append("await fetch(").append(jsq(l.url)).append(", {\n")
-        append("  method: ").append(jsq(l.method.ifBlank { "GET" })).append(",\n")
+        append("  method: ").append(jsq(httpMethod(l))).append(",\n")
         append("  credentials: \"include\",\n")
         if (l.requestHeaders.isNotEmpty()) {
             append("  headers: {\n")
@@ -235,7 +249,7 @@ object LogExporter {
                 .forEach { (k, v) -> append("    ").append(jsq(k)).append(": ").append(jsq(v)).append(",\n") }
             append("  },\n")
         }
-        if (!l.requestBody.isNullOrBlank()) {
+        if (!l.requestBody.isNullOrBlank() && httpMethod(l) !in setOf("GET", "HEAD")) {
             append("  body: ").append(jsq(l.requestBody)).append(",\n")
         }
         if (!l.pageUrl.isNullOrBlank()) {
@@ -250,13 +264,20 @@ object LogExporter {
             .replace("\\", "\\\\")
             .replace("\"", "\\\"")
             .replace("\n", "\\n")
-            .replace("\r", "")
+            .replace("\r", "\\r")
+            .replace("\u2028", "\\u2028")
+            .replace("\u2029", "\\u2029")
         return "\"$escaped\""
     }
 
+    /** curl command that replays the request. */
     fun curl(l: NetworkLog): String = buildString {
         append("curl")
-        if (l.method != "GET" && l.method != "DOM") append(" -X ${l.method}")
+        when (val m = httpMethod(l)) {
+            "GET" -> Unit
+            "HEAD" -> append(" --head")
+            else -> append(" -X ").append(m)
+        }
         append(" ").append(shq(l.url))
         l.requestHeaders.forEach { (k, v) -> if (k.lowercase() !in NOISY_HEADERS) append(" \\\n  -H ").append(shq("$k: $v")) }
         if (!l.requestBody.isNullOrBlank()) append(" \\\n  --data-raw ").append(shq(l.requestBody))

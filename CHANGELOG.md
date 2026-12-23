@@ -4,6 +4,29 @@ All notable changes to CS3 Extension Builder will be documented in this file.
 
 ## [Unreleased]
 
+### Extensions
+- **Much better extensions.** Tested on 15 made-up sites of different kinds: home, search, details, episodes and links work on all of them
+- Works with more sites: APIs on another domain, POST-only and GraphQL APIs, TMDB sites, short-drama sites, and players that open in steps (episodes, servers, link)
+- Real season numbers, several home sections, correct second pages, and searches with more than one word
+- Every video link is checked: best working quality, real quality label, no duplicates, subtitles included
+- Missing plot, cast and rating are filled in from IMDb or AniList, with English subtitles
+- Fixed extensions that did not compile, and normal videos that were sent through a proxy for no reason
+
+### Browser
+- Element picker works when you tap with a finger
+- A page that crashes no longer closes the whole app
+- Single-page sites: the address bar and the saved pages follow you
+- The ad blocker no longer hides good players or breaks pages that open a window
+- Downloads go to the normal Downloads folder; pages stop playing sound in the background
+- More is captured: search forms, embedded players, playlists and JSON sent under a wrong label, live event streams
+
+### Everything else
+- Your last session is kept even when Android closes the app, and big sessions are no longer lost
+- App monitor stops at once, keeps its server list after Stop, and no longer blocks IPv6
+- Large HAR files open; packet captures show full requests with their answers
+- Player tries other formats and says why a video does not play
+- Edit & resend sends large bodies completely
+
 ## [2.0.27] - 2026-12-21
 
 ### Changed

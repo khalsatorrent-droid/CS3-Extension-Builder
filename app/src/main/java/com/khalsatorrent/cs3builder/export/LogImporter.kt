@@ -4,10 +4,11 @@ import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
-import com.google.gson.reflect.TypeToken
 import com.google.gson.stream.JsonReader
+import com.google.gson.stream.JsonToken
 import com.khalsatorrent.cs3builder.model.LogKind
 import com.khalsatorrent.cs3builder.model.NetworkLog
+import com.khalsatorrent.cs3builder.network.DeepCapture
 import java.io.BufferedInputStream
 import java.io.BufferedReader
 import java.io.ByteArrayOutputStream
@@ -34,14 +35,17 @@ object LogImporter {
 
     class Result(val logs: List<NetworkLog>, val format: String)
 
-    /** Text (HAR / session JSON) import ceiling. JSON trees take several times the file size in RAM. */
-    const val MAX_TEXT_IMPORT_BYTES = 24L * 1024 * 1024
+    /** Text (HAR / session JSON) import ceiling. Files are read one request at a time, never whole. */
+    const val MAX_TEXT_IMPORT_BYTES = 256L * 1024 * 1024
 
     /** PCAP import ceiling (bytes kept in memory while parsing). */
     const val MAX_PCAP_IMPORT_BYTES = 96L * 1024 * 1024
 
     /** Per-body cap for imported requests. */
-    const val MAX_IMPORTED_BODY_CHARS = 400_000
+    const val MAX_IMPORTED_BODY_CHARS = 2_000_000
+
+    /** All bodies together; like the live capture, the oldest are given up first. */
+    private const val MAX_TOTAL_BODY_CHARS = 24_000_000L
 
     /** Matches LogRepository.MAX_LOGS; keeps one giant HAR from exceeding the in-memory store. */
     const val MAX_IMPORTED_LOGS = 5000
@@ -67,38 +71,135 @@ object LogImporter {
 
     fun import(text: String, source: String = "import"): Result = import(StringReader(text), source)
 
+    /** Oldest request first, which is what [com.khalsatorrent.cs3builder.network.LogRepository.addLogs] expects. */
     fun import(reader: Reader, source: String = "import"): Result {
-        val root = try {
-            JsonParser.parseReader(JsonReader(skipBomAndWhitespace(reader)))
+        val json = JsonReader(skipBomAndWhitespace(reader)).apply { isLenient = true }
+        val store = Collected()
+        try {
+            return when (json.peek()) {
+                JsonToken.BEGIN_OBJECT -> {
+                    val har = readHar(json, store, source)
+                    if (!har) throw IllegalArgumentException("Unrecognised file — expected a .har export or a session .json")
+                    Result(store.finish(), "HAR")
+                }
+                JsonToken.BEGIN_ARRAY -> {
+                    readSession(json, store, source)
+                    // This app writes sessions newest first; keep that order for equal timestamps
+                    store.logs.reverse()
+                    Result(store.finish(), "session")
+                }
+                else -> throw IllegalArgumentException("Not a HAR or JSON file")
+            }
         } catch (e: IllegalArgumentException) {
             throw e
+        } catch (e: OutOfMemoryError) {
+            store.logs.clear()
+            throw IllegalArgumentException("This file is too big for this phone's memory. Export fewer requests, or without content/bodies.")
         } catch (t: Throwable) {
+            // An export that was cut off: what was read before the damage is still good
+            if (store.logs.isNotEmpty()) return Result(store.finish(), "incomplete file, imported what was readable")
             throw IllegalArgumentException("Not a HAR or JSON file (${t.message?.take(80)})")
         }
-        if (root.isJsonObject && root.asJsonObject.has("log")) return Result(fromHar(root.asJsonObject, source), "HAR")
-        if (root.isJsonArray) {
-            val type = object : TypeToken<List<NetworkLog>>() {}.type
-            val list: List<NetworkLog> = try {
-                Gson().fromJson(root, type) ?: emptyList()
-            } catch (t: Throwable) {
-                throw IllegalArgumentException("Unreadable session file (${t.message?.take(80)})")
+    }
+
+    /** Requests read so far, within the limits on their number and on the memory their bodies take. */
+    private class Collected {
+        val logs = ArrayList<NetworkLog>()
+        private var chars = 0L
+        private var trimmed = 0
+
+        fun add(l: NetworkLog) {
+            logs += l
+            chars += size(l)
+            while (chars > MAX_TOTAL_BODY_CHARS && trimmed < logs.lastIndex) {
+                val o = logs[trimmed]
+                chars -= size(o)
+                logs[trimmed] = o.copy(requestBody = null, responseBody = null)
+                trimmed++
             }
-            @Suppress("SENSELESS_COMPARISON")
-            val clean = list.filter { it.url != null && it.method != null }.map { l ->
-                l.copy(
-                    id = l.id ?: UUID.randomUUID().toString(),
-                    requestHeaders = l.requestHeaders ?: emptyMap(),
-                    responseHeaders = l.responseHeaders ?: emptyMap(),
-                    cookies = l.cookies ?: emptyList(),
-                    source = l.source ?: source,
-                    kind = l.kind ?: LogKind.classify(l.url, l.mimeType),
-                    requestBody = capBody(l.requestBody),
-                    responseBody = capBody(l.responseBody)
-                )
-            }.take(MAX_IMPORTED_LOGS)
-            return Result(clean, "session")
         }
-        throw IllegalArgumentException("Unrecognised file — expected a .har export or a session .json")
+
+        private fun size(l: NetworkLog) = (l.requestBody?.length ?: 0).toLong() + (l.responseBody?.length ?: 0)
+
+        fun finish(): List<NetworkLog> = logs.sortedBy { it.timestamp }.takeLast(MAX_IMPORTED_LOGS)
+    }
+
+    private fun readSession(json: JsonReader, out: Collected, source: String) {
+        val gson = Gson()
+        json.beginArray()
+        while (json.hasNext()) {
+            val l: NetworkLog = gson.fromJson(json, NetworkLog::class.java) ?: continue
+            @Suppress("SENSELESS_COMPARISON", "USELESS_ELVIS")
+            if (l.url == null || l.method == null) continue
+            @Suppress("USELESS_ELVIS")
+            out.add(l.copy(
+                id = l.id ?: UUID.randomUUID().toString(),
+                requestHeaders = l.requestHeaders ?: emptyMap(),
+                responseHeaders = l.responseHeaders ?: emptyMap(),
+                cookies = l.cookies ?: emptyList(),
+                source = l.source ?: source,
+                kind = l.kind ?: LogKind.classify(l.url, l.mimeType),
+                requestBody = capBody(l.requestBody),
+                responseBody = capBody(l.responseBody)
+            ))
+        }
+        json.endArray()
+    }
+
+    /** Returns false when the object is not a HAR. */
+    private fun readHar(json: JsonReader, out: Collected, source: String): Boolean {
+        var found = false
+        json.beginObject()
+        while (json.hasNext()) {
+            if (json.nextName() != "log" || json.peek() != JsonToken.BEGIN_OBJECT) { json.skipValue(); continue }
+            found = true
+            json.beginObject()
+            val pages = HashMap<String, String>()               // page id -> address
+            val opened = HashSet<String>()                      // pages whose document was seen
+            var fallbackTime = System.currentTimeMillis()
+            while (json.hasNext()) {
+                val name = json.nextName()
+                when {
+                    name == "pages" && json.peek() == JsonToken.BEGIN_ARRAY ->
+                        JsonParser.parseReader(json).asJsonArray.forEach { p ->
+                            val o = p.asObj() ?: return@forEach
+                            val title = o.str("title")?.takeIf { it.startsWith("http") } ?: return@forEach
+                            o.str("id")?.let { pages[it] = title }
+                        }
+                    name == "entries" && json.peek() == JsonToken.BEGIN_ARRAY -> {
+                        json.beginArray()
+                        while (json.hasNext()) {
+                            val e = JsonParser.parseReader(json)
+                            // One malformed entry must not abort the whole import.
+                            try { harEntry(e, source, pages, opened, fallbackTime)?.let { out.add(it); fallbackTime = it.timestamp + 10 } } catch (_: Exception) { }
+                        }
+                        json.endArray()
+                    }
+                    // Rendered pages, which HAR has no place for (written by this app)
+                    name == LogExporter.HAR_DOM && json.peek() == JsonToken.BEGIN_ARRAY -> {
+                        json.beginArray()
+                        while (json.hasNext()) domEntry(JsonParser.parseReader(json))?.let { out.add(it) }
+                        json.endArray()
+                    }
+                    else -> json.skipValue()
+                }
+            }
+            json.endObject()
+        }
+        json.endObject()
+        return found
+    }
+
+    private fun domEntry(e: JsonElement): NetworkLog? {
+        val o = e.asObj() ?: return null
+        val url = o.str("url") ?: return null
+        val html = capBody(o.str("html")) ?: return null
+        return NetworkLog(
+            id = UUID.randomUUID().toString(), timestamp = o.str("time")?.toLongOrNull() ?: System.currentTimeMillis(), method = "DOM", url = url,
+            requestHeaders = emptyMap(), requestBody = null, responseCode = 0, responseHeaders = emptyMap(), responseBody = html,
+            cookies = emptyList(), mimeType = "text/html", isXHR = false, duration = 0, source = "dom", kind = LogKind.DOM,
+            isMainFrame = o.str("mainFrame") != "false", pageUrl = o.str("pageUrl") ?: url, responseSize = html.length.toLong()
+        )
     }
 
     private fun capBody(body: String?): String? {
@@ -106,67 +207,81 @@ object LogImporter {
         return body.substring(0, MAX_IMPORTED_BODY_CHARS) + "\n…[TRUNCATED]"
     }
 
-    private fun fromHar(root: JsonObject, source: String): List<NetworkLog> {
-        val entries = root.objOrNull("log")?.arrOrNull("entries") ?: return emptyList()
-        val out = ArrayList<NetworkLog>(minOf(entries.size(), MAX_IMPORTED_LOGS))
-        var fallbackTime = System.currentTimeMillis() - entries.size() * 10L
-        for (e in entries) {
-            // One malformed entry must not abort the whole import.
-            try { harEntry(e, source, out, { fallbackTime }, { fallbackTime = it }) } catch (_: Exception) { }
-            if (out.size > MAX_IMPORTED_LOGS) out.removeAt(0)
+    private fun harEntry(e: JsonElement, source: String, pages: Map<String, String>, opened: MutableSet<String>, fallbackTime: Long): NetworkLog? {
+        val o = e.asObj() ?: return null
+        val req = o.objOrNull("request") ?: return null
+        val resp = o.objOrNull("response")
+        val url = req.str("url") ?: return null
+        val method = (req.str("method") ?: "GET").uppercase()
+        val reqHeaders = headers(req)
+        val respHeaders = resp?.let { headers(it) } ?: emptyMap()
+        val content = resp?.objOrNull("content")
+        val mime = (content?.str("mimeType") ?: respHeaders.ci("content-type"))?.substringBefore(';')?.trim()?.lowercase()
+            ?.takeIf { it.isNotBlank() && it != "x-unknown" }
+        val body = capBody(harBody(content, mime, respHeaders.ci("content-type")))
+        val reqBody = capBody(req.objOrNull("postData")?.let { pd ->
+            pd.str("text")?.ifEmpty { null } ?: pd.arrOrNull("params")?.takeIf { it.size() > 0 }?.joinToString("&") { p ->
+                val po = p.asObj(); "${po?.str("name")}=${po?.str("value") ?: ""}"
+            }
+        })
+        val setCookies = respHeaders.entries.filter { it.key.equals("set-cookie", true) }.flatMap { it.value.split('\n') }
+        val time = parseTime(o.str("startedDateTime")) ?: fallbackTime
+        // Chrome writes what kind of request it was; other tools leave it to the headers
+        val resource = o.str("_resourceType")?.lowercase()
+        val dest = reqHeaders.ci("sec-fetch-dest")?.lowercase()
+        val xhr = resource == "xhr" || resource == "fetch" || dest == "empty" ||
+            reqHeaders.ci("x-requested-with")?.equals("XMLHttpRequest", true) == true
+        var kind = o.str("_kind")?.takeIf { it in KINDS } ?: LogKind.sniff(body) ?: LogKind.classify(url, mime, reqHeaders.ci("accept"), xhr)
+        if (kind == LogKind.OTHER && resource == "document") kind = LogKind.DOC
+        if (kind == LogKind.OTHER && resource == "websocket") kind = LogKind.SOCKET
+        if (kind == LogKind.OTHER && mime == null && method != "GET") kind = LogKind.XHR
+        val pageRef = o.str("pageref")
+        val main = when {
+            o.str("_mainFrame") != null -> o.str("_mainFrame") == "true"
+            kind != LogKind.DOC || xhr -> false
+            dest != null -> dest == "document"
+            // Without that header: the first document of a page is the page, the next ones are frames
+            pageRef != null -> opened.add(pageRef)
+            else -> reqHeaders.ci("sec-fetch-mode")?.equals("navigate", true) ?: (mime == null || mime.contains("html"))
         }
-        return out
+        val page = o.str("_pageUrl") ?: if (main) url else pageRef?.let { pages[it] } ?: reqHeaders.ci("referer")
+        return NetworkLog(
+            id = UUID.randomUUID().toString(),
+            timestamp = time,
+            method = method,
+            url = url,
+            requestHeaders = reqHeaders,
+            requestBody = reqBody,
+            responseCode = resp?.num("status")?.toInt()?.coerceAtLeast(0) ?: 0,
+            responseHeaders = respHeaders,
+            responseBody = body,
+            cookies = setCookies,
+            mimeType = mime,
+            isXHR = xhr || kind == LogKind.XHR,
+            duration = o.num("time")?.toLong()?.coerceAtLeast(0L) ?: 0L,
+            source = o.str("_source") ?: source,
+            kind = kind,
+            isMainFrame = main,
+            pageUrl = page,
+            responseSize = content?.num("size")?.toLong() ?: -1L
+        )
     }
 
-    private fun harEntry(e: JsonElement, source: String, out: MutableList<NetworkLog>, getFallback: () -> Long, setFallback: (Long) -> Unit) {
-        run {
-            var fallbackTime = getFallback()
-            val o = e.asObj() ?: return
-            val req = o.objOrNull("request") ?: return
-            val resp = o.objOrNull("response")
-            val url = req.str("url") ?: return
-            val method = (req.str("method") ?: "GET").uppercase()
-            val reqHeaders = headers(req)
-            val respHeaders = resp?.let { headers(it) } ?: emptyMap()
-            val content = resp?.objOrNull("content")
-            val mime = (content?.str("mimeType") ?: respHeaders.ci("content-type"))?.substringBefore(';')?.trim()?.ifBlank { null }
-            var body = content?.str("text")
-            if (body != null && content?.str("encoding").equals("base64", true)) {
-                body = if (isTextual(mime)) try { String(Base64.getDecoder().decode(body.trim()), Charsets.UTF_8) } catch (_: Throwable) { null }
-                else "[binary ${mime ?: "content"}, base64 not imported]"
-            }
-            body = capBody(body)
-            val reqBody = capBody(req.objOrNull("postData")?.let { pd ->
-                pd.str("text") ?: pd.arrOrNull("params")?.joinToString("&") { p ->
-                    val po = p.asObj(); "${po?.str("name")}=${po?.str("value") ?: ""}"
-                }
-            })
-            val cookieHeader = reqHeaders.ci("cookie")
-            val setCookies = respHeaders.entries.filter { it.key.equals("set-cookie", true) }.flatMap { it.value.split('\n') }
-            val time = parseTime(o.str("startedDateTime")) ?: fallbackTime.also { fallbackTime += 10; setFallback(fallbackTime) }
-            val xhr = reqHeaders.ci("x-requested-with")?.equals("XMLHttpRequest", true) == true
-            var kind = LogKind.classify(url, mime, reqHeaders.ci("accept"), xhr)
-            if (kind == LogKind.OTHER && mime == null && method != "GET") kind = LogKind.XHR
-            out += NetworkLog(
-                id = UUID.randomUUID().toString(),
-                timestamp = time,
-                method = method,
-                url = url,
-                requestHeaders = if (cookieHeader != null || reqHeaders.isNotEmpty()) reqHeaders else emptyMap(),
-                requestBody = reqBody,
-                responseCode = resp?.get("status")?.takeIf { it.isJsonPrimitive }?.asInt ?: 0,
-                responseHeaders = respHeaders,
-                responseBody = body,
-                cookies = setCookies,
-                mimeType = mime,
-                isXHR = xhr || kind == LogKind.XHR,
-                duration = o.get("time")?.takeIf { it.isJsonPrimitive }?.asDouble?.toLong() ?: 0L,
-                source = source,
-                kind = kind,
-                isMainFrame = kind == LogKind.DOC && reqHeaders.ci("sec-fetch-dest")?.equals("document", true) == true,
-                responseSize = content?.get("size")?.takeIf { it.isJsonPrimitive }?.asLong ?: -1L
-            )
-        }
+    private val KINDS = setOf(
+        LogKind.DOC, LogKind.XHR, LogKind.STREAM, LogKind.MEDIA, LogKind.SCRIPT, LogKind.STYLE, LogKind.IMAGE, LogKind.FONT, LogKind.SOCKET, LogKind.OTHER
+    )
+
+    /** Tools store anything they are not sure about as base64, playlists and JSON included. */
+    private fun harBody(content: JsonObject?, mime: String?, contentType: String?): String? {
+        val text = content?.str("text") ?: return null
+        if (!content.str("encoding").equals("base64", true)) return text
+        if (text.length > 12_000_000) return "[${mime ?: "binary"} — ${text.length / 4 * 3} bytes, body not stored]"
+        val bytes = try { Base64.getMimeDecoder().decode(text) } catch (_: Throwable) { return null }
+        val head = String(bytes, 0, minOf(bytes.size, 256), Charsets.UTF_8)
+        val binary = (0 until minOf(bytes.size, 1024)).any { bytes[it].toInt() == 0 }
+        if (binary || !(isTextual(mime) || DeepCapture.sniffMime(head) != null)) return "[${mime ?: "binary"} — ${bytes.size} bytes, body not stored]"
+        val charset = contentType?.let { Regex("charset=([^;]+)", RegexOption.IGNORE_CASE).find(it)?.groupValues?.get(1) }
+        return String(bytes, DeepCapture.charsetOf(charset, bytes, mime))
     }
 
     private fun headers(o: JsonObject): Map<String, String> {
@@ -192,6 +307,8 @@ object LogImporter {
     private fun JsonElement.asObj(): JsonObject? = if (isJsonObject) asJsonObject else null
 
     private fun JsonObject.str(k: String): String? = get(k)?.takeIf { it.isJsonPrimitive }?.asString
+
+    private fun JsonObject.num(k: String): Double? = get(k)?.takeIf { it.isJsonPrimitive }?.asString?.toDoubleOrNull()
 
     private fun isTextual(mime: String?): Boolean {
         val m = mime?.lowercase() ?: return true

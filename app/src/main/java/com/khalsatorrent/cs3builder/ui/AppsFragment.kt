@@ -60,6 +60,7 @@ class AppsFragment : Fragment() {
     private var apps: List<AppEntry> = emptyList()
     private val adapter = AppAdapter { showAppActions(it) }
     private var pendingMonitor: AppEntry? = null
+    private var launchWhenReady: String? = null
 
     /** Android asks once for permission to create the local VPN. */
     private val vpnConsent = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -85,12 +86,15 @@ class AppsFragment : Fragment() {
             override fun afterTextChanged(s: Editable?) = filter(s?.toString().orEmpty())
         })
         renderTools()
-        binding.btnMonitorStop.setOnClickListener { AppMonitorService.stop(requireContext()) }
+        binding.btnMonitorStop.setOnClickListener {
+            if (AppMonitorService.session.value != null) AppMonitorService.stop(requireContext())
+            else { AppMonitorService.dismissResults(); renderMonitor() }
+        }
         binding.btnMonitorHosts.setOnClickListener { showHosts() }
-        binding.btnMonitorOpen.setOnClickListener { AppMonitorService.session.value?.let { launch(it.pkg) } }
-        AppMonitorService.session.observe(viewLifecycleOwner) { renderMonitor() }
+        binding.btnMonitorOpen.setOnClickListener { shownSession()?.let { launch(it.pkg) } }
+        AppMonitorService.session.observe(viewLifecycleOwner) { onSession(it) }
         AppMonitorService.hosts.observe(viewLifecycleOwner) { renderMonitor() }
-        AppMonitorService.error.observe(viewLifecycleOwner) { msg -> if (msg != null) { toast(msg); AppMonitorService.error.value = null } }
+        AppMonitorService.error.observe(viewLifecycleOwner) { msg -> if (msg != null) { launchWhenReady = null; toast(msg); AppMonitorService.error.value = null } }
     }
 
     // ---- built-in App Monitor ----
@@ -104,29 +108,51 @@ class AppsFragment : Fragment() {
     }
 
     private fun beginMonitor(app: AppEntry) {
+        // The app is opened from the session observer, once the monitor is really running
+        launchWhenReady = app.pkg
         AppMonitorService.start(requireContext(), app.pkg, app.label)
-        toast("Monitoring ${app.label} — use it now, then come back to see its servers")
+    }
+
+    private fun onSession(s: AppMonitorService.Session?) {
+        renderMonitor()
+        if (s == null || s.pkg != launchWhenReady) return
+        launchWhenReady = null
+        toast("Monitoring ${s.label} — use it now, then come back to see its servers")
         // Give the tunnel a moment so the app's first lookups are caught
-        view?.postDelayed({ if (isAdded) launch(app.pkg) }, 700)
+        view?.postDelayed({ if (isAdded) launch(s.pkg) }, 500)
     }
 
     private fun renderMonitor() {
         val b = _binding ?: return
-        val s = AppMonitorService.session.value
+        // After Stop the card stays, because that is when the list is wanted
+        val running = AppMonitorService.session.value != null
+        val s = shownSession()
         b.cardMonitor.visibility = if (s == null) View.GONE else View.VISIBLE
         if (s == null) return
+        if (stopLabel == null) stopLabel = b.btnMonitorStop.text
+        b.btnMonitorStop.text = if (running) stopLabel else "Close"
         val hosts = AppMonitorService.hosts.value.orEmpty()
         val api = hosts.count { it.kind == HostClassifier.Kind.API || it.kind == HostClassifier.Kind.APP }
         val media = hosts.count { it.kind == HostClassifier.Kind.MEDIA }
         val mins = ((System.currentTimeMillis() - s.started) / 60000).toInt()
-        b.tvMonitorTitle.text = "● Monitoring ${s.label}"
+        b.tvMonitorTitle.text = if (running) "● Monitoring ${s.label}" else "■ Finished — ${s.label}"
+        if (!running) {
+            b.tvMonitorStats.text = "${hosts.size} servers · $api app/API · $media video/CDN. Every server is also in Logs."
+            return
+        }
         b.tvMonitorStats.text = if (hosts.isEmpty())
             "No lookups yet — open ${s.label} and browse, search, play something. (${mins}m)"
         else "${hosts.size} servers · $api app/API · $media video/CDN · ${mins}m. Every server is also in Logs."
     }
 
+    private var stopLabel: CharSequence? = null
+
+    /** The running session, or the one that just ended while its results are still on screen. */
+    private fun shownSession(): AppMonitorService.Session? =
+        AppMonitorService.session.value ?: AppMonitorService.lastSession?.takeIf { !AppMonitorService.hosts.value.isNullOrEmpty() }
+
     private fun showHosts() {
-        val s = AppMonitorService.session.value
+        val s = shownSession()
         val hosts = AppMonitorService.hosts.value.orEmpty()
         if (hosts.isEmpty()) { toast("Nothing yet — use the app first"); return }
         val labels = hosts.map { h -> "[${h.kind.label}] ${h.host}  ×${h.count}" }.toTypedArray()
@@ -159,7 +185,7 @@ class AppsFragment : Fragment() {
             .show()
     }
 
-    private fun toast(msg: String) = Toast.makeText(requireContext(), msg, Toast.LENGTH_LONG).show()
+    private fun toast(msg: String) { Toast.makeText(context ?: return, msg, Toast.LENGTH_LONG).show() }
 
     override fun onHiddenChanged(hidden: Boolean) {
         super.onHiddenChanged(hidden)

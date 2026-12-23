@@ -8,6 +8,10 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.ParcelFileDescriptor
+import android.system.ErrnoException
+import android.system.Os
+import android.system.OsConstants
+import android.system.StructPollfd
 import androidx.lifecycle.MutableLiveData
 import com.khalsatorrent.cs3builder.model.LogKind
 import com.khalsatorrent.cs3builder.model.NetworkLog
@@ -44,7 +48,7 @@ class AppMonitorService : VpnService() {
 
     data class Session(val pkg: String, val label: String, val started: Long)
 
-    private var tun: ParcelFileDescriptor? = null
+    @Volatile private var tun: ParcelFileDescriptor? = null
     private var reader: Thread? = null
     private var pool: ExecutorService? = null
     @Volatile private var running = false
@@ -87,7 +91,12 @@ class AppMonitorService : VpnService() {
             return false
         }
         if (Build.VERSION.SDK_INT >= 29) builder.setMetered(false)
-        builder.setBlocking(true)
+        // Only DNS is routed in, over IPv4. Without this Android would block the app's IPv6
+        // connections altogether, and on many mobile networks that is most of its traffic.
+        try { builder.allowFamily(OsConstants.AF_INET); builder.allowFamily(OsConstants.AF_INET6) } catch (_: Throwable) { }
+        // Non-blocking + poll: a thread stuck in read() keeps the VPN (and its key icon) alive
+        // after Stop until the app happens to send one more packet.
+        builder.setBlocking(false)
 
         val fd = try { builder.establish() } catch (e: Exception) {
             error.postValue("Could not start the monitor: ${e.message}"); null
@@ -105,7 +114,9 @@ class AppMonitorService : VpnService() {
         pool = Executors.newFixedThreadPool(8)
         running = true
         seen.clear()
-        session.postValue(Session(pkg, label, System.currentTimeMillis()))
+        val started = Session(pkg, label, System.currentTimeMillis())
+        lastSession = started
+        session.postValue(started)
         hosts.postValue(emptyList())
         error.postValue(null)
         reader = Thread({ readLoop(fd) }, "cs3-monitor").apply { start() }
@@ -115,8 +126,18 @@ class AppMonitorService : VpnService() {
     private fun readLoop(fd: ParcelFileDescriptor) {
         val input = FileInputStream(fd.fileDescriptor)
         val buf = ByteArray(32767)
-        while (running) {
-            val n = try { input.read(buf) } catch (_: Throwable) { -1 }
+        val poll = arrayOf(StructPollfd().apply { this.fd = fd.fileDescriptor; events = OsConstants.POLLIN.toShort() })
+        while (running && tun === fd) {
+            val ready = try {
+                poll[0].revents = 0
+                Os.poll(poll, 500)
+            } catch (e: ErrnoException) { if (e.errno == OsConstants.EINTR) 0 else -1 } catch (_: Throwable) { -1 }
+            if (ready < 0) break
+            if (ready == 0) continue
+            if (poll[0].revents.toInt() and OsConstants.POLLIN == 0) break // closed
+            val n = try { input.read(buf) } catch (e: java.io.IOException) {
+                if ((e.cause as? ErrnoException)?.errno == OsConstants.EAGAIN) 0 else -1
+            } catch (_: Throwable) { -1 }
             if (n < 0) break
             if (n == 0) continue
             val q = try { DnsPacket.parseIpv4Udp(buf, n) } catch (_: Throwable) { null } ?: continue   // only DNS is routed here; drop the rest
@@ -234,6 +255,14 @@ class AppMonitorService : VpnService() {
         /** Hostnames seen this session, most interesting first. */
         val hosts = MutableLiveData<List<Host>>(emptyList())
         val error = MutableLiveData<String?>(null)
+        /** The session that ended last; its hosts stay readable until they are dismissed. */
+        @Volatile var lastSession: Session? = null
+            private set
+
+        fun dismissResults() {
+            lastSession = null
+            hosts.value = emptyList()
+        }
 
         fun start(context: Context, pkg: String, label: String) {
             try {

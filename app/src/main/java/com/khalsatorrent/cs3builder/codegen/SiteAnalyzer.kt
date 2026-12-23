@@ -2,6 +2,8 @@ package com.khalsatorrent.cs3builder.codegen
 
 import com.khalsatorrent.cs3builder.model.LogKind
 import com.khalsatorrent.cs3builder.model.NetworkLog
+import com.khalsatorrent.cs3builder.network.LoggingWebViewClient
+import com.khalsatorrent.cs3builder.utils.Urls
 import org.jsoup.nodes.Document
 import java.net.URI
 import java.net.URLDecoder
@@ -19,7 +21,9 @@ data class SearchInfo(
     val isJson: Boolean,
     val json: JsonShape?,
     val cards: CardSelectors?,
-    val extraHeaders: Map<String, String>
+    val extraHeaders: Map<String, String>,
+    /** The answer is JSON with the result list as ready-made HTML in this field. */
+    val htmlPath: List<String>? = null
 )
 
 data class StreamInfo(val url: String, val type: String, val referer: String?, val origin: String?, val host: String)
@@ -38,7 +42,7 @@ data class SiteAnalysis(
     val search: SearchInfo?,
     val listingCards: CardSelectors?,
     val sections: List<Pair<String, String>>,
-    val pagination: String?,           // "path" (/page/2/), "query:<param>" (?page=2) or null
+    val pagination: String?,           // "path:/page/{n}/", "query:<param>" (?page=2) or null
     val detail: DetailSelectors?,
     val detailUrl: String?,
     val streams: List<StreamInfo>,
@@ -48,7 +52,13 @@ data class SiteAnalysis(
     val pagesAnalyzed: Int,
     val notes: List<String>,
     /** JSON API flow (catalogue -> detail -> stream) reconstructed from the capture, when recognised. */
-    val apiFlow: ApiFlow? = null
+    val apiFlow: ApiFlow? = null,
+    /** Episodes, servers and player address loaded in steps (HTML pieces), when captured. */
+    val ajax: AjaxFlow? = null,
+    /** The same for titles without an episode list. */
+    val ajaxMovie: AjaxFlow? = null,
+    /** Site built on themoviedb.org plus embedded players. */
+    val tmdb: TmdbFlow? = null
 )
 
 object SiteAnalyzer {
@@ -66,6 +76,12 @@ object SiteAnalyzer {
         "segment.io", "amplitude.com", "mixpanel", "bugsnag", "newrelic", "datadoghq",
         "turnstile.cloudflare", "hcaptcha", "google.com/recaptcha"
     )
+
+    /** Judged by the host: "https://site/share?to=facebook.com" is still the site. */
+    fun isNoise(url: String): Boolean {
+        val host = Urls.host(url)
+        return NOISE_HOSTS.any { n -> if (n.contains('/')) url.contains(n, true) else if (n == "wp.com") host == n || host.endsWith(".$n") else host.contains(n) }
+    }
 
     val KNOWN_EXTRACTORS = linkedMapOf(
         "streamtape" to "StreamTape", "tape.com" to "StreamTape", "strtape" to "StreamTape", "stape" to "StreamTape",
@@ -135,8 +151,11 @@ object SiteAnalyzer {
         "multiembed" to "MultiEmbed (needs custom code)"
     )
 
-    private val SEARCH_PARAMS = listOf("s", "q", "query", "keyword", "keywords", "search", "term", "k", "key", "searchword", "search_query", "title", "name", "wd")
-    private val STRONG_PARAMS = setOf("s", "q", "query", "keyword", "keywords", "search", "term", "searchword", "search_query", "wd")
+    private val SEARCH_PARAMS = listOf("s", "q", "query", "keyword", "keywords", "search", "term", "k", "key", "searchword", "search_query", "title", "name", "wd", "story", "subject", "find", "text", "words")
+    private val STRONG_PARAMS = setOf("s", "q", "query", "keyword", "keywords", "search", "term", "searchword", "search_query", "wd", "story")
+
+    /** Added to the key of pages that answered a POST, so they do not replace the page itself. */
+    private const val POSTED = "#posted"
 
     // Bounds that keep analysis of very large captures safe on a phone.
     private const val MAX_PAGES = 24
@@ -148,7 +167,7 @@ object SiteAnalyzer {
 
     fun analyze(allLogs: List<NetworkLog>, nameOverride: String? = null): SiteAnalysis {
         // oldest first is easier to reason about
-        val logs = allLogs.sortedBy { it.timestamp }.filter { l -> NOISE_HOSTS.none { l.url.contains(it, true) } }
+        val logs = allLogs.sortedBy { it.timestamp }.filterNot { isNoise(it.url) }
         val notes = mutableListOf<String>()
 
         val baseUrl = detectBaseUrl(logs)
@@ -158,13 +177,18 @@ object SiteAnalyzer {
         // ---- HTML pages (prefer rendered DOM; fall back to raw HTML from deep capture)
         // Bounded so a capture full of gigantic pages cannot exhaust memory or freeze the generator.
         val pages = LinkedHashMap<String, Document>()
+        // Pages are compared without the trailing slash, but opened exactly as the site writes them:
+        // "/genre/action" is a 404 on sites that only know "/genre/action/".
+        val realUrl = HashMap<String, String>()
         fun addPage(l: NetworkLog) {
             val body = l.responseBody ?: return
             if (body.length > MAX_PAGE_CHARS || !looksLikeHtml(body)) return
             val parsed = try { HtmlAnalyzer.parse(body, l.url) } catch (_: Throwable) { null } ?: return
-            val key = norm(l.url)
+            // The answer to a posted search has the address of the page it was posted to
+            val key = norm(l.url) + if (l.responseHeaders.containsKey(LoggingWebViewClient.POST_RESULT) || l.method == "POST") POSTED else ""
             pages.remove(key)
             pages[key] = parsed
+            realUrl[key] = l.url.substringBefore('#')
             while (pages.size > MAX_PAGES) {
                 // Keep the home page pinned; evict the oldest other page.
                 val victim = pages.keys.firstOrNull { pathOf(it).trim('/').isNotEmpty() } ?: pages.keys.first()
@@ -175,7 +199,7 @@ object SiteAnalyzer {
         logs.filter { it.kind == LogKind.DOM }.forEach { addPage(it) }
         val sitePages = pages.filterKeys { HtmlAnalyzer.sameSite(it, host) }
 
-        val home = sitePages.entries.firstOrNull { (u, _) -> pathOf(u).trim('/').isEmpty() }?.value
+        val home = sitePages.entries.firstOrNull { (u, _) -> !u.endsWith(POSTED) && !u.contains("?") && pathOf(u).trim('/').isEmpty() }?.value
         val language = (home ?: sitePages.values.firstOrNull())?.let { HtmlAnalyzer.language(it) } ?: "en"
 
         // ---- cards on every page
@@ -183,24 +207,43 @@ object SiteAnalyzer {
         val allCardHrefs = cardsByPage.values.filterNotNull().flatMap { it.hrefs }.map { norm(it) }.toSet()
 
         // ---- search
-        val search = detectSearch(logs, host, sitePages)
+        val search = detectSearch(logs, host, sitePages, home?.let { cardsByPage[norm(baseUrl)] })
         if (search == null) notes += "No search was captured — search for a title on the site, then regenerate."
 
         // ---- listing cards: home first, otherwise the page with the most cards
         val listingCards = home?.let { cardsByPage[norm(baseUrl)] ?: HtmlAnalyzer.detectCards(it, host) }
-            ?: cardsByPage.values.filterNotNull().maxByOrNull { it.count }
+            ?: cardsByPage.filterKeys { !it.endsWith(POSTED) }.values.filterNotNull().maxByOrNull { it.count }
             ?: search?.cards
         if (listingCards == null && search?.json == null) notes += "Could not find a repeating card layout — generic selectors were used; check toSearchResult()."
 
+        // ---- pagination
+        val navLinks = home?.let { HtmlAnalyzer.navSections(it, host) }.orEmpty()
+        val pagination = detectPagination(logs, sitePages, host, navLinks.map { it.first })
+
         // ---- sections for the home page
         val sections = mutableListOf<Pair<String, String>>()
-        cardsByPage.forEach { (u, c) ->
-            if (c != null && u != norm(baseUrl) && !u.contains('?') && search?.sampleUrl?.let { norm(it) } != u && u !in allCardHrefs && sections.size < 4) {
-                sections += u to labelFromPath(u)
+        val listing = cardsByPage[norm(baseUrl)]
+        if (listing != null && listing.count >= 4) {
+            // The "2" at the bottom of a home page often leads into another list (/latest/2/);
+            // that list is then what continues past the first page
+            val list = home?.let { pagedList(it, pagination, host) }
+            val own = navLinks.firstOrNull { list != null && norm(it.first) == norm(list) }
+            sections += if (list == null || norm(list) == norm(baseUrl)) "$baseUrl/" to "Latest" else own ?: (list to "Latest")
+        }
+        cardsByPage.filterKeys { !it.endsWith(POSTED) }.forEach { (u, c) ->
+            val real = realUrl[u] ?: u
+            val first = firstPage(real, pagination)
+            if (c != null && c.count >= 4 && norm(first) != norm(baseUrl) && !first.contains('?') && search?.sampleUrl?.let { norm(it) } != u &&
+                u !in allCardHrefs && !Regex("/(search|find)(/|$)").containsMatchIn(first) && sections.none { norm(it.first) == norm(first) } && sections.size < 5
+            ) {
+                sections += first to labelFromPath(first)
             }
         }
-        home?.let { HtmlAnalyzer.navSections(it, host) }?.forEach { (u, t) ->
-            if (sections.none { norm(it.first) == norm(u) } && sections.size < 8) sections += u to t
+        navLinks.forEach { (u, t) ->
+            val i = sections.indexOfFirst { norm(it.first) == norm(u) }
+            // The site's own name for a section beats the one made from its address
+            if (i > 0) sections[i] = u to t
+            else if (i < 0 && norm(u) != norm(baseUrl) && norm(u) !in allCardHrefs && sections.size < 9) sections += u to t
         }
 
         // ---- detail page: a captured page that a card linked to
@@ -209,7 +252,15 @@ object SiteAnalyzer {
             ?: sitePages.entries.firstOrNull { (u, d) ->
                 u != norm(baseUrl) && (d.selectFirst("meta[property=og:type][content*=video]") != null || d.selectFirst("meta[property=og:type][content*=movie]") != null)
             }
-        val detail = detailEntry?.let { HtmlAnalyzer.detectDetail(it.value, host) }
+        val detail = detailEntry?.let { HtmlAnalyzer.detectDetail(it.value, host) }?.let { d ->
+            // The servers are often only on the page that plays (an episode or a movie)
+            if (d.serverSelector != null) d
+            else sitePages.values.firstNotNullOfOrNull { HtmlAnalyzer.detectServers(it) }?.let { (sel, attr) -> d.copy(serverSelector = sel, serverAttr = attr) } ?: d
+        }?.let { d ->
+            // The analysed page may be a movie, or a series that lists its episodes per season page
+            if (d.episodes != null) d
+            else sitePages.entries.filter { (u, _) -> u != norm(baseUrl) && !u.contains(POSTED) }.mapNotNull { (_, p) -> HtmlAnalyzer.detectEpisodes(p, host) }.maxByOrNull { it.count }?.let { d.copy(episodes = it) } ?: d
+        }?.let { d -> if (d.isDooPlay || sitePages.values.none { it.selectFirst("li.dooplay_player_option, [data-post][data-nume]") != null }) d else d.copy(isDooPlay = true) }
         if (detailEntry == null) notes += "No detail page captured — open a movie/show page from the list, then regenerate."
 
         // ---- streams, embeds, APIs
@@ -248,7 +299,7 @@ object SiteAnalyzer {
             .forEach { embedUrls += it.url }
         sitePages.values.forEach { d -> d.select("iframe[src], iframe[data-src]").forEach { f ->
             val src = f.absUrl("data-src").ifBlank { f.absUrl("src") }
-            if (src.startsWith("http") && !HtmlAnalyzer.sameSite(src, host) && NOISE_HOSTS.none { src.contains(it) }) embedUrls += src
+            if (src.startsWith("http") && !HtmlAnalyzer.sameSite(src, host) && !isNoise(src)) embedUrls += src
         } }
         streams.mapNotNull { it.referer }.filter { it.startsWith("http") && !HtmlAnalyzer.sameSite(it, host) }.forEach { embedUrls += it }
         val embeds = embedUrls.distinctBy { hostOf(it) }.map { u ->
@@ -289,16 +340,9 @@ object SiteAnalyzer {
         val cookies = cookieSet.distinctBy { it.substringBefore('=') }
         val cloudflare = cookies.any { it.startsWith("cf_clearance") } ||
             logs.any { HtmlAnalyzer.sameSite(it.url, host) && it.responseCode in listOf(403, 503) && it.responseHeader("server")?.contains("cloudflare", true) == true }
-        if (cloudflare) notes += "Cloudflare protection detected — if requests fail in CloudStream, add `interceptor = CloudflareKiller()` to the requests."
+        if (cloudflare) notes += "Cloudflare protection detected: the bypass is switched on in the extension's settings (gear icon in CloudStream). Turn it off there if the site works without it."
 
-        // ---- pagination
         val siteUrls = logs.filter { HtmlAnalyzer.sameSite(it.url, host) }.map { it.url }
-        val pageLinks = sitePages.values.flatMap { d -> d.select("a[href]").map { it.absUrl("href") } }.filter { HtmlAnalyzer.sameSite(it, host) }
-        val pagination = when {
-            (siteUrls + pageLinks).any { Regex("/page/\\d+").containsMatchIn(it) } -> "path"
-            pageLinks.any { Regex("[?&]page=\\d+").containsMatchIn(it) } -> "query:page"
-            else -> logs.filter { (it.kind == LogKind.DOC || it.kind == LogKind.DOM) && HtmlAnalyzer.sameSite(it.url, host) }.map { it.url }.firstNotNullOfOrNull { Regex("[?&](page|p|pg)=(\\d+)").find(it)?.groupValues?.get(1) }?.let { "query:$it" }
-        }
 
         // ---- frameworks
         val frameworks = mutableListOf<String>()
@@ -315,20 +359,24 @@ object SiteAnalyzer {
 
         // ---- JSON API flow (catalogue list -> detail/episodes -> stream pipeline)
         val apiFlow = try { ApiFlowAnalyzer.analyze(logs, host, baseUrl) } catch (_: Throwable) { null }
-        if (apiFlow != null) notes += apiFlow.notes
+        val tmdb = try { TmdbAnalyzer.analyze(logs, host) } catch (_: Throwable) { null }
+        if (apiFlow != null && tmdb == null) notes += apiFlow.notes
+        if (tmdb != null) notes += tmdb.notes
+        val (ajax, ajaxMovie) = (if (detail?.isDooPlay == true) null else try { AjaxAnalyzer.analyze(logs, host, sitePages) } catch (_: Throwable) { null }) ?: (null to null)
+        for (f in listOfNotNull(ajax, ajaxMovie)) notes += "The player is opened in steps (" + (f.steps.map { it.url } + f.finalUrl).joinToString(" → ") { it.substringAfter("://").substringAfter('/', "").take(60) } + "); the module follows them."
 
         return SiteAnalysis(
             baseUrl = baseUrl, host = host, providerName = name, language = language, tvTypes = types,
             headers = headers, cookies = cookies, usesCloudflare = cloudflare, search = search,
             listingCards = pickedCards, sections = sections, pagination = pagination,
             detail = pickedDetail, detailUrl = detailEntry?.key, streams = streams, embeds = embeds, apis = apis,
-            frameworks = frameworks, pagesAnalyzed = sitePages.size, notes = notes, apiFlow = apiFlow
+            frameworks = frameworks, pagesAnalyzed = sitePages.size, notes = notes, apiFlow = apiFlow, ajax = ajax, ajaxMovie = ajaxMovie, tmdb = tmdb
         )
     }
 
     // ------------------------------------------------------------------------- search
 
-    private fun detectSearch(logs: List<NetworkLog>, host: String, pages: Map<String, Document>): SearchInfo? {
+    private fun detectSearch(logs: List<NetworkLog>, host: String, pages: Map<String, Document>, listing: CardSelectors? = null): SearchInfo? {
         data class Cand(val log: NetworkLog, val param: String?, val value: String, val score: Int, val pathStyle: Boolean)
         val cands = mutableListOf<Cand>()
         for (l in logs) {
@@ -347,9 +395,11 @@ object SiteAnalyzer {
                     if (onSite) s += 2
                     if (l.responseBody != null) s += 2
                     if (l.kind == LogKind.XHR) s += 1
+                    // A one-time code in the address stops working after a while
+                    if (params.keys.any { it.contains("nonce", true) || it.contains("token", true) }) s -= 4
                     if (s >= 4) cands += Cand(l, k, v, s, false)
                 }
-            Regex("/search/([^/?#]+)", RegexOption.IGNORE_CASE).find(l.url)?.let { m ->
+            Regex("/search/([^/?#]+)", RegexOption.IGNORE_CASE).find(l.url)?.takeIf { !it.groupValues[1].matches(Regex("(?i)(multi|movie|movies|tv|all|anime|series|results?|index(\\.\\w+)?|page|ajax|suggest.*)")) }?.let { m ->
                 val v = decode(m.groupValues[1])
                 if (v.isNotBlank() && v.length < 60) cands += Cand(l, null, v, 6 + (if (onSite) 2 else 0) + (if (l.responseBody != null) 2 else 0), true)
             }
@@ -368,12 +418,18 @@ object SiteAnalyzer {
         // Prefer requests that came back with a body; the most specific/highest score wins.
         val best = cands.maxWithOrNull(compareBy<Cand> { it.score }.thenBy { minOf(it.log.responseBody?.length ?: 0, 1_500_000) }) ?: return null
         val l = best.log
-        val rawBody = l.responseBody ?: pages[norm(l.url)]?.outerHtml()
+        val resultPage = pages[norm(l.url) + if (l.method == "POST") POSTED else ""]
+        val rawBody = l.responseBody ?: resultPage?.outerHtml()
         val body = rawBody?.takeIf { it.length <= MAX_SEARCH_BODY_CHARS }
         val json = try { JsonShape.analyze(body) } catch (_: Throwable) { null }
-        val cards = if (json == null) (pages[norm(l.url)] ?: body?.takeIf { looksLikeHtml(it) }?.let {
+        // {"html": "<div class=...>"} - the results are HTML packed in JSON
+        val packed = if (json == null || json.titleKey == null) htmlInJson(body) else null
+        val cards = if (json == null || packed != null) (packed?.second?.let { HtmlAnalyzer.parse(it, l.url) } ?: resultPage ?: body?.takeIf { looksLikeHtml(it) || it.trimStart().startsWith("<") }?.let {
             try { HtmlAnalyzer.parse(it, l.url) } catch (_: Throwable) { null }
-        })?.let { HtmlAnalyzer.detectCards(it, host) } else null
+        })?.let { d ->
+            // Results usually look like the cards of the lists; one lonely result forms no pattern
+            HtmlAnalyzer.detectCards(d, host) ?: listing?.takeIf { d.selectFirst(it.container) != null }
+        } else null
 
         val extra = l.requestHeaders.filterKeys { k ->
             val lk = k.lowercase()
@@ -400,7 +456,7 @@ object SiteAnalyzer {
             template = when {
                 best.pathStyle -> {
                     val m = Regex("/search/([^/?#]+)", RegexOption.IGNORE_CASE).find(l.url)!!
-                    KotlinText.esc(l.url.substring(0, m.range.first) + "/search/") + "§{query.enc()}" +
+                    KotlinText.esc(l.url.substring(0, m.range.first) + "/search/") + "§{query.encPath()}" +
                         KotlinText.esc(l.url.substring(m.range.last + 1))
                 }
                 else -> {
@@ -417,17 +473,93 @@ object SiteAnalyzer {
         }
         return SearchInfo(
             sampleUrl = l.url, method = if (l.method == "DOM") "GET" else l.method, query = best.value, urlTemplate = template, formBody = formBody, jsonBody = jsonBody,
-            isJson = json != null, json = json, cards = cards, extraHeaders = extra
+            isJson = json != null && packed == null, json = if (packed == null) json else null, cards = cards, extraHeaders = extra, htmlPath = packed?.first
         )
+    }
+
+    private fun htmlInJson(body: String?): Pair<List<String>, String>? {
+        val root = JsonShape.parse(body)?.takeIf { it.isJsonObject } ?: return null
+        var best: Pair<List<String>, String>? = null
+        fun visit(o: com.google.gson.JsonObject, path: List<String>) {
+            o.entrySet().forEach { (k, v) ->
+                if (v.isJsonObject && path.size < 3) visit(v.asJsonObject, path + k)
+                else if (v.isJsonPrimitive && v.asJsonPrimitive.isString) {
+                    val t = v.asString
+                    if (t.contains("<a ", true) && t.contains("href", true) && t.length > (best?.second?.length ?: 0)) best = path + k to t
+                }
+            }
+        }
+        visit(root.asJsonObject, emptyList())
+        return best
+    }
+
+    // ------------------------------------------------------------------------- pagination
+
+    private val PAGE_QUERY = Regex("[?&](page|paged|p|pg|pageno|page_no|pagina|seite|sayfa)=(\\d{1,4})(?=&|$)", RegexOption.IGNORE_CASE)
+    private val PAGE_PATH = Regex("(/page/|/page-|/pagina/|/seite/|/sayfa/|/p/|-page-|/page=|/index-|/)(\\d{1,4})(/|\\.html?)?$", RegexOption.IGNORE_CASE)
+
+    /** How page 2 of a list is addressed, from the page links on the lists and the pages that were opened. */
+    private fun detectPagination(logs: List<NetworkLog>, pages: Map<String, Document>, host: String, sections: List<String>): String? {
+        val votes = HashMap<String, Int>()
+        val lists = (pages.keys + sections.map { norm(it) } + pages.keys.map { norm(it.replace(PAGE_PATH, "")) }).toSet()
+        fun vote(url: String, weight: Int, sure: Boolean) {
+            if (!HtmlAnalyzer.sameSite(url, host)) return
+            PAGE_QUERY.find(url)?.let { m ->
+                if ((m.groupValues[2].toIntOrNull() ?: 0) >= 1) votes.merge("query:" + m.groupValues[1], weight) { a, b -> a + b }
+                return
+            }
+            val clean = url.substringBefore('?').substringBefore('#')
+            val m = PAGE_PATH.find(clean) ?: return
+            // "/movie/12" is a title; "/latest/2" is page 2 only when "/latest" is a list
+            val base = norm(clean.substring(0, m.range.first))
+            val named = m.groupValues[1] != "/"
+            if (!named && (!sure || base !in lists || (m.groupValues[2].toIntOrNull() ?: 0) > 500)) return
+            votes.merge("path:" + m.groupValues[1] + "{n}" + m.groupValues[3], weight) { a, b -> a + b }
+        }
+        for (d in pages.values) for (a in d.select("a[href]")) {
+            val t = a.text().trim()
+            val number = t.toIntOrNull()
+            val label = t.matches(Regex("(?i)(\\d{1,4}|next|older|more|»|›|>|→|next page.*|last)")) || a.attr("rel") == "next" || a.hasClass("next") ||
+                a.parents().take(3).any { p -> p.className().contains("pag", true) }
+            if (label) vote(a.absUrl("href"), if (number == 2 || number == null) 3 else 1, sure = true)
+        }
+        logs.filter { it.kind == LogKind.DOC && it.isMainFrame || it.kind == LogKind.DOM && it.isMainFrame }.forEach { vote(it.url, 5, sure = true) }
+        return votes.maxByOrNull { it.value }?.key
+    }
+
+    /** The list that the page links of [home] belong to; null when there are none. */
+    private fun pagedList(home: Document, pagination: String?, host: String): String? {
+        if (pagination == null) return null
+        for (a in home.select("a[href]")) {
+            if (a.text().trim() != "2" && a.attr("rel") != "next" && !a.text().trim().equals("next", true)) continue
+            val url = a.absUrl("href").substringBefore('#')
+            val first = firstPage(url, pagination)
+            if (first != url && HtmlAnalyzer.sameSite(first, host)) return first
+        }
+        return null
+    }
+
+    /** The first page of the list that [url] is a page of. */
+    private fun firstPage(url: String, pagination: String?): String {
+        if (pagination == null) return url
+        if (pagination.startsWith("query:")) {
+            val p = pagination.removePrefix("query:")
+            val q = url.substringAfter('?', "").split('&').filter { it.isNotEmpty() && !it.substringBefore('=').equals(p, true) }
+            return url.substringBefore('?') + if (q.isEmpty()) "" else "?" + q.joinToString("&")
+        }
+        val tpl = pagination.removePrefix("path:")
+        val rx = Regex(Regex.escape(tpl.substringBefore("{n}")) + "\\d{1,4}" + Regex.escape(tpl.substringAfter("{n}")) + "$")
+        val m = rx.find(url.substringBefore('?')) ?: return url
+        return url.substring(0, m.range.first) + if (tpl.endsWith("/")) "/" else ""
     }
 
     // ------------------------------------------------------------------------- helpers
 
     private fun detectBaseUrl(logs: List<NetworkLog>): String {
-        val main = logs.filter { (it.isMainFrame || it.kind == LogKind.DOM) && it.url.startsWith("http") }
+        val main = logs.filter { it.isMainFrame && it.url.startsWith("http") }
         val pool = main.ifEmpty { logs.filter { it.kind == LogKind.XHR || it.kind == LogKind.DOC } }.ifEmpty { logs }
-        val counts = pool.mapNotNull { l -> try { URI(l.url).let { u -> if (u.host != null) "${u.scheme}://${u.host}" else null } } catch (_: Exception) { null } }
-            .groupingBy { it }.eachCount()
+        // With the port: "http://192.168.1.5:8096" without it is another site
+        val counts = pool.mapNotNull { l -> Urls.origin(l.url).ifEmpty { null } }.groupingBy { it }.eachCount()
         return counts.maxByOrNull { it.value }?.key ?: "https://example.com"
     }
 
@@ -447,11 +579,12 @@ object SiteAnalyzer {
     private fun detectTypes(urls: List<String>, detail: DetailSelectors?): List<String> {
         val joined = urls.joinToString(" ").lowercase()
         val types = mutableListOf<String>()
+        if (Regex("//[^/ ]*(porn|xxx|xnxx|xvideo|hentai|milf|\\bjav|sex|nsfw|fuck|erotic|naked)").containsMatchIn(joined)) return listOf("NSFW")
         if (Regex("anime|donghua|animepahe|gogoanime|aniwatch|zoro").containsMatchIn(joined)) types += "Anime"
         if (Regex("movie|film|cinema").containsMatchIn(joined) || types.isEmpty()) types += "Movie"
         if (Regex("series|/tv|season|episode|drama|show|/ep[-/]").containsMatchIn(joined) || detail?.episodes != null) types += "TvSeries"
         if (Regex("drama|kdrama|korean|asian|cdrama|jdrama|doramas").containsMatchIn(joined)) types += "AsianDrama"
-        if (Regex("\\blive\\b|/live/|iptv|channel").containsMatchIn(joined)) types += "Live"
+        if (Regex("/live(-?tv)?(/|\\b)|iptv|/channels?/").containsMatchIn(joined)) types += "Live"
         if (Regex("cartoon|toon|nick|disney").containsMatchIn(joined)) types += "Cartoon"
         if (Regex("documentary|docu").containsMatchIn(joined)) types += "Documentary"
         return types.distinct()
@@ -471,7 +604,7 @@ object SiteAnalyzer {
         return head.contains("<html") || head.contains("<!doctype html") || head.contains("<head") || head.contains("<body")
     }
 
-    fun hostOf(url: String): String? = try { URI(url).host } catch (_: Exception) { null }
+    fun hostOf(url: String): String? = Urls.host(url).ifEmpty { null }
 
     private fun pathOf(url: String): String = try { URI(url).rawPath ?: "" } catch (_: Exception) { url.substringAfter("://").substringAfter('/', "") }
 

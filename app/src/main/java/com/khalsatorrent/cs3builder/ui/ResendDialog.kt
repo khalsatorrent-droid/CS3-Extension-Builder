@@ -78,10 +78,16 @@ object ResendDialog {
             .setView(ScrollView(context).apply { addView(form) })
             .setPositiveButton("Send") { _, _ ->
                 send(context, method.text.toString().trim().uppercase().ifBlank { "GET" }, url.text.toString().trim(),
-                    parseHeaders(headers.text.toString()), bodyField.text.toString().takeIf { it.isNotBlank() }, log)
+                    parseHeaders(headers.text.toString()), editedBody(bodyField.text.toString(), originalBody), log)
             }
             .setNegativeButton("Cancel", null)
             .show()
+    }
+
+    /** The editor shows only the start of a huge body; when that part was not edited, send all of it. */
+    fun editedBody(shown: String, original: String): String? = when {
+        original.length > MAX_EDITOR_BODY && shown == original.take(MAX_EDITOR_BODY) -> original
+        else -> shown.takeIf { it.isNotBlank() }
     }
 
     fun parseHeaders(text: String): LinkedHashMap<String, String> {
@@ -94,13 +100,18 @@ object ResendDialog {
     }
 
     private fun send(context: Context, verb: String, url: String, headers: Map<String, String>, body: String?, original: NetworkLog) {
-        if (!url.startsWith("http")) { toastLike(context, "URL must start with http"); return }
+        if (!url.startsWith("http://", true) && !url.startsWith("https://", true)) { toastLike(context, "URL must start with http"); return }
         val started = System.currentTimeMillis()
         Thread {
             val result = try {
                 val type = headers.entries.firstOrNull { it.key.equals("Content-Type", true) }?.value?.toMediaTypeOrNull()
+                // GET and HEAD cannot carry a body (OkHttp refuses them), so it is left out and said so
+                val noBody = verb == "GET" || verb == "HEAD"
                 val reqBody = when {
-                    body != null -> body.toRequestBody(type)
+                    noBody -> null
+                    // As bytes: the text version adds "; charset=utf-8" to the Content-Type, and
+                    // strict APIs then answer 415
+                    body != null -> body.toByteArray().toRequestBody(type)
                     verb in setOf("POST", "PUT", "PATCH") -> ByteArray(0).toRequestBody(null)
                     else -> null
                 }
@@ -110,6 +121,8 @@ object ResendDialog {
                 }.build()
                 client.newCall(req).execute().use { r ->
                     // Bound the replayed response so a huge media/binary reply cannot fill the heap.
+                    val mime = r.header("Content-Type")?.substringBefore(';')?.trim()
+                    val charset = r.header("Content-Type")?.let { Regex("charset=([^;]+)", RegexOption.IGNORE_CASE).find(it)?.groupValues?.get(1) }
                     val text = r.body?.byteStream()?.use { input ->
                         val out = java.io.ByteArrayOutputStream(64 * 1024)
                         val buf = ByteArray(32 * 1024)
@@ -120,10 +133,10 @@ object ResendDialog {
                             out.write(buf, 0, n)
                             total += n
                         }
-                        out.toString(Charsets.UTF_8.name()) + if (total >= MAX_REPLAY_BYTES) "\n…[truncated at ${MAX_REPLAY_BYTES / 1_000_000} MB]" else ""
+                        val bytes = out.toByteArray()
+                        String(bytes, com.khalsatorrent.cs3builder.network.DeepCapture.charsetOf(charset, bytes, mime)) + if (total >= MAX_REPLAY_BYTES) "\n…[truncated at ${MAX_REPLAY_BYTES / 1_000_000} MB]" else ""
                     }.orEmpty()
                     val respHeaders = r.headers.names().associateWith { r.headers(it).joinToString(", ") }
-                    val mime = r.header("Content-Type")?.substringBefore(';')?.trim()
                     val entry = NetworkLog(
                         id = UUID.randomUUID().toString(), timestamp = started, method = verb, url = url,
                         requestHeaders = headers, requestBody = body, responseCode = r.code, responseHeaders = respHeaders,
@@ -132,8 +145,9 @@ object ResendDialog {
                         kind = LogKind.classify(url, mime, headers.entries.firstOrNull { it.key.equals("Accept", true) }?.value, true), pageUrl = original.pageUrl,
                         responseSize = text.length.toLong()
                     )
-                    LogRepository.addLog(entry)
-                    "HTTP ${r.code} ${r.message} · ${text.length} chars · ${entry.duration} ms\n\n" + LogExporter.prettyBody(text.take(60_000))
+                    LogRepository.addLogs(listOf(entry)) // its own entry, also while capture is paused
+                    (if (noBody && body != null) "($verb requests cannot have a body, so it was not sent)\n\n" else "") +
+                        "HTTP ${r.code} ${r.message} · ${text.length} chars · ${entry.duration} ms\n\n" + LogExporter.prettyBody(text.take(60_000))
                 }
             } catch (t: Throwable) {
                 "Request failed: ${t.javaClass.simpleName}: ${t.message}"
