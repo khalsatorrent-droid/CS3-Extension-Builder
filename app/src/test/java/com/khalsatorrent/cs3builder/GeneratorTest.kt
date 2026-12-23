@@ -17,13 +17,13 @@ import org.junit.Test
 import java.util.zip.GZIPInputStream
 
 /**
- * Generates extensions from recorded visits to made-up sites (resources/captures), one per kind of
+ * Generates extensions from recorded visits to made-up sites (resources/recordings), one per kind of
  * site the generator knows. The addresses end in ".test" and exist nowhere.
  */
 class GeneratorTest {
 
     private fun capture(name: String): List<NetworkLog> =
-        GZIPInputStream(javaClass.getResourceAsStream("/captures/$name.json.gz")!!).use { LogImporter.importStream(it).logs }
+        GZIPInputStream(javaClass.getResourceAsStream("/recordings/$name.json.gz")!!).use { LogImporter.importStream(it).logs }
 
     private fun analyze(name: String): SiteAnalysis = SiteAnalyzer.analyze(capture(name), "Demo")
 

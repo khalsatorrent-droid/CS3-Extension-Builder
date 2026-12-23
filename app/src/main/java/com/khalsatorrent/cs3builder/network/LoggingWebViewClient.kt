@@ -50,7 +50,8 @@ class LoggingWebViewClient(
     private val gson = Gson()
     private val deep = DeepCapture(packageName)
     @Volatile private var currentPage: String? = null
-    @Volatile private var loading = false
+    /** When the current page load began; 0 once it finished. */
+    @Volatile private var loadingSince = 0L
     /** Address of the open page when it is the answer to a posted form (a search, usually). */
     @Volatile private var postedPage: String? = null
 
@@ -128,7 +129,9 @@ class LoggingWebViewClient(
     /** Single-page sites (React, Vue, Next…) change the address without loading a page. */
     override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) {
         super.doUpdateVisitedHistory(view, url, isReload)
-        if (url == null || isReload || url == currentPage || loading || !url.startsWith("http")) return
+        if (url == null || isReload || url == currentPage || !url.startsWith("http")) return
+        // A real page load reports here as well. Some pages never "finish", so that is only believed for a while.
+        if (System.currentTimeMillis() - loadingSince < 10_000) return
         val before = currentPage
         currentPage = url
         callbacks.onUrlChanged(url)
@@ -158,7 +161,7 @@ class LoggingWebViewClient(
         super.onPageStarted(view, url, favicon)
         url ?: return
         currentPage = url
-        loading = true
+        loadingSince = System.currentTimeMillis()
         callbacks.onPageStarted(url)
         if (!settings.documentStartHook) view?.evaluateJavascript(CaptureScripts.HOOK, null)
     }
@@ -166,7 +169,7 @@ class LoggingWebViewClient(
     override fun onPageFinished(view: WebView?, url: String?) {
         super.onPageFinished(view, url)
         url ?: return
-        loading = false
+        loadingSince = 0L
         callbacks.onPageFinished(url)
         view ?: return
         // Harmless when already injected (the script guards itself)
