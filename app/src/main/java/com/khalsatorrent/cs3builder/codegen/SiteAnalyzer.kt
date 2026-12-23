@@ -340,7 +340,7 @@ object SiteAnalyzer {
         val cookies = cookieSet.distinctBy { it.substringBefore('=') }
         val cloudflare = cookies.any { it.startsWith("cf_clearance") } ||
             logs.any { HtmlAnalyzer.sameSite(it.url, host) && it.responseCode in listOf(403, 503) && it.responseHeader("server")?.contains("cloudflare", true) == true }
-        if (cloudflare) notes += "Cloudflare protection detected — if requests fail in CloudStream, add `interceptor = CloudflareKiller()` to the requests."
+        if (cloudflare) notes += "Cloudflare protection detected: the bypass is switched on in the extension's settings (gear icon in CloudStream). Turn it off there if the site works without it."
 
         val siteUrls = logs.filter { HtmlAnalyzer.sameSite(it.url, host) }.map { it.url }
 
