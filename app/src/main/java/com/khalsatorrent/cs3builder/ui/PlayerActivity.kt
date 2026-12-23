@@ -8,9 +8,11 @@ import android.view.ViewGroup
 import android.webkit.CookieManager
 import android.widget.FrameLayout
 import android.widget.Toast
+import androidx.annotation.OptIn
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.datasource.HttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
@@ -32,6 +34,7 @@ import androidx.media3.ui.PlayerView
  * played. HLS gets an HlsMediaSource, everything else a ProgressiveMediaSource, which covers the
  * direct .mp4 files these sites serve alongside the playlists.
  */
+@OptIn(UnstableApi::class)
 class PlayerActivity : Activity() {
 
     companion object {

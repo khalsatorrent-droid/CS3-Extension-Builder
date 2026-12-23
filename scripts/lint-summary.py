@@ -17,8 +17,23 @@ for issue in ET.parse(report).getroot().iter("issue"):
     level = "error" if issue.get("severity") in ("Error", "Fatal") else "warning"
     found[level].append(f"{issue.get('id')} {path}:{line} {issue.get('message')}")
 
+# GitHub cuts a message at about 4 KB, so the list goes out in parts and matters of style are only counted.
+STYLE = ("HardcodedText", "SetTextI18n", "GradleDependency", "Autofill", "ContentDescription",
+         "UnusedResources", "Overdraw", "RtlHardcoded", "SmallSp", "NewerVersionAvailable")
 for level, lines in found.items():
-    if lines:
-        text = "\n".join([f"Lint: {len(lines)} {level}(s)"] + sorted(lines))
-        text = text[:60000].replace("%", "%25").replace("\r", "").replace("\n", "%0A")
-        print(f"::{level}::{text}")
+    if not lines:
+        continue
+    kinds = {}
+    for line in lines:
+        kinds[line.split()[0]] = kinds.get(line.split()[0], 0) + 1
+    counted = ", ".join(f"{name} {count}" for name, count in sorted(kinds.items(), key=lambda kind: -kind[1]))
+    parts = [f"Lint: {len(lines)} {level}(s): {counted}"]
+    for line in sorted(lines):
+        if level == "warning" and line.startswith(STYLE):
+            continue
+        line = line[:300]
+        if len(parts[-1]) + len(line) > 3500:
+            parts.append("Lint, continued")
+        parts[-1] += "\n" + line
+    for part in parts[:9]:
+        print(f"::{level}::" + part.replace("%", "%25").replace("\r", "").replace("\n", "%0A"))
