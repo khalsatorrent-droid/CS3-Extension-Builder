@@ -108,21 +108,39 @@ object InspectorScripts {
   }
   function at(e) { var t = e.touches && e.touches[0] || e.changedTouches && e.changedTouches[0] || e; return document.elementFromPoint(t.clientX, t.clientY); }
   function block(e) { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); }
-  function onMove(e) { show(at(e)); }
-  function onClick(e) { block(e); var el = at(e); show(el); report(el); return false; }
-  var evs = ['mousedown', 'mouseup', 'pointerdown', 'pointerup', 'touchend'];
-  window.addEventListener('touchstart', onMove, { capture: true, passive: true });
+  // A tap is touchstart + touchend in the same place. It is reported from touchend: cancelling
+  // touchend (so that the page does not react) also cancels the click that would follow.
+  var sx = 0, sy = 0, moved = false, touched = 0;
+  function pick(e) { var el = at(e); show(el); report(el); }
+  function onStart(e) { var t = e.touches && e.touches[0]; moved = !t || e.touches.length > 1; if (t) { sx = t.clientX; sy = t.clientY; } show(at(e)); }
+  function onMove(e) {
+    var t = e.touches && e.touches[0];
+    if (t && (Math.abs(t.clientX - sx) > 12 || Math.abs(t.clientY - sy) > 12)) moved = true;
+    show(at(e));
+  }
+  function onEnd(e) {
+    e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    touched = Date.now();
+    if (moved) return;                 // that was a scroll
+    if (e.cancelable) e.preventDefault();
+    pick(e);
+  }
+  function onClick(e) { block(e); if (Date.now() - touched > 700) pick(e); return false; }
+  var evs = ['mousedown', 'mouseup', 'pointerdown', 'pointerup'];
+  window.addEventListener('touchstart', onStart, { capture: true, passive: true });
   window.addEventListener('touchmove', onMove, { capture: true, passive: true });
+  window.addEventListener('touchend', onEnd, { capture: true, passive: false });
   window.addEventListener('click', onClick, true);
   evs.forEach(function (n) { window.addEventListener(n, block, true); });
   window.__cs3Picker = {
     stop: function () {
-      window.removeEventListener('touchstart', onMove, true); window.removeEventListener('touchmove', onMove, true);
+      window.removeEventListener('touchstart', onStart, true); window.removeEventListener('touchmove', onMove, true);
+      window.removeEventListener('touchend', onEnd, true);
       window.removeEventListener('click', onClick, true);
       evs.forEach(function (n) { window.removeEventListener(n, block, true); });
       box.remove(); tag.remove(); window.__cs3Picker = null;
     },
-    parent: function () { var p = window.__cs3Last && window.__cs3Last.parentElement; if (p && p !== document.body) { show(p); report(p); } },
+    parent: function () { var p = window.__cs3Last && window.__cs3Last.parentElement; if (p && p !== document.body && p !== document.documentElement) { show(p); report(p); } },
     child: function () { var c = window.__cs3Last && window.__cs3Last.firstElementChild; if (c) { show(c); report(c); } }
   };
   return 'on';
@@ -155,7 +173,7 @@ return JSON.stringify({count:l.length,samples:s});}catch(e){return JSON.stringif
 
     /** Runs [codeJson] (a JSON string literal holding user code) and returns a printable result. */
     fun console(codeJson: String) = """
-(function(){try{var r=(0,eval)($codeJson);if(r&&typeof r.then==='function'){return '[Promise — await is not supported here; use .then(console.log)]';}
+(function(){try{var r=(0,eval)($codeJson);if(r&&typeof r.then==='function'){r.then(function(v){var t;try{t=typeof v==='string'?v:JSON.stringify(v,null,2);}catch(e){t=String(v);}console.log('Promise result: '+t);},function(e){console.log('Promise failed: '+(e&&e.message||e));});return '[Promise — the result will show up below when it is ready]';}
 if(r===undefined)return 'undefined';if(typeof r==='string')return r;
 if(r instanceof Element)return r.outerHTML.substring(0,4000);
 if(r&&typeof r.length==='number'&&typeof r!=='function'&&!(r instanceof Array)){r=Array.prototype.slice.call(r).map(function(x){return x instanceof Element?(x.outerHTML||'').substring(0,300):x;});}

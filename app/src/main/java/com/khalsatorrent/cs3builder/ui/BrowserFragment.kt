@@ -53,6 +53,7 @@ import com.khalsatorrent.cs3builder.network.LogRepository
 import com.khalsatorrent.cs3builder.network.LoggingWebViewClient
 import com.khalsatorrent.cs3builder.utils.Prefs
 import com.khalsatorrent.cs3builder.utils.ShareUtils
+import com.khalsatorrent.cs3builder.utils.Urls
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
@@ -72,7 +73,11 @@ class BrowserFragment : Fragment() {
     private val tabClients = HashMap<WebView, LoggingWebViewClient>()
     private val tabOpener = HashMap<WebView, WebView>()
     private var currentTab = 0
-    private val web: WebView get() = tabs.getOrNull(currentTab) ?: binding.webView
+    /** The tab that was last on screen; [currentTab] is briefly invalid while a tab is closed. */
+    private var shown: WebView? = null
+    private val web: WebView get() = tabs.getOrNull(currentTab) ?: tabs.firstOrNull() ?: binding.webView
+    /** Service workers call in from their own thread, where the tab map must not be touched. */
+    @Volatile private var workerClient: LoggingWebViewClient? = null
     private val loggingClient: LoggingWebViewClient get() = tabClients[web] ?: tabClients.values.first()
     private var documentStartHook = false
     private var mobileUserAgent = ""
@@ -106,15 +111,43 @@ class BrowserFragment : Fragment() {
         renderRecents()
         updateModes()
         if (savedInstanceState != null) {
-            binding.webView.restoreState(savedInstanceState)
-            val restored = binding.webView.url
-            if (restored != null && restored != "about:blank") binding.startPanel.visibility = View.GONE
+            val state = savedInstanceState.getBundle(STATE_WEB)
+            val url = savedInstanceState.getString(STATE_URL)
+            val restored = state != null && try { binding.webView.restoreState(state) != null } catch (_: Throwable) { false }
+            if (!restored && url != null) binding.webView.loadUrl(url)
+            if (url != null) { binding.startPanel.visibility = View.GONE; binding.etUrl.setText(url) }
         }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        _binding?.webView?.saveState(outState)
+        if (_binding == null) return
+        val main = tabs.firstOrNull() ?: return
+        val url = web.url?.takeIf { it.startsWith("http") }
+        outState.putString(STATE_URL, url)
+        // A long history makes this bundle bigger than Android can hand over (about 1 MB for the
+        // whole app), and the app is then killed when it goes to the background.
+        try {
+            val state = Bundle()
+            main.saveState(state)
+            val parcel = android.os.Parcel.obtain()
+            try {
+                state.writeToParcel(parcel, 0)
+                if (parcel.dataSize() < MAX_STATE_BYTES && (url == null || main === web)) outState.putBundle(STATE_WEB, state)
+            } finally { parcel.recycle() }
+        } catch (_: Throwable) { }
+    }
+
+    /** Pages kept playing sound while another tab of the app, or another app, was open. */
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (_binding == null) return
+        tabs.forEach { if (hidden) it.onPause() else it.onResume() }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (!isHidden) tabs.forEach { it.onResume() }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -126,12 +159,14 @@ class BrowserFragment : Fragment() {
         tabs.clear()
         tabs += binding.webView
         currentTab = 0
+        shown = binding.webView
         configureTab(binding.webView)
+        workerClient = tabClients[binding.webView]
         // Requests made by service workers bypass WebViewClient — log them too
         try {
             android.webkit.ServiceWorkerController.getInstance().setServiceWorkerClient(object : android.webkit.ServiceWorkerClient() {
                 override fun shouldInterceptRequest(request: android.webkit.WebResourceRequest): android.webkit.WebResourceResponse? =
-                    tabClients.values.firstOrNull()?.shouldInterceptRequest(null, request)
+                    workerClient?.shouldInterceptRequest(null, request)
             })
         } catch (_: Throwable) { }
         binding.btnBack.isEnabled = false
@@ -162,6 +197,18 @@ class BrowserFragment : Fragment() {
                         b.btnBack.isEnabled = canGoBackAnywhere()
                     }
                 }
+                override fun onUrlChanged(url: String) {
+                    activity?.runOnUiThread {
+                        val b = _binding ?: return@runOnUiThread
+                        if (webView !== web) return@runOnUiThread
+                        if (!b.etUrl.hasFocus()) b.etUrl.setText(url)
+                        b.btnBack.isEnabled = canGoBackAnywhere()
+                        prefs.lastUrl = url
+                    }
+                }
+                override fun onRendererGone(view: WebView, url: String?) {
+                    activity?.runOnUiThread { replaceCrashedTab(view, url) }
+                }
                 override fun onPageFinished(url: String) {
                     activity?.runOnUiThread {
                         val b = _binding ?: return@runOnUiThread
@@ -188,6 +235,7 @@ class BrowserFragment : Fragment() {
         )
 
         tabClients[webView] = client
+        if (webView === tabs.firstOrNull()) workerClient = client
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true) // embedded players need these
 
         webView.webViewClient = client
@@ -261,6 +309,11 @@ class BrowserFragment : Fragment() {
 
         // Direct download links are often the real media URL — log them, and offer to download
         webView.setDownloadListener { url, userAgent, contentDisposition, mimetype, contentLength ->
+            if (!url.startsWith("http", true)) {
+                // blob:/data: files exist only inside the page; Android's downloader cannot fetch them
+                toast("This file is created inside the page and has no link to download")
+                return@setDownloadListener
+            }
             LogRepository.addLog(
                 NetworkLog(
                     id = UUID.randomUUID().toString(), timestamp = System.currentTimeMillis(), method = "GET",
@@ -276,7 +329,7 @@ class BrowserFragment : Fragment() {
             AlertDialog.Builder(act)
                 .setTitle("Download file?")
                 .setMessage("$name\n\nThe link was also saved to Logs.")
-                .setPositiveButton("Download") { _, _ -> downloadLink(url, mimetype) }
+                .setPositiveButton("Download") { _, _ -> downloadLink(url, mimetype, contentDisposition, userAgent) }
                 .setNegativeButton("Close", null)
                 .show()
         }
@@ -398,7 +451,8 @@ class BrowserFragment : Fragment() {
                 M_GRAB_SCRIPTS -> capturePageScripts()
                 M_FORWARD -> if (web.canGoForward()) web.goForward() else toast("Nothing to go forward to")
                 M_SNAPSHOT -> { val url = web.url
-                    if (url != null && url != "about:blank") { loggingClient.snapshotDom(web, url); toast("Page HTML saved to Logs") } }
+                    if (url != null && url != "about:blank") loggingClient.snapshotDom(web, url, force = true) { toast("Page HTML saved to Logs") }
+                    else toast("Open a page first") }
                 M_COPY_URL -> web.url?.takeIf { it.startsWith("http") }?.let { ShareUtils.copyToClipboard(requireContext(), it, "URL") } ?: toast("Open a page first")
                 M_COOKIES -> showCookies()
                 M_CLEAR_LOGS -> LogRepository.clearLogs()
@@ -503,8 +557,8 @@ class BrowserFragment : Fragment() {
         val url = web.url
         if (url.isNullOrBlank() || url == "about:blank") { loadUrl(); return }
         try {
-            val old = web.settings.cacheMode
-            restoreCacheMode = old
+            // A second tap while the first reload still runs must not store "no cache" as the normal mode
+            restoreCacheMode = restoreCacheMode ?: web.settings.cacheMode
             web.settings.cacheMode = WebSettings.LOAD_NO_CACHE
             web.reload()
             // Safety net: if the load never finishes, still restore the user's cache mode.
@@ -521,15 +575,21 @@ class BrowserFragment : Fragment() {
     }
 
     /** Hands a link to Android's DownloadManager with the browser's cookies and referer. */
-    private fun downloadLink(url: String, mime: String? = null) {
+    private fun downloadLink(url: String, mime: String? = null, disposition: String? = null, userAgent: String? = null) {
         val ctx = requireContext().applicationContext
+        if (!url.startsWith("http", true)) { toast("Only web links can be downloaded"); return }
         try {
-            val name = URLUtil.guessFileName(url, null, mime).ifBlank { "download.bin" }
+            val name = URLUtil.guessFileName(url, disposition, mime).ifBlank { "download.bin" }
             val req = DownloadManager.Request(Uri.parse(url))
                 .setTitle(name)
                 .setDescription("Downloaded with CS3 Extension Builder")
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                .setDestinationInExternalFilesDir(ctx, Environment.DIRECTORY_DOWNLOADS, name)
+            // The normal Downloads folder, where people look for it. Below Android 10 that needs a
+            // storage permission, so there it goes to the app's own folder.
+            if (android.os.Build.VERSION.SDK_INT >= 29) req.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, name)
+            else req.setDestinationInExternalFilesDir(ctx, Environment.DIRECTORY_DOWNLOADS, name)
+            // Links are often tied to the browser that asked for them
+            req.addRequestHeader("User-Agent", userAgent?.takeIf { it.isNotBlank() } ?: currentUserAgent())
             if (!mime.isNullOrBlank()) req.setMimeType(mime)
             CookieManager.getInstance().getCookie(url)?.takeIf { it.isNotBlank() }?.let { req.addRequestHeader("Cookie", it) }
             web.url?.takeIf { it.startsWith("http") }?.let { req.addRequestHeader("Referer", it) }
@@ -570,14 +630,9 @@ class BrowserFragment : Fragment() {
         }
     }
 
-    private fun looksPlayable(url: String): Boolean {
-        val u = url.lowercase()
-        return u.contains(".m3u8") || u.contains(".mpd") || u.contains(".mp4") || u.contains(".mkv")
-    }
-
     private fun showLinkMenu(url: String) {
         val items = mutableListOf<String>()
-        if (looksPlayable(url)) items += "▶ Play in player"
+        if (MediaTypes.looksPlayable(url)) items += "▶ Play in player"
         items += "Open in a new tab"
         items += "Open in a background tab"
         items += "Copy link"
@@ -708,7 +763,9 @@ class BrowserFragment : Fragment() {
         if (pageUrl == null || !pageUrl.startsWith("http")) { toast("Open a page first"); return }
         toast("Fetching this page's scripts…")
         val ua = currentUserAgent()
-        val cookie = try { CookieManager.getInstance().getCookie(pageUrl) } catch (_: Throwable) { null }
+        // Each script gets the cookies of its own host. Sending the page's cookies everywhere would
+        // hand the site's login to every CDN and ad server it loads a script from.
+        fun cookiesFor(src: String) = try { CookieManager.getInstance().getCookie(src) } catch (_: Throwable) { null }
         // Read the scripts from the live page (not a fresh fetch of the HTML): SPA bundles, the
         // Cloudflare-cleared document and inline config objects are all included this way.
         web.evaluateJavascript(InspectorScripts.PAGE_SCRIPTS) { raw ->
@@ -762,7 +819,7 @@ class BrowserFragment : Fragment() {
                             Request.Builder().url(src)
                                 .header("User-Agent", ua)
                                 .header("Referer", pageUrl)
-                                .apply { if (!cookie.isNullOrBlank()) header("Cookie", cookie) }
+                                .apply { cookiesFor(src)?.takeIf { it.isNotBlank() }?.let { header("Cookie", it) } }
                                 .build()
                         ).execute().use { r ->
                             val respHeaders = LinkedHashMap<String, String>()
@@ -826,9 +883,50 @@ class BrowserFragment : Fragment() {
         return out.toString(Charsets.UTF_8.name())
     }
 
+    /** At the limit the oldest tab goes, but never the one in use or the one opening the new tab. */
+    private fun makeRoomForTab(opener: WebView) {
+        while (tabs.size >= MAX_TABS) {
+            val victim = tabs.drop(1).firstOrNull { it !== web && it !== opener } ?: return
+            closeTab(victim)
+        }
+    }
+
+    /**
+     * The page's process crashed (usually out of memory). Its WebView is dead: put a fresh one in
+     * its place, so only that page is lost instead of the whole app with everything captured.
+     */
+    private fun replaceCrashedTab(dead: WebView, url: String?) {
+        val b = _binding ?: return
+        val index = tabs.indexOf(dead)
+        if (index < 0) return
+        val onScreen = index == currentTab
+        if (onScreen && picking) setPicking(false, runJs = false)
+        exitFullscreen()
+        val fresh = WebView(requireContext())
+        tabs[index] = fresh
+        tabClients.remove(dead)
+        tabOpener.remove(dead)?.let { tabOpener[fresh] = it }
+        tabOpener.entries.forEach { e -> if (e.value === dead) e.setValue(fresh) }
+        configureTab(fresh)
+        val at = b.webContainer.indexOfChild(dead).coerceAtLeast(0)
+        b.webContainer.removeView(dead)
+        b.webContainer.addView(fresh, at, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        fresh.visibility = if (onScreen) View.VISIBLE else View.INVISIBLE
+        if (shown === dead) shown = fresh
+        try { dead.destroy() } catch (_: Throwable) { }
+        if (onScreen) {
+            loadingPage = false
+            b.progressBar.visibility = View.INVISIBLE
+            b.startPanel.visibility = View.GONE
+            // Not reloaded by itself: a page that crashes every time would loop
+            if (url != null) b.etUrl.setText(url)
+            toast("This page crashed. Tap reload to open it again — your captured requests are safe.")
+        }
+    }
+
     private fun openNewTab(url: String? = null) {
         val b = _binding ?: return
-        if (tabs.size >= MAX_TABS) closeTab(tabs[1])
+        makeRoomForTab(web)
         val tab = WebView(requireContext())
         configureTab(tab)
         tab.settings.setSupportMultipleWindows(true)
@@ -852,7 +950,7 @@ class BrowserFragment : Fragment() {
 
     private fun openUrlInNewTab(url: String, switch: Boolean) {
         val b = _binding ?: return
-        if (tabs.size >= MAX_TABS) closeTab(tabs[1])
+        makeRoomForTab(web)
         val tab = WebView(requireContext())
         configureTab(tab)
         tab.settings.setSupportMultipleWindows(true)
@@ -895,12 +993,7 @@ class BrowserFragment : Fragment() {
             .setTitle("Play captured media")
             .setItems(labels) { _, i ->
                 val log = media[i]
-                PlayerActivity.start(
-                    requireContext(), log.url, log.pageUrl,
-                    log.requestHeaders.filterKeys {
-                        it.equals("Referer", true) || it.equals("Origin", true) || it.equals("User-Agent", true)
-                    }
-                )
+                PlayerActivity.start(requireContext(), log.url, log.pageUrl, LogDetailSheet.playerHeaders(log), log.kind)
             }
             .setNegativeButton("Close", null)
             .show()
@@ -962,8 +1055,7 @@ class BrowserFragment : Fragment() {
         }
         // Stream badge: playable media found so far
         val streams = logs.filter { l ->
-            LogDetailSheet.isPlayable(l) && l.responseCode != 403 &&
-                l.url.substringBefore('?').lowercase().let { p -> SEGMENT_EXT.none { p.endsWith(it) } }
+            LogDetailSheet.isPlayable(l) && l.responseCode != 403
         }.distinctBy { it.url.substringBefore('?') }.size
         b.btnStreams.visibility = if (streams > 0) View.VISIBLE else View.GONE
         b.btnStreams.text = "▶ $streams"
@@ -997,7 +1089,8 @@ class BrowserFragment : Fragment() {
     inner class InspectorBridge {
         @JavascriptInterface
         fun onPick(json: String) {
-            activity?.runOnUiThread { if (_binding != null) showPick(json) }
+            // Any page could call this; only listen while the user is picking
+            activity?.runOnUiThread { if (_binding != null && picking) showPick(json) }
         }
     }
 
@@ -1144,12 +1237,7 @@ class BrowserFragment : Fragment() {
     private fun loadUrl() {
         val input = binding.etUrl.text.toString().trim()
         if (input.isBlank()) return
-        val url = when {
-            input.startsWith("http://") || input.startsWith("https://") -> input
-            input.contains(".") && !input.contains(" ") -> "https://$input"
-            else -> "https://duckduckgo.com/?q=${android.net.Uri.encode(input)}"
-        }
-        open(url)
+        open(Urls.fromTyped(input))
     }
 
     fun open(url: String) {
@@ -1167,7 +1255,7 @@ class BrowserFragment : Fragment() {
     private fun openInNewTab(opener: WebView, resultMsg: android.os.Message): Boolean {
         val b = _binding ?: return false
         val transport = resultMsg.obj as? WebView.WebViewTransport ?: return false
-        if (tabs.size >= MAX_TABS) closeTab(tabs[1])
+        makeRoomForTab(opener)
         val tab = WebView(requireContext())
         configureTab(tab)
         tab.settings.setSupportMultipleWindows(true)
@@ -1184,9 +1272,15 @@ class BrowserFragment : Fragment() {
     private fun switchTo(index: Int) {
         val b = _binding ?: return
         if (index !in tabs.indices) return
-        val previous = web
+        val previous = shown
+        // The picker lives in the page of the old tab: switch it off there first
+        if (picking && previous != null && previous !== tabs[index]) {
+            if (previous in tabs) previous.evaluateJavascript(InspectorScripts.PICK_STOP, null)
+            setPicking(false, runJs = false)
+        }
         currentTab = index
         val now = web
+        shown = now
         tabs.forEach { it.visibility = if (it === now) View.VISIBLE else View.INVISIBLE }
         if (previous !== now) {
             // Pages that wait for you to "come back" from an ad listen for focus / visibility
@@ -1206,6 +1300,7 @@ class BrowserFragment : Fragment() {
         if (index <= 0) return // tab 0 is the main browser
         val wasCurrent = index == currentTab
         val active = web
+        if (wasCurrent) exitFullscreen()
         val opener = tabOpener.remove(tab)
         // Tabs opened from the closed one now return to its opener instead of a destroyed WebView.
         tabOpener.entries.forEach { e -> if (e.value === tab) e.setValue(opener ?: tabs[0]) }
@@ -1239,7 +1334,7 @@ class BrowserFragment : Fragment() {
             .setNeutralButton("＋ New tab") { _, _ -> openNewTab() }
         if (tabs.size > 1) {
             builder.setNegativeButton("Close popups") { _, _ ->
-                tabs.drop(1).forEach { closeTab(it) }
+                tabs.drop(1).toList().forEach { closeTab(it) }
             }
         }
         builder.show()
@@ -1300,17 +1395,23 @@ class BrowserFragment : Fragment() {
         return false
     }
 
-    private fun toast(msg: String) = Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+    /** Called from page callbacks that can arrive after the screen is gone, so no requireContext(). */
+    private fun toast(msg: String) {
+        Toast.makeText(context ?: return, msg, if (msg.length > 60) Toast.LENGTH_LONG else Toast.LENGTH_SHORT).show()
+    }
 
     override fun onPause() {
         super.onPause()
         CookieManager.getInstance().flush()
+        tabs.forEach { it.onPause() }
     }
 
     override fun onDestroyView() {
         exitFullscreen()
         tabs.forEach { it.stopLoading(); it.destroy() }
         tabs.clear(); tabClients.clear(); tabOpener.clear()
+        shown = null
+        workerClient = null
         restoreCacheMode = null
         loadingPage = false
         super.onDestroyView()
@@ -1348,7 +1449,9 @@ class BrowserFragment : Fragment() {
         private const val M_EXTERNAL = 34
         private const val M_CLEAR_RECENTS = 35
         private const val M_CLOSE_TAB = 36
-        private val SEGMENT_EXT = listOf(".ts", ".m4s", ".aac", ".vtt", ".srt", ".key", ".jpg", ".png")
+        private const val STATE_WEB = "web_state"
+        private const val STATE_URL = "web_url"
+        private const val MAX_STATE_BYTES = 200_000
         private const val M_RECENT_BASE = 100
         private const val MAX_TABS = 6
         private const val MAX_SCRIPT_FETCH = 40

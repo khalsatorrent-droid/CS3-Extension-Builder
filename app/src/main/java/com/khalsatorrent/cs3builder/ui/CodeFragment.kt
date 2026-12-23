@@ -47,11 +47,15 @@ class CodeFragment : Fragment() {
         }
         binding.btnShare.setOnClickListener {
             val t = template ?: return@setOnClickListener toast("Generate first")
-            try {
-                val zip = ShareUtils.moduleZip(requireContext(), t)
-                ShareUtils.shareFiles(requireContext(), listOf(zip), null, "${t.providerName} CloudStream module")
-            } catch (e: Throwable) {
-                toast("Share failed: ${e.message ?: e.javaClass.simpleName}")
+            val ctx = requireContext().applicationContext
+            viewLifecycleOwner.lifecycleScope.launch {
+                try {
+                    val zip = withContext(Dispatchers.IO) { ShareUtils.moduleZip(ctx, t) }
+                    if (isAdded) ShareUtils.shareFiles(requireContext(), listOf(zip), null, "${t.providerName} CloudStream module")
+                } catch (e: Throwable) {
+                    if (e is kotlinx.coroutines.CancellationException) throw e
+                    toast("Share failed: ${e.message ?: e.javaClass.simpleName}")
+                }
             }
         }
         binding.btnShareClaude.setOnClickListener {
@@ -126,7 +130,7 @@ class CodeFragment : Fragment() {
         b.btnCopy.text = if (f.name.endsWith(".md")) "Copy notes" else "Copy file"
     }
 
-    private fun toast(msg: String) { Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show() }
+    private fun toast(msg: String) { Toast.makeText(context ?: return, msg, Toast.LENGTH_SHORT).show() }
 
     override fun onDestroyView() {
         super.onDestroyView()

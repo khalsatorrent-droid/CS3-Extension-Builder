@@ -11,9 +11,9 @@ object CaptureScripts {
     val HOOK = """
 (function () {
   if (window.__cs3Hooked) return;
-  window.__cs3Hooked = true;
   var B = window.CS3Bridge;
   if (!B) return;
+  window.__cs3Hooked = true;
   // Whole bodies, not the first 60 KB: the part that matters when reverse engineering a site
   // (the player config, the sources array) is usually far past the start of the response.
   var MAX = 8000000;
@@ -49,7 +49,28 @@ object CaptureScripts {
     } catch (e) {}
     return o;
   }
-  function skipBody(ct) { return /video|audio|image|font|octet-stream|zip|pdf|wasm|iso\.segment|mp4|webm/i.test(ct || ''); }
+  // Playlists are often labelled audio/x-mpegurl, and svg/xml "images" are text: those are kept.
+  function skipBody(ct) {
+    ct = ct || '';
+    if (/mpegurl|dash\+xml|json|svg/i.test(ct)) return false;
+    return /video|audio|image|font|zip|pdf|wasm|iso\.segment|mp4|webm/i.test(ct) || isBin(ct);
+  }
+  // "Some bytes" - says nothing about the content, and sites do send playlists and JSON like this.
+  function isBin(ct) { return /octet-stream|application\/binary|binary\/|x-binary/i.test(ct || ''); }
+  var SNIFF_MAX = 3000000;
+  // Text of a buffer when it really is text (JSON, a playlist, subtitles, HTML), otherwise null.
+  function textOf(buf) {
+    try {
+      var u8 = buf instanceof ArrayBuffer ? new Uint8Array(buf) : new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength);
+      if (!u8.length || u8.length > MAX) return null;
+      var n = Math.min(u8.length, 512), odd = 0;
+      for (var i = 0; i < n; i++) { var c = u8[i]; if (c === 0) return null; if (c < 9 || (c > 13 && c < 32)) odd++; }
+      if (odd > n / 50) return null;
+      var t = new TextDecoder('utf-8').decode(u8);
+      return t.substring(0, 2000).indexOf('\uFFFD') >= 0 ? null : t;
+    } catch (e) { return null; }
+  }
+  function sizeOk(len) { len = parseInt(len || '0', 10); return !(len > SNIFF_MAX); }
 
   /* ---- fetch ---- */
   var _fetch = window.fetch;
@@ -66,20 +87,53 @@ object CaptureScripts {
         }
       } catch (e) {}
       method = String(method).toUpperCase();
+      // fetch(new Request(url, { body })): the body is a stream inside the Request, so it has to be
+      // copied before the real fetch uses it up.
+      var late = null;
+      try {
+        if (body == null && input && typeof input === 'object' && typeof input.clone === 'function' &&
+            method !== 'GET' && method !== 'HEAD' && !input.bodyUsed && !(init && init.body != null)) {
+          late = input.clone().text().then(function (t) { if (t) body = t.substring(0, MAX); }, function () {});
+        }
+      } catch (e) { late = null; }
+      function done(o) {
+        if (!late) { o.body = body; send(o); return; }
+        late.then(function () { o.body = body; send(o); });
+      }
       var p = _fetch.apply(this, arguments);
       p.then(function (res) {
-        var ct = '';
-        try { ct = res.headers.get('content-type') || ''; } catch (e) {}
-        var o = { url: url, method: method, headers: headers, body: body, type: 'fetch',
+        var ct = '', len = '';
+        try { ct = res.headers.get('content-type') || ''; len = res.headers.get('content-length') || ''; } catch (e) {}
+        var o = { url: url, method: method, headers: headers, type: 'fetch',
                   responseCode: res.status, responseHeaders: hdrs(res.headers), contentType: ct,
                   duration: Date.now() - t0 };
-        if (skipBody(ct)) { send(o); return; }
+        if (res.redirected && res.url) o.finalUrl = res.url;
+        function text(t) { if (t != null) { o.responseBody = t.substring(0, MAX); o.size = t.length; } done(o); }
         try {
-          res.clone().text().then(function (t) { o.responseBody = t.substring(0, MAX); o.size = t.length; send(o); },
-                                  function () { send(o); });
-        } catch (e) { send(o); }
+          if (isBin(ct) && sizeOk(len)) {
+            // Only read small ones: a movie sent as octet-stream must not be buffered twice
+            if (!len && !/\.(m3u8?|mpd|json|txt|vtt|srt)([?#]|${'$'})/i.test(url)) { done(o); return; }
+            res.clone().arrayBuffer().then(function (b) { text(textOf(b)); }, function () { done(o); });
+          } else if (skipBody(ct)) {
+            done(o);
+          } else if (/event-stream/i.test(ct) && res.body) {
+            // Never ends on its own: report what arrived in the first moments instead of nothing
+            var rd = res.clone().body.getReader(), dec = new TextDecoder('utf-8'), acc = '', fin = false;
+            var end = function () { if (fin) return; fin = true; try { rd.cancel(); } catch (e) {} text(acc); };
+            setTimeout(end, 4000);
+            (function pump() {
+              rd.read().then(function (r) {
+                if (r.done || fin) { end(); return; }
+                acc += dec.decode(r.value, { stream: true });
+                if (acc.length > 400000) end(); else pump();
+              }, end);
+            })();
+          } else {
+            res.clone().text().then(text, function () { done(o); });
+          }
+        } catch (e) { done(o); }
       }, function (err) {
-        send({ url: url, method: method, headers: headers, body: body, type: 'fetch', responseCode: 0,
+        done({ url: url, method: method, headers: headers, type: 'fetch', responseCode: 0,
                error: String(err), duration: Date.now() - t0 });
       });
       return p;
@@ -108,17 +162,29 @@ object CaptureScripts {
           });
           ct = x.getResponseHeader('content-type') || '';
         } catch (e) {}
+        var o = { url: c.u, method: c.m, headers: c.h, body: bodyStr(data), type: 'xhr',
+                  responseCode: x.status, responseHeaders: rh, contentType: ct, duration: Date.now() - t0 };
+        function done(t) {
+          o.responseBody = t ? String(t).substring(0, MAX) : null;
+          o.size = t ? String(t).length : -1;
+          send(o);
+        }
         try {
-          if (!skipBody(ct)) {
-            if (!x.responseType || x.responseType === 'text') text = x.responseText;
-            else if (x.responseType === 'json') text = JSON.stringify(x.response);
-            else if (x.responseType === 'document' && x.response) text = x.response.documentElement.outerHTML;
+          var fu = x.responseURL;
+          if (fu && fu !== c.u.split('#')[0]) o.finalUrl = fu;
+          var rt = x.responseType, bin = isBin(ct);
+          if (!skipBody(ct) || bin) {
+            if (!rt || rt === 'text') { text = x.responseText; if (bin && /[\u0000\uFFFD]/.test(text.substring(0, 2000))) text = null; }
+            else if (rt === 'json') text = x.response == null ? null : JSON.stringify(x.response);
+            else if (rt === 'document' && x.response) text = x.response.documentElement.outerHTML;
+            else if (rt === 'arraybuffer' && x.response && x.response.byteLength <= SNIFF_MAX) text = textOf(x.response);
+            else if (rt === 'blob' && x.response && x.response.size <= SNIFF_MAX && x.response.arrayBuffer) {
+              x.response.arrayBuffer().then(function (b) { done(textOf(b)); }, function () { done(null); });
+              return;
+            }
           }
         } catch (e) {}
-        send({ url: c.u, method: c.m, headers: c.h, body: bodyStr(data), type: 'xhr',
-               responseCode: x.status, responseHeaders: rh, contentType: ct,
-               responseBody: text ? String(text).substring(0, MAX) : null,
-               size: text ? String(text).length : -1, duration: Date.now() - t0 });
+        done(text);
       });
     }
     return _send.apply(this, arguments);
@@ -128,27 +194,56 @@ object CaptureScripts {
   var _WS = window.WebSocket;
   if (_WS) {
     var W = function (u, p) {
-      send({ url: abs(u), method: 'WS', type: 'websocket', responseCode: 0 });
-      return p === undefined ? new _WS(u) : new _WS(u, p);
+      send({ url: abs(u).replace(/^http/i, 'ws'), method: 'WS', type: 'websocket', responseCode: 0 });
+      // new.target keeps "class Socket extends WebSocket" working: the methods of the subclass survive
+      return Reflect.construct(_WS, p === undefined ? [u] : [u, p], new.target || _WS);
     };
     W.prototype = _WS.prototype;
-    ['CONNECTING', 'OPEN', 'CLOSING', 'CLOSED'].forEach(function (k) { W[k] = _WS[k]; });
+    try { Object.setPrototypeOf(W, _WS); W.prototype.constructor = W; } catch (e) {}
+    ['CONNECTING', 'OPEN', 'CLOSING', 'CLOSED'].forEach(function (k) { try { W[k] = _WS[k]; } catch (e) {} });
     window.WebSocket = W;
   }
 
   /* ---- <video>/<audio> src ---- */
+  var seenMedia = {};
+  function media(v) {
+    if (!v || /^(blob|data|about):/i.test(String(v))) return;
+    var u = abs(v);
+    if (seenMedia[u]) return;
+    seenMedia[u] = 1;
+    send({ url: u, method: 'GET', type: 'media', responseCode: 0 });
+  }
   try {
     var MP = HTMLMediaElement.prototype, d = Object.getOwnPropertyDescriptor(MP, 'src');
     if (d && d.set) {
       Object.defineProperty(MP, 'src', {
         configurable: true, enumerable: d.enumerable, get: d.get,
-        set: function (v) {
-          if (v && !/^(blob|data):/i.test(String(v))) send({ url: abs(v), method: 'GET', type: 'media', responseCode: 0 });
-          return d.set.call(this, v);
-        }
+        set: function (v) { try { media(v); } catch (e) {} return d.set.call(this, v); }
       });
     }
+    // <source src>, setAttribute('src') and players written straight into the page's HTML
+    var onMedia = function (e) { var t = e.target; if (t && t.tagName && /^(VIDEO|AUDIO)${'$'}/.test(t.tagName)) media(t.currentSrc || t.src); };
+    document.addEventListener('loadstart', onMedia, true);
+    document.addEventListener('loadedmetadata', onMedia, true);
   } catch (e) {}
+
+  /* ---- rendered HTML of embedded frames ---- */
+  // The app can only read the top page itself. An embed player builds its page inside an iframe,
+  // so each real-sized frame reports its own finished HTML.
+  if (window.top !== window) {
+    var lastDom = '';
+    var frameDom = function () {
+      try {
+        if (window.innerWidth < 120 || window.innerHeight < 70 || !/^https?:/.test(location.href)) return;
+        var h = document.documentElement.outerHTML;
+        if (h.length < 200 || h === lastDom) return;
+        lastDom = h;
+        send({ url: location.href, method: 'DOM', type: 'framedom', responseCode: 0, contentType: 'text/html', responseBody: h.substring(0, 2000000), size: h.length });
+      } catch (e) {}
+    };
+    var plan = function () { setTimeout(frameDom, 1200); setTimeout(frameDom, 6000); };
+    if (document.readyState === 'complete') plan(); else window.addEventListener('load', plan);
+  }
 })();
 """.trimIndent()
 
@@ -170,7 +265,7 @@ object CaptureScripts {
      *
      * Set `window.__cs3ScrollForce = true` (menu: "Force scroll") for stubborn pages: it also
      * drops fixed heights on html/body and ignores page scripts that cancel touch/wheel scrolling.
-     * (No dollar signs in here - this is a Kotlin raw string.)
+     * (No plain dollar signs in here - this is a Kotlin raw string.)
      */
     val SCROLL_FIX = """
 (function () {
@@ -235,7 +330,9 @@ object CaptureScripts {
         if (seen.has(a)) break;
         seen.add(a);
         var ac = getComputedStyle(a);
-        if (clips(ac.overflowY) && a.clientHeight > 40 && (force || a.scrollHeight > a.clientHeight + 4)) {
+        // A page lock is about as tall as the screen; small clipped boxes are carousels and
+        // collapsed menus, which are meant to hide things.
+        if (clips(ac.overflowY) && a.clientHeight > (force ? 40 : H * 0.5) && (force || a.scrollHeight > a.clientHeight + 4)) {
           open(a); changed = true;
         }
         if (touchOk(a, ac)) changed = true;
@@ -294,20 +391,49 @@ object CaptureScripts {
   if (window.__cs3AdBlock) return;
   window.__cs3AdBlock = true;
   var AD = /doubleclick|googlesyndication|popads|popcash|propellerads|exoclick|adsterra|outbrain|taboola|hilltopads|juicyads|onclick|clkads|onclkds|adcash|trafficjunky|realsrv|a-ads|bidgear/i;
-  window.open = function () { return null; };
+  // Pages call methods on what window.open returns, or refuse to play when it is null ("disable
+  // your popup blocker"), so blocked popups get a stand-in window that does nothing.
+  function noop() {}
+  function fakeWindow() {
+    var w = { closed: false, opener: null, name: '', length: 0, focus: noop, blur: noop, postMessage: noop, moveTo: noop, resizeTo: noop,
+              addEventListener: noop, removeEventListener: noop, print: noop, stop: noop,
+              location: { href: 'about:blank', assign: noop, replace: noop, reload: noop },
+              document: { write: noop, writeln: noop, open: noop, close: noop, body: null, title: '' } };
+    w.close = function () { w.closed = true; };
+    w.window = w; w.self = w;
+    return w;
+  }
+  var _open = window.open;
+  window.open = function (u) {
+    // The site opening one of its own pages (a server button, a player) is not a popup ad
+    try {
+      if (u && !AD.test(String(u))) {
+        var t = new URL(String(u), location.href);
+        if (/^https?:${'$'}/.test(t.protocol) && t.host === location.host && t.pathname !== location.pathname) return _open.apply(window, arguments) || fakeWindow();
+      }
+    } catch (e) {}
+    return fakeWindow();
+  };
   var _st = window.setTimeout;
   window.setTimeout = function (fn) {
-    if (typeof fn === 'string' && /window\.open|location/.test(fn)) return 0;
+    if (typeof fn === 'string' && /window\.open/.test(fn)) return 0;
     return _st.apply(this, arguments);
   };
   document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a') : null;
-    if (a && (AD.test(a.href || '') || a.target === '_blank' && a.href && new URL(a.href, location.href).host !== location.host && !a.textContent.trim())) {
-      e.preventDefault(); e.stopPropagation();
-    }
+    try {
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      var href = a ? String(a.href && a.href.baseVal !== undefined ? a.href.baseVal : a.href || '') : '';
+      if (!/^https?:/i.test(href)) return;
+      if (AD.test(href) || a.target === '_blank' && new URL(href).host !== location.host && !a.textContent.trim() && !a.getAttribute('aria-label')) {
+        e.preventDefault(); e.stopPropagation();
+      }
+    } catch (err) {}
   }, true);
+  // Whole words only: "ads" is also inside /uploads/, /heads/ and "threads"
+  var F = ['doubleclick', 'googlesyndication', 'googleads', '//ads.', '.ads.', '/ads/', '/ads.', '/ad/', 'adserver', 'exoclick', 'adsterra', 'popads', 'juicyads', 'magsrv', 'a-ads.com']
+    .map(function (x) { return 'iframe[src*="' + x + '"]'; }).join(',');
   var style = document.createElement('style');
-  style.textContent = 'iframe[src*="ads"],iframe[id^="google_ads"],ins.adsbygoogle,[id^="div-gpt-ad"],[class*="popunder"],[class*="ad-overlay"]{display:none!important}';
+  style.textContent = F + ',iframe[id^="google_ads"],ins.adsbygoogle,[id^="div-gpt-ad"],[class*="popunder"],[class^="ad-overlay"],[class*=" ad-overlay"]{display:none!important}';
   (document.head || document.documentElement).appendChild(style);
 })();
 """.trimIndent()

@@ -63,12 +63,14 @@ object LogDetailSheet {
         // Anything that looks like playable media gets a Play button - this is what makes a
         // captured lulustream/luluvdo playlist actually watchable.
         if (isPlayable(log)) {
-            action("▶ Play") { PlayerActivity.start(context, log.url, log.pageUrl, playerHeaders(log)) }
+            action("▶ Play") { PlayerActivity.start(context, log.url, log.pageUrl, playerHeaders(log), log.kind) }
         }
         if (log.url.startsWith("http")) action("✎ Edit & resend") { ResendDialog.show(context, log) }
         action("URL") { ShareUtils.copyToClipboard(context, log.url, "URL") }
-        action("cURL") { ShareUtils.copyToClipboard(context, LogExporter.curl(log), "cURL") }
-        action("fetch()") { ShareUtils.copyToClipboard(context, LogExporter.fetchSnippet(log), "fetch()") }
+        if (log.url.startsWith("http")) {
+            action("cURL") { ShareUtils.copyToClipboard(context, LogExporter.curl(log), "cURL") }
+            action("fetch()") { ShareUtils.copyToClipboard(context, LogExporter.fetchSnippet(log), "fetch()") }
+        }
         if (!log.responseBody.isNullOrBlank()) action("Response") { ShareUtils.copyToClipboard(context, log.responseBody, "Response") }
         action("All") { ShareUtils.copyToClipboard(context, detail, "Request") }
         action("Share") { ShareUtils.shareAsText(context, detail, "Request: ${log.url.take(60)}") }
@@ -93,14 +95,10 @@ object LogDetailSheet {
     }
 
     /** A playlist or a direct media file, i.e. something the player can open. */
-    fun isPlayable(log: NetworkLog): Boolean {
-        if (log.kind == LogKind.STREAM || log.kind == LogKind.MEDIA) return true
-        val u = log.url.lowercase()
-        return u.contains(".m3u8") || u.contains(".mpd") || u.contains(".mp4") || u.contains(".mkv")
-    }
+    fun isPlayable(log: NetworkLog): Boolean = MediaTypes.isPlayable(log)
 
     /** The headers the CDN expects, taken from the captured request. */
-    private fun playerHeaders(log: NetworkLog): Map<String, String> {
+    fun playerHeaders(log: NetworkLog): Map<String, String> {
         val wanted = listOf("Referer", "Origin", "User-Agent")
         val out = LinkedHashMap<String, String>()
         wanted.forEach { name ->

@@ -1,6 +1,6 @@
 package com.khalsatorrent.cs3builder.network
 
-import android.net.Uri
+import com.khalsatorrent.cs3builder.utils.Urls
 
 /** Host-based ad / popup / redirect blocker used when "Block ads" is on. */
 object AdBlocker {
@@ -19,15 +19,19 @@ object AdBlocker {
         "dolohen.com", "acint.net", "betterads.co", "tsyndicate.com", "magsrv.com", "ad-maven.com", "admaven.com"
     )
 
-    private val REDIRECT_HINTS = listOf("/redirect", "click?", "/go/", "track", "aff_", "affiliate", "smartlink", "offer", "?zoneid=", "landing")
+    /** Whole words only: "track" is also in "soundtrack" and "offer" in "coffer". */
+    private val REDIRECT_HINTS = Regex(
+        "(?:^|[/?&=._-])(?:redirect|redir|click|go|track|tracking|tracker|aff|affiliate|smartlink|offer|offers|landing|lander|popunder)(?:[/?&=._-]|$)" +
+            "|[?&](?:zoneid|aff_\\w+|clickid|click_id|subid|campaign_?id)="
+    )
 
     fun isAd(url: String): Boolean {
-        val host = try { Uri.parse(url).host?.lowercase() } catch (_: Exception) { null } ?: return false
+        val host = Urls.host(url).ifEmpty { return false }
         return AD_HOSTS.any { host == it || host.endsWith(".$it") }
     }
 
     fun looksLikeAdRedirect(url: String): Boolean {
-        val lower = url.lowercase()
-        return isAd(url) || REDIRECT_HINTS.any { lower.contains(it) }
+        val afterHost = url.lowercase().substringAfter("://").let { it.substring(it.indexOfFirst { c -> c == '/' || c == '?' }.let { i -> if (i < 0) it.length else i }) }
+        return isAd(url) || REDIRECT_HINTS.containsMatchIn(afterHost)
     }
 }

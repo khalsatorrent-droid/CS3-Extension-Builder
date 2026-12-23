@@ -56,25 +56,6 @@ object UpdateChecker {
 
     private fun userAgent() = "CS3-Extension-Builder-Android/${BuildConfig.VERSION_NAME}"
 
-    /** Numeric x.y.z comparison; returns false if either version cannot be parsed. */
-    fun isNewer(current: String, latest: String): Boolean {
-        val a = semver(current) ?: return false
-        val b = semver(latest) ?: return false
-        for (i in 0..2) {
-            if (b[i] != a[i]) return b[i] > a[i]
-        }
-        return false
-    }
-
-    private fun semver(v: String): IntArray? {
-        val m = Regex("(\\d+)\\.(\\d+)\\.(\\d+)").find(v) ?: return null
-        return intArrayOf(
-            m.groupValues[1].toIntOrNull() ?: return null,
-            m.groupValues[2].toIntOrNull() ?: return null,
-            m.groupValues[3].toIntOrNull() ?: return null
-        )
-    }
-
     /** Blocking GitHub API call — run on a background thread. */
     fun fetchLatest(): ReleaseInfo? {
         val req = Request.Builder()
@@ -133,7 +114,7 @@ object UpdateChecker {
                 return@launch
             }
             prefs.lastUpdateCheck = now
-            if (!isNewer(BuildConfig.VERSION_NAME, latest.version)) {
+            if (!Versions.isNewer(BuildConfig.VERSION_NAME, latest.version)) {
                 if (manual && !activity.isFinishing && !activity.isDestroyed) {
                     Toast.makeText(activity, "You're on the latest version (${BuildConfig.VERSION_NAME})", Toast.LENGTH_SHORT).show()
                 }
@@ -145,32 +126,8 @@ object UpdateChecker {
         }
     }
 
-    /** Turns the release body's Markdown into something readable in a plain dialog. */
-    private fun prettyNotes(raw: String): String {
-        val out = StringBuilder()
-        var blanks = 0
-        for (line in raw.lineSequence()) {
-            var l = line.trimEnd()
-            if (l.trim() == "---") continue
-            l = when {
-                l.startsWith("### ") -> l.removePrefix("### ").uppercase()
-                l.startsWith("## ") -> l.removePrefix("## ")
-                l.startsWith("# ") -> l.removePrefix("# ")
-                else -> l
-            }
-            if (l.isBlank()) {
-                blanks++
-                if (blanks > 1) continue
-            } else {
-                blanks = 0
-            }
-            out.appendLine(l)
-        }
-        return out.toString().trim()
-    }
-
     private fun showUpdateDialog(activity: ComponentActivity, prefs: Prefs, latest: ReleaseInfo) {
-        val notes = prettyNotes(latest.notes).ifBlank { "Bug fixes and improvements." }
+        val notes = Versions.prettyNotes(latest.notes).ifBlank { "Bug fixes and improvements." }
         val message = buildString {
             appendLine("A new version is available: v${latest.version} (installed: v${BuildConfig.VERSION_NAME}).")
             appendLine()
@@ -291,6 +248,13 @@ object UpdateChecker {
         if (!file.exists()) {
             prefs.pendingUpdateApk = null
             Toast.makeText(activity, "Update file is missing — download it again", Toast.LENGTH_LONG).show()
+            return
+        }
+        // Downloaded earlier, but the app has been updated some other way since then
+        val apkVersion = Versions.ofApk(file.name)
+        if (apkVersion != null && !Versions.isNewer(BuildConfig.VERSION_NAME, apkVersion)) {
+            prefs.pendingUpdateApk = null
+            file.delete()
             return
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !activity.packageManager.canRequestPackageInstalls()) {

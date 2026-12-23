@@ -107,7 +107,13 @@ class MainActivity : AppCompatActivity() {
                 when {
                     activeFragment === browserFragment && browserFragment.handleBack() -> Unit
                     activeFragment !== browserFragment -> binding.bottomNav.selectedItemId = R.id.nav_browser
-                    else -> { isEnabled = false; onBackPressedDispatcher.onBackPressed() }
+                    else -> {
+                        // On Android 12+ Back only sends the app to the background: the callback has
+                        // to work again when the user returns, or Back would leave a page at once.
+                        isEnabled = false
+                        onBackPressedDispatcher.onBackPressed()
+                        isEnabled = true
+                    }
                 }
             }
         })
@@ -121,7 +127,9 @@ class MainActivity : AppCompatActivity() {
             badge.maxCharacterCount = 4
         }
 
-        if (savedInstanceState == null && LogRepository.size() == 0) restoreLastSession()
+        // Also after Android killed the app in the background (savedInstanceState is set then, but
+        // the captured requests are gone from memory). The repository does this once per process.
+        restoreLastSession()
 
         // Silent background check for a newer release (respects cooldown / skipped version).
         if (savedInstanceState == null) UpdateChecker.check(this, manual = false)

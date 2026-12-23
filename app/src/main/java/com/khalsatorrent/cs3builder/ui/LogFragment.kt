@@ -31,7 +31,8 @@ import com.khalsatorrent.cs3builder.model.NetworkLog
 import com.khalsatorrent.cs3builder.network.LogRepository
 import com.khalsatorrent.cs3builder.utils.Prefs
 import com.khalsatorrent.cs3builder.utils.ShareUtils
-import com.google.gson.Gson
+import com.khalsatorrent.cs3builder.utils.Urls
+import com.google.gson.GsonBuilder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -49,6 +50,7 @@ class LogFragment : Fragment() {
 
     private var filterText = ""
     private var allLogs: List<NetworkLog> = emptyList()
+    private val delayedFilter = Runnable { applyFilter() }
 
     private val importLauncher = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) importFrom(uri)
@@ -75,7 +77,11 @@ class LogFragment : Fragment() {
         binding.etFilter.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-            override fun afterTextChanged(s: Editable?) { filterText = s?.toString()?.trim().orEmpty(); applyFilter() }
+            override fun afterTextChanged(s: Editable?) { filterText = s?.toString()?.trim().orEmpty()
+                // Searching every captured body on each keystroke makes typing stutter
+                binding.etFilter.removeCallbacks(delayedFilter)
+                binding.etFilter.postDelayed(delayedFilter, 250)
+            }
         })
 
         // A hidden tab only stores the list; filtering thousands of entries on every capture
@@ -101,7 +107,7 @@ class LogFragment : Fragment() {
                 R.id.chipApi -> l.kind == LogKind.XHR || l.kind == LogKind.SOCKET
                 R.id.chipMedia -> l.kind == LogKind.STREAM || l.kind == LogKind.MEDIA
                 R.id.chipPages -> l.kind == LogKind.DOC || l.kind == LogKind.DOM
-                R.id.chipSite -> mainHost != null && l.host.removePrefix("www.").endsWith(mainHost)
+                R.id.chipSite -> mainHost != null && Urls.registrable(l.host) == mainHost
                 R.id.chipErrors -> l.responseCode >= 400
                 else -> true
             }
@@ -123,7 +129,7 @@ class LogFragment : Fragment() {
 
     private fun mainHost(): String? {
         val main = allLogs.firstOrNull { it.isMainFrame || it.kind == LogKind.DOM } ?: return null
-        return main.host.removePrefix("www.").ifBlank { null }
+        return Urls.registrable(main.host).ifBlank { null }
     }
 
     // ---- toolbar menu (only while this tab is visible)
@@ -215,7 +221,7 @@ class LogFragment : Fragment() {
                     3 -> {
                         val f = withContext(Dispatchers.IO) {
                             val out = ShareUtils.exportFile(ctx, "${host}_session_$ts.json")
-                            out.bufferedWriter(Charsets.UTF_8).use { w -> Gson().toJson(logs, w) }
+                            out.bufferedWriter(Charsets.UTF_8).use { w -> GsonBuilder().disableHtmlEscaping().create().toJson(logs, w) }
                             out
                         }
                         ShareUtils.shareFiles(requireContext(), listOf(f), null, "Session — $host")
@@ -246,10 +252,7 @@ class LogFragment : Fragment() {
                     Toast.makeText(ctx, "No requests found in that file", Toast.LENGTH_LONG).show()
                     return@launch
                 }
-                val wasPaused = LogRepository.isPaused
-                LogRepository.setPaused(false)
                 LogRepository.addLogs(result.logs)
-                LogRepository.setPaused(wasPaused)
                 Toast.makeText(ctx, "Imported ${result.logs.size} requests (${result.format})", Toast.LENGTH_LONG).show()
             } catch (t: Throwable) {
                 if (t is CancellationException) throw t

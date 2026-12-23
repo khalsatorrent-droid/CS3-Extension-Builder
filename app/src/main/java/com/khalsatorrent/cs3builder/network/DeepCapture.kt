@@ -38,6 +38,8 @@ class DeepCapture(private val packageName: String) {
         val path = request.url.path?.lowercase().orEmpty()
         if (path.endsWith(".wasm") || path.endsWith(".wasm.gz")) return false
         val accept = headers.entries.firstOrNull { it.key.equals("Accept", true) }?.value
+        // Server-sent events never end: buffering one would hang the page (and a WebView thread)
+        if (accept?.contains("text/event-stream", true) == true) return false
         return when (LogKind.classify(request.url.toString(), null, accept)) {
             // Scripts are normally skipped: a bundle is megabytes of minified code that no
             // extension needs. But when a site encrypts its own api, the key is in there and
@@ -83,12 +85,17 @@ class DeepCapture(private val packageName: String) {
             respHeaders[name] = response.headers(name).joinToString(if (name.equals("Set-Cookie", true)) "\n" else ", ")
         }
         val contentType = response.header("Content-Type")
-        val mime = contentType?.substringBefore(';')?.trim()?.lowercase()
+        // The first bytes tell what the server forgot (no Content-Type) or got wrong (playlists
+        // sent as octet-stream, text/plain or even image/png).
+        val head = if (response.code in 200..299) peek(response) else ""
+        val sniffed = sniffMime(head)
+        val declaredMime = contentType?.substringBefore(';')?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
+        val mime = declaredMime ?: sniffed
         val charsetName = contentType?.let { Regex("charset=([^;]+)", RegexOption.IGNORE_CASE).find(it)?.groupValues?.get(1)?.trim('"', ' ') }
         val code = response.code
         val accept = outHeaders.entries.firstOrNull { it.key.equals("Accept", true) }?.value
         val isXhr = outHeaders.entries.any { it.key.equals("X-Requested-With", true) && it.value.equals("XMLHttpRequest", true) }
-        val kind = LogKind.classify(url, mime, accept, isXhr).let {
+        val kind = LogKind.sniff(head) ?: LogKind.classify(url, mime, accept, isXhr).let {
             if (it == LogKind.OTHER && request.isForMainFrame) LogKind.DOC else it
         }
 
@@ -120,7 +127,9 @@ class DeepCapture(private val packageName: String) {
                 response.header("Server")?.contains("ddos-guard", true) == true)
 
         // Redirects cannot be handed back to the WebView: record them and let the WebView redo it.
-        if (challenged || code in 300..399 || code < 100 || code > 599) {
+        // Same for a password prompt (401), which only the WebView can show.
+        val wantsLogin = code == 401 && response.header("WWW-Authenticate") != null
+        if (challenged || wantsLogin || code in 300..399 || code < 100 || code > 599) {
             response.close()
             return Result(null, baseLog(if (challenged) "[bot challenge for OkHttp — the WebView made this request itself]" else null, -1))
         }
@@ -135,7 +144,8 @@ class DeepCapture(private val packageName: String) {
                 !k.equals("Transfer-Encoding", true) && !k.equals("Set-Cookie", true)
         }
         val reason = response.message.filter { it in ' '..'~' }.ifBlank { "OK" }
-        val textual = isTextual(mime, url)
+        val textual = isTextual(mime, url) || kind == LogKind.STREAM && head.isNotEmpty() ||
+            (sniffed != null && isBinaryLabel(mime) && body.contentLength() in 0..SNIFF_MAX)
         val declaredLength = body.contentLength()
         val maxBuffer = if (storeFullBodies) FULL_MAX_BUFFER else MAX_BUFFER
 
@@ -155,25 +165,18 @@ class DeepCapture(private val packageName: String) {
             while (true) {
                 val n = rawStream.read(tmp)
                 if (n < 0) break
-                val room = maxBuffer - totalRead
-                if (n > room) {
-                    if (room > 0) {
-                        out.write(tmp, 0, room.toInt())
-                        totalRead += room
-                    }
-                    overflow = true
-                    break
-                }
+                // Bytes that were read must all reach the page, also the ones past the limit
                 out.write(tmp, 0, n)
                 totalRead += n
+                if (totalRead > maxBuffer) { overflow = true; break }
             }
         } catch (_: Throwable) {
             try { response.close() } catch (_: Throwable) { }
             return null
         }
         val bytes = out.toByteArray()
-        val charset = try { charsetName?.let { Charset.forName(it) } ?: Charsets.UTF_8 } catch (_: Exception) { Charsets.UTF_8 }
-        val text = String(bytes, charset)
+        val charset = charsetOf(charsetName, bytes, mime)
+        val text = if (looksBinary(bytes)) "[${mime ?: "binary"} — ${bytes.size} bytes, body not stored]" else String(bytes, charset)
         val maxStored = if (storeFullBodies) FULL_MAX_STORED else MAX_STORED
         val stored = when {
             text.length > maxStored -> text.substring(0, maxStored) + "\n…[TRUNCATED ${text.length - maxStored} chars]"
@@ -192,17 +195,67 @@ class DeepCapture(private val packageName: String) {
                 }
             }
         } else ByteArrayInputStream(bytes)
-        val wr = WebResourceResponse(mime ?: "text/plain", charset.name(), code, reason, passHeaders, stream)
+        val wr = WebResourceResponse(mime ?: "text/plain", charsetName ?: charset.name(), code, reason, passHeaders, stream)
         return Result(wr, baseLog(stored, if (overflow) -1 else bytes.size.toLong()))
     }
 
     private fun isTextual(mime: String?, url: String): Boolean {
         if (mime == null) return LogKind.classify(url) != LogKind.MEDIA
+        if (mime.contains("event-stream")) return false
         return mime.startsWith("text/") || mime.contains("json") || mime.contains("xml") ||
             mime.contains("javascript") || mime.contains("mpegurl") || mime.contains("x-www-form-urlencoded")
     }
 
     companion object {
+        private const val SNIFF_MAX = 4L * 1024 * 1024
+
+        private fun peek(response: okhttp3.Response): String = try {
+            String(response.peekBody(256).bytes(), Charsets.UTF_8)
+        } catch (_: Throwable) { "" }
+
+        fun isBinaryLabel(mime: String?) = mime == null || mime.contains("octet-stream") || mime.contains("binary")
+
+        /** Content type from the first characters of a body; null when they are not conclusive. */
+        fun sniffMime(head: String): String? {
+            val h = head.trimStart('\uFEFF', ' ', '\n', '\r', '\t')
+            val l = h.lowercase()
+            return when {
+                h.isEmpty() || h.contains('\u0000') || h.contains('\uFFFD') && !l.startsWith("<") -> null
+                h.startsWith("#EXTM3U") -> "application/vnd.apple.mpegurl"
+                h.startsWith("WEBVTT") -> "text/vtt"
+                l.startsWith("<mpd") || l.startsWith("<?xml") && l.contains("<mpd") -> "application/dash+xml"
+                l.startsWith("<?xml") -> "application/xml"
+                l.startsWith("<!doctype html") || l.startsWith("<html") || l.startsWith("<head") || l.startsWith("<body") ||
+                    l.startsWith("<!--") || l.startsWith("<script") || l.startsWith("<div") || l.startsWith("<meta") -> "text/html"
+                (h[0] == '{' || h[0] == '[') && h.length > 1 -> "application/json"
+                else -> null
+            }
+        }
+
+        private fun looksBinary(b: ByteArray): Boolean {
+            val n = minOf(b.size, 1024)
+            for (i in 0 until n) if (b[i].toInt() == 0) {
+                // UTF-16 text has zero bytes too, but starts with a byte order mark
+                return !(b.size > 1 && (b[0].toInt() and 0xFF) >= 0xFE && (b[1].toInt() and 0xFF) >= 0xFE)
+            }
+            return false
+        }
+
+        /** Header first, then the byte order mark, then the page's own meta tag, then UTF-8. */
+        fun charsetOf(header: String?, bytes: ByteArray, mime: String?): Charset {
+            fun named(n: String?) = try { n?.trim('"', '\'', ' ')?.takeIf { it.isNotEmpty() }?.let { Charset.forName(it) } } catch (_: Exception) { null }
+            named(header)?.let { return it }
+            fun at(i: Int) = if (i < bytes.size) bytes[i].toInt() and 0xFF else -1
+            if (at(0) == 0xEF && at(1) == 0xBB && at(2) == 0xBF) return Charsets.UTF_8
+            if (at(0) == 0xFE && at(1) == 0xFF) return Charsets.UTF_16BE
+            if (at(0) == 0xFF && at(1) == 0xFE) return Charsets.UTF_16LE
+            if (mime == null || mime.contains("html") || mime.contains("xml")) {
+                val start = String(bytes, 0, minOf(bytes.size, 2048), Charsets.ISO_8859_1)
+                named(Regex("(?:charset|encoding)\\s*=\\s*[\"']?\\s*([\\w-]+)", RegexOption.IGNORE_CASE).find(start)?.groupValues?.get(1))?.let { return it }
+            }
+            return Charsets.UTF_8
+        }
+
         /** One connection pool shared by every browser tab. */
         private val sharedClient: OkHttpClient = OkHttpClient.Builder()
             .followRedirects(false)          // WebResourceResponse cannot represent 3xx

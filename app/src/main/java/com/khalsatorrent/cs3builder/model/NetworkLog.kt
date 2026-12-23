@@ -32,7 +32,7 @@ data class NetworkLog(
     val responseSize: Long = -1L
 ) {
     val host: String
-        get() = try { java.net.URI(url).host ?: "" } catch (_: Exception) { "" }
+        get() = com.khalsatorrent.cs3builder.utils.Urls.host(url)
 
     fun header(name: String): String? =
         requestHeaders.entries.firstOrNull { it.key.equals(name, ignoreCase = true) }?.value
@@ -73,6 +73,16 @@ object LogKind {
             isXhr || m.contains("json") || a.startsWith("application/json") -> XHR
             m.contains("html") || a.startsWith("text/html") -> DOC
             else -> OTHER
+        }
+    }
+
+    /** What a text body says it is, whatever the server called it. Null when it says nothing. */
+    fun sniff(body: String?): String? {
+        val h = body?.take(400)?.trimStart('\uFEFF', ' ', '\n', '\r', '\t') ?: return null
+        return when {
+            h.startsWith("#EXTM3U") -> STREAM
+            h.startsWith("<MPD") || (h.startsWith("<?xml") && h.contains("<MPD")) -> STREAM
+            else -> null
         }
     }
 

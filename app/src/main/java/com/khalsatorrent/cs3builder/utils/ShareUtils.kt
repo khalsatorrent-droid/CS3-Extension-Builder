@@ -66,6 +66,9 @@ object ShareUtils {
     /** Returns a file path inside the shareable exports folder (does not create the file on disk). */
     fun exportFile(context: Context, fileName: String): File {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+        // Shared captures are tens of megabytes each; nobody needs yesterday's copies
+        val old = System.currentTimeMillis() - 24 * 60 * 60 * 1000L
+        dir.listFiles()?.forEach { if (it.isFile && it.lastModified() < old) it.delete() }
         return File(dir, fileName.replace(Regex("[^A-Za-z0-9._-]"), "_"))
     }
 

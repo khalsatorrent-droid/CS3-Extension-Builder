@@ -72,7 +72,7 @@ class Prefs(context: Context) {
         val origin = try {
             val u = android.net.Uri.parse(url)
             if (u.scheme == null || u.host == null) return
-            "${u.scheme}://${u.host}"
+            Urls.origin(url).ifEmpty { return } // keeps the port: http://192.168.1.5:8096
         } catch (_: Exception) { return }
         val list = (listOf(origin) + recentSites.filter { it != origin }).take(12)
         sp.edit().putString("recent_sites", list.joinToString("\n")).apply()

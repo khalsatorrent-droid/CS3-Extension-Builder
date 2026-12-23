@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -12,6 +13,7 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.khalsatorrent.cs3builder.model.LogKind
 import com.khalsatorrent.cs3builder.model.NetworkLog
+import com.khalsatorrent.cs3builder.utils.Urls
 import java.io.ByteArrayInputStream
 import java.util.UUID
 
@@ -39,11 +41,16 @@ class LoggingWebViewClient(
     interface Callbacks {
         fun onPageStarted(url: String)
         fun onPageFinished(url: String)
+        /** The page changed its own address without loading (single-page sites). */
+        fun onUrlChanged(url: String) {}
+        /** The page's process died. The view is unusable and has to be replaced. */
+        fun onRendererGone(view: WebView, url: String?) {}
     }
 
     private val gson = Gson()
     private val deep = DeepCapture(packageName)
     @Volatile private var currentPage: String? = null
+    @Volatile private var loading = false
 
     override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest?): WebResourceResponse? {
         request ?: return null
@@ -99,6 +106,8 @@ class LoggingWebViewClient(
     override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
         val uri = request?.url ?: return false
         val scheme = uri.scheme?.lowercase()
+        // Pages build players inside about:blank / blob: / data: frames; those must load
+        if (scheme == "about" || scheme == "blob" || scheme == "data" || scheme == "javascript") return false
         // intent://, market://, tg:// etc. would only show an error page — swallow them
         if (scheme != "http" && scheme != "https") return true
         if (settings.adBlock && AdBlocker.isAd(uri.toString())) return true
@@ -110,15 +119,43 @@ class LoggingWebViewClient(
     private fun isCrossSiteRedirect(view: WebView?, target: Uri): Boolean {
         val current = view?.url?.let { Uri.parse(it).host } ?: return false
         val host = target.host ?: return false
-        return registrable(current) != registrable(host) && AdBlocker.looksLikeAdRedirect(target.toString())
+        return Urls.registrable(current) != Urls.registrable(host) && AdBlocker.looksLikeAdRedirect(target.toString())
     }
 
-    private fun registrable(host: String) = host.split('.').takeLast(2).joinToString(".")
+    /** Single-page sites (React, Vue, Next…) change the address without loading a page. */
+    override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) {
+        super.doUpdateVisitedHistory(view, url, isReload)
+        if (url == null || isReload || url == currentPage || loading || !url.startsWith("http")) return
+        val before = currentPage
+        currentPage = url
+        callbacks.onUrlChanged(url)
+        // A "#section" jump shows the same page
+        if (view != null && before?.substringBefore('#') != url.substringBefore('#') || url.contains("#/")) {
+            view?.let { snapshotLater(it, url, 1500); snapshotLater(it, url, 5000) }
+        }
+    }
+
+    /** Without this Android kills the whole app when one heavy page crashes or runs out of memory. */
+    override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
+        view ?: return false
+        callbacks.onRendererGone(view, currentPage)
+        return true
+    }
+
+    private fun snapshotLater(view: WebView, url: String, delayMs: Long) {
+        view.postDelayed({
+            // Only when the same page is still open and the view has not been closed meanwhile
+            if (currentPage == url && view.isAttachedToWindow && settings.domSnapshots && !LogRepository.isPaused) {
+                try { snapshotDom(view, url) } catch (_: Exception) { }
+            }
+        }, delayMs)
+    }
 
     override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
         super.onPageStarted(view, url, favicon)
         url ?: return
         currentPage = url
+        loading = true
         callbacks.onPageStarted(url)
         if (!settings.documentStartHook) view?.evaluateJavascript(CaptureScripts.HOOK, null)
     }
@@ -126,12 +163,17 @@ class LoggingWebViewClient(
     override fun onPageFinished(view: WebView?, url: String?) {
         super.onPageFinished(view, url)
         url ?: return
+        loading = false
         callbacks.onPageFinished(url)
         view ?: return
         // Harmless when already injected (the script guards itself)
         view.evaluateJavascript(CaptureScripts.HOOK, null)
         if (settings.adBlock) view.evaluateJavascript(CaptureScripts.AD_BLOCK, null)
-        if (settings.domSnapshots && !LogRepository.isPaused && url.startsWith("http")) snapshotDom(view, url)
+        if (settings.domSnapshots && !LogRepository.isPaused && url.startsWith("http")) {
+            snapshotDom(view, url)
+            // Cards, episode lists and players are often filled in after the page "finished"
+            if (currentPage == url) snapshotLater(view, url, 3500)
+        }
     }
 
     override fun onReceivedHttpError(view: WebView?, request: WebResourceRequest?, errorResponse: WebResourceResponse?) {
@@ -141,34 +183,41 @@ class LoggingWebViewClient(
         LogRepository.updateStatus(url, code, errorResponse.responseHeaders ?: emptyMap())
     }
 
-    fun snapshotDom(view: WebView, url: String = view.url ?: "") {
+    fun snapshotDom(view: WebView, url: String = view.url ?: "", force: Boolean = false, onDone: (() -> Unit)? = null) {
         view.evaluateJavascript(CaptureScripts.DOM_SNAPSHOT) { raw ->
             if (raw.length > 12_000_000) return@evaluateJavascript
             val html = try { gson.fromJson(raw, String::class.java) } catch (_: Exception) { null }
             if (html.isNullOrBlank()) return@evaluateJavascript
-            LogRepository.upsertDom(
-                NetworkLog(
-                    id = UUID.randomUUID().toString(),
-                    timestamp = System.currentTimeMillis(),
-                    method = "DOM",
-                    url = url,
-                    requestHeaders = emptyMap(),
-                    requestBody = null,
-                    responseCode = 0,
-                    responseHeaders = emptyMap(),
-                    responseBody = html,
-                    cookies = CookieManager.getInstance().getCookie(url)?.split(";")?.map { it.trim() }?.filter { it.isNotEmpty() } ?: emptyList(),
-                    mimeType = "text/html",
-                    isXHR = false,
-                    duration = 0L,
-                    source = "dom",
-                    kind = LogKind.DOM,
-                    isMainFrame = true,
-                    pageUrl = url,
-                    responseSize = html.length.toLong()
-                )
-            )
+            // Asked for by the user (menu) or taken by the app: stored either way
+            LogRepository.upsertDom(domLog(url, html, mainFrame = true, page = url), force = force)
+            onDone?.invoke()
         }
+    }
+
+    private fun domLog(url: String, html: String, mainFrame: Boolean, page: String?) = NetworkLog(
+        id = UUID.randomUUID().toString(),
+        timestamp = System.currentTimeMillis(),
+        method = "DOM",
+        url = url,
+        requestHeaders = emptyMap(),
+        requestBody = null,
+        responseCode = 0,
+        responseHeaders = emptyMap(),
+        responseBody = html,
+        cookies = CookieManager.getInstance().getCookie(url)?.split(";")?.map { it.trim() }?.filter { it.isNotEmpty() } ?: emptyList(),
+        mimeType = "text/html",
+        isXHR = false,
+        duration = 0L,
+        source = "dom",
+        kind = LogKind.DOM,
+        isMainFrame = mainFrame,
+        pageUrl = page,
+        responseSize = html.length.toLong()
+    )
+
+    companion object {
+        /** Pseudo response header: where a request that was redirected really ended up. */
+        const val REDIRECTED_TO = "X-CS3-Redirected-To"
     }
 
     /** Receives reports from [CaptureScripts.HOOK]. Exposed to every frame as `CS3Bridge`. */
@@ -188,14 +237,20 @@ class LoggingWebViewClient(
                     ?.associate { (k, v) -> k.toString() to v.toString() } ?: emptyMap()
                 val contentType = (data["contentType"] as? String)?.takeIf { it.isNotBlank() }
                 val mime = contentType?.substringBefore(";")?.trim()
-                val kind = when (type) {
+                val body = data["responseBody"] as? String
+                if (type == "framedom") {
+                    if (!settings.domSnapshots || body.isNullOrBlank()) return
+                    LogRepository.upsertDom(domLog(url, body, mainFrame = false, page = currentPage))
+                    return
+                }
+                val kind = LogKind.sniff(body) ?: when (type) {
                     "websocket" -> LogKind.SOCKET
                     "media" -> LogKind.classify(url).let { if (it == LogKind.OTHER) LogKind.MEDIA else it }
                     else -> LogKind.classify(url, mime, null, true).let {
                         if (it == LogKind.OTHER || it == LogKind.DOC) LogKind.XHR else it
                     }
                 }
-                val body = data["responseBody"] as? String
+                val finalUrl = (data["finalUrl"] as? String)?.takeIf { it.startsWith("http") && it != url }
                 LogRepository.addLog(
                     NetworkLog(
                         id = UUID.randomUUID().toString(),
@@ -205,7 +260,7 @@ class LoggingWebViewClient(
                         requestHeaders = reqHeaders,
                         requestBody = data["body"] as? String,
                         responseCode = (data["responseCode"] as? Number)?.toInt() ?: 0,
-                        responseHeaders = respHeaders,
+                        responseHeaders = if (finalUrl != null) respHeaders + (REDIRECTED_TO to finalUrl) else respHeaders,
                         responseBody = body,
                         cookies = emptyList(),
                         mimeType = mime,
