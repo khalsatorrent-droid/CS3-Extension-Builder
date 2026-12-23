@@ -346,6 +346,8 @@ object ApiFlowAnalyzer {
             for ((path, obj) in candidates) {
                 val spec = objectSpec(obj, path, lookup = false)
                 if (spec.titleKeys.isEmpty()) continue
+                // "label" alone names a quality or a server, not a title
+                if (spec.titleKeys.all { it.equals("label", true) || it.equals("display_name", true) }) continue
                 val isLookupLog = pathOf(jl.log.url).contains("episode", true) &&
                     (epArr != null || spec.titleKeys.any { it.equals("series_name", true) })
                 val titleKeys = if (isLookupLog) titleKeysOf(spec.fields, LOOKUP_TITLE_PREFS) else spec.titleKeys
@@ -376,6 +378,7 @@ object ApiFlowAnalyzer {
                 if (Regex("(detail|anime|movie|series|show|info|title|media)").containsMatchIn(pathLower)) score += 2.5
                 if (Regex("(episode|player|watch)").containsMatchIn(pathLower)) score += if (isLookupLog) 4.0 else 1.0
                 if (Regex("(comments?|reviews?|related|recommend|health)").containsMatchIn(pathLower)) score -= 14.0
+                if (Regex("(metadata|config|servers?|sources?|streams?|playback|settings|user|account)(/|$)").containsMatchIn(pathLower)) score -= 8.0
                 if (path.isNotEmpty()) {
                     val last = path.last().lowercase()
                     score += when {
@@ -544,9 +547,11 @@ object ApiFlowAnalyzer {
 
         // ---- stream address already inside the episode (or movie) object
         val episodeObjects = episodeSrc?.let { (root, path) -> collect(root, path) }.orEmpty()
-        val episodeStream = episodeObjects.firstNotNullOfOrNull { o -> findStreamUrlPath(o, strict = true) }
+        val frames = openedFrames(logs)
+        // ... or the address of a player page that was opened from it
+        var episodeStream = episodeObjects.firstNotNullOfOrNull { o -> findStreamUrlPath(o, strict = true) ?: findEmbedPath(o, frames) }
         val detailStream = detailPick?.takeIf { it.detail.episodesPath == null && episodeList == null }?.let { p ->
-            getAt(parseJson(p.log.responseBody) ?: com.google.gson.JsonNull.INSTANCE, p.detail.rootPath)?.let { findStreamUrlPath(it, strict = true) }
+            getAt(parseJson(p.log.responseBody) ?: com.google.gson.JsonNull.INSTANCE, p.detail.rootPath)?.let { findStreamUrlPath(it, strict = true) ?: findEmbedPath(it, frames) }
         }
 
         // ---- embed player chain (page -> player id -> sources JSON)
@@ -561,9 +566,10 @@ object ApiFlowAnalyzer {
         // ---- streams
         val epTokens = episodeObjects.take(400).flatMap { o -> o.entrySet().mapNotNull { stringOf(it.value) } }.filter { looksLikeIdValue(it) && it.length >= 3 }.toSet()
         // An answer that already gave the title and its video addresses is not a playback request as well
-        val inline = if (episodeStream != null || detailStream != null) listOfNotNull(detailPick?.log?.let { canonicalEndpoint(it) }, episodeListLog?.let { canonicalEndpoint(it) }) else emptyList()
+        val inline = if (episodeStream != null || detailStream != null || embed != null) listOfNotNull(detailPick?.log?.let { canonicalEndpoint(it) }, episodeListLog?.let { canonicalEndpoint(it) }) else emptyList()
         val streamPick = detectStream(if (inline.isEmpty()) logs else logs.filter { canonicalEndpoint(it) !in inline }, host, (known + allItemTokens + epTokens).toList(), epTokens, notes)
         var stream = streamPick?.first
+        if (embed != null) episodeStream = null // the chain reads that page itself
         // Which field of an episode (or of the title) does the playback request want?
         val askedFor = streamPick?.second?.let { requestTokens(it) }.orEmpty()
         val playKey = episodeObjects.firstNotNullOfOrNull { o -> o.entrySet().firstOrNull { (_, v) -> stringOf(v)?.let { it in askedFor && it.length >= 3 } == true }?.key }
@@ -932,7 +938,8 @@ object ApiFlowAnalyzer {
             if (depth == 2) return
             for ((k, v) in o.entrySet()) {
                 val kl = k.lowercase()
-                if (kl in setOf("related", "recommendations", "comments", "servers", "resolutions", "pagination", "meta", "config", "episodes", "episode", "playlist", "sources", "tracks", "seasons")) continue
+                if (kl in setOf("related", "recommendations", "comments", "servers", "resolutions", "pagination", "meta", "config", "episodes", "episode", "playlist", "sources", "tracks", "seasons",
+                        "qualities", "audio_tracks", "audiotracks", "languages", "subtitles", "captions", "streams", "links", "genres", "tags", "cast", "actors", "user", "similar")) continue
                 if (JsonShape.URL_KEY.containsMatchIn(k)) continue
                 if (v.isJsonObject) visit(v, path + k, depth + 1)
                 // wrapper arrays: {"data":[{"id":...}]} - the first object is the detail object
@@ -1250,7 +1257,7 @@ object ApiFlowAnalyzer {
                 inScope(l, host) && !NOISE_PATH.containsMatchIn(pathOf(l.url)) && searchEndpointInfo(l) == null
         }
         val played = logs.filter { it.kind == LogKind.STREAM || it.kind == LogKind.MEDIA }.map { it.url.substringBefore('?') }.toSet()
-        val frames = logs.filter { (it.kind == LogKind.DOC || it.kind == LogKind.DOM) && !it.isMainFrame }.map { it.url.substringBefore('?').trimEnd('/') }.toSet()
+        val frames = openedFrames(logs)
         var best: Pair<ApiStream, NetworkLog>? = null
         var bestScore = 0.0
         for (l in candidates) {
@@ -1353,6 +1360,9 @@ object ApiFlowAnalyzer {
         visit(root, emptyList(), 0)
         return found
     }
+
+    private fun openedFrames(logs: List<NetworkLog>): Set<String> =
+        logs.filter { (it.kind == LogKind.DOC || it.kind == LogKind.DOM) && !it.isMainFrame }.map { it.url.substringBefore('?').trimEnd('/') }.toSet()
 
     /** An address in the answer that was then opened as an embedded page. */
     private fun findEmbedPath(root: JsonElement, frames: Set<String>): List<String>? {

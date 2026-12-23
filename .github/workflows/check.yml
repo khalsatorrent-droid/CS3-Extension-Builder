@@ -35,6 +35,18 @@ jobs:
             echo "::error::$line"
           done || true
 
+      - name: Run unit tests
+        run: |
+          set -o pipefail
+          ./gradlew testDebugUnitTest --no-daemon 2>&1 | tee /tmp/gradle-test.log
+
+      - name: Report test failures
+        if: failure()
+        run: |
+          grep -E "FAILED|AssertionError|ComparisonFailure|^e: " /tmp/gradle-test.log | head -40 | while IFS= read -r line; do
+            echo "::error::$line"
+          done || true
+
       - name: Run lint
         run: ./gradlew lintDebug --no-daemon
         continue-on-error: true

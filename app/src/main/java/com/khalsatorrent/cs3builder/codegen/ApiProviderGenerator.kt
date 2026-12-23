@@ -149,7 +149,7 @@ object ApiProviderGenerator {
             "searchFn" to buildSearchFn(flow, baseUrl, searchFnName),
             "enrich" to (if (HelperTemplates.wantsMeta(typeList)) "loadPage(url)?.let { ${name}Meta.enrich(it) }" else "loadPage(url)"),
             "loadFn" to buildLoadFn(flow, baseUrl, useDetail, lookupReady, detailRx, lookupRx, seriesType, movieType),
-            "lookupFn" to (if (lookupReady) buildLookupFn(lookup!!, baseUrl, movieType) else ""),
+            "lookupFn" to (if (lookupReady) buildLookupFn(lookup!!, baseUrl, movieType, seriesType, flow.stream?.byNumber == true) else ""),
             "loadLinksFn" to buildLoadLinks(a, flow, baseUrl, proxyName),
             "ua" to esc(ua)
         )
@@ -300,19 +300,31 @@ object ApiProviderGenerator {
         return sb.toString()
     }
 
-    /** Episode / player page: the episode API exposes it as a single playable entry. */
-    private fun buildLookupFn(lookup: ApiDetail, baseUrl: String, type: String): String {
-        val sb = StringBuilder("\n    /** Episode / player page: the episode API exposes it as a single playable entry. */\n")
+    /** Episode / player page: its API names the series and usually lists all of its episodes. */
+    private fun buildLookupFn(lookup: ApiDetail, baseUrl: String, type: String, seriesType: String, byNumber: Boolean): String {
+        val sb = StringBuilder("\n    /** Episode / player page: its API names the series and lists the episodes. */\n")
         sb.append("    private suspend fun loadEpisode(epId: String, url: String): LoadResponse? {\n")
         sb.append("        val root = ").append(call(lookup.endpoint, baseUrl, mapOf("id" to "epId.enc()", "slug" to "epId.enc()"))).append("\n")
         sb.append("        val cur = ").append(if (lookup.rootPath.isEmpty()) "root as? JSONObject" else "at(root, ${qargs(lookup.rootPath)}) as? JSONObject").append(" ?: return null\n")
         sb.append("        val series = cur.strOf(").append(qargs(lookup.spec.titleKeys.ifEmpty { listOf("title", "name") })).append(")\n")
         sb.append("        val number = cur.strOf(").append(qargs(lookup.episodeNumberKeys.ifEmpty { listOf("episode_number", "episode", "number") })).append(")\n")
-        sb.append("        val title = listOfNotNull(series, number?.let { \"Episode §it\" }).joinToString(\" - \").ifBlank { return null }\n")
-        sb.append("        return newMovieLoadResponse(title, url, ").append(type).append(", epId) {\n")
-        lookup.spec.posterKey?.let { sb.append("            this.posterUrl = poster(cur.strOf(").append(lit(it)).append("))\n") }
-        if (lookup.plotKeys.isNotEmpty()) sb.append("            this.plot = cleanText(cur.strOf(").append(qargs(lookup.plotKeys)).append("))\n")
-        sb.append("        }\n    }\n")
+        val props = StringBuilder()
+        lookup.spec.posterKey?.let { props.append("            this.posterUrl = poster(cur.strOf(").append(lit(it)).append("))\n") }
+        if (lookup.plotKeys.isNotEmpty()) props.append("            this.plot = cleanText(cur.strOf(").append(qargs(lookup.plotKeys)).append("))\n")
+        lookup.spec.yearKey?.let { props.append("            this.year = yearOf(cur.strOf(").append(lit(it)).append("))\n") }
+        lookup.genreKey?.let { props.append("            this.tags = names(cur.opt(").append(lit(it)).append("))\n") }
+        if (lookup.episodesPath != null && lookup.episodeIdKeys.isNotEmpty() && !byNumber) {
+            sb.append("        val episodes = listAt(root, ").append(qargs(lookup.episodesPath)).append(").mapIndexedNotNull { index, e ->\n")
+            sb.append("            newEpisode(e.strOf(").append(qargs(lookup.episodeIdKeys)).append(") ?: return@mapIndexedNotNull null, {\n")
+            sb.append("                this.name = ").append(if (lookup.episodeTitleKeys.isNotEmpty()) "e.strOf(${qargs(lookup.episodeTitleKeys)})" else "null").append("\n")
+            sb.append("                this.season = e.intOf(SEASON, \"season_number\", \"seasonNumber\", \"season\")\n")
+            sb.append("                this.episode = ").append(if (lookup.episodeNumberKeys.isNotEmpty()) "e.intOf(${qargs(lookup.episodeNumberKeys)}) ?: " else "").append("(index + 1)\n")
+            lookup.episodeThumbKey?.let { sb.append("                this.posterUrl = poster(e.strOf(").append(lit(it)).append("))\n") }
+            sb.append("            }, fix = false)\n        }\n")
+            sb.append("        if (series != null && episodes.size > 1) return newTvSeriesLoadResponse(series, url, ").append(seriesType).append(", episodes) {\n").append(props).append("        }\n")
+        }
+        sb.append("        val title = listOfNotNull(series, number?.takeIf { it != \"1\" }?.let { \"Episode §it\" }).joinToString(\" - \").ifBlank { return null }\n")
+        sb.append("        return newMovieLoadResponse(title, url, ").append(type).append(", epId) {\n").append(props).append("        }\n    }\n")
         return sb.toString()
     }
 
