@@ -1,0 +1,11 @@
+d1 chipApi: Showing 6 of 38
+d1 chipMedia: Showing 0 of 38
+d1 chipPages: Showing 4 of 38
+d1 chipSite: Showing 10 of 38
+d1 chip off screen: chipErrors
+d1 chipErrors: Showing 0 of 38
+d1 chipAll: Showing 10 of 38
+d1 filter: Showing 9 of 38
+d2 exports: [(Wpmovies_network_log.txt, 26945), (WpmoviesProvider.kt, 25626), (Wpmovies_cs3_module.zip, 25215), (wpmovies.test_log_20261224_055300.txt, 26945), (wpmovies.test_20261224_055306.har, 33603), (wpmovies.test_session_20261224_055311.json, 29169)]
+d3 before 27 after 27
+d3 chooser: com.google.android.documentsui
