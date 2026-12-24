@@ -1,0 +1,149 @@
+--------- beginning of main
+W/app_process( 5322): Unexpected CPU variant for X86 using defaults: x86_64
+--------- beginning of system
+I/ActivityManager( 1592): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: start instr
+W/zygote64( 5331): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1592): Start proc 5331:com.khalsatorrent.cs3builder/u0a77 for added application com.khalsatorrent.cs3builder
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+W/System  ( 5331): ClassLoader referenced unknown path: 
+I/ActivityManager( 1592): START u0 {flg=0x10008000 cmp=com.khalsatorrent.cs3builder/.MainActivity} from uid 10077
+W/OpenGLRenderer( 2530): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+W/RippleUtils( 5331): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/ContentStoreEUAS( 2578): Failed to commit the deferred actions
+W/RippleUtils( 5331): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 5331): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/cr_VariationsUtils( 5331): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+I/chromium( 5331): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_ChildProcLH( 5331): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+W/ResourceType( 5331): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 5331): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+E//system/bin/webview_zygote32( 5362): failed to make and chown /acct/uid_99002: Permission denied
+E/Zygote  ( 5362): createProcessGroup(99002, 0) failed: Permission denied
+W//system/bin/webview_zygote32( 5362): Unexpected CPU variant for X86 using defaults: x86_64
+I/chromium( 5331): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+I/ActivityManager( 1592): Start proc 5362:com.android.chrome:sandboxed_process0/u0i2 for webview_service com.khalsatorrent.cs3builder/org.chromium.content.app.SandboxedProcessService0
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+E/asset   ( 5387): setgid: Operation not permitted
+E/SurfaceFlinger( 1404): ro.sf.lcd_density must be defined as a build property
+I/ActivityManager( 1592): Displayed com.khalsatorrent.cs3builder/.MainActivity: +815ms
+W/cr_CrashFileManager( 5331): /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Crash Reports does not exist or is not a directory
+W/ChimeraConfigurator( 2148): Error syncing flags: qoq: COMMIT_TIMEOUT
+W/SurfaceFlinger( 1404): couldn't log to binary event log: overflow.
+W/SearchService( 2578): Abort, client detached.
+W/SearchService( 2578): Abort, client detached.
+W/zygote64( 5406): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1592): Start proc 5406:com.google.android.apps.wallpaper/u0a72 for broadcast com.google.android.apps.wallpaper/.module.DailyLoggingAlarmReceiver
+I/ActivityManager( 1592): Killing 2779:com.google.android.partnersetup/u0a18 (adj 906): empty #17
+W/audio_hw_generic( 1388): Not supplying enough data to HAL, expected position 1581209 , only wrote 1057680
+W/SearchService( 2578): Abort, client detached.
+I/ActivityManager( 1592): START u0 {cmp=com.khalsatorrent.cs3builder/.ui.PlayerActivity (has extras)} from uid 10077
+E/OMXNodeInstance( 1513): getExtensionIndex(0xeca98480:google.h264.decoder, OMX.google.android.index.enableAndroidNativeBuffers) ERROR: UnsupportedIndex(0x8000101a)
+E/ACodec  ( 5331): [OMX.google.h264.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+W/OMXNodeInstance( 1513): [0xeca98480:google.h264.decoder] component does not support metadata mode; using fallback
+E/OMXNodeInstance( 1513): setConfig(0xeca98480:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: UnsupportedIndex(0x8000101a)
+E/OMXNodeInstance( 1513): getConfig(0xeca98480:google.h264.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+E/OMXNodeInstance( 1513): getConfig(0xeca98480:google.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(1048576) returning hidl_memory(0x7ed8e242c2f0, 1048576)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(1048576) returning hidl_memory(0x7ed8e242c2f0, 1048576)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(86400) returning hidl_memory(0x7ed8e242c2f0, 86400)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(86400) returning hidl_memory(0x7ed8e242c2f0, 86400)
+E/OMXNodeInstance( 1513): getConfig(0xeca98480:google.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+E/OMXNodeInstance( 1513): setConfig(0xeca980c0:google.aac.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/OMXNodeInstance( 1513): getConfig(0xeca980c0:google.aac.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(8192) returning hidl_memory(0x7ed8e242c2f0, 8192)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(8192) returning hidl_memory(0x7ed8e242c2f0, 8192)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(32768) returning hidl_memory(0x7ed8e242c2f0, 32768)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(32768) returning hidl_memory(0x7ed8e242c2f0, 32768)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(32768) returning hidl_memory(0x7ed8e242c2f0, 32768)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(32768) returning hidl_memory(0x7ed8e242c2f0, 32768)
+W/AudioFlinger( 1497): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+W/GrallocMapperPassthrough( 1404): buffer descriptor with invalid usage bits 0x2000
+W/audio_hw_generic( 1388): Not supplying enough data to HAL, expected position 1057682 , only wrote 1057680
+I/ActivityManager( 1592): Displayed com.khalsatorrent.cs3builder/.ui.PlayerActivity: +387ms
+W/GrallocMapperPassthrough( 1404): buffer descriptor with invalid usage bits 0x2000
+W/GrallocMapperPassthrough( 1404): buffer descriptor with invalid usage bits 0x2000
+E/TaskPersister( 1592): File error accessing recents directory (directory doesn't exist?).
+I/DeviceTest( 5331): e1 dash played=true
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+W/BroadcastQueue( 1592): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+W/BroadcastQueue( 1592): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+W/CookieHeaderHelper( 2578): Auth token not ready, no auth header set.
+E/SuggestionOnlyFetcher( 2578): unrecognized content type: text/html; charset=UTF-8
+E/WorkerRegistryImpl( 2578): getWorker() is called after WorkerRegistry disposal.
+I/ActivityManager( 1592): Killing 4238:com.google.android.gm/u0a69 (adj 906): empty #17
+E/WorkerRegistryImpl( 2578): getWorker() is called after WorkerRegistry disposal.
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+E/EGL_emulation( 5331): eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+E/EGL_emulation( 5331): tid 5665: eglQueryContext(1873): error 0x3004 (EGL_BAD_ATTRIBUTE)
+W/SurfaceFlinger( 1404): couldn't log to binary event log: overflow.
+W/SessionLifecycleManager( 2578): Handover failed. Creating new session controller.
+W/LocationOracle( 2578): No location history returned by ContextManager
+E/ActivityThread( 2578): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/ErrorReporter( 2578): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2578): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2578): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2578): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2578): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2578): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2578): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2578): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2578): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2578): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2578): 	... 9 more
+W/WindowManager( 1592): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@c029454
+I/ActivityManager( 1592): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: finished inst
+I/ActivityManager( 1592): Killing 5331:com.khalsatorrent.cs3builder/u0a77 (adj 0): stop com.khalsatorrent.cs3builder
+W/Binder  ( 1592): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1592): java.lang.Throwable
+W/Binder  ( 1592): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1592): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1592): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+I/ActivityManager( 1592): Killing 5362:com.android.chrome:sandboxed_process0/u0a77i2 (adj 0): isolated not needed
+E/KernelCpuSpeedReader( 1592): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/KernelUidCpuFreqTimeReader( 1592): Failed to read /proc/uid_time_in_state: java.io.FileNotFoundException: /proc/uid_time_in_state (No such file or directory)
+E/PlaceStateUpdater( 2578): Received no places
+E/cklt    ( 1771): *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+E/cklt    ( 1771):     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+E/cklt    ( 1771): java.lang.RuntimeException: ManagedChannel allocation site
+E/cklt    ( 1771): 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+E/cklt    ( 1771): 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+E/cklt    ( 1771): 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+E/cklt    ( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+E/cklt    ( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+E/cklt    ( 1771): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1771): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+E/cklt    ( 1771): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+E/cklt    ( 1771): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+E/cklt    ( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+E/cklt    ( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+E/cklt    ( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1771): 	at java.lang.Thread.run(Thread.java:764)
+E/BeaconBle( 1771): Missing BluetoothAdapter [CONTEXT service_id=111 ]
+E/PlaceStateUpdater( 2578): Received no places
+E/BeaconBle( 1771): Scan couldn't start for Places [CONTEXT service_id=111 ]
+W/Places  ( 1771): BLE failure while scanning - code 5
+E/PlaceStateUpdater( 2578): Received no places

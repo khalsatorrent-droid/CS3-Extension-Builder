@@ -1,0 +1,8 @@
+PASS e1_playerHls
+PASS e2_playerFile
+PASS e3_playerDash
+PASS e4_playerUnnamedPlaylist
+PASS e5_playerKindStream
+PASS e6_playerRefused
+PASS e7_playerWrongName
+PASS f1_monitor

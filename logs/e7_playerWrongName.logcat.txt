@@ -1,0 +1,177 @@
+--------- beginning of main
+W/app_process( 6497): Unexpected CPU variant for X86 using defaults: x86_64
+--------- beginning of system
+I/ActivityManager( 1592): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: start instr
+W/zygote64( 6506): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1592): Start proc 6506:com.khalsatorrent.cs3builder/u0a77 for added application com.khalsatorrent.cs3builder
+W/System  ( 6506): ClassLoader referenced unknown path: 
+I/ActivityManager( 1592): START u0 {flg=0x10008000 cmp=com.khalsatorrent.cs3builder/.MainActivity} from uid 10077
+W/RippleUtils( 6506): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 6506): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/OpenGLRenderer( 2530): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+E/ContentStoreEUAS( 2578): Failed to commit the deferred actions
+E/cr_VariationsUtils( 6506): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+I/chromium( 6506): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_ChildProcLH( 6506): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+E//system/bin/webview_zygote32( 6538): failed to make and chown /acct/uid_99006: Permission denied
+E/Zygote  ( 6538): createProcessGroup(99006, 0) failed: Permission denied
+W/ResourceType( 6506): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 6506): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+W//system/bin/webview_zygote32( 6538): Unexpected CPU variant for X86 using defaults: x86_64
+I/chromium( 6506): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+I/ActivityManager( 1592): Start proc 6538:com.android.chrome:sandboxed_process0/u0i6 for webview_service com.khalsatorrent.cs3builder/org.chromium.content.app.SandboxedProcessService0
+E/asset   ( 6566): setgid: Operation not permitted
+E/SurfaceFlinger( 1404): ro.sf.lcd_density must be defined as a build property
+I/ActivityManager( 1592): Displayed com.khalsatorrent.cs3builder/.MainActivity: +818ms
+E/SurfaceFlinger( 1404): Failed to find layer (Splash Screen com.khalsatorrent.cs3builder#0) in layer parent (no-parent).
+W/cr_CrashFileManager( 6506): /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Crash Reports does not exist or is not a directory
+W/SurfaceFlinger( 1404): couldn't log to binary event log: overflow.
+W/SearchService( 2578): Abort, client detached.
+W/SearchService( 2578): Abort, client detached.
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+I/ActivityManager( 1592): START u0 {cmp=com.khalsatorrent.cs3builder/.ui.PlayerActivity (has extras)} from uid 10077
+E/EGL_emulation( 6506): eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+E/EGL_emulation( 6506): tid 6585: eglQueryContext(1873): error 0x3004 (EGL_BAD_ATTRIBUTE)
+E/OMXNodeInstance( 1513): getExtensionIndex(0xeca980c0:google.h264.decoder, OMX.google.android.index.enableAndroidNativeBuffers) ERROR: UnsupportedIndex(0x8000101a)
+E/ACodec  ( 6506): [OMX.google.h264.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+W/OMXNodeInstance( 1513): [0xeca980c0:google.h264.decoder] component does not support metadata mode; using fallback
+E/OMXNodeInstance( 1513): setConfig(0xeca980c0:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: UnsupportedIndex(0x8000101a)
+E/OMXNodeInstance( 1513): getConfig(0xeca980c0:google.h264.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+E/OMXNodeInstance( 1513): getConfig(0xeca980c0:google.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(1048576) returning hidl_memory(0x7ed8e242c2f0, 1048576)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(1048576) returning hidl_memory(0x7ed8e242c2f0, 1048576)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(86400) returning hidl_memory(0x7ed8e242c2f0, 86400)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(86400) returning hidl_memory(0x7ed8e242c2f0, 86400)
+E/OMXNodeInstance( 1513): getConfig(0xeca980c0:google.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+E/OMXNodeInstance( 1513): setConfig(0xeca98540:google.aac.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/OMXNodeInstance( 1513): getConfig(0xeca98540:google.aac.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(8192) returning hidl_memory(0x7ed8e242c2f0, 8192)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(8192) returning hidl_memory(0x7ed8e242c2f0, 8192)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(32768) returning hidl_memory(0x7ed8e242c2f0, 32768)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(32768) returning hidl_memory(0x7ed8e242c2f0, 32768)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(32768) returning hidl_memory(0x7ed8e242c2f0, 32768)
+W//system/bin/hw/android.hidl.allocator@1.0-service( 1387): ashmem_create_region(32768) returning hidl_memory(0x7ed8e242c2f0, 32768)
+W/GrallocMapperPassthrough( 1404): buffer descriptor with invalid usage bits 0x2000
+W/AudioFlinger( 1497): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+W/audio_hw_generic( 1388): Not supplying enough data to HAL, expected position 2643170 , only wrote 2643120
+W/GrallocMapperPassthrough( 1404): buffer descriptor with invalid usage bits 0x2000
+W/GrallocMapperPassthrough( 1404): buffer descriptor with invalid usage bits 0x2000
+I/ActivityManager( 1592): Displayed com.khalsatorrent.cs3builder/.ui.PlayerActivity: +404ms
+W/ByMatcher( 6506): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@12128; boundsInParent: Rect(0, 0 - 1080, 115); boundsInScreen: Rect(0, 66 - 1080, 181); packageName: com.khalsatorrent.cs3builder; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+W/ByMatcher( 6506): Skipping null child (4 of 5)
+W/ByMatcher( 6506): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@b80c; boundsInParent: Rect(0, 0 - 1080, 1922); boundsInScreen: Rect(0, 66 - 1080, 1988); packageName: com.khalsatorrent.cs3builder; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+W/ByMatcher( 6506): Skipping null child (1 of 3)
+W/ByMatcher( 6506): Skipping null child (2 of 3)
+W/ByMatcher( 6506): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@747a; boundsInParent: Rect(0, 0 - 1080, 2340); boundsInScreen: Rect(0, 0 - 1080, 2340); packageName: com.khalsatorrent.cs3builder; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: true; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLEAR_FOCUS - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+W/ByMatcher( 6506): Skipping null child (1 of 2)
+W/ByMatcher( 6506): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006cf8; boundsInParent: Rect(0, 0 - 1080, 2340); boundsInScreen: Rect(0, 0 - 1080, 2340); packageName: com.khalsatorrent.cs3builder; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+W/ByMatcher( 6506): Skipping null child (1 of 2)
+W/ByMatcher( 6506): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006cf8; boundsInParent: Rect(0, 0 - 1080, 2340); boundsInScreen: Rect(0, 0 - 1080, 2340); packageName: com.khalsatorrent.cs3builder; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+W/ByMatcher( 6506): Skipping null child (0 of 2)
+W/ByMatcher( 6506): Skipping null child (1 of 2)
+E/TaskPersister( 1592): File error accessing recents directory (directory doesn't exist?).
+I/DeviceTest( 6506): e1 octet played=true
+W/Vision  ( 2148): Request of optional module download of ocr failed.
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+W/SurfaceFlinger( 1404): couldn't log to binary event log: overflow.
+W/SessionLifecycleManager( 2578): Handover failed. Creating new session controller.
+W/LocationOracle( 2578): No location history returned by ContextManager
+E/ActivityThread( 2578): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/ErrorReporter( 2578): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2578): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2578): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2578): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2578): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2578): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2578): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2578): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2578): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2578): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2578): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2578): 	... 9 more
+E/PlaceStateUpdater( 2578): Received no places
+E/PlaceStateUpdater( 2578): Received no places
+E/cklt    ( 1771): *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+E/cklt    ( 1771):     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+E/cklt    ( 1771): java.lang.RuntimeException: ManagedChannel allocation site
+E/cklt    ( 1771): 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+E/cklt    ( 1771): 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+E/cklt    ( 1771): 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+E/cklt    ( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+E/cklt    ( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+E/cklt    ( 1771): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1771): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+E/cklt    ( 1771): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+E/cklt    ( 1771): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+E/cklt    ( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+E/cklt    ( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+E/cklt    ( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1771): 	at java.lang.Thread.run(Thread.java:764)
+W/WindowManager( 1592): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@4dcd440
+E/BeaconBle( 1771): Missing BluetoothAdapter [CONTEXT service_id=111 ]
+W/Binder  ( 1592): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1592): java.lang.Throwable
+W/Binder  ( 1592): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1592): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1592): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+I/ActivityManager( 1592): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: finished inst
+I/ActivityManager( 1592): Killing 6506:com.khalsatorrent.cs3builder/u0a77 (adj 0): stop com.khalsatorrent.cs3builder
+I/ActivityManager( 1592): Killing 6538:com.android.chrome:sandboxed_process0/u0a77i6 (adj 0): isolated not needed
+E/KernelCpuSpeedReader( 1592): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/BeaconBle( 1771): Scan couldn't start for Places [CONTEXT service_id=111 ]
+W/Places  ( 1771): BLE failure while scanning - code 5
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/PlaceStateUpdater( 2578): Received no places
+W/LogUtils( 1771): [Places]: ?: getPlaceInfos (SLS) failure
+W/LogUtils( 1771): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1771): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1771): 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1771): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1771): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1771): 
+W/LogUtils( 1771): [CONTEXT service_id=253 ]
+W/LogUtils( 1771): [Places]: ?: Failed to download inference model weights SLS
+W/LogUtils( 1771): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1771): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1771): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1771): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1771): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1771): 
+W/LogUtils( 1771): [CONTEXT service_id=253 ]
+W/PlacesLogger( 1771): [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]

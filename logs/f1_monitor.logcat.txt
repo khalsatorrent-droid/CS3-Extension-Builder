@@ -1,0 +1,151 @@
+--------- beginning of main
+W/app_process( 6835): Unexpected CPU variant for X86 using defaults: x86_64
+--------- beginning of system
+I/ActivityManager( 1592): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: start instr
+I/ActivityManager( 1592): Start proc 6844:com.khalsatorrent.cs3builder/u0a77 for added application com.khalsatorrent.cs3builder
+W/zygote64( 6844): Unexpected CPU variant for X86 using defaults: x86_64
+W/System  ( 6844): ClassLoader referenced unknown path: 
+I/ActivityManager( 1592): START u0 {flg=0x10008000 cmp=com.khalsatorrent.cs3builder/.MainActivity} from uid 10077
+W/RippleUtils( 6844): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 6844): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/OpenGLRenderer( 2530): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+E/ContentStoreEUAS( 2578): Failed to commit the deferred actions
+E/cr_VariationsUtils( 6844): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+I/chromium( 6844): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_ChildProcLH( 6844): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+W/ResourceType( 6844): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 6844): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+E//system/bin/webview_zygote32( 6875): failed to make and chown /acct/uid_99007: Permission denied
+E/Zygote  ( 6875): createProcessGroup(99007, 0) failed: Permission denied
+W//system/bin/webview_zygote32( 6875): Unexpected CPU variant for X86 using defaults: x86_64
+I/chromium( 6844): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+I/ActivityManager( 1592): Start proc 6875:com.android.chrome:sandboxed_process0/u0i7 for webview_service com.khalsatorrent.cs3builder/org.chromium.content.app.SandboxedProcessService0
+E/asset   ( 6897): setgid: Operation not permitted
+E/SurfaceFlinger( 1404): ro.sf.lcd_density must be defined as a build property
+I/ActivityManager( 1592): Displayed com.khalsatorrent.cs3builder/.MainActivity: +812ms
+W/cr_CrashFileManager( 6844): /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Crash Reports does not exist or is not a directory
+W/SurfaceFlinger( 1404): couldn't log to binary event log: overflow.
+W/SearchService( 2578): Abort, client detached.
+W/SearchService( 2578): Abort, client detached.
+W/audio_hw_generic( 1388): Not supplying enough data to HAL, expected position 3698150 , only wrote 3171600
+E/TaskPersister( 1592): File error accessing recents directory (directory doesn't exist?).
+I/DeviceTest( 6844): f1 app: com.android.chrome
+W/UiObject2( 6844): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1ca19; boundsInParent: Rect(0, 0 - 853, 41); boundsInScreen: Rect(188, 1158 - 1041, 1199); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: com.android.chrome; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.khalsatorrent.cs3builder:id/tvPackage; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+W/audio_hw_generic( 1388): Not supplying enough data to HAL, expected position 3171653 , only wrote 3171600
+I/ActivityManager( 1592): START u0 {cmp=com.android.vpndialogs/.ConfirmDialog} from uid 10077
+W/zygote64( 6924): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1592): Start proc 6924:com.android.vpndialogs/u0a30 for activity com.android.vpndialogs/.ConfirmDialog
+W/AppOps  ( 1592): Bad call: specified package com.khalsatorrent.cs3builder under uid 10030 but it is really 10077
+W/AppOps  ( 1592): java.lang.RuntimeException: here
+W/AppOps  ( 1592): 	at com.android.server.AppOpsService.getOpsRawLocked(AppOpsService.java:1319)
+W/AppOps  ( 1592): 	at com.android.server.AppOpsService.noteOperationUnchecked(AppOpsService.java:1082)
+W/AppOps  ( 1592): 	at com.android.server.AppOpsService.noteOperation(AppOpsService.java:1076)
+W/AppOps  ( 1592): 	at android.app.AppOpsManager.noteOpNoThrow(AppOpsManager.java:1858)
+W/AppOps  ( 1592): 	at com.android.server.connectivity.Vpn.isVpnUserPreConsented(Vpn.java:588)
+W/AppOps  ( 1592): 	at com.android.server.connectivity.Vpn.prepare(Vpn.java:468)
+W/AppOps  ( 1592): 	at com.android.server.ConnectivityService.prepareVpn(ConnectivityService.java:3387)
+W/AppOps  ( 1592): 	at android.net.IConnectivityManager$Stub.onTransact(IConnectivityManager.java:536)
+W/AppOps  ( 1592): 	at android.os.Binder.execTransact(Binder.java:674)
+E/SurfaceFlinger( 1404): ro.sf.lcd_density must be defined as a build property
+I/ActivityManager( 1592): Displayed com.android.vpndialogs/.ConfirmDialog: +483ms
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+W/UiDevice( 6844): Skipping null root node for window: AccessibilityWindowInfo[title=VpnDialogsid=68, type=TYPE_APPLICATION, layer=21015, bounds=Rect(28, 695 - 1052, 1579), focused=true, active=true, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]
+W/ByMatcher( 6844): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006d02; boundsInParent: Rect(0, 0 - 1024, 884); boundsInScreen: Rect(28, 695 - 1052, 1579); packageName: com.android.vpndialogs; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+W/ByMatcher( 6844): Skipping null child (0 of 1)
+W/ByMatcher( 6844): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006d02; boundsInParent: Rect(0, 0 - 1024, 884); boundsInScreen: Rect(28, 695 - 1052, 1579); packageName: com.android.vpndialogs; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+W/ByMatcher( 6844): Skipping null child (0 of 1)
+I/ActivityManager( 1592): Killing 4437:com.google.android.apps.maps/u0a60 (adj 906): empty #17
+I/ActivityManager( 1592): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.Main} from uid 10077
+W/zygote  ( 6983): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1592): Start proc 6983:com.android.chrome/u0a48 for activity com.android.chrome/com.google.android.apps.chrome.Main
+I/ActivityManager( 1592): START u0 {cmp=com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity (has extras)} from uid 10048
+E/ViewRootImpl[chrome]( 1592): Attempting to destroy the window while drawing!
+E/ViewRootImpl[chrome]( 1592):   window=android.view.ViewRootImpl@4d7f606, title=Splash Screen com.android.chrome
+E/TaskPersister( 1592): File error accessing recents directory (directory doesn't exist?).
+W/DynamiteModule( 6983): Local module descriptor class for com.google.android.gms.googlecertificates not found.
+I/chromium( 6983): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/zygote  ( 6983): Skipping duplicate class check due to unrecognized classloader
+W/zygote  ( 6983): Skipping duplicate class check due to unrecognized classloader
+E/SurfaceFlinger( 1404): ro.sf.lcd_density must be defined as a build property
+I/ActivityManager( 1592): Displayed com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity: +525ms (total +571ms)
+W/cr_ChildProcLH( 6983): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+E//system/bin/webview_zygote32( 7023): failed to make and chown /acct/uid_99008: Permission denied
+E/Zygote  ( 7023): createProcessGroup(99008, 0) failed: Permission denied
+I/ActivityManager( 1592): Start proc 7023:com.android.chrome:sandboxed_process0/u0i8 for webview_service com.android.chrome/org.chromium.content.app.SandboxedProcessService0
+W//system/bin/webview_zygote32( 7023): Unexpected CPU variant for X86 using defaults: x86_64
+E/asset   ( 7037): setgid: Operation not permitted
+E/WebViewFactory( 7023): can't load with relro file; address space not reserved
+E/SurfaceFlinger( 1404): Failed to find layer (Splash Screen com.android.chrome#1) in layer parent (no-parent).
+I/ActivityManager( 1592): Start proc 7050:com.android.chrome:privileged_process0/u0a48 for service com.android.chrome/org.chromium.content.app.PrivilegedProcessService0
+W/zygote  ( 7050): Unexpected CPU variant for X86 using defaults: x86_64
+W/cr_KnoxSettingsProvider( 6983): Permission to read device policy denied.
+I/chromium( 7050): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_MediaCodecUtil( 7050): HW encoder for video/avc is not available on this device.
+W/audio_hw_generic( 1388): Not supplying enough data to HAL, expected position 3765705 , only wrote 3469680
+W/WindowManager( 1592): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@ec52ca6
+E/TaskPersister( 1592): File error accessing recents directory (directory doesn't exist?).
+W/BroadcastQueue( 1592): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+W/BroadcastQueue( 1592): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+I/DeviceTest( 6844): f1 front: com.android.chrome
+I/ActivityManager( 1592): START u0 {act=android.intent.action.VIEW dat=http://lab.test/... flg=0x10000000 pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher} from uid 10077
+I/ActivityManager( 1592): START u0 {cmp=com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity (has extras)} from uid 10048
+E/WorkerRegistryImpl( 2578): getWorker() is called after WorkerRegistry disposal.
+E/BatteryStatsService( 1592): modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
+E/WorkerRegistryImpl( 2578): getWorker() is called after WorkerRegistry disposal.
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+E/memtrack( 1592): Couldn't load memtrack module
+W/android.os.Debug( 1592): failed to get memory consumption info: -1
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag bindle_flags__bloblobber_blob to integer.
+W/PhenotypeToGsaConfigs( 2578): Can't format flag bindle_flags__velour_jar to integer.
+I/ActivityManager( 1592): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.khalsatorrent.cs3builder cmp=com.khalsatorrent.cs3builder/.MainActivity} from uid 10077
+E/SurfaceFlinger( 1404): Failed to find layer (SnapshotStartingWindow for taskId=13#0) in layer parent (no-parent).
+W/WindowManager( 1592): TaskSnapshotSurface.create: Failed to find main window for token=AppWindowToken{3e93a40 token=Token{83461c3 ActivityRecord{ecb3972 u0 com.khalsatorrent.cs3builder/.MainActivity t13}}}
+W/RippleUtils( 6844): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 6844): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+I/ActivityManager( 1592): Displayed com.khalsatorrent.cs3builder/.MainActivity: +206ms (total +8s263ms)
+I/DeviceTest( 6844): f1 hosts: [rcjooszsiubwr SYSTEM, clientservices.googleapis.com SYSTEM, bgnngle SYSTEM, djtvetejbrgulza SYSTEM]
+E/TaskPersister( 1592): File error accessing recents directory (directory doesn't exist?).
+W/audio_hw_generic( 1388): Not supplying enough data to HAL, expected position 3469980 , only wrote 3469680
+W/android.fg( 1592): type=1400 audit(0.0:38): avc: denied { sys_module } for capability=16 scontext=u:r:system_server:s0 tcontext=u:r:system_server:s0 tclass=capability permissive=0
+W/Binder:1506_2( 1506): type=1400 audit(0.0:39): avc: denied { module_request } for kmod="netdev-tun0" scontext=u:r:netd:s0 tcontext=u:r:kernel:s0 tclass=system permissive=0
+W/Binder:1506_2( 1506): type=1400 audit(0.0:40): avc: denied { module_request } for kmod="netdev-tun0" scontext=u:r:netd:s0 tcontext=u:r:kernel:s0 tclass=system permissive=0
+I/DeviceTest( 6844): f1 after stop: 4 hosts, Chrome
+W/InputEventReceiver( 6844): Attempted to finish an input event but the input event receiver has already been disposed.
+W/WindowManager( 1592): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@ee43fe9
+I/ActivityManager( 1592): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: finished inst
+I/ActivityManager( 1592): Killing 6844:com.khalsatorrent.cs3builder/u0a77 (adj 0): stop com.khalsatorrent.cs3builder
+I/ActivityManager( 1592): Killing 6875:com.android.chrome:sandboxed_process0/u0a77i7 (adj 0): isolated not needed
+W/Binder  ( 1592): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1592): java.lang.Throwable
+W/Binder  ( 1592): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1592): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1592): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+E/KernelCpuSpeedReader( 1592): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
