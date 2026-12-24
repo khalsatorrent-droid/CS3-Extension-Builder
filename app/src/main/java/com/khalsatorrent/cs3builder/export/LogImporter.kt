@@ -9,6 +9,9 @@ import com.google.gson.stream.JsonToken
 import com.khalsatorrent.cs3builder.model.LogKind
 import com.khalsatorrent.cs3builder.model.NetworkLog
 import com.khalsatorrent.cs3builder.network.DeepCapture
+import com.khalsatorrent.cs3builder.network.LogLimits
+import com.khalsatorrent.cs3builder.network.LoggingWebViewClient
+import com.khalsatorrent.cs3builder.utils.Urls
 import java.io.BufferedInputStream
 import java.io.BufferedReader
 import java.io.ByteArrayOutputStream
@@ -44,7 +47,7 @@ object LogImporter {
     /** Per-body cap for imported requests. */
     const val MAX_IMPORTED_BODY_CHARS = 2_000_000
 
-    /** All bodies together; like the live capture, the oldest are given up first. */
+    /** All bodies together, as in the live capture. */
     private const val MAX_TOTAL_BODY_CHARS = 24_000_000L
 
     /** Matches LogRepository.MAX_LOGS; keeps one giant HAR from exceeding the in-memory store. */
@@ -106,22 +109,63 @@ object LogImporter {
     private class Collected {
         val logs = ArrayList<NetworkLog>()
         private var chars = 0L
-        private var trimmed = 0
+
+        /** Requests of which the file does not say what page they belong to. */
+        val unsure = HashSet<String>()
+
+        /** Those of which it does not even say whether they were a page or a frame. */
+        val guessed = HashSet<String>()
 
         fun add(l: NetworkLog) {
             logs += l
-            chars += size(l)
-            while (chars > MAX_TOTAL_BODY_CHARS && trimmed < logs.lastIndex) {
-                val o = logs[trimmed]
-                chars -= size(o)
-                logs[trimmed] = o.copy(requestBody = null, responseBody = null)
-                trimmed++
+            chars += LogLimits.chars(l)
+            // Only now and then: every pass looks at all requests read so far
+            if (chars > MAX_TOTAL_BODY_CHARS * 5 / 4) {
+                LogLimits.capBodies(logs.asReversed(), MAX_TOTAL_BODY_CHARS)
+                chars = logs.sumOf { LogLimits.chars(it) }
             }
         }
 
-        private fun size(l: NetworkLog) = (l.requestBody?.length ?: 0).toLong() + (l.responseBody?.length ?: 0)
+        fun finish(): List<NetworkLog> {
+            val newestFirst = ArrayList(settleFrames(logs.sortedBy { it.timestamp }).asReversed())
+            LogLimits.capBodies(newestFirst, MAX_TOTAL_BODY_CHARS)
+            LogLimits.capRequests(newestFirst, MAX_IMPORTED_LOGS)
+            return newestFirst.asReversed().toList()
+        }
 
-        fun finish(): List<NetworkLog> = logs.sortedBy { it.timestamp }.takeLast(MAX_IMPORTED_LOGS)
+        /**
+         * Proxy apps do not tell pages and frames apart. A document asked for by another page is a
+         * player in a frame when it comes from another site or right after that page - unless the
+         * page links to it, then the user went there. The referer often names only the site
+         * ("strict-origin"): the page is then the one that was opened there last.
+         */
+        private fun settleFrames(sorted: List<NetworkLog>): List<NetworkLog> {
+            if (unsure.isEmpty()) return sorted
+            val read = ArrayList<String>()
+            val opened = HashMap<String, NetworkLog>()
+            return sorted.map { l ->
+                val from = l.header("Referer")
+                val page = from?.let { opened[Urls.host(it)] }
+                val frame = l.id in guessed && l.kind == LogKind.DOC && from != null &&
+                    (Urls.registrable(Urls.host(from)) != Urls.registrable(Urls.host(l.url)) || page != null && l.timestamp - page.timestamp < 1500) &&
+                    read.none { linksTo(it, l.url) }
+                if ((l.kind == LogKind.DOC || l.kind == LogKind.XHR) && l.responseBody?.contains("href") == true) read += l.responseBody
+                if (read.size > 30) read.removeAt(0) // a link is followed soon or never; big files stay quick
+                when {
+                    l.id !in unsure -> l
+                    l.isMainFrame && !frame -> l.also { opened[l.host] = l }
+                    else -> l.copy(isMainFrame = false, pageUrl = if (page != null && from.substringAfter("://").substringAfter('/', "").isEmpty()) page.url else from)
+                }
+            }
+        }
+
+        private fun linksTo(body: String, url: String): Boolean {
+            var at = -1
+            while (true) {
+                at = body.indexOf(url, at + 1).takeIf { it >= 0 } ?: return false
+                if (body.substring(maxOf(0, at - 8), at).replace(" ", "").let { it.endsWith("href=\"") || it.endsWith("href='") || it.endsWith("href=") }) return true
+            }
+        }
     }
 
     private fun readSession(json: JsonReader, out: Collected, source: String) {
@@ -134,9 +178,9 @@ object LogImporter {
             @Suppress("USELESS_ELVIS")
             out.add(l.copy(
                 id = l.id ?: UUID.randomUUID().toString(),
-                requestHeaders = l.requestHeaders ?: emptyMap(),
-                responseHeaders = l.responseHeaders ?: emptyMap(),
-                cookies = l.cookies ?: emptyList(),
+                requestHeaders = withoutNulls(l.requestHeaders),
+                responseHeaders = withoutNulls(l.responseHeaders),
+                cookies = (l.cookies as List<String?>?).orEmpty().filterNotNull(),
                 source = l.source ?: source,
                 kind = l.kind ?: LogKind.classify(l.url, l.mimeType),
                 requestBody = capBody(l.requestBody),
@@ -144,6 +188,13 @@ object LogImporter {
             ))
         }
         json.endArray()
+    }
+
+    /** Gson puts null where the file says null, whatever the type promises. */
+    @Suppress("UNCHECKED_CAST")
+    private fun withoutNulls(m: Map<String, String>?): Map<String, String> {
+        val given = m as Map<String?, String?>? ?: return emptyMap()
+        return given.entries.mapNotNull { (k, v) -> if (k == null || v == null) null else k to v }.toMap()
     }
 
     /** Returns false when the object is not a HAR. */
@@ -171,7 +222,7 @@ object LogImporter {
                         while (json.hasNext()) {
                             val e = JsonParser.parseReader(json)
                             // One malformed entry must not abort the whole import.
-                            try { harEntry(e, source, pages, opened, fallbackTime)?.let { out.add(it); fallbackTime = it.timestamp + 10 } } catch (_: Exception) { }
+                            try { harEntry(e, source, pages, opened, out, fallbackTime)?.let { out.add(it); fallbackTime = it.timestamp + 10 } } catch (_: Exception) { }
                         }
                         json.endArray()
                     }
@@ -196,7 +247,8 @@ object LogImporter {
         val html = capBody(o.str("html")) ?: return null
         return NetworkLog(
             id = UUID.randomUUID().toString(), timestamp = o.str("time")?.toLongOrNull() ?: System.currentTimeMillis(), method = "DOM", url = url,
-            requestHeaders = emptyMap(), requestBody = null, responseCode = 0, responseHeaders = emptyMap(), responseBody = html,
+            requestHeaders = emptyMap(), requestBody = null, responseCode = 0,
+            responseHeaders = if (o.str("posted") == "true") mapOf(LoggingWebViewClient.POST_RESULT to "1") else emptyMap(), responseBody = html,
             cookies = emptyList(), mimeType = "text/html", isXHR = false, duration = 0, source = "dom", kind = LogKind.DOM,
             isMainFrame = o.str("mainFrame") != "false", pageUrl = o.str("pageUrl") ?: url, responseSize = html.length.toLong()
         )
@@ -207,7 +259,7 @@ object LogImporter {
         return body.substring(0, MAX_IMPORTED_BODY_CHARS) + "\n…[TRUNCATED]"
     }
 
-    private fun harEntry(e: JsonElement, source: String, pages: Map<String, String>, opened: MutableSet<String>, fallbackTime: Long): NetworkLog? {
+    private fun harEntry(e: JsonElement, source: String, pages: Map<String, String>, opened: MutableSet<String>, out: Collected, fallbackTime: Long): NetworkLog? {
         val o = e.asObj() ?: return null
         val req = o.objOrNull("request") ?: return null
         val resp = o.objOrNull("response")
@@ -229,24 +281,32 @@ object LogImporter {
         // Chrome writes what kind of request it was; other tools leave it to the headers
         val resource = o.str("_resourceType")?.lowercase()
         val dest = reqHeaders.ci("sec-fetch-dest")?.lowercase()
-        val xhr = resource == "xhr" || resource == "fetch" || dest == "empty" ||
+        val mode = reqHeaders.ci("sec-fetch-mode")?.lowercase()
+        // Without any of those headers: a browser asks for a page with "text/html,…", a script with "*/*"
+        val accept = reqHeaders.ci("accept")
+        val byScript = resource == null && dest == null && method in setOf("GET", "POST") && mime?.contains("html") == true &&
+            (mode != null && mode != "navigate" || accept != null && !accept.contains("text/html"))
+        val xhr = resource == "xhr" || resource == "fetch" || dest == "empty" || byScript ||
             reqHeaders.ci("x-requested-with")?.equals("XMLHttpRequest", true) == true
-        var kind = o.str("_kind")?.takeIf { it in KINDS } ?: LogKind.sniff(body) ?: LogKind.classify(url, mime, reqHeaders.ci("accept"), xhr)
+        var kind = o.str("_kind")?.takeIf { it in KINDS } ?: LogKind.sniff(body) ?: LogKind.classify(url, mime, accept, xhr)
         if (kind == LogKind.OTHER && resource == "document") kind = LogKind.DOC
         if (kind == LogKind.OTHER && resource == "websocket") kind = LogKind.SOCKET
         if (kind == LogKind.OTHER && mime == null && method != "GET") kind = LogKind.XHR
         val pageRef = o.str("pageref")
+        val id = UUID.randomUUID().toString()
+        if (o.str("_pageUrl") == null && pageRef == null) out.unsure += id
+        if (o.str("_mainFrame") == null && dest == null && pageRef == null) out.guessed += id
         val main = when {
             o.str("_mainFrame") != null -> o.str("_mainFrame") == "true"
             kind != LogKind.DOC || xhr -> false
             dest != null -> dest == "document"
             // Without that header: the first document of a page is the page, the next ones are frames
             pageRef != null -> opened.add(pageRef)
-            else -> reqHeaders.ci("sec-fetch-mode")?.equals("navigate", true) ?: (mime == null || mime.contains("html"))
+            else -> mode?.equals("navigate") ?: (mime == null || mime.contains("html"))
         }
         val page = o.str("_pageUrl") ?: if (main) url else pageRef?.let { pages[it] } ?: reqHeaders.ci("referer")
         return NetworkLog(
-            id = UUID.randomUUID().toString(),
+            id = id,
             timestamp = time,
             method = method,
             url = url,

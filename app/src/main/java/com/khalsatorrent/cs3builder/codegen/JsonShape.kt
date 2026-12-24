@@ -89,6 +89,13 @@ data class JsonShape(
                         val arr = el.asJsonArray
                         val objs = arr.count { it.isJsonObject && it.asJsonObject.size() >= 2 }
                         if (objs > 0 && objs >= arr.size() / 2 && (best == null || arr.size() > best!!.second.size())) best = path to arr
+                        // {"results": [{"hits": [...]}]}: one answer per question asked, the list is inside
+                        if (arr.size() in 1..3) arr.firstOrNull { it.isJsonObject }?.asJsonObject?.entrySet()?.forEach { (k, v) ->
+                            if (v.isJsonArray && v.asJsonArray.count { it.isJsonObject } >= 1 && Regex("(?i)(hits|items|results|data|list|docs|edges|movies|shows|titles)").matches(k)) {
+                                val inner = v.asJsonArray
+                                if (best == null || inner.size() >= best!!.second.size()) best = path + arr.indexOfFirst { it.isJsonObject }.toString() + k to inner
+                            }
+                        }
                     }
                     el.isJsonObject -> el.asJsonObject.entrySet().forEach { (k, v) ->
                         // keys that are really a URL ("https://...?range=month") lead to rail objects, not to the catalogue

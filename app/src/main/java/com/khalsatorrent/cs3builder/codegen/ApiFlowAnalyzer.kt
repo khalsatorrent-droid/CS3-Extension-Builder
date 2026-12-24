@@ -82,13 +82,17 @@ data class ApiStream(
     /** Array of subtitle objects in the same answer. */
     val subtitlesPath: List<String>? = null,
     /** The request names the title and the episode number instead of an episode id ({id}, {s}, {e}). */
-    val byNumber: Boolean = false
+    val byNumber: Boolean = false,
+    /** The request names both: the title as {t} and the episode as {id}. */
+    val withTitle: Boolean = false
 )
 
 data class ApiSearch(
     val endpoint: ApiEndpoint,
     val items: ApiItemSpec,
-    val sameShapeAsList: Boolean
+    val sameShapeAsList: Boolean,
+    /** The results come in several lists: {"movies": [...], "shows": [...]}. */
+    val grouped: Boolean = false
 )
 
 /** The separate endpoint that lists a title's episodes (e.g. /api/video/{id} next to /api/anime?id={id}). */
@@ -116,6 +120,9 @@ data class ApiEmbed(
     /** Referer the stream host expects. */
     val referer: String?
 )
+
+/** How movies are asked for when that differs from series. */
+data class ApiMovie(val endpoint: ApiEndpoint, val pageTemplate: String, val stream: ApiStream?)
 
 data class ApiFlow(
     val list: ApiList,
@@ -148,6 +155,8 @@ data class ApiFlow(
     val detailStream: List<String>? = null,
     /** Seasons of the detail object (array or a plain count) for [ApiEpisodeList.perSeason]. */
     val seasonsPath: List<String>? = null,
+    /** Movies have an address of their own (`/api/movie/{id}` next to `/api/show/{id}`). */
+    val movie: ApiMovie? = null,
     /** Address in front of the picture paths, when the API gives only paths and the site adds a host. */
     val posterPrefix: String? = null,
     val notes: List<String>
@@ -407,6 +416,8 @@ object ApiFlowAnalyzer {
                     episodeCount = epArr?.arr?.size() ?: 0,
                     isEpisodeLookup = isLookupLog
                 )
+                // "/api/menu" and "/api/settings" are the same for every title
+                if (!built.endpoint.urlTemplate.contains('{') && built.endpoint.bodyTemplate?.contains("{id}") != true && spec.idKeys.none { spec.sample[it] in asked }) continue
                 val dp = DetailPick(built, jl.log, score)
                 if (isLookupLog) {
                     if (lookupPicks.none { it.log === jl.log } || (lookupPicks.firstOrNull { it.log === jl.log }?.score ?: -1.0) < score) {
@@ -420,10 +431,26 @@ object ApiFlowAnalyzer {
         }
 
         // Prefer a detail endpoint that actually lists episodes; fall back to any detail.
-        val detailPick = detailPicks.filter { it.detail.episodesPath != null }.maxByOrNull { it.score }
+        // Watched a movie first? Then a series whose episodes come from a request of their own says more.
+        fun episodeRequest(d: DetailPick): JsonLog? {
+            val tokens = (requestTokens(d.log) + contextTokensOf(d.log)).toSet()
+            return jsonLogs.firstOrNull { jl -> jl.log !in listLogs && jl.log !== d.log && jl.log.method in setOf("GET", "POST") && requestTokens(jl.log).any { it in tokens } && findEpisodeArray(jl.root) != null }
+        }
+        var detailPick = detailPicks.filter { it.detail.episodesPath != null }.maxByOrNull { it.score }
+            ?: detailPicks.filter { episodeRequest(it) != null }.maxByOrNull { it.score }
             ?: detailPicks.maxByOrNull { it.score }
         val lookupPick = lookupPicks.filter { it.detail.episodesPath != null }.maxByOrNull { it.score }
             ?: lookupPicks.maxByOrNull { it.score }
+
+        // ---- the same request for movies: one word of the address differs ("/api/movie/12", "/api/show/34")
+        var moviePick = detailPick?.takeIf { it.detail.episodesPath != null || detailPicks.any { o -> o.detail.episodesPath != null } }?.let { d ->
+            fun words(u: String) = u.substringBefore('?').split('/')
+            detailPicks.filter { o ->
+                val a = words(o.detail.endpoint.urlTemplate); val b = words(d.detail.endpoint.urlTemplate)
+                o.detail.episodesPath == null && o.detail.rootPath == d.detail.rootPath && a.size == b.size && a.indices.count { a[it] != b[it] } == 1 &&
+                    o.detail.spec.titleKeys.first() == d.detail.spec.titleKeys.first()
+            }.maxByOrNull { it.score }
+        }
 
         // ---- card/detail links
         val pageCandidates = pageUrls(logs, host)
@@ -442,6 +469,23 @@ object ApiFlowAnalyzer {
             .distinctBy { it.first }
         val slugTokenFields = listSpec.slugKey?.let { k -> itemValues(listPick.root, listSpec, k, 24).map { it to k } }.orEmpty()
             .distinctBy { it.first }
+
+        // "/titles/1234-the-name": the address holds the id and the name together
+        fun pair(url: String?): String? {
+            val slugKey = listSpec.slugKey ?: return null
+            for (p in listPicks) for (o in (getAt(p.root, p.list.items.itemsPath)?.takeIf { it.isJsonArray }?.asJsonArray ?: continue)) {
+                if (!o.isJsonObject) continue
+                val slug = stringOf(o.asJsonObject.get(slugKey))?.takeIf { it.length >= 2 } ?: continue
+                for (k in listSpec.idKeys) {
+                    val id = stringOf(o.asJsonObject.get(k))?.takeIf { it != slug } ?: continue
+                    if (url?.contains("/$id-$slug") == true) return url.substringBefore('#').replaceFirst("/$id-$slug", "/{id}-{slug}")
+                    if (url?.contains("/$slug-$id") == true) return url.substringBefore('#').replaceFirst("/$slug-$id", "/{slug}-{id}")
+                }
+            }
+            return null
+        }
+        val pairPage = detailPick?.let { pair(it.log.pageUrl) }
+        detailPick = detailPick?.let { d -> pair(d.log.url)?.let { u -> d.copy(detail = d.detail.copy(endpoint = d.detail.endpoint.copy(urlTemplate = u))) } ?: d }
 
         if (detailPick != null) {
             val dp = detailPick.detail
@@ -466,6 +510,11 @@ object ApiFlowAnalyzer {
             (idFieldCandidates + listSpec.fields.keys).firstOrNull { f -> listPicks.any { p -> itemValues(p.root, p.list.items, f, 60).any { it in used && it.length >= 2 } } }
                 ?.let { if (detailUrlTemplate?.contains("{slug}") != true) idField = it }
             if (idField == null) idField = listSpec.idKeys.firstOrNull() ?: listSpec.slugKey
+            if (pairPage != null || dp.endpoint.urlTemplate.contains("{slug}") && dp.endpoint.urlTemplate.contains("{id}")) {
+                detailUrlTemplate = pairPage ?: dp.endpoint.urlTemplate
+                idField = listSpec.idKeys.firstOrNull { it != listSpec.slugKey }
+                slugField = listSpec.slugKey
+            }
             if (detailUrlTemplate == null) {
                 notes += "Could not work out the detail page URL from the capture — open one title from the list so the generator can see the link."
             }
@@ -511,11 +560,8 @@ object ApiFlowAnalyzer {
         var episodeListLog: NetworkLog? = null
         if (detailPick != null && detailPick.detail.episodesPath == null && !detailPick.detail.isEpisodeLookup) {
             val detailTokens = (requestTokens(detailPick.log) + contextTokensOf(detailPick.log)).toSet()
-            for (jl in jsonLogs) {
-                if (jl.log in listLogs || jl.log === detailPick.log) continue
-                if (jl.log.method !in setOf("GET", "POST")) continue
-                val epArr = findEpisodeArray(jl.root) ?: continue
-                if (requestTokens(jl.log).none { it in detailTokens }) continue
+            episodeRequest(detailPick)?.let { jl ->
+                val epArr = findEpisodeArray(jl.root)!!
                 val plain = endpointFor(jl.log, detailTokens.toList())
                 val seasonal = seasonTemplate(plain)
                 episodeList = ApiEpisodeList(
@@ -530,12 +576,11 @@ object ApiFlowAnalyzer {
                 episodeSrc = jl.root to epArr.path
                 episodeListLog = jl.log
                 notes += "Episodes come from a second request (${pathOf(jl.log.url)}) - the module fetches it after the detail."
-                break
             }
         }
         if (episodeSrc == null && detailPick?.detail?.episodesPath != null) {
             val root = parseJson(detailPick.log.responseBody)
-            if (root != null) episodeSrc = root to detailPick.detail.episodesPath
+            if (root != null) episodeSrc = root to detailPick.detail.episodesPath.orEmpty()
         }
 
         val seasonsPath = if (episodeList?.perSeason == true && detailPick != null) {
@@ -567,7 +612,8 @@ object ApiFlowAnalyzer {
         val epTokens = episodeObjects.take(400).flatMap { o -> o.entrySet().mapNotNull { stringOf(it.value) } }.filter { looksLikeIdValue(it) && it.length >= 3 }.toSet()
         // An answer that already gave the title and its video addresses is not a playback request as well
         val inline = if (episodeStream != null || detailStream != null || embed != null) listOfNotNull(detailPick?.log?.let { canonicalEndpoint(it) }, episodeListLog?.let { canonicalEndpoint(it) }) else emptyList()
-        val streamPick = detectStream(if (inline.isEmpty()) logs else logs.filter { canonicalEndpoint(it) !in inline }, host, (known + allItemTokens + epTokens).toList(), epTokens, notes)
+        val streamPicks = detectStreams(if (inline.isEmpty()) logs else logs.filter { canonicalEndpoint(it) !in inline }, host, (known + allItemTokens + epTokens).toList(), epTokens, known - epTokens, notes)
+        val streamPick = streamPicks.firstOrNull()
         var stream = streamPick?.first
         if (embed != null) episodeStream = null // the chain reads that page itself
         // Which field of an episode (or of the title) does the playback request want?
@@ -585,7 +631,24 @@ object ApiFlowAnalyzer {
 
         if (search == null) notes += "No search request was captured — search fallback will filter the first catalogue page. Search once on the site to get a real search endpoint."
 
+        // ---- what plays a movie, when it is not what plays an episode
+        val movieIds = moviePick?.let { requestTokens(it.log) }.orEmpty().toSet() + known
+        val playedUrls = logs.filter { it.kind == LogKind.STREAM || it.kind == LogKind.MEDIA || it.kind == LogKind.DOC && !it.isMainFrame }.map { it.url.substringBefore('?') }.toSet()
+        val movieStream = streamPicks.drop(1).firstOrNull { (st, log) ->
+            // Only an address that was really played, and never the title's own data (its poster is a link too)
+            stream != null && st.sampleUrl.substringBefore('?') in playedUrls && log !== moviePick?.log && log !== detailPick?.log && canonicalEndpoint(log).substringBefore('?') != canonicalEndpoint(streamPick!!.second).substringBefore('?') && !st.byNumber && !st.withTitle &&
+                requestTokens(log).let { t -> t.any { it in movieIds } && t.none { it in epTokens } } && (stream.byNumber || askedFor.any { it in epTokens })
+        }?.first
+        val movie = if (moviePick == null && movieStream == null || detailFinal == null || detailUrlTemplate == null) null else {
+            val endpoint = moviePick?.detail?.endpoint ?: detailFinal.endpoint
+            val page = moviePick?.log?.pageUrl?.let { templateFromPageUrl(it, requestTokens(moviePick.log) + known, host) }?.takeIf { it != detailUrlTemplate }
+                ?: if (moviePick != null) detailUrlTemplate + (if (detailUrlTemplate.contains('?')) "&" else "?") + "kind=movie" else detailUrlTemplate
+            if (moviePick != null) notes += "Movies are asked for at ${endpoint.urlTemplate.substringAfter("://").substringAfter('/').take(60)}, series at ${detailFinal.endpoint.urlTemplate.substringAfter("://").substringAfter('/').take(60)}."
+            ApiMovie(endpoint, page, movieStream)
+        }
+
         return ApiFlow(
+            movie = movie,
             list = list,
             detail = detailFinal,
             episodeLookup = lookupPick?.detail,
@@ -723,7 +786,17 @@ object ApiFlowAnalyzer {
                 (p.list.items.idKeys.firstOrNull() == first.list.items.idKeys.firstOrNull() || p.list.items.slugKey != null && p.list.items.slugKey == first.list.items.slugKey)
             if (same && out.size < 14) out.getOrPut(key(p)) { p }
         }
-        return out.values.toList()
+        // Two rows called "Latest" help nobody: the address says which is which
+        val twice = out.values.groupingBy { it.list.label }.eachCount().filterValues { it > 1 }.keys
+        val used = HashSet<String>()
+        return out.values.map { p ->
+            val own = if (p.list.label !in twice) null else pathOf(p.log.url).trim('/').substringAfterLast('/').substringBefore('.').replace(Regex("[-_]"), " ").trim()
+                .replaceFirstChar { it.uppercaseChar() }.takeIf { it.length in 2..30 && it.none { c -> c.isDigit() } && it !in used }
+            var name = own ?: p.list.label
+            var n = 2
+            while (!used.add(name)) name = "${p.list.label} ${n++}"
+            p.copy(list = p.list.copy(label = name))
+        }
     }
 
     private fun pageSize(l: NetworkLog): Int? =
@@ -856,6 +929,7 @@ object ApiFlowAnalyzer {
                 }
             }
         }
+        addNested(objs, fields, sample)
         return fields to sample
     }
 
@@ -896,12 +970,36 @@ object ApiFlowAnalyzer {
 
     private fun titleKeysOf(fields: Map<String, String>, prefs: List<String>): List<String> =
         keyOrder(fields.keys, prefs).filter { fields[it] == "String" }.ifEmpty {
+            // {"title": {"english": ..., "romaji": ...}}, {"attributes": {"title": ...}}
+            val nested = fields.keys.filter { it.contains('.') && fields[it] == "String" && Regex("(?i)(^|\\.)(titles?|names?)(\\.|$)").containsMatchIn(it) }
+            if (nested.isNotEmpty()) return@ifEmpty listOf("english", "en", "title", "name", "userpreferred", "romaji", "original").mapNotNull { w -> nested.firstOrNull { it.substringAfterLast('.').equals(w, true) } }.ifEmpty { nested }.distinct()
             // "shortPlayName", "bookTitle" - but not whose or which name it is
             fields.keys.filter { k ->
                 fields[k] == "String" && (k.endsWith("title", true) || k.endsWith("name", true)) &&
                     !Regex("(user|author|categ|genre|channel|studio|country|lang|type|tag|file|actor|nick|class|sub|season|episode|chapter|server|quality)", RegexOption.IGNORE_CASE).containsMatchIn(k)
             }
         }
+
+    /**
+     * Values one level down that matter for a list: `title: {english, romaji}`, `images: [{filename}]`,
+     * `attributes: {title, slug}`. They are added as "title.english"; the generated code reads such keys too.
+     */
+    private fun addNested(objs: List<JsonObject>, fields: LinkedHashMap<String, String>, sample: LinkedHashMap<String, String>) {
+        fun note(key: String, v: JsonElement) {
+            if (!v.isJsonPrimitive || fields.containsKey(key) || fields.size > 120) return
+            fields[key] = typeOf(v); sample[key] = v.asString.take(80)
+        }
+        for (o in objs.take(6)) for ((k, v) in o.entrySet().toList()) {
+            val kl = k.lowercase()
+            val holder = kl in setOf("title", "titles", "name", "names", "attributes", "images", "image", "poster", "posters", "cover", "covers", "coverimage", "thumbnail", "thumbnails", "artwork", "media", "movie", "series", "show", "anime", "node")
+            if (!holder) continue
+            if (v.isJsonObject) for ((n, x) in v.asJsonObject.entrySet()) {
+                note("$k.$n", x)
+                if (x.isJsonObject && Regex("(?i)(title|name|image|poster|cover|jpg|webp)").containsMatchIn(n)) x.asJsonObject.entrySet().take(6).forEach { (m, y) -> note("$k.$n.$m", y) }
+            }
+            if (v.isJsonArray) v.asJsonArray.firstOrNull { it.isJsonObject }?.asJsonObject?.entrySet()?.forEach { (n, x) -> note("$k.0.$n", x) }
+        }
+    }
 
     private fun posterKeyOf(fields: Map<String, String>, sample: Map<String, String>): String? =
         pickKey(fields.keys, POSTER_PREFS)?.takeIf { fields[it] == "String" } ?: fields.keys.firstOrNull { k ->
@@ -959,7 +1057,7 @@ object ApiFlowAnalyzer {
         val out = LinkedHashSet<String>()
         for (i in 0 until minOf(arr.size(), limit)) {
             val o = arr.get(i).takeIf { it.isJsonObject }?.asJsonObject ?: continue
-            val v = o.get(field) ?: continue
+            val v = o.get(field) ?: (if (field.contains('.')) getAt(o, field.split('.')) else null) ?: continue
             stringOf(v)?.takeIf { it.isNotBlank() }?.let { out += it }
         }
         return out.toList()
@@ -1071,28 +1169,28 @@ object ApiFlowAnalyzer {
     /** What a person types, as opposed to a GraphQL query or a number. */
     private fun isQueryText(v: String) = v.isNotBlank() && v.length < 100 && !v.contains('{') && !v.contains('\n') && v.any { it.isLetter() }
 
-    private fun searchEndpointInfo(l: NetworkLog): Triple<String, String, Boolean>? {
-        // (param name, where (url/body), isJson)
+    private fun searchEndpointInfo(l: NetworkLog): Triple<String, String, String>? {
+        // (param name, where (url/body), what was searched for)
         val path = pathOf(l.url)
         val params = queryParams(l.url)
         val strong = params.entries.firstOrNull { it.key.lowercase() in SEARCH_PARAMS && isQueryText(it.value) }
-        if (strong != null) return Triple(strong.key, "url", false)
+        if (strong != null) return Triple(strong.key, "url", strong.value)
         if (l.method == "POST" && !l.requestBody.isNullOrBlank()) {
             val t = l.requestBody.trim()
             if (t.startsWith("{")) {
                 // also inside {"params": {"keyword": ...}} and GraphQL's "variables"
                 val hit = bodyFields(l).firstOrNull { (k, v) -> k.last().lowercase() in SEARCH_PARAMS && isQueryText(v) }
-                if (hit != null) return Triple(hit.first.last(), "json", true)
+                if (hit != null) return Triple(hit.first.last(), "json", hit.second)
             } else {
                 val form = queryParams("?" + t)
                 val hit = form.entries.firstOrNull { it.key.lowercase() in SEARCH_PARAMS && it.value.isNotBlank() }
-                if (hit != null) return Triple(hit.key, "form", false)
+                if (hit != null) return Triple(hit.key, "form", hit.value)
             }
         }
         if (path.contains("search", true) || path.contains("find", true)) {
             // path-style /search/<term>
             val m = Regex("/(?:search|find)/([^/?#]+)", RegexOption.IGNORE_CASE).find(l.url)
-            if (m != null) return Triple("", "path", false)
+            if (m != null) return Triple("", "path", decode(m.groupValues[1]))
         }
         return null
     }
@@ -1103,7 +1201,7 @@ object ApiFlowAnalyzer {
             val l = jl.log
             if (l.method !in setOf("GET", "POST")) continue
             val info = searchEndpointInfo(l) ?: continue
-            val (param, where, _) = info
+            val (param, where, words) = info
             val shape = JsonShape.analyze(l.responseBody) ?: continue
             val arr = getAt(jl.root, shape.path)?.takeIf { it.isJsonArray }?.asJsonArray ?: continue
             val objs = objectsOf(arr)
@@ -1116,11 +1214,20 @@ object ApiFlowAnalyzer {
             val posterKey = posterKeyOf(fields, sample)
             val yearKey = pickKey(fields.keys, YEAR_PREFS)?.takeIf { fields[it] in setOf("Int", "Long", "String") }
             val spec = ApiItemSpec(shape.path, fields, sample, titleKeys, idKeys, slugKey, null, posterKey, yearKey)
+            // Lists next to this one that hold the same kind of objects (or nothing this time)
+            val parent = shape.path.dropLast(1).let { getAt(jl.root, it) }?.takeIf { it.isJsonObject && shape.path.isNotEmpty() }?.asJsonObject
+            val grouped = parent != null && parent.entrySet().count { (k, v) ->
+                v.isJsonArray && !Regex("(?i)(genre|tag|categor|filter|facet|suggest|error|people|person|actor|cast)").containsMatchIn(k) &&
+                    (v.asJsonArray.size() == 0 || objectsOf(v.asJsonArray).firstOrNull()?.has(titleKeys.first().substringBefore('.')) == true)
+            } >= 2
 
             var score = minOf(arr.size(), 20).toDouble()
             if (inScope(l, host)) score += 8.0
             if (pathOf(l.url).contains("search", true) || pathOf(l.url).contains("find", true)) score += 5.0
             if (param in SEARCH_PARAMS) score += 4.0
+            // Advertisers are told what was searched for as well, but answer with shoes
+            val named = objs.count { o -> titleKeys.any { k -> SearchWords.mentions(stringOf(o.get(k) ?: getAt(o, k.split('.'))), words) > 0 } }
+            score += if (named > 0) 8.0 * named / objs.size + 2.0 else if (sameFields(fields, list.items.fields)) 0.0 else -10.0
             if (score <= 10.0) continue
 
             val urlTpl: String
@@ -1160,14 +1267,14 @@ object ApiFlowAnalyzer {
                     val plain = l.url.substring(0, start) + "{query}" + l.url.substring(end)
                     val endpoint = ApiEndpoint(plain, l.method, null, true)
                     val same = sameFields(fields, list.items.fields)
-                    val cand = score to ApiSearch(endpoint, spec, same)
+                    val cand = score to ApiSearch(endpoint, spec, same, grouped)
                     if (best == null || score > best.first) best = cand
                     continue
                 }
             }
             val endpoint = ApiEndpoint(urlTpl, l.method, bodyTpl, bodyIsJson)
             val same = sameFields(fields, list.items.fields)
-            val cand = score to ApiSearch(endpoint, spec, same)
+            val cand = score to ApiSearch(endpoint, spec, same, grouped)
             if (best == null || score > best.first) best = cand
         }
         return best?.second
@@ -1249,17 +1356,16 @@ object ApiFlowAnalyzer {
 
     // =================================================================== stream pipeline
 
-    /** The playback request and the captured call it was read from. */
-    private fun detectStream(logs: List<NetworkLog>, host: String, idTokens: List<String>, episodeTokens: Set<String>, notes: MutableList<String>): Pair<ApiStream, NetworkLog>? {
+    /** The playback requests, the likeliest first, with the captured calls they were read from. */
+    private fun detectStreams(logs: List<NetworkLog>, host: String, idTokens: List<String>, episodeTokens: Set<String>, titleTokens: Set<String>, notes: MutableList<String>): List<Pair<ApiStream, NetworkLog>> {
         val candidates = logs.filter { l ->
             l.method in setOf("POST", "GET") && l.kind == LogKind.XHR && l.responseCode in 200..299 &&
                 l.responseBody != null && l.responseBody.length <= MAX_JSON_BODY &&
                 inScope(l, host) && !NOISE_PATH.containsMatchIn(pathOf(l.url)) && searchEndpointInfo(l) == null
         }
-        val played = logs.filter { it.kind == LogKind.STREAM || it.kind == LogKind.MEDIA }.map { it.url.substringBefore('?') }.toSet()
+        val played = logs.filter { it.kind == LogKind.STREAM || it.kind == LogKind.MEDIA }.map { it.url.substringBefore('?') }.toSet() - SiteAnalyzer.adVideos(logs)
         val frames = openedFrames(logs)
-        var best: Pair<ApiStream, NetworkLog>? = null
-        var bestScore = 0.0
+        val found = ArrayList<Pair<Double, Pair<ApiStream, NetworkLog>>>()
         for (l in candidates) {
             val root = parseJson(l.responseBody) ?: continue
             val streamPath = findStreamUrlPath(root) ?: findEmbedPath(root, frames) ?: continue
@@ -1277,7 +1383,7 @@ object ApiFlowAnalyzer {
             // A list or a title page that happens to hold a trailer is not the player
             if (JsonShape.analyze(l.responseBody)?.let { it.itemCount >= 8 && it.posterKey != null } == true) score -= 12.0
             if (tokens.isEmpty()) score -= 6.0
-            if (score < 9.0 || score <= bestScore) continue
+            if (score < 9.0) continue
 
             val ctxTokens = (contextTokensOf(l) + idTokens).filter { it.length >= 3 }.distinct()
             val bodyInfo = buildStartBody(l, ctxTokens)
@@ -1293,9 +1399,13 @@ object ApiFlowAnalyzer {
                     if (t != null && t.first.contains("{e")) { body = t.first; byNumber = true }
                 }
             }
+            // "/watch/<title>?e=<episode>" names both
+            var withTitle = false
+            if (!byNumber && startUrl.contains("{id}") && tokens.any { it in episodeTokens }) {
+                titleTokens.filter { it.length >= 3 && it in tokens }.sortedByDescending { it.length }.firstOrNull { tokenInUrl(startUrl, it) }?.let { startUrl = startUrl.replaceFirst(it, "{t}"); withTitle = true }
+            }
             val meta = if (bodyInfo.server != null || bodyInfo.quality != null) findMetadata(logs, l, host) else null
-            bestScore = score
-            best = ApiStream(
+            found += score to (ApiStream(
                 metadata = meta?.let { m -> ApiEndpoint(cleanTemplate(m.log.url, ctxTokens), "GET") },
                 metadataServersPath = meta?.serversPath,
                 metadataServerUrlKey = meta?.serverUrlKey,
@@ -1311,10 +1421,12 @@ object ApiFlowAnalyzer {
                 startBodyIsJson = bodyInfo.isJson,
                 sampleUrl = streamValue,
                 subtitlesPath = findSubtitles(root),
-                byNumber = byNumber
-            ) to l
+                byNumber = byNumber,
+                withTitle = withTitle
+            ) to l)
         }
-        return best
+        // The request for an episode says more than the one for a movie, whichever came first
+        return found.sortedByDescending { it.first + (if (it.second.first.byNumber || it.second.first.withTitle) 1.5 else 0.0) }.map { it.second }
     }
 
     /** "{s}" or "{e}" for a body field that holds a season or episode number. */

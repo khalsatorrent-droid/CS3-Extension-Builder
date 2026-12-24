@@ -30,6 +30,7 @@ class CodeFragment : Fragment() {
     private var template: CS3Template? = null
     private var selected: GeneratedFile? = null
     private var pendingRegenerate = false
+    private var busy = false
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentCodeBinding.inflate(inflater, container, false)
@@ -39,7 +40,7 @@ class CodeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.btnRegenerate.setOnClickListener { regenerate() }
-        binding.etName.setOnEditorActionListener { _, id, _ -> if (id == EditorInfo.IME_ACTION_DONE) { regenerate(); true } else false }
+        binding.etName.setOnEditorActionListener { _, id, event -> if (id == EditorInfo.IME_ACTION_DONE || isEnter(id, event)) { regenerate(); true } else false }
 
         binding.btnCopy.setOnClickListener {
             val f = selected ?: return@setOnClickListener toast("Generate first")
@@ -75,8 +76,14 @@ class CodeFragment : Fragment() {
                 }
             }
         }
-        template?.let { show(it) }
-        if (pendingRegenerate) { pendingRegenerate = false; regenerate() }
+        // The code survives a switch to dark mode, another font size or a split screen
+        (template ?: last)?.let { show(it) }
+        if (pendingRegenerate || savedInstanceState?.getBoolean(STATE_BUSY) == true) { pendingRegenerate = false; regenerate() }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_BUSY, busy || pendingRegenerate)
     }
 
     fun regenerate() {
@@ -89,11 +96,13 @@ class CodeFragment : Fragment() {
         val name = b.etName.text?.toString()?.trim()?.takeIf { it.isNotEmpty() }
         val author = Prefs(requireContext()).authorName
         b.btnRegenerate.isEnabled = false
+        busy = true
         b.tvCode.text = "// Analysing ${logs.size} requests…"
         viewLifecycleOwner.lifecycleScope.launch {
             val result = withContext(Dispatchers.Default) {
                 runCatching { CS3CodeGenerator.generate(logs, name, author) }
             }
+            busy = false
             val bb = _binding ?: return@launch
             bb.btnRegenerate.isEnabled = true
             result.onSuccess { show(it) }
@@ -103,6 +112,7 @@ class CodeFragment : Fragment() {
 
     private fun show(t: CS3Template) {
         template = t
+        last = t
         val b = _binding ?: return
         if (b.etName.text.isNullOrBlank()) b.etName.hint = "Extension name (${t.providerName})"
         b.chipFiles.removeAllViews()
@@ -135,5 +145,16 @@ class CodeFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    companion object {
+        private const val STATE_BUSY = "code_busy"
+
+        /** What was generated last, for a screen that is built again. */
+        private var last: CS3Template? = null
+
+        /** Enter on a real keyboard comes as a key press, not as one of the on-screen keyboard's actions. */
+        fun isEnter(actionId: Int, event: android.view.KeyEvent?): Boolean = actionId == EditorInfo.IME_NULL &&
+            event != null && event.action == android.view.KeyEvent.ACTION_DOWN && (event.keyCode == android.view.KeyEvent.KEYCODE_ENTER || event.keyCode == android.view.KeyEvent.KEYCODE_NUMPAD_ENTER)
     }
 }

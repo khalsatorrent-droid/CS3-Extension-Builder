@@ -18,6 +18,7 @@ import android.view.inputmethod.InputMethodManager
 import android.webkit.CookieManager
 import android.webkit.PermissionRequest
 import android.webkit.URLUtil
+import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebStorage
@@ -28,6 +29,7 @@ import android.widget.LinearLayout
 import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.core.view.WindowInsetsCompat
@@ -95,6 +97,13 @@ class BrowserFragment : Fragment() {
     private var customViewCallback: WebChromeClient.CustomViewCallback? = null
     private var originalOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
 
+    /** The page waiting for a file the user picks. It must always get an answer, or the button stays dead. */
+    private var pendingUpload: ValueCallback<Array<Uri>>? = null
+    private val uploadLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        pendingUpload?.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result.resultCode, result.data))
+        pendingUpload = null
+    }
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentBrowserBinding.inflate(inflater, container, false)
         return binding.root
@@ -110,21 +119,31 @@ class BrowserFragment : Fragment() {
         observeLogs()
         renderRecents()
         updateModes()
-        if (savedInstanceState != null) {
-            val state = savedInstanceState.getBundle(STATE_WEB)
-            val url = savedInstanceState.getString(STATE_URL)
-            val restored = state != null && try { binding.webView.restoreState(state) != null } catch (_: Throwable) { false }
-            if (!restored && url != null) binding.webView.loadUrl(url)
-            if (url != null) { binding.startPanel.visibility = View.GONE; binding.etUrl.setText(url) }
-        }
+        if (savedInstanceState != null) restoreTabs(savedInstanceState)
+    }
+
+    /** Dark mode, a new font size or a killed app rebuild this screen: open the same tabs again. */
+    private fun restoreTabs(saved: Bundle) {
+        val state = saved.getBundle(STATE_WEB)
+        val url = saved.getString(STATE_URL)
+        val restored = state != null && try { binding.webView.restoreState(state) != null } catch (_: Throwable) { false }
+        if (!restored && url != null) binding.webView.loadUrl(url)
+        if (url != null) { binding.startPanel.visibility = View.GONE; binding.etUrl.setText(url) }
+        saved.getStringArrayList(STATE_TABS)?.forEach { addTab(it) }
+        val current = saved.getInt(STATE_CURRENT, 0)
+        if (current in 1 until tabs.size) switchTo(current)
+        updateTabButton()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         if (_binding == null) return
         val main = tabs.firstOrNull() ?: return
-        val url = web.url?.takeIf { it.startsWith("http") }
+        val url = main.url?.takeIf { it.startsWith("http") }
         outState.putString(STATE_URL, url)
+        val others = tabs.drop(1).filter { it.url?.startsWith("http") == true }
+        outState.putStringArrayList(STATE_TABS, ArrayList(others.map { it.url!!.take(8000) }))
+        outState.putInt(STATE_CURRENT, others.indexOf(web) + 1)
         // A long history makes this bundle bigger than Android can hand over (about 1 MB for the
         // whole app), and the app is then killed when it goes to the background.
         try {
@@ -133,7 +152,7 @@ class BrowserFragment : Fragment() {
             val parcel = android.os.Parcel.obtain()
             try {
                 state.writeToParcel(parcel, 0)
-                if (parcel.dataSize() < MAX_STATE_BYTES && (url == null || main === web)) outState.putBundle(STATE_WEB, state)
+                if (parcel.dataSize() < MAX_STATE_BYTES) outState.putBundle(STATE_WEB, state)
             } finally { parcel.recycle() }
         } catch (_: Throwable) { }
     }
@@ -143,6 +162,7 @@ class BrowserFragment : Fragment() {
         super.onHiddenChanged(hidden)
         if (_binding == null) return
         tabs.forEach { if (hidden) it.onPause() else it.onResume() }
+        if (!hidden) statusOf?.let { renderStatus(it) }
     }
 
     override fun onResume() {
@@ -191,7 +211,7 @@ class BrowserFragment : Fragment() {
                         val b = _binding ?: return@runOnUiThread
                         if (webView !== web) return@runOnUiThread
                         if (picking) setPicking(false, runJs = false)
-                        val home = url == "about:blank"
+                        val home = url == "about:blank" && !isPopup(webView)
                         if (!b.etUrl.hasFocus()) b.etUrl.setText(if (home) "" else url)
                         b.startPanel.visibility = if (home) View.VISIBLE else View.GONE
                         b.btnBack.isEnabled = canGoBackAnywhere()
@@ -206,6 +226,27 @@ class BrowserFragment : Fragment() {
                         prefs.lastUrl = url
                     }
                 }
+                override fun onPageFailed(url: String) {
+                    activity?.runOnUiThread {
+                        if (_binding == null || webView !== web) return@runOnUiThread
+                        loadingPage = false
+                        restoreCacheMode?.let { mode -> restoreCacheMode = null; webView.settings.cacheMode = mode }
+                    }
+                }
+                override fun onBadCertificate(host: String, reason: String, answer: (Boolean) -> Unit) {
+                    val act = activity
+                    if (act == null || act.isFinishing || _binding == null) { answer(false); return }
+                    var done = false
+                    fun reply(yes: Boolean) { if (!done) { done = true; answer(yes) } }
+                    AlertDialog.Builder(act)
+                        .setTitle("Certificate problem")
+                        .setMessage("The security certificate of $host can't be trusted: $reason.\n\nSomeone could be reading what you send. Open it only if you know the site, and don't type passwords there.")
+                        .setPositiveButton("Open anyway") { _, _ -> reply(true) }
+                        .setNegativeButton("Go back") { _, _ -> reply(false) }
+                        .setOnDismissListener { reply(false) }
+                        .show()
+                }
+                override fun onLogin(host: String, realm: String?, answer: (Pair<String, String>?) -> Unit) = askLogin(host, realm, answer)
                 override fun onRendererGone(view: WebView, url: String?) {
                     activity?.runOnUiThread { replaceCrashedTab(view, url) }
                 }
@@ -215,7 +256,7 @@ class BrowserFragment : Fragment() {
                         updateTabButton()
                         if (webView !== web) return@runOnUiThread
                         loadingPage = false
-                        val home = url == "about:blank"
+                        val home = url == "about:blank" && !isPopup(webView)
                         if (!b.etUrl.hasFocus()) b.etUrl.setText(if (home) "" else url)
                         b.startPanel.visibility = if (home) View.VISIBLE else View.GONE
                         if (home) renderRecents()
@@ -264,6 +305,17 @@ class BrowserFragment : Fragment() {
                 if (resultMsg == null) return false
                 if (prefs.adBlock && !isUserGesture) return false
                 return openInNewTab(webView, resultMsg)
+            }
+            // Without this an upload button on a page does nothing at all
+            override fun onShowFileChooser(view: WebView?, callback: ValueCallback<Array<Uri>>?, params: FileChooserParams?): Boolean {
+                pendingUpload?.onReceiveValue(null)
+                pendingUpload = callback
+                return try { uploadLauncher.launch(params?.createIntent() ?: return false); true } catch (_: Throwable) {
+                    pendingUpload = null
+                    callback?.onReceiveValue(null)
+                    toast("This device has no file picker")
+                    true
+                }
             }
             override fun onCloseWindow(window: WebView?) {
                 window?.let { closeTab(it) }
@@ -335,6 +387,28 @@ class BrowserFragment : Fragment() {
         }
     }
 
+    /** Pages behind a browser password prompt (401) used to show only the server's "denied" text. */
+    private fun askLogin(host: String, realm: String?, answer: (Pair<String, String>?) -> Unit) {
+        val act = activity
+        if (act == null || act.isFinishing || _binding == null) { answer(null); return }
+        val pad = (20 * resources.displayMetrics.density).toInt()
+        val user = EditText(act).apply { hint = "User name"; setSingleLine() }
+        val pass = EditText(act).apply {
+            hint = "Password"
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+        }
+        var done = false
+        fun reply(login: Pair<String, String>?) { if (!done) { done = true; answer(login) } }
+        AlertDialog.Builder(act)
+            .setTitle("Sign in to $host")
+            .setMessage(realm?.takeIf { it.isNotBlank() }?.let { "The site says: $it" })
+            .setView(LinearLayout(act).apply { orientation = LinearLayout.VERTICAL; setPadding(pad, 0, pad, 0); addView(user); addView(pass) })
+            .setPositiveButton("Sign in") { _, _ -> reply(user.text.toString() to pass.text.toString()) }
+            .setNegativeButton("Cancel", null)
+            .setOnDismissListener { reply(null) }
+            .show()
+    }
+
     private fun currentUserAgent(): String = when (prefs.uaPreset) {
         "desktop" -> DESKTOP_UA
         "iphone" -> IPHONE_UA
@@ -353,8 +427,8 @@ class BrowserFragment : Fragment() {
         binding.btnReload.setOnLongClickListener { showReloadMenu(); true }
         binding.btnTabs.setOnClickListener { showTabs() }
         binding.btnTabs.setOnLongClickListener { openNewTab(); true }
-        binding.etUrl.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_GO || actionId == EditorInfo.IME_ACTION_DONE) { loadUrl(); true } else false
+        binding.etUrl.setOnEditorActionListener { _, actionId, event ->
+            if (actionId == EditorInfo.IME_ACTION_GO || actionId == EditorInfo.IME_ACTION_DONE || isEnter(actionId, event)) { loadUrl(); true } else false
         }
         binding.btnViewLogs.setOnClickListener { (activity as? MainActivity)?.navigateToLogs() }
         binding.btnMenu.setOnClickListener { showMenu(it) }
@@ -378,14 +452,14 @@ class BrowserFragment : Fragment() {
         if (currentTab > 0) {
             m.add(0, M_CLOSE_TAB, 0, "✕ Close this tab")
         }
-        m.add(0, M_DEEP, 1, "Deep capture (status, headers, bodies)").setCheckable(true).isChecked = prefs.deepCapture
+        m.add(0, M_DEEP, 1, "Deep capture").setCheckable(true).isChecked = prefs.deepCapture
         m.add(0, M_DOM, 2, "Save rendered page HTML").setCheckable(true).isChecked = prefs.domSnapshots
         m.add(0, M_ADS, 3, "Block ads & popups").setCheckable(true).isChecked = prefs.adBlock
         m.add(0, M_SCROLLFIX, 4, "Make clipped pages scrollable").setCheckable(true).isChecked = prefs.scrollFix
         m.add(1, M_FORCE_SCROLL, 5, "⇵ Force scroll (page stuck / cut off)")
         m.add(0, M_PAUSE, 6, "Pause capture").setCheckable(true).isChecked = LogRepository.isPaused
-        m.add(0, M_FULL_BODIES, 7, "Full response bodies (no truncation)").setCheckable(true).isChecked = prefs.fullBodies
-        m.add(0, M_SCRIPTS, 8, "Capture JavaScript bodies (encrypted APIs)").setCheckable(true).isChecked = prefs.captureScripts
+        m.add(0, M_FULL_BODIES, 7, "Full response bodies").setCheckable(true).isChecked = prefs.fullBodies
+        m.add(0, M_SCRIPTS, 8, "Capture JavaScript files").setCheckable(true).isChecked = prefs.captureScripts
         m.add(1, M_GRAB_SCRIPTS, 9, "Grab this page's scripts now")
         m.add(1, M_PICK, 10, "🎯 Pick element → CSS selector")
         m.add(1, M_CONSOLE, 11, "⌨ JS console")
@@ -478,6 +552,7 @@ class BrowserFragment : Fragment() {
         b.startPanel.visibility = View.VISIBLE
         renderRecents()
         // about:blank keeps history usable: Back returns to the page you were on.
+        popups -= web
         web.loadUrl("about:blank")
     }
 
@@ -649,7 +724,7 @@ class BrowserFragment : Fragment() {
                         mapOf("Referer" to (web.url ?: ""))
                     )
                     "Open in a new tab" -> openNewTab(url)
-                    "Open in a background tab" -> openUrlInNewTab(url, switch = false)
+                    "Open in a background tab" -> openInBackground(url)
                     "Copy link" -> ShareUtils.copyToClipboard(requireContext(), url, "Link")
                     "Share link" -> try {
                         val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, url) }
@@ -734,8 +809,8 @@ class BrowserFragment : Fragment() {
                 } catch (_: Throwable) { }
             }
             .create()
-        input.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_GO || actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE) {
+        input.setOnEditorActionListener { _, actionId, event ->
+            if (isEnter(actionId, event) || actionId == EditorInfo.IME_ACTION_GO || actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE) {
                 search(input.text.toString().trim()); true
             } else false
         }
@@ -920,51 +995,41 @@ class BrowserFragment : Fragment() {
             b.startPanel.visibility = View.GONE
             // Not reloaded by itself: a page that crashes every time would loop
             if (url != null) b.etUrl.setText(url)
-            toast("This page crashed. Tap reload to open it again — your captured requests are safe.")
+            toast("This page crashed. Tap reload to try again; your captures are safe.")
         }
+    }
+
+    /** Adds a tab behind the current one, without showing it. */
+    private fun addTab(url: String?, opener: WebView? = null): WebView {
+        val tab = WebView(requireContext())
+        configureTab(tab)
+        binding.webContainer.addView(
+            tab,
+            binding.webContainer.indexOfChild(binding.startPanel),
+            FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        )
+        tabs += tab
+        if (opener != null) tabOpener[tab] = opener
+        tab.visibility = View.INVISIBLE
+        if (url != null) tab.loadUrl(url)
+        return tab
     }
 
     private fun openNewTab(url: String? = null) {
-        val b = _binding ?: return
+        if (_binding == null) return
         makeRoomForTab(web)
-        val tab = WebView(requireContext())
-        configureTab(tab)
-        tab.settings.setSupportMultipleWindows(true)
-        b.webContainer.addView(
-            tab,
-            b.webContainer.indexOfChild(b.startPanel),
-            FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-        )
-        tabs += tab
-        tabOpener[tab] = web
-        tab.visibility = View.INVISIBLE
+        addTab(url, opener = web)
         switchTo(tabs.lastIndex)
-        if (url != null) {
-            tab.loadUrl(url)
-            toast("Opened in a new tab")
-        } else {
-            toast("New tab")
-        }
+        toast(if (url != null) "Opened in a new tab" else "New tab")
         updateTabButton()
     }
 
-    private fun openUrlInNewTab(url: String, switch: Boolean) {
-        val b = _binding ?: return
+    private fun openInBackground(url: String) {
+        if (_binding == null) return
         makeRoomForTab(web)
-        val tab = WebView(requireContext())
-        configureTab(tab)
-        tab.settings.setSupportMultipleWindows(true)
-        b.webContainer.addView(
-            tab,
-            b.webContainer.indexOfChild(b.startPanel),
-            FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-        )
-        tabs += tab
-        tabOpener[tab] = web
-        if (switch) switchTo(tabs.lastIndex) else tab.visibility = View.INVISIBLE
-        tab.loadUrl(url)
+        addTab(url, opener = web)
         updateTabButton()
-        toast(if (switch) "Opened in a new tab" else "Opened in a background tab")
+        toast("Opened in a background tab")
     }
 
     /** Everything playable captured so far, newest first - this is how a stream gets watched. */
@@ -1041,24 +1106,42 @@ class BrowserFragment : Fragment() {
         LogRepository.paused.observe(viewLifecycleOwner) { renderStatus(LogRepository.logs.value ?: emptyList()) }
     }
 
+    /** The newest list that still has to be counted; null when the bar is up to date. */
+    private var statusOf: List<NetworkLog>? = null
+    private var statusJob: kotlinx.coroutines.Job? = null
+
+    /**
+     * Counts what was captured, away from the screen's own thread: with thousands of requests this
+     * takes long enough to make scrolling and typing stutter, and it is asked for several times a second.
+     */
     private fun renderStatus(logs: List<NetworkLog>) {
-        val b = _binding ?: return
-        val paused = LogRepository.isPaused
-        val apis = logs.count { it.kind == LogKind.XHR }
-        b.captureIndicator.setBackgroundResource(if (paused) R.drawable.bg_indicator_dot_paused else R.drawable.bg_indicator_dot)
-        val progress = CaptureProgress.compute(logs)
-        b.tvCaptureStatus.text = when {
-            paused -> "Paused — ${logs.size} logged"
-            logs.isEmpty() -> "Ready — browse to start capturing"
-            progress.complete -> "✓ Ready to generate · ${logs.size} req · $apis API"
-            else -> "${progress.compact()} · ${logs.size}"
+        statusOf = logs
+        if (isHidden || statusJob?.isActive == true) return
+        statusJob = viewLifecycleOwner.lifecycleScope.launch {
+            while (true) {
+                val current = statusOf ?: break
+                statusOf = null
+                val paused = LogRepository.isPaused
+                val (text, streams) = withContext(Dispatchers.Default) {
+                    val apis = current.count { it.kind == LogKind.XHR }
+                    val progress = CaptureProgress.compute(current)
+                    // Stream badge: playable media found so far
+                    val streams = current.filter { l -> LogDetailSheet.isPlayable(l) && l.responseCode != 403 }.distinctBy { it.url.substringBefore('?') }.size
+                    when {
+                        paused -> "Paused — ${current.size} logged"
+                        current.isEmpty() -> "Ready — browse to start capturing"
+                        progress.complete -> "✓ Ready to generate · ${current.size} req · $apis API"
+                        else -> "${progress.compact()} · ${current.size}"
+                    } to streams
+                }
+                val b = _binding ?: break
+                b.captureIndicator.setBackgroundResource(if (paused) R.drawable.bg_indicator_dot_paused else R.drawable.bg_indicator_dot)
+                b.tvCaptureStatus.text = text
+                b.btnStreams.visibility = if (streams > 0) View.VISIBLE else View.GONE
+                b.btnStreams.text = "▶ $streams"
+                kotlinx.coroutines.delay(300)
+            }
         }
-        // Stream badge: playable media found so far
-        val streams = logs.filter { l ->
-            LogDetailSheet.isPlayable(l) && l.responseCode != 403
-        }.distinctBy { it.url.substringBefore('?') }.size
-        b.btnStreams.visibility = if (streams > 0) View.VISIBLE else View.GONE
-        b.btnStreams.text = "▶ $streams"
     }
 
     /** What a good capture still needs, tappable from the capture bar. */
@@ -1234,6 +1317,9 @@ class BrowserFragment : Fragment() {
         }
     }
 
+    /** Enter on a real keyboard or a TV remote's text field comes without an action id. */
+    private fun isEnter(actionId: Int, event: android.view.KeyEvent?) = CodeFragment.isEnter(actionId, event)
+
     private fun loadUrl() {
         val input = binding.etUrl.text.toString().trim()
         if (input.isBlank()) return
@@ -1253,15 +1339,11 @@ class BrowserFragment : Fragment() {
     // ---- tabs (popups open here so the opener page keeps its state) ----
 
     private fun openInNewTab(opener: WebView, resultMsg: android.os.Message): Boolean {
-        val b = _binding ?: return false
+        if (_binding == null) return false
         val transport = resultMsg.obj as? WebView.WebViewTransport ?: return false
         makeRoomForTab(opener)
-        val tab = WebView(requireContext())
-        configureTab(tab)
-        tab.settings.setSupportMultipleWindows(true)
-        b.webContainer.addView(tab, b.webContainer.indexOfChild(b.startPanel), FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-        tabs += tab
-        tabOpener[tab] = opener
+        val tab = addTab(null, opener)
+        popups += tab
         transport.webView = tab
         resultMsg.sendToTarget()
         switchTo(tabs.lastIndex)
@@ -1286,7 +1368,7 @@ class BrowserFragment : Fragment() {
             // Pages that wait for you to "come back" from an ad listen for focus / visibility
             now.evaluateJavascript(RETURN_EVENTS, null)
         }
-        val home = now.url == null || now.url == "about:blank"
+        val home = (now.url == null || now.url == "about:blank") && !isPopup(now)
         b.startPanel.visibility = if (home) View.VISIBLE else View.GONE
         if (home) renderRecents()
         b.etUrl.setText(if (home) "" else now.url ?: "")
@@ -1344,6 +1426,10 @@ class BrowserFragment : Fragment() {
         val b = _binding ?: return
         b.btnTabs.text = tabs.size.coerceAtLeast(1).toString()
     }
+
+    /** A window that a page opened. Many are blank first and are filled by a script; the start page would hide that. */
+    private fun isPopup(tab: WebView) = tab in popups
+    private val popups = java.util.Collections.newSetFromMap(java.util.WeakHashMap<WebView, Boolean>())
 
     private fun canGoBackAnywhere() = web.canGoBack() || currentTab > 0
 
@@ -1408,6 +1494,8 @@ class BrowserFragment : Fragment() {
 
     override fun onDestroyView() {
         exitFullscreen()
+        pendingUpload?.onReceiveValue(null)
+        pendingUpload = null
         tabs.forEach { it.stopLoading(); it.destroy() }
         tabs.clear(); tabClients.clear(); tabOpener.clear()
         shown = null
@@ -1451,6 +1539,8 @@ class BrowserFragment : Fragment() {
         private const val M_CLOSE_TAB = 36
         private const val STATE_WEB = "web_state"
         private const val STATE_URL = "web_url"
+        private const val STATE_TABS = "web_tabs"
+        private const val STATE_CURRENT = "web_current"
         private const val MAX_STATE_BYTES = 200_000
         private const val M_RECENT_BASE = 100
         private const val MAX_TABS = 6

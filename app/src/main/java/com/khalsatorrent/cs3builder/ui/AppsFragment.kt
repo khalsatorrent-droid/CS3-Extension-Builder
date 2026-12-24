@@ -61,6 +61,7 @@ class AppsFragment : Fragment() {
     private val adapter = AppAdapter { showAppActions(it) }
     private var pendingMonitor: AppEntry? = null
     private var launchWhenReady: String? = null
+    private var loadingApps = false
 
     /** Android asks once for permission to create the local VPN. */
     private val vpnConsent = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -86,6 +87,7 @@ class AppsFragment : Fragment() {
             override fun afterTextChanged(s: Editable?) = filter(s?.toString().orEmpty())
         })
         renderTools()
+        fitHeight(resources.configuration)
         binding.btnMonitorStop.setOnClickListener {
             if (AppMonitorService.session.value != null) AppMonitorService.stop(requireContext())
             else { AppMonitorService.dismissResults(); renderMonitor() }
@@ -97,14 +99,33 @@ class AppsFragment : Fragment() {
         AppMonitorService.error.observe(viewLifecycleOwner) { msg -> if (msg != null) { launchWhenReady = null; toast(msg); AppMonitorService.error.value = null } }
     }
 
+    /** On a phone held sideways the explanation would leave no room for the list of apps. */
+    private fun fitHeight(config: android.content.res.Configuration) {
+        val b = _binding ?: return
+        val low = config.screenHeightDp < 480
+        b.tvHowTo.visibility = if (low) View.GONE else View.VISIBLE
+        b.tvTools.visibility = if (low) View.GONE else View.VISIBLE
+    }
+
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        fitHeight(newConfig)
+    }
+
     // ---- built-in App Monitor ----
 
     private fun startMonitor(app: AppEntry) {
-        val consent = VpnService.prepare(requireContext())
-        if (consent != null) {
-            pendingMonitor = app
-            vpnConsent.launch(consent)
-        } else beginMonitor(app)
+        // Some TV boxes ship without Android's VPN screen: both calls can throw there
+        try {
+            val consent = VpnService.prepare(requireContext())
+            if (consent != null) {
+                pendingMonitor = app
+                vpnConsent.launch(consent)
+            } else beginMonitor(app)
+        } catch (t: Throwable) {
+            pendingMonitor = null
+            toast("This device does not allow the monitor (${t.javaClass.simpleName})")
+        }
     }
 
     private fun beginMonitor(app: AppEntry) {
@@ -117,7 +138,7 @@ class AppsFragment : Fragment() {
         renderMonitor()
         if (s == null || s.pkg != launchWhenReady) return
         launchWhenReady = null
-        toast("Monitoring ${s.label} — use it now, then come back to see its servers")
+        toast("Monitoring ${s.label}. Use it now, then come back here.")
         // Give the tunnel a moment so the app's first lookups are caught
         view?.postDelayed({ if (isAdded) launch(s.pkg) }, 500)
     }
@@ -191,13 +212,14 @@ class AppsFragment : Fragment() {
         super.onHiddenChanged(hidden)
         if (!hidden) {
             renderTools()
-            if (apps.isEmpty()) loadApps()
+            renderMonitor()
+            refreshApps()
         }
     }
 
     override fun onResume() {
         super.onResume()
-        if (!isHidden) { renderTools(); if (apps.isEmpty()) loadApps() }
+        if (!isHidden) { renderTools(); renderMonitor(); refreshApps() }
     }
 
     private fun installedTool(): Pair<Tool, String>? {
@@ -223,9 +245,28 @@ class AppsFragment : Fragment() {
         }
     }
 
+    /** Loads the list the first time, and again after an app was installed or removed. */
+    private fun refreshApps() {
+        if (apps.isEmpty()) { loadApps(); return }
+        val pm = context?.packageManager ?: return
+        viewLifecycleOwner.lifecycleScope.launch {
+            val now = withContext(Dispatchers.IO) {
+                try {
+                    pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
+                        .mapNotNull { it.activityInfo?.packageName }.toSet()
+                } catch (_: Throwable) { null }
+            } ?: return@launch
+            val known = apps.map { it.pkg }.toSet()
+            val listed = now.filter { p -> p != context?.packageName && tools.none { p in it.packages } }.toSet()
+            if (listed != known) loadApps()
+        }
+    }
+
     private fun loadApps() {
         val b = _binding ?: return
-        b.progress.visibility = View.VISIBLE
+        if (loadingApps) return
+        loadingApps = true
+        b.progress.visibility = if (apps.isEmpty()) View.VISIBLE else View.GONE
         val pm = requireContext().packageManager
         val self = requireContext().packageName
         viewLifecycleOwner.lifecycleScope.launch {
@@ -248,7 +289,8 @@ class AppsFragment : Fragment() {
                         .sortedWith(compareBy<AppEntry> { it.system }.thenBy { it.label.lowercase() })
                 } catch (_: Throwable) { emptyList() }
             }
-            apps = list
+            loadingApps = false
+            if (list.isNotEmpty()) apps = list
             val bb = _binding ?: return@launch
             bb.progress.visibility = View.GONE
             filter(bb.etSearch.text?.toString().orEmpty())
@@ -321,9 +363,9 @@ class AppsFragment : Fragment() {
         try {
             startActivity(intent)
             val msg = if (decrypt)
-                "Confirm in PCAPdroid (installs its per-app cert — banking apps unaffected). Use the app, stop, then export the PCAP and Import it here."
+                "Confirm (it installs its own certificate), use the app, stop, export, then Import here"
             else
-                "Confirm in PCAPdroid — no certificate needed. Use the app, stop, then export the PCAP and Import it here."
+                "Confirm, use the app, stop, export the PCAP, then Import it here"
             Toast.makeText(requireContext(), msg, Toast.LENGTH_LONG).show()
         } catch (e: Throwable) {
             Toast.makeText(requireContext(), "Could not start PCAPdroid: ${e.message ?: e.javaClass.simpleName}", Toast.LENGTH_LONG).show()
@@ -353,6 +395,7 @@ class AppsFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        loadingApps = false
         _binding = null
     }
 

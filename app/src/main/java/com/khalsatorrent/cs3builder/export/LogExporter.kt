@@ -5,6 +5,7 @@ import com.google.gson.JsonParser
 import com.google.gson.stream.JsonWriter
 import com.khalsatorrent.cs3builder.model.LogKind
 import com.khalsatorrent.cs3builder.model.NetworkLog
+import com.khalsatorrent.cs3builder.network.LoggingWebViewClient
 import java.io.File
 import java.io.StringWriter
 import java.text.SimpleDateFormat
@@ -219,6 +220,8 @@ object LogExporter {
         jw.name(HAR_DOM).beginArray()
         logs.sortedBy { it.timestamp }.filter { it.kind == LogKind.DOM && it.responseBody != null }.forEach { l ->
             jw.beginObject().name("url").value(l.url).name("time").value(l.timestamp).name("mainFrame").value(l.isMainFrame)
+            // The result of a posted search has the same address as the page it was sent from
+            if (l.responseHeaders.containsKey(LoggingWebViewClient.POST_RESULT)) jw.name("posted").value(true)
             jw.name("pageUrl").value(l.pageUrl).name("html").value(l.responseBody).endObject()
         }
         jw.endArray()

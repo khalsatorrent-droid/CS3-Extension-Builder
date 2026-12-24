@@ -154,6 +154,8 @@ class PickSheet(
         })
 
         d.setContentView(root)
+        // Older Android opens the keyboard for the selector at once, and it covers half of the sheet
+        d.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN or android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         d.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         d.behavior.skipCollapsed = true
         d.show()

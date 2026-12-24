@@ -49,25 +49,27 @@ class MainActivity : AppCompatActivity() {
         DeepCapture.captureScripts = prefs.captureScripts
         LogExporter.fullBodies = prefs.fullBodies
 
+        // With buttons at the side of the screen (landscape) or a camera hole, content would lie under them
+        val edges = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
         ViewCompat.setOnApplyWindowInsetsListener(binding.appBarLayout) { v, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val bars = insets.getInsets(edges)
             v.setPadding(bars.left, bars.top, bars.right, 0)
             insets
         }
         ViewCompat.setOnApplyWindowInsetsListener(binding.bottomNav) { v, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val bars = insets.getInsets(edges)
             v.setPadding(bars.left, 0, bars.right, bars.bottom)
             insets
         }
         // Keep the URL bar / inputs above the keyboard
         ViewCompat.setOnApplyWindowInsetsListener(binding.fragmentContainer) { v, insets ->
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val bars = insets.getInsets(edges)
             val nav = binding.bottomNav.height
             // On the browser tab the toolbar is hidden, so the status bar inset moves here.
             val top = if (binding.appBarLayout.visibility == View.VISIBLE) 0 else bars.top
             // bottomNav.height already includes its system-bar padding, so subtract it only once.
-            v.setPadding(0, top, 0, if (ime.bottom > 0) (ime.bottom - nav).coerceAtLeast(0) else 0)
+            v.setPadding(bars.left, top, bars.right, if (ime.bottom > 0) (ime.bottom - nav).coerceAtLeast(0) else 0)
             insets
         }
 

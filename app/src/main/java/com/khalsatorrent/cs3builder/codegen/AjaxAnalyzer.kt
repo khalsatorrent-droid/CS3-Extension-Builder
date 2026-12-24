@@ -42,7 +42,9 @@ data class AjaxFlow(
     val finalBody: String?,
     /** Where the address is in the answer; null when it has to be searched for in the text. */
     val linkPath: List<String>?,
-    val sampleLink: String
+    val sampleLink: String,
+    /** More values the last request takes from the page (a one-time code, the server, the episode): `{x0}`, `{x1}`… */
+    val extras: List<IdSource> = emptyList()
 )
 
 /** Recognises [AjaxFlow]s by following the ids from one captured answer into the next request. */
@@ -113,11 +115,45 @@ object AjaxAnalyzer {
                 val template = put(cur, t)
                 if (cur === last) { finalUrl = template.first; finalBody = template.second }
                 else steps[0] = steps[0].copy(url = template.first, body = template.second)
-                return AjaxFlow(start, steps, episodeStep, finalUrl ?: return null, last.method, finalBody, linkPath, link)
+                val flow = AjaxFlow(start, steps, episodeStep, finalUrl ?: return null, last.method, finalBody, linkPath, link)
+                return if (steps.isEmpty()) withPageValues(flow, last, pages) else flow
             }
             return null
         }
         return null
+    }
+
+    /**
+     * `action=player&nonce=8f2c…&episode=1&server=1&postid=12`: everything the page holds under the
+     * same name is read from the page again; what is left ("action=player") stays as it is.
+     */
+    private fun withPageValues(flow: AjaxFlow, last: NetworkLog, pages: Map<String, Document>): AjaxFlow {
+        val doc = pages[SiteAnalyzer.norm(last.pageUrl ?: return flow)] ?: return flow
+        val scripts = doc.select("script").joinToString("\n") { it.data() }
+        val extras = ArrayList<IdSource>()
+        fun plain(k: String) = k.lowercase().filter { it.isLetterOrDigit() }
+        fun source(key: String, value: String): IdSource? {
+            val k = plain(key)
+            if (k.length < 2 || value.isBlank() || value.length > 200) return null
+            fun same(other: String) = plain(other).let { it.length >= 2 && (it == k || it.endsWith(k) || k.endsWith(it)) }
+            Regex("([\\w$-]{2,40})[\"']?\\s*[:=]\\s*[\"']?" + Regex.escape(value) + "(?![\\w-])").findAll(scripts).firstOrNull { same(it.groupValues[1]) }?.let {
+                return IdSource(null, null, null, "(?<![\\w-])" + Regex.escape(it.groupValues[1]) + "[\"']?\\s*[:=]\\s*[\"']?([\\w-]+)")
+            }
+            for (e in doc.allElements) for (a in e.attributes()) if (a.value == value && a.key.startsWith("data-") && same(a.key.removePrefix("data-"))) {
+                return IdSource(null, (HtmlAnalyzer.signature(e) ?: e.tagName()) + "[${a.key}]", a.key, null)
+            }
+            return null
+        }
+        fun fill(query: String) = query.split('&').joinToString("&") { p ->
+            val v = p.substringAfter('=', "")
+            if (v.isEmpty() || v.contains('{')) return@joinToString p
+            val src = source(decode(p.substringBefore('=')), decode(v)) ?: return@joinToString p
+            extras += src
+            p.substringBefore('=') + "={x${extras.size - 1}}"
+        }
+        val url = if (flow.finalUrl.contains('?')) flow.finalUrl.substringBefore('?') + "?" + fill(flow.finalUrl.substringAfter('?')) else flow.finalUrl
+        val body = flow.finalBody?.let { if (it.trimStart().startsWith("{")) it else fill(it) }
+        return flow.copy(finalUrl = url, finalBody = body, extras = extras)
     }
 
     // ------------------------------------------------------------------ answers
@@ -207,7 +243,7 @@ object AjaxAnalyzer {
         return named >= els.size * 0.6 || els.size >= 3 && els.count { HtmlAnalyzer.episodeNumbers("", it.text()).second != null } >= els.size * 0.8
     }
 
-    private fun pageSource(pageUrl: String?, token: String, pages: Map<String, Document>): IdSource? {
+    internal fun pageSource(pageUrl: String?, token: String, pages: Map<String, Document>): IdSource? {
         if (pageUrl == null) return null
         val at = Regex("(?<![A-Za-z0-9])" + Regex.escape(token) + "(?![A-Za-z0-9])")
         val path = pageUrl.substringBefore('#').substringAfter("://").substringAfter('/', "")

@@ -21,6 +21,7 @@ android {
         targetSdk = 34
         versionCode = versionProps.getProperty("android.versionCode", "1").trim().toInt()
         versionName = versionProps.getProperty("android.versionName", "1.0.0").trim()
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -85,4 +86,9 @@ dependencies {
     implementation("androidx.media3:media3-ui:1.4.1")
 
     testImplementation("junit:junit:4.13.2")
+
+    androidTestImplementation("androidx.test:core:1.5.0")
+    androidTestImplementation("androidx.test:runner:1.5.2")
+    androidTestImplementation("androidx.test.ext:junit:1.1.5")
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.3.0")
 }

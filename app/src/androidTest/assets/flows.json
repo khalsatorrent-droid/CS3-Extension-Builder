@@ -1,0 +1,231 @@
+{
+ "wpmovies": [
+  "http://wpmovies.test/",
+  "http://wpmovies.test/genre/action/",
+  "http://wpmovies.test/?s=golden",
+  "http://wpmovies.test/movie/silent-river/",
+  "http://wpmovies.test/series/golden-river/",
+  "http://wpmovies.test/episode/golden-river-1x1/"
+ ],
+ "dooplay": [
+  "http://dooplay.test/",
+  "http://dooplay.test/movies/",
+  "http://dooplay.test/?s=golden",
+  "http://dooplay.test/tvshows/golden-river/",
+  "http://dooplay.test/episodes/golden-river-1x1/",
+  "http://dooplay.test/movies/silent-river/"
+ ],
+ "spaapi": [
+  "http://spaapi.test/",
+  "http://spaapi.test/search?q=golden",
+  "http://spaapi.test/title/10238",
+  "http://spaapi.test/watch/1023801"
+ ],
+ "crossapi": [
+  "http://crossapi.test/",
+  "http://crossapi.test/find?term=golden",
+  "http://crossapi.test/show/7ebbed5f11f6d202e94d22d2",
+  "http://crossapi.test/play/7ebbed5f11f6d202e94d101"
+ ],
+ "flixtmdb": [
+  "http://flixtmdb.test/",
+  "http://flixtmdb.test/search?q=golden",
+  "http://flixtmdb.test/tv/10238",
+  "http://flixtmdb.test/watch/tv/10238/1/1",
+  "http://flixtmdb.test/movie/10231",
+  "http://flixtmdb.test/watch/movie/10231"
+ ],
+ "tubesim": [
+  "http://tubesim.test/",
+  "http://tubesim.test/top-rated/",
+  "http://tubesim.test/search/golden/",
+  "http://tubesim.test/videos/10238/golden-river/"
+ ],
+ "animesim": [
+  "http://animesim.test/",
+  "http://animesim.test/most-popular?page=2",
+  "http://animesim.test/search?keyword=golden",
+  "http://animesim.test/golden-river-10238",
+  "http://animesim.test/watch/golden-river-10238"
+ ],
+ "dramashort": [
+  "http://dramashort.test/",
+  "http://dramashort.test/search?q=golden",
+  "http://dramashort.test/drama/10238"
+ ],
+ "nextsim": [
+  "http://nextsim.test/",
+  "http://nextsim.test/movies?page=2",
+  "http://nextsim.test/search?query=golden",
+  "http://nextsim.test/series/golden-river",
+  "http://nextsim.test/series/golden-river?ep=1",
+  "http://nextsim.test/movie/silent-river"
+ ],
+ "rowsapi": [
+  "http://rowsapi.test/",
+  "http://rowsapi.test/g/action",
+  "http://rowsapi.test/s?q=golden",
+  "http://rowsapi.test/t/10238",
+  "http://rowsapi.test/w/10238/1/1",
+  "http://rowsapi.test/t/10231",
+  "http://rowsapi.test/w/10231"
+ ],
+ "graphsim": [
+  "http://graphsim.test/",
+  "http://graphsim.test/search?q=golden",
+  "http://graphsim.test/m/TWVkaWE610238",
+  "http://graphsim.test/play/RXA610238x1"
+ ],
+ "dlesim": [
+  "http://dlesim.test/",
+  "http://dlesim.test/films/",
+  "POST http://dlesim.test/ do=search&subaction=search&story=golden",
+  "http://dlesim.test/serials/10238-golden-river.html",
+  "http://dlesim.test/serials/10238-golden-river/season-1.html",
+  "http://dlesim.test/watch/10238-s1e1.html",
+  "http://dlesim.test/films/10231-silent-river.html"
+ ],
+ "flixhqs": [
+  "http://flixhqs.test/",
+  "http://flixhqs.test/movie",
+  "http://flixhqs.test/search/golden",
+  "http://flixhqs.test/movie/watch-silent-river-10231",
+  "http://flixhqs.test/tv/watch-golden-river-10238"
+ ],
+ "wrapsim": [
+  "http://wrapsim.test/",
+  "http://wrapsim.test/search?q=golden",
+  "http://wrapsim.test/player/7ebbed5f11f6d202e94d22d20001"
+ ],
+ "embsim": [
+  "http://embsim.test/",
+  "http://embsim.test/find?q=golden",
+  "http://embsim.test/anime?id=10238",
+  "http://embsim.test/watch?id=10238&ep=1"
+ ],
+ "bolly": [
+  "http://bolly.test/",
+  "http://bolly.test/category/web-series/",
+  "http://bolly.test/?s=golden",
+  "http://bolly.test/download-golden-river-1996-hindi/",
+  "http://links.bollyfile.test/archives/10238720p",
+  "http://bolly.test/download-silent-river-1995-hindi/",
+  "http://links.bollyfile.test/archives/10231720p",
+  "GET http://dl.bollyfile.test/f/10231/1/720p.mkv"
+ ],
+ "turk": [
+  "http://turk.test/",
+  "http://turk.test/diziler/sayfa/2",
+  "http://turk.test/arama?q=golden",
+  "http://turk.test/dizi/golden-river",
+  "http://turk.test/izle/1023801",
+  "http://turk.test/film/silent-river"
+ ],
+ "csr": [
+  "http://csr.test/",
+  "http://csr.test/browse?page=2",
+  "http://csr.test/search?q=golden",
+  "http://csr.test/title/golden-river",
+  "http://csr.test/watch/golden-river?e=1",
+  "http://csr.test/title/silent-river",
+  "http://csr.test/watch/silent-river"
+ ],
+ "inertia": [
+  "http://inertia.test/",
+  "http://inertia.test/en/archive?page=2",
+  "http://inertia.test/en/search?q=golden",
+  "http://inertia.test/en/titles/10238-golden-river",
+  "http://inertia.test/en/watch/10238?e=1023801",
+  "http://inertia.test/en/titles/10231-silent-river",
+  "http://inertia.test/en/watch/10231"
+ ],
+ "token": [
+  "http://token.test/",
+  "http://token.test/search?q=golden",
+  "http://token.test/details/7ebbed5f11f6d202e94d22d2",
+  "http://token.test/play/7ebbed5f11f6d202e94d0001"
+ ],
+ "algo": [
+  "http://algo.test/",
+  "http://algo.test/series",
+  "http://algo.test/find?q=golden",
+  "http://algo.test/series/golden-river",
+  "http://algo.test/series/golden-river/s1e1",
+  "http://algo.test/movies/silent-river"
+ ],
+ "live": [
+  "http://live.test/",
+  "http://live.test/category/news",
+  "http://live.test/?search=golden",
+  "http://live.test/watch/silent-river-live"
+ ],
+ "halim": [
+  "http://halim.test/",
+  "http://halim.test/phim-bo/",
+  "http://halim.test/tim-kiem?k=golden",
+  "http://halim.test/xem/golden-river/",
+  "http://halim.test/xem/golden-river-tap-1-sv1.html",
+  "http://halim.test/xem/silent-river/",
+  "http://halim.test/xem/silent-river-tap-1-sv1.html"
+ ],
+ "oldphp": [
+  "http://oldphp.test/m/index.php",
+  "http://oldphp.test/m/list.php?cat=series",
+  "http://oldphp.test/m/search.php?find=golden",
+  "http://oldphp.test/m/view.php?id=10238",
+  "http://oldphp.test/m/view.php?id=10238&ep=1",
+  "http://oldphp.test/m/view.php?id=10231",
+  "GET http://oldphp.test/m/file.php?id=10231&ep=1&q=720"
+ ],
+ "lara": [
+  "http://lara.test/",
+  "http://lara.test/movies",
+  "http://lara.test/find?kw=golden",
+  "http://lara.test/title/golden-river",
+  "http://lara.test/watch/golden-river/episode-1",
+  "http://lara.test/title/silent-river"
+ ],
+ "more": [
+  "http://more.test/",
+  "http://more.test/series",
+  "http://more.test/?search=golden",
+  "http://more.test/series/10238/golden-river",
+  "http://more.test/series/10238/golden-river/s1e1",
+  "http://more.test/film/10231/silent-river"
+ ],
+ "grouped": [
+  "http://grouped.test/",
+  "http://grouped.test/browse?kind=movie&page=1",
+  "http://grouped.test/search?q=golden",
+  "http://grouped.test/show/10238",
+  "http://grouped.test/play/episode/1023801",
+  "http://grouped.test/movie/10231",
+  "http://grouped.test/play/movie/10231"
+ ],
+ "built": [
+  "http://built.test/",
+  "http://built.test/tv-shows?page=1",
+  "http://built.test/?s=golden",
+  "http://built.test/golden-river/",
+  "http://built.test/golden-river-episode-1/",
+  "http://built.test/silent-river/"
+ ],
+ "twostep": [
+  "http://twostep.test/",
+  "http://twostep.test/movies",
+  "http://twostep.test/search?query=golden",
+  "http://twostep.test/info/golden-river",
+  "http://twostep.test/watch/golden-river/1",
+  "http://twostep.test/info/silent-river",
+  "http://twostep.test/watch/silent-river"
+ ],
+ "nuxt": [
+  "http://nuxt.test/",
+  "http://nuxt.test/all?page=2",
+  "http://nuxt.test/search?q=golden",
+  "http://nuxt.test/m/10238",
+  "http://nuxt.test/p/1023801",
+  "http://nuxt.test/m/10231",
+  "http://nuxt.test/p/10231"
+ ]
+}

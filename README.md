@@ -107,6 +107,7 @@ What you have now is a **recipe 📝, not the cooked dish 🍲**. It must be che
 | 📜 The page won't scroll | Browser **⋮** → **Force scroll** |
 | 🚫 A button does nothing | Browser **⋮** → turn off **Block ads & popups** |
 | ⬜ **Play** won't get its tick | Let the video run for a few seconds, or try another server on the site |
+| 🔒 "Certificate problem" pops up | The site's security is out of date. Tap **Open anyway** only if you know the site, and don't type passwords there |
 | 👻 Monitor shows no servers | In Android settings, set **Private DNS** to *Off* or *Automatic*, then try again |
 | 🧹 Notes are a mess | **⋮ → Clear Logs** and start fresh |
 | 🤷 The extension doesn't work | Some sites scramble their video links. Use **→ Claude** or ask a developer |
@@ -153,7 +154,8 @@ The generator analyses the capture and builds a full plugin module:
 
 There are three kinds of provider, picked from the capture:
 - **HTML sites**: card / title / poster / episode selectors, sections and page addresses, seasons, server buttons, DooPlay, and players that are opened in steps (episode list → servers → link).
-- **JSON APIs**, also on another domain, POST-only or GraphQL: every captured list becomes a home section; page numbers or offsets, seasons, sources, subtitles, picture-disguised HLS.
+- **JSON APIs**, also on another domain, POST-only or GraphQL: every captured list becomes a home section; page numbers or offsets, seasons, sources, subtitles, picture-disguised HLS, keys fetched from an earlier answer.
+- **Data inside the page** (Next, Nuxt, Inertia, `window.X = {…}`): handled like an API, read from the page itself.
 - **TMDB sites**: lists, search and episodes from TMDB, videos from the captured players.
 
 Share it as a **.zip** module, copy individual files, or **→ Claude** to send the log, module and a review prompt together.
@@ -163,7 +165,9 @@ Share it as a **.zip** module, copy individual files, or **→ Claude** to send 
 <details>
 <summary><b>Build the app yourself</b></summary>
 
-GitHub Actions builds a signed APK on every push to `master` and publishes it under Releases. Pull requests are compiled and run the unit tests, which replay recorded visits to 15 made-up sites through the generator (`app/src/test`).
+GitHub Actions builds a signed APK on every push to `master` and publishes it under Releases. Pull requests are compiled and run the unit tests, which replay recorded visits to 30 made-up sites through the generator (`app/src/test`), also with ads, pop-ups and a different order of visits mixed in.
+
+The sites themselves are in `tools/testsites` (`python3 tools/testsites/sites.py 8080`). The **Device test** workflow, started by hand under Actions, runs the real app on Android 8 and 14 emulators against them (`app/src/androidTest`, `tools/device`).
 
 Locally: JDK 17, Android SDK 34, then
 
@@ -187,12 +191,15 @@ app/src/main/java/com/khalsatorrent/cs3builder/
 │   ├── LogRepository.kt         — capture store (merge, cap, pause, persist)
 │   ├── LoggingWebViewClient.kt  — request interception, DOM snapshots, JS bridge
 │   ├── DeepCapture.kt           — OkHttp fetch on the WebView's behalf
+│   ├── LogLimits.kt             — what a very long capture gives up first
 │   ├── CaptureScripts.kt        — injected fetch/XHR/WebSocket/media hook, ad blocker
 │   └── AdBlocker.kt
 ├── codegen/
+│   ├── CaptureSite.kt           — which of several sites in a log is meant
 │   ├── SiteAnalyzer.kt          — base URL, search, pages, streams, embeds, APIs
 │   ├── HtmlAnalyzer.kt          — jsoup selector detection (cards, detail, episodes)
 │   ├── JsonShape.kt             — JSON list/field detection
+│   ├── EmbeddedJson.kt          — data inside the page
 │   ├── AjaxAnalyzer.kt          — players opened in steps
 │   ├── ApiFlowAnalyzer.kt       — JSON APIs: lists, details, episodes, playback
 │   ├── Tmdb.kt                  — sites built on TMDB

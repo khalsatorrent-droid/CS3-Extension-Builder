@@ -4,6 +4,32 @@ All notable changes to CS3 Extension Builder will be documented in this file.
 
 ## [Unreleased]
 
+### Extensions
+- **Works on many more kinds of sites.** Tested on 30 made-up sites now (15 before), with ads, pop-ups and visits in any order mixed in: home, search, details, episodes and links work on all of them
+- New: sites that keep their data inside the page (Next, Nuxt, Laravel), sites that ask for a key or a page code first, download sites with in-between pages, players built by a script, "load more" lists, Algolia search, live TV
+- Episodes and seasons are recognised in many more languages
+- Ads, trailers, pop-up pages, menus, comments and search suggestions are no longer mistaken for the real thing
+- The name of a site no longer confuses it (sites with "download", "app" or "season" in their name lost their sections or got wrong episodes)
+- Two sites in one log: the one you browsed last is used
+- No more "Next" or search page as a home section, and no two rows with the same name
+
+### Browser
+- Sites with a bad certificate ask you instead of staying blank; pages with a password prompt and upload buttons work
+- All your tabs come back after a switch to dark mode or after Android closed the app
+- "Page not available" screens are no longer saved as the site
+- Pages you leave quickly are saved with their results
+- Android 8: the address bar follows you again and the keyboard no longer pops up by itself
+- Links that want to open another app go to the web page instead, when the link names one
+
+### Everything else
+- HAR files from Chrome and proxy apps give the same extension as the app's own captures (checked with simulated files of 30 sites)
+- Very long sessions keep your home, search and title pages; pictures, scripts and repeats go first
+- "Grab scripts" no longer pushes the captured answers out of a session
+- The generated code stays when the screen changes
+- Damaged capture files no longer crash the app
+- Landscape, large text and phones with a camera hole: nothing is cut off or hidden
+- The Play step is no longer ticked by an ad, and the app monitor skips made-up server names
+
 ## [2.0.28] - 2026-12-23
 
 

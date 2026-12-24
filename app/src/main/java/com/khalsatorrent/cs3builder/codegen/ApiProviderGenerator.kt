@@ -88,7 +88,8 @@ object ApiProviderGenerator {
 
         // ---- mappers
         val posterKeys = flow.lists.mapNotNull { it.items.posterKey }.distinct()
-        val listMapper = buildMapper("toSearch", listSpec, cardIdKeys, cardSlugKeys, cardTpl, baseUrl, searchCtor, primaryType, movieType, posterKeys)
+        val movieTpl = flow.movie?.pageTemplate?.takeIf { useDetail && it != detailTpl }
+        val listMapper = buildMapper("toSearch", listSpec, cardIdKeys, cardSlugKeys, cardTpl, baseUrl, searchCtor, primaryType, movieType, posterKeys, movieTpl)
         val search = flow.search
         var searchFnName = "toSearch"
         val extraMappers = StringBuilder()
@@ -98,7 +99,7 @@ object ApiProviderGenerator {
             val sIdKeys = cardIdKeys.filter { it in sSpec.fields.keys }
                 .ifEmpty { (sSpec.idKeys + listOfNotNull(sSpec.slugKey)).ifEmpty { cardIdKeys } }
             val sSlugKeys = cardSlugKeys.filter { it in sSpec.fields.keys }.ifEmpty { listOfNotNull(sSpec.slugKey) }
-            extraMappers.append(buildMapper(searchFnName, sSpec, sIdKeys, sSlugKeys, cardTpl, baseUrl, searchCtor, primaryType, movieType, listOfNotNull(sSpec.posterKey)))
+            extraMappers.append(buildMapper(searchFnName, sSpec, sIdKeys, sSlugKeys, cardTpl, baseUrl, searchCtor, primaryType, movieType, listOfNotNull(sSpec.posterKey), movieTpl))
         }
 
         // ---- URL regexes for load()
@@ -106,6 +107,7 @@ object ApiProviderGenerator {
         val lookupRx = if (lookupReady) urlRegex(lookupTpl!!) else null
         val urlRxs = StringBuilder()
         if (detailRx != null) urlRxs.append("    private val detailUrlRx = ${detailRx.expr}\n")
+        if (movieTpl != null) urlRxs.append("    private val movieUrlRx = ${urlRegex(movieTpl).expr}\n")
         if (lookupRx != null) urlRxs.append("    private val lookupUrlRx = ${lookupRx.expr}\n")
 
         // ---- request headers
@@ -114,6 +116,7 @@ object ApiProviderGenerator {
         a.headers.forEach { (k, v) ->
             val lk = k.lowercase()
             if (lk in setOf("referer", "origin", "user-agent", "accept", "x-requested-with", "content-type", "accept-language", "accept-encoding", "connection", "cookie", "host", "content-length")) return@forEach
+            if (a.auth?.header.equals(k, true)) return@forEach
             if (looksEphemeralHeader(k, v)) {
                 capturedHeaders += k to v
                 return@forEach
@@ -151,7 +154,15 @@ object ApiProviderGenerator {
             "loadFn" to buildLoadFn(flow, baseUrl, useDetail, lookupReady, detailRx, lookupRx, seriesType, movieType),
             "lookupFn" to (if (lookupReady) buildLookupFn(lookup!!, baseUrl, movieType, seriesType, flow.stream?.byNumber == true) else ""),
             "loadLinksFn" to buildLoadLinks(a, flow, baseUrl, proxyName),
-            "ua" to esc(ua)
+            "ua" to esc(ua),
+            "auth" to (a.auth?.let { authFunction(it, baseUrl, name) } ?: ""),
+            "get" to (if (a.auth == null) "app.get(url, headers = defaultHeaders + extra, " else "keyed { key -> app.get(url, headers = defaultHeaders + extra + key, "),
+            "post" to (if (a.auth == null) "app.post(" else "keyed { key -> app.post("),
+            "key" to (if (a.auth == null) "" else " + key"), "end" to (if (a.auth == null) "" else " }"),
+            "accept" to (if (a.embeddedJson) "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8\"" else "application/json, text/plain, */*\""),
+            "ajaxHeader" to (if (a.embeddedJson) "" else ",\n        \"X-Requested-With\" to \"XMLHttpRequest\""),
+            "getJson" to (if (a.embeddedJson) "getText(url, extra)?.let { parse(it) ?: embedded(it) }" else "parse(getText(url, extra))"),
+            "embedded" to (if (a.embeddedJson) EmbeddedJson.KOTLIN else "")
         )
         return ApiGeneration(
             provider = provider,
@@ -161,6 +172,40 @@ object ApiProviderGenerator {
     }
 
     // =========================================================================== requests
+
+    /** Asks for the key every request needs, keeps it for a while and renews it when it is refused. */
+    private fun authFunction(f: AuthFlow, baseUrl: String, name: String): String {
+        val url = interp(f.url, baseUrl, emptyMap())
+        val json = f.body?.trimStart()?.startsWith("{") != false
+        val request = if (f.method == "POST") "app.post(\n                    $url, headers = defaultHeaders, timeout = 30L, interceptor = if (${name}Settings.useCloudflare) cf else null,\n" +
+            "                    requestBody = ${lit(f.body.orEmpty())}.toByteArray().toRequestBody(\"${if (json) "application/json" else "application/x-www-form-urlencoded"}\".toMediaType())\n                )"
+            else "app.get($url, headers = defaultHeaders, timeout = 30L, interceptor = if (${name}Settings.useCloudflare) cf else null)"
+        return """
+    // The site gives every visitor a key that works for a while
+    @Volatile private var visitorKey: Pair<String, Long>? = null
+    private val keyLock = Mutex()
+
+    private suspend fun key(refused: String? = null): Map<String, String> {
+        val value = keyLock.withLock {
+            visitorKey?.takeIf { (k, time) -> k != refused && System.currentTimeMillis() - time < 15 * 60_000 }?.first ?: runCatching {
+                val res = $request
+                log("new key: " + res.code)
+                at(parse(res.text), ${qargs(f.path)})?.toString()
+            }.getOrNull()?.also { visitorKey = it to System.currentTimeMillis() }
+        } ?: return emptyMap()
+        return mapOf(${lit(f.header)} to ${lit(f.prefix)} + value)
+    }
+
+    /** Sends a request with the key; when the key is refused, once more with a new one. */
+    private suspend fun keyed(request: suspend (Map<String, String>) -> NiceResponse): NiceResponse {
+        val first = key()
+        val res = request(first)
+        if (res.code != 401 && res.code != 403) return res
+        val again = key(refused = visitorKey?.first)
+        return if (again.isEmpty() || again == first) res else request(again)
+    }
+"""
+    }
 
     /** The generated call for a captured request: `getJson("...")` or `postJson("...", "...")`. */
     private fun call(ep: ApiEndpoint, baseUrl: String, subs: Map<String, String>): String {
@@ -192,7 +237,10 @@ object ApiProviderGenerator {
             else -> "null"
         }
         val path = if (l.items.itemsPath.isEmpty()) "" else ", " + qargs(l.items.itemsPath)
-        return "            $i -> {\n                val root = ${call(l.endpoint, baseUrl, mapOf("page" to page))}\n                rows(root, page, ${l.pageParam != null}, $more$path)\n            }"
+        // "movies", "?kind=show": says what is in the list when the titles themselves do not
+        val hint = (l.items.itemsPath.filter { it.toIntOrNull() == null } + Regex("(?i)(movies?|films?|tv|shows?|series|anime)").findAll(l.endpoint.urlTemplate.substringAfter("://").substringAfter('/')).map { it.value }).joinToString(" ")
+            .takeIf { h -> Regex("(?i)movie|film").containsMatchIn(h) != Regex("(?i)tv|show|series").containsMatchIn(h) }.orEmpty()
+        return "            $i -> {\n                val root = ${call(l.endpoint, baseUrl, mapOf("page" to page))}\n                rows(root, ${lit(hint)}, page, ${l.pageParam != null}, $more$path)\n            }"
     }
 
     private fun buildSearchFn(flow: ApiFlow, baseUrl: String, mapper: String): String {
@@ -211,7 +259,7 @@ object ApiProviderGenerator {
         val q = query.trim()
         if (q.isBlank()) return emptyList()
         val root = ${call(s.endpoint, baseUrl, mapOf("query" to if (inPath) "q.encPath()" else "q.enc()"))}
-        return listAt(root$path).mapNotNull { $mapper(it) }.distinctBy { it.url }
+        return ${if (s.grouped) "groupsAt(root" + (if (s.items.itemsPath.size > 1) ", " + qargs(s.items.itemsPath.dropLast(1)) else "") + ")" else "listAt(root$path)"}.mapNotNull { $mapper(it) }.distinctBy { it.url }
     }
 """
     }
@@ -225,18 +273,31 @@ object ApiProviderGenerator {
         val detail = flow.detail
         val detailTpl = flow.detailUrlTemplate
         val byNumber = flow.stream?.byNumber == true
+        val withTitle = flow.stream?.withTitle == true
         sb.append("    private suspend fun loadPage(url: String): LoadResponse? {\n")
         if (useDetail && detail != null && detailTpl != null) {
             // Always declare `id` (a slug is used as the id when the page URL has no {id} token)
             val idGroup = detailRx!!.groupFor["id"] ?: detailRx.groupFor["slug"] ?: 1
             val slugGroup = detailRx.groupFor["slug"] ?: idGroup
-            sb.append("        val dm = detailUrlRx.find(url)\n")
+            val movie = flow.movie
+            val ownPage = movie != null && movie.pageTemplate != detailTpl
+            if (ownPage) sb.append("        val mm = movieUrlRx.find(url)\n        var movie = mm != null\n        val dm = mm ?: detailUrlRx.find(url)\n")
+            else sb.append("        val dm = detailUrlRx.find(url)\n")
             sb.append("        if (dm != null) {\n")
             sb.append("            val id = dm.groupValues[$idGroup].dec()\n")
             if (slugGroup != idGroup) sb.append("            val slug = dm.groupValues[$slugGroup].dec()\n")
             val slugVar = if (slugGroup != idGroup) "slug" else "id"
-            sb.append("            val root = ").append(call(detail.endpoint, baseUrl, mapOf("id" to "id.enc()", "slug" to "$slugVar.enc()"))).append("\n")
-            sb.append("            val s = ").append(if (detail.rootPath.isEmpty()) "root as? JSONObject" else "at(root, ${qargs(detail.rootPath)}) as? JSONObject").append("\n")
+            val object0 = if (detail.rootPath.isEmpty()) "root as? JSONObject" else "at(root, ${qargs(detail.rootPath)}) as? JSONObject"
+            val ids = mapOf("id" to "id.enc()", "slug" to "$slugVar.enc()")
+            if (ownPage && movie != null) {
+                sb.append("            suspend fun ask(movie: Boolean) = if (movie) ").append(call(movie.endpoint, baseUrl, ids)).append(" else ").append(call(detail.endpoint, baseUrl, ids)).append("\n")
+                sb.append("            var root = ask(movie)\n            var s = ").append(object0).append("\n")
+                sb.append("            // A list does not always tell a movie from a series\n")
+                sb.append("            if (s?.strOf(").append(qargs(detail.spec.titleKeys.ifEmpty { listOf("title", "name") })).append(") == null) {\n                movie = !movie\n                root = ask(movie)\n                s = ").append(object0).append("\n            }\n")
+            } else {
+                sb.append("            val root = ").append(call(detail.endpoint, baseUrl, ids)).append("\n")
+                sb.append("            val s = ").append(object0).append("\n")
+            }
             sb.append("            if (s == null) return ").append(if (lookupReady) "loadEpisode(id, url)" else "null").append("\n")
             sb.append("            val title = s.strOf(").append(qargs(detail.spec.titleKeys.ifEmpty { listOf("title", "name") })).append(") ?: return null\n")
 
@@ -273,7 +334,7 @@ object ApiProviderGenerator {
                 sb.append("                val count = (perSeason[season] ?: 0) + 1\n")
                 sb.append("                perSeason[season] = count\n")
                 sb.append("                val number = ").append(if (numKeys.isNotEmpty()) "e.intOf(${qargs(numKeys)}) ?: count" else "count").append("\n")
-                val fallbackData = if (byNumber) "\"§id|§{season ?: 1}|§number\"" else "e.strOf(${qargs(idKeys.ifEmpty { listOf("id") })})"
+                val fallbackData = if (withTitle) "e.strOf(${qargs(idKeys.ifEmpty { listOf("id") })})?.let { \"§id|§it\" }" else if (byNumber) "\"§id|§{season ?: 1}|§number\"" else "e.strOf(${qargs(idKeys.ifEmpty { listOf("id") })})"
                 val embedData = embedDataExpr(flow.embed?.embedField)
                 val streamData = flow.episodeStream?.let { "directOf(e, ${qargs(it)})" }
                 sb.append("                val data = ").append(listOfNotNull(streamData, embedData, fallbackData).joinToString(" ?: ")).append(if (byNumber) "\n" else " ?: return@mapNotNull null\n")
@@ -287,7 +348,7 @@ object ApiProviderGenerator {
                 props.forEach { sb.append("                ").append(it).append("\n") }
                 sb.append("            }\n")
             }
-            val movieData = listOfNotNull(flow.detailStream?.let { "directOf(s, ${qargs(it)})" }, if (byNumber) "\"§id|1|1\"" else "id").joinToString(" ?: ")
+            val movieData = listOfNotNull(flow.detailStream?.let { "directOf(s, ${qargs(it)})" }, if (flow.movie?.stream != null) "\"movie:§id\"" else if (withTitle) "\"§id|\"" else if (byNumber) "\"§id|1|1\"" else "id").joinToString(" ?: ")
             sb.append("            return newMovieLoadResponse(title, url, ").append(movieType).append(", ").append(movieData).append(") {\n")
             props.forEach { sb.append("                ").append(it).append("\n") }
             sb.append("            }\n        }\n")
@@ -354,8 +415,15 @@ object ApiProviderGenerator {
             return found
         }
 """)
+        flow.movie?.stream?.let { sb.append("        if (data.startsWith(\"movie:\")) return movieLinks(data.removePrefix(\"movie:\"), subtitleCallback, callback)\n") }
         when {
-            stream != null -> sb.append(streamBody(stream, baseUrl, name, proxyName))
+            stream != null -> {
+                sb.append(streamBody(stream, baseUrl, name, proxyName))
+                flow.movie?.stream?.let {
+                    sb.append("\n    /** Movies are played through a request of their own. */\n    private suspend fun movieLinks(data: String, subtitleCallback: (SubtitleFile) -> Unit, callback: (ExtractorLink) -> Unit): Boolean {\n")
+                    sb.append(streamBody(it, baseUrl, name, proxyName))
+                }
+            }
             embed != null -> sb.append(embedBody(embed, baseUrl, name))
             else -> sb.append("""        // TODO: no playback was captured - play a video while capturing, then regenerate.
         // Until then the page itself is searched for players and streams.
@@ -376,6 +444,9 @@ object ApiProviderGenerator {
         if (stream.byNumber) {
             sb.append("        // title id | season | episode\n")
             sb.append("        val (id, season, episode) = data.split(\"|\").let { p -> Triple(p[0], p.getOrElse(1) { \"1\" }, p.getOrElse(2) { \"1\" }) }\n")
+        } else if (stream.withTitle) {
+            sb.append("        // title id | episode id\n")
+            sb.append("        val title = data.substringBefore(\"|\")\n        val id = data.substringAfter(\"|\")\n")
         } else sb.append("        val id = data\n")
         val defaults = (listOf(stream.defaultQuality.ifBlank { "1080p" }) + listOf("1080p", "720p", "480p", "360p")).distinct()
         if (usesQuality) sb.append("        val qualities = ArrayList<String>()\n")
@@ -397,6 +468,7 @@ object ApiProviderGenerator {
         val subs = LinkedHashMap<String, String>()
         if (stream.byNumber) { subs["s"] = "season"; subs["e"] = "episode" } else subs["s"] = "server"
         subs["q"] = "quality"; subs["a"] = lit(stream.defaultAudioIndex.toString()); subs["i"] = "id"; subs["id"] = "id"; subs["slug"] = "id"
+        if (stream.withTitle) subs["t"] = "title"
         val request = startCall(stream, baseUrl, subs)
         sb.append("        var found = false\n")
         val pad = if (usesQuality) "            " else "        "
@@ -473,7 +545,7 @@ object ApiProviderGenerator {
 
     private fun buildMapper(
         fnName: String, spec: ApiItemSpec, idKeys: List<String>, slugKeys: List<String>, cardTpl: String, baseUrl: String,
-        ctor: String, tvType: String, movieType: String, posterKeys: List<String>
+        ctor: String, tvType: String, movieType: String, posterKeys: List<String>, movieTpl: String? = null
     ): String {
         val subs = LinkedHashMap<String, String>()
         subs["id"] = "id.enc()"
@@ -484,10 +556,14 @@ object ApiProviderGenerator {
         sb.append("        val id = o.strOf(").append(qargs(idKeys.ifEmpty { listOf("id") })).append(") ?: return null\n")
         if (usesSlug) sb.append("        val slug = o.strOf(").append(qargs(slugKeys.ifEmpty { listOf("slug") })).append(") ?: id\n")
         sb.append("        val title = o.strOf(").append(qargs(spec.titleKeys.ifEmpty { listOf("title", "name") })).append(") ?: return null\n")
-        sb.append("        val href = ").append(interp(cardTpl, baseUrl, subs)).append("\n")
         // The list may say which titles are movies
         val kind = spec.fields.keys.firstOrNull { k -> k.lowercase() in setOf("type", "media_type", "mediatype", "kind", "content_type", "contenttype", "category") && spec.sample[k]?.let { Regex("(?i)movie|film|series|tv|show").containsMatchIn(it) } == true }
-        val typeExpr = if (kind != null && tvType != movieType) "if (o.strOf(${lit(kind)})?.contains(Regex(\"(?i)movie|film\")) == true) $movieType else $tvType" else tvType
+        val isMovie = "o.strOf(${kind?.let { lit(it) + ", " }.orEmpty()}GROUP)?.contains(Regex(\"(?i)movie|film\")) == true"
+        if (movieTpl != null) {
+            sb.append("        // Movies and series have addresses of their own\n        val movie = ").append(isMovie).append("\n")
+            sb.append("        val href = if (movie) ").append(interp(movieTpl, baseUrl, subs)).append(" else ").append(interp(cardTpl, baseUrl, subs)).append("\n")
+        } else sb.append("        val href = ").append(interp(cardTpl, baseUrl, subs)).append("\n")
+        val typeExpr = if (movieTpl != null) "if (movie) $movieType else $tvType" else if (kind != null && tvType != movieType) "if ($isMovie) $movieType else $tvType" else tvType
         sb.append("        return ").append(ctor).append("(title, href, ").append(typeExpr).append(") {\n")
         if (posterKeys.isNotEmpty()) sb.append("            this.posterUrl = poster(o.strOf(").append(qargs(posterKeys)).append("))\n")
         spec.yearKey?.let { sb.append("            this.year = yearOf(o.strOf(").append(lit(it)).append("))\n") }
@@ -515,7 +591,8 @@ object ApiProviderGenerator {
             group++
             val token = m.groupValues[1]
             if (token !in map) map[token] = group
-            parts += lit("([^/?#&]+)")
+            // "1234-the-name": the id ends at the first dash, a name may hold more of them
+            parts += lit(if (token == "id" && tpl.startsWith("-", m.range.last + 1)) "([^/?#&-]+)" else "([^/?#&]+)")
             i = m.range.last + 1
         }
         val expr = "Regex(" + parts.joinToString(" + ") + ")"
@@ -610,6 +687,9 @@ import org.json.JSONObject
 import org.jsoup.Jsoup
 import java.net.URLDecoder
 import java.net.URLEncoder
+import com.lagradost.nicehttp.NiceResponse
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 class {{name}}Provider : MainAPI() {
     override var mainUrl = {{baseUrlLit}}
@@ -624,10 +704,9 @@ class {{name}}Provider : MainAPI() {
 
     private val defaultHeaders get() = mapOf(
         "User-Agent" to UA,
-        "Accept" to "application/json, text/plain, */*",
+        "Accept" to "{{accept}},
         "Referer" to "§mainUrl/",
-        "Origin" to mainUrl,
-        "X-Requested-With" to "XMLHttpRequest"{{extraHeaders}}
+        "Origin" to mainUrl{{ajaxHeader}}{{extraHeaders}}
     )
 
     override val mainPage = mainPageOf(
@@ -637,29 +716,29 @@ class {{name}}Provider : MainAPI() {
     // ---------------------------------------------------------------- HTTP
 
     private fun log(message: String) = {{name}}Settings.log(message)
-
+{{auth}}
     /** Several home sections often come from one answer; it is asked for once. */
     @Volatile private var lastGet: Triple<String, Long, String>? = null
 
     private suspend fun getText(url: String, extra: Map<String, String> = emptyMap()): String? {
         lastGet?.let { (u, time, text) -> if (u == url && System.currentTimeMillis() - time < 30_000) return text }
         return runCatching {
-            val res = app.get(url, headers = defaultHeaders + extra, timeout = 60L, interceptor = if ({{name}}Settings.useCloudflare) cf else null)
+            val res = {{get}}timeout = 60L, interceptor = if ({{name}}Settings.useCloudflare) cf else null){{end}}
             log("GET " + url + " -> " + res.code + " (" + res.text.length + " chars)")
             if (res.code !in 200..299) null else res.text.also { lastGet = Triple(url, System.currentTimeMillis(), it) }
         }.onFailure { log("GET " + url + " failed: " + it.message) }.getOrNull()
     }
 
-    private suspend fun getJson(url: String, extra: Map<String, String> = emptyMap()): Any? = parse(getText(url, extra))
+    private suspend fun getJson(url: String, extra: Map<String, String> = emptyMap()): Any? = {{getJson}}
 
     private suspend fun postJson(url: String, body: String, contentType: String = "application/json", extra: Map<String, String> = emptyMap()): Any? = runCatching {
-        val res = app.post(
+        val res = {{post}}
             url,
-            headers = defaultHeaders + extra,
+            headers = defaultHeaders + extra{{key}},
             // as bytes: the text version adds "; charset=utf-8", which strict servers refuse
             requestBody = body.toByteArray().toRequestBody(contentType.toMediaType()),
             timeout = 60L, interceptor = if ({{name}}Settings.useCloudflare) cf else null
-        )
+        ){{end}}
         log("POST " + url + " " + body.take(300) + " -> " + res.code + " (" + res.text.length + " chars)")
         if (res.code !in 200..299) null else parse(res.text)
     }.onFailure { log("POST " + url + " failed: " + it.message) }.getOrNull()
@@ -674,8 +753,8 @@ class {{name}}Provider : MainAPI() {
         }
 
     /** [more]: the number of pages, or whether there is a next one, when the answer says so. */
-    private fun rows(root: Any?, page: Int, paged: Boolean, more: Any?, vararg path: String): Pair<List<SearchResponse>, Boolean> {
-        val items = listAt(root, *path).mapNotNull { toSearch(it) }.distinctBy { it.url }
+    private fun rows(root: Any?, hint: String, page: Int, paged: Boolean, more: Any?, vararg path: String): Pair<List<SearchResponse>, Boolean> {
+        val items = listAt(root, *path).onEach { if (hint.isNotEmpty()) it.put(GROUP, hint) }.mapNotNull { toSearch(it) }.distinctBy { it.url }
         // The answer is the whole list: it is cut into pages here
         if (!paged) return items.drop((page - 1) * 30).take(30) to (items.size > page * 30)
         val next = when (more) {
@@ -707,7 +786,7 @@ class {{name}}Provider : MainAPI() {
         val t = text?.trim() ?: return null
         return runCatching { if (t.startsWith("[")) JSONArray(t) else JSONObject(t) }.getOrNull()
     }
-
+{{embedded}}
     /** Walks an answer: at(root, "data", "items", "0", "url"). */
     private fun at(root: Any?, vararg path: String): Any? {
         var cur: Any? = root
@@ -739,6 +818,12 @@ class {{name}}Provider : MainAPI() {
         return level.flatMap { (v, season) -> objects(v).onEach { if (season != null && !it.has(SEASON)) it.put(SEASON, season) } }
     }
 
+    /** The objects of every list at a path: {"movies": [...], "shows": [...]}, each marked with the name of its list. */
+    private fun groupsAt(root: Any?, vararg path: String): List<JSONObject> {
+        val o = at(root, *path) as? JSONObject ?: return listAt(root, *path)
+        return o.keys().asSequence().toList().flatMap { k -> if (o.opt(k) is JSONArray) objects(o.opt(k)).onEach { it.put(GROUP, k) } else emptyList() }
+    }
+
     /** Season numbers from a list of seasons or from their count. */
     private fun seasonsOf(v: Any?): List<String> = when (v) {
         is JSONArray -> objects(v).mapNotNull { it.intOf("season_number", "seasonNumber", "season", "season_no", "number") }.filter { it > 0 }.ifEmpty { (1..v.length()).toList() }
@@ -764,7 +849,8 @@ class {{name}}Provider : MainAPI() {
 
     private fun JSONObject.strOf(vararg keys: String): String? {
         for (k in keys) {
-            val s = when (val v = opt(k)) {
+            // "images.0.file" is a value further down
+            val s = when (val v = opt(k) ?: if (k.contains('.')) at(this, *k.split('.').toTypedArray()) else null) {
                 is String -> v.trim()
                 is Number, is Boolean -> v.toString()
                 else -> null
@@ -805,6 +891,7 @@ class {{name}}Provider : MainAPI() {
     companion object {
         const val UA = "{{ua}}"
         private const val SEASON = "_season"
+        private const val GROUP = "_group"
     }
 }
 """

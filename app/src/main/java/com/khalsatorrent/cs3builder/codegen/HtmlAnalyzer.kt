@@ -42,7 +42,14 @@ object HtmlAnalyzer {
     private val SKIP_TAGS = setOf("html", "body", "main", "header", "footer", "nav", "form", "table", "tbody", "thead", "select", "option", "script", "style", "noscript")
     private val BAD_CLASS = Regex("^(active|current|selected|show|hide|hidden|open|clearfix|row|col|col-.*|d-.*|p-.*|m-.*|mb-.*|mt-.*|lazy|lazyload(ed)?|loaded|swiper-slide-.*|slick-.*|owl-.*|js-.*)$")
     private val VALID_CLASS = Regex("^-?[_a-zA-Z][_a-zA-Z0-9-]{0,40}$")
-    private val EPISODE_RX = Regex("(episode|/ep[-/_.]?\\d|[?&]ep=|-ep-|/eps?/|season|/watch/.+\\d|/e\\d+|cap[ií]tulo|capitulo|/s\\d+e\\d+|temporada)", RegexOption.IGNORE_CASE)
+    private val EPISODE_RX = Regex("(episode|/ep[-/_.]?\\d|[?&]ep=|-ep-|/eps?/|season|/watch/.+\\d|/e\\d+|cap[ií]tulo|capitulo|/s\\d+e\\d+|temporada|sezon|bolum|staffel|saison|stagione|-tap-\\d|seri[ya]a?-\\d)", RegexOption.IGNORE_CASE)
+
+    /** "Episode" and "season" in the languages streaming sites are written in. Also used in the generated code. */
+    const val EPISODE_WORDS = "episode|episodio|\u00e9pisode|episod|folge|cap[i\u00ed]tulo|chapter|b[o\u00f6]l[u\u00fc]m|t[a\u1ead]p|\u0441\u0435\u0440\u0438[\u044f\u0438\u0439]|\u0441\u0435\u0440\u0456\u044f|\u0432\u044b\u043f\u0443\u0441\u043a|\u0627\u0644\u062d\u0644\u0642\u0629|\u062d\u0644\u0642\u0629|odcinek|aflevering|afsnit|eps|ep"
+    const val SEASON_WORDS = "season|staffel|temporada|saison|sezon|stagione|seizoen|\u0441\u0435\u0437\u043e\u043d|\u0627\u0644\u0645\u0648\u0633\u0645|\u0645\u0648\u0633\u0645|ph[a\u1ea7]n"
+
+    /** Page links of a list ("2", "3") look like episode links; their address gives them away. */
+    private val PAGE_LINK = Regex("(/(page|sayfa|pagina|seite|trang|stranitsa)[/-]?\\d+|/page=\\d+|[?&](page|paged|p|pg|pageno|sayfa|pagina)=\\d+)", RegexOption.IGNORE_CASE)
 
     fun parse(html: String, baseUrl: String): Document? = try {
         Jsoup.parse(if (html.length > 1_500_000) html.substring(0, 1_500_000) else html, baseUrl)
@@ -112,7 +119,20 @@ object HtmlAnalyzer {
                 (if (cs.posterAttr != null) 5 else 0) - extra * 4.0
             if (score > bestScore) { bestScore = score; best = cs }
         }
-        return best
+        return best ?: plainCards(doc, host)
+    }
+
+    /**
+     * Pages without any class names (old table layouts): the links with a picture in them, told
+     * apart from banners and buttons by their common address, such as `view.php?id=`.
+     */
+    private fun plainCards(doc: Document, host: String): CardSelectors? {
+        val links = doc.select("a[href]").toList().filter { a -> a.selectFirst(IMAGE) != null && sameSite(a.absUrl("href"), host) && a.parents().none { it.tagName() == "nav" || it.tagName() == "footer" } }
+        // "view.php?id=12" -> "view.php?id=", "/movie/12-title.html" -> "/movie/"
+        val shape = { a: Element -> Regex("^(?:https?://[^/]+)?/?([^?#]*?[\\w-]+\\.\\w{2,5}\\?[\\w-]+=|(?:[\\w.-]+/)+)").find(a.attr("href"))?.groupValues?.get(1) }
+        val (start, els) = links.filter { shape(it) != null }.groupBy { shape(it)!! }.maxByOrNull { it.value.size }?.toPair() ?: return null
+        if (els.distinctBy { it.absUrl("href") }.size < 3 || start.contains('"')) return null
+        return describeCards("a[href*=\"$start\"]:has(img)", els)
     }
 
     private fun linkOf(card: Element): Element? =
@@ -130,6 +150,11 @@ object HtmlAnalyzer {
         val titleAttr = if (titleSel == null && good(els.map { titleAttrOf(it) })) "title" else null
         val fromAlt = titleSel == null && titleAttr == null &&
             good(els.map { it.selectFirst("img")?.attr("alt") })
+        // Names in another language say nothing here; the part whose text differs on every card does
+        val byShape = if (titleSel != null || titleAttr != null || fromAlt) null else els.take(3).flatMap { e -> e.allElements.toList().filter { it !== e && it.ownText().isNotBlank() } }
+            .mapNotNull { el -> cleanClasses(el).firstOrNull()?.let { el.tagName() + "." + it } }.distinct()
+            .filter { sel -> good(els.map { it.selectFirst(sel)?.text() }) }
+            .maxByOrNull { sel -> els.mapNotNull { it.selectFirst(sel)?.text() }.map { minOf(it.length, 60) }.average() }
         val imgs = els.mapNotNull { it.selectFirst("img") }
         val posterAttr = listOf("data-src", "data-lazy-src", "data-original", "data-lazy", "data-img", "data-image", "data-srcset", "data-lazy-srcset", "src", "srcset").firstOrNull { a ->
             val vals = imgs.map { it.attr(a) }.filter { v -> v.isNotBlank() && !v.startsWith("data:") }
@@ -138,7 +163,7 @@ object HtmlAnalyzer {
         }
         val titles = els.take(4).mapNotNull { e ->
             when {
-                titleSel != null -> e.selectFirst(titleSel)?.text()
+                (titleSel ?: byShape) != null -> e.selectFirst((titleSel ?: byShape)!!)?.text()
                 titleAttr != null -> titleAttrOf(e)
                 fromAlt -> e.selectFirst("img")?.attr("alt")
                 else -> e.text().take(60)
@@ -148,7 +173,7 @@ object HtmlAnalyzer {
             container = sig,
             count = els.size,
             containerIsLink = els.first().tagName() == "a",
-            titleSelector = titleSel,
+            titleSelector = titleSel ?: byShape,
             titleAttr = titleAttr,
             titleFromImgAlt = fromAlt,
             posterAttr = posterAttr,
@@ -190,12 +215,13 @@ object HtmlAnalyzer {
             "[itemprop=description]", ".description", "[class*=synopsis]", "[class*=description]",
             "[class*=plot]", "[class*=overview]", "[class*=storyline]", "[class*=summary]",
             ".wp-content p", ".entry-content p", ".detail-text", ".anime-desc", ".text-content p",
-            "[class*=desc]", "[id*=desc]", "[class*=full-text]", "[class*=storyline]", "[class*=about]", "[class*=intro]"
+            "[class*=desc]", "[id*=desc]", "[class*=full-text]", "[class*=storyline]", "[class*=about]", "[class*=intro]", "[class*=ozet]", "[class*=sinopsis]", "[class*=konu]"
         ).firstOrNull { sel -> (doc.selectFirst(sel)?.text()?.length ?: 0) > 40 }
         val tagsSel = listOf(
             "a[rel=tag]", "[class*=genre] a", "a[href*=/genre/]", "a[href*=/genres/]",
-            "[class*=categor] a", "a[href*=/category/]", ".genres a", ".tags a"
-        ).firstOrNull { has(it) }
+            "[class*=categor] a", "a[href*=/category/]", ".genres a", ".tags a",
+            "a[href*=/tur/]", "a[href*=/genero/]", "a[href*=/generos/]", "a[href*=/kategori/]", "a[href*=/kategorie/]", "a[href*=/the-loai/]", "a[href*=/zhanr/]", "a[href*=/gatunek/]", "a[href*=genre=]"
+        ).firstOrNull { sel -> doc.select(sel).toList().any { a -> a.parents().none { p -> p.tagName() in setOf("nav", "header", "footer") || Regex("menu|navbar|sidebar", RegexOption.IGNORE_CASE).containsMatchIn(p.className()) } } }
         val iframes = doc.select("iframe")
         val iframeAttr = when {
             iframes.any { it.attr("data-src").startsWith("http") || it.attr("data-src").startsWith("//") } -> "data-src"
@@ -246,22 +272,30 @@ object HtmlAnalyzer {
         return plain.contains("http") || plain.contains("<iframe")
     }
 
+    /** Address without the host: on "season-tv.net" not every link is a season. */
+    private fun afterHost(url: String) = if (url.contains("://")) "/" + url.substringAfter("://").substringAfter('/', "") else url
+
     /** Season and episode number of an episode link, from its address or its text. */
-    fun episodeNumbers(href: String, label: String): Pair<Int?, Int?> {
-        for (t in listOf(href.substringAfter("://").substringAfter('/'), label)) {
+    fun episodeNumbers(address: String, label: String): Pair<Int?, Int?> {
+        val href = afterHost(address)
+        for (t in listOf(href, label)) {
             Regex("(?i)s(?:eason|taffel)?[-_ ./]*(\\d{1,2})[-_ ./:,–]*(?:e|ep|episode|folge|x)[-_ ./]*(\\d{1,4})").find(t)
+                ?.let { return it.groupValues[1].toInt() to it.groupValues[2].toInt() }
+            // "1-sezon-2-bolum", "2 сезон 5 серия"
+            Regex("(?i)(?<!\\d)(\\d{1,2})[-_. ]*(?:$SEASON_WORDS)[-_. ,/]*(\\d{1,4})[-_. ]*(?:$EPISODE_WORDS)").find(t)
                 ?.let { return it.groupValues[1].toInt() to it.groupValues[2].toInt() }
             Regex("(?i)(?<![\\da-z])(\\d{1,2})x(\\d{1,4})(?!\\d)").find(t)?.let { return it.groupValues[1].toInt() to it.groupValues[2].toInt() }
         }
-        val season = Regex("(?i)(?:season|staffel|temporada|saison)[-_ /]*(\\d{1,2})").find("$href $label")?.groupValues?.get(1)?.toInt()
+        val season = Regex("(?i)(?:$SEASON_WORDS)[-_ /]*(\\d{1,2})").find("$href $label")?.groupValues?.get(1)?.toInt()
         for (t in listOf(label, href)) {
-            Regex("(?i)(?:episode|episodio|folge|cap[ií]tulo|chapter|ep|eps)[-_ ./=#]*(\\d{1,4})(?!\\d)").find(t)?.let { return season to it.groupValues[1].toInt() }
+            Regex("(?i)(?:$EPISODE_WORDS)[-_ ./=#]*(\\d{1,4})(?!\\d)").find(t)?.let { return season to it.groupValues[1].toInt() }
+            Regex("(?i)(?<!\\d)(\\d{1,4})[-_. ]*(?:$EPISODE_WORDS)(?![a-z])").find(t)?.let { return season to it.groupValues[1].toInt() }
         }
         Regex("^\\s*#?(\\d{1,4})\\b(?!\\s*[:.]\\s*\\d{2})").find(label)?.let { return season to it.groupValues[1].toInt() }
         return season to null
     }
 
-    private val STRONG_EPISODE = Regex("(episode|/ep[-/_.]?\\d|[?&]ep=|-ep-?\\d|/eps?/|cap[ií]tulo|/s\\d+e\\d+|-\\d{1,2}x\\d{1,4}|/\\d{1,2}x\\d{1,4}|season.{1,12}/\\d|folge)", RegexOption.IGNORE_CASE)
+    private val STRONG_EPISODE = Regex("(episode|/ep[-/_.]?\\d|[?&]ep=|-ep-?\\d|/eps?/|cap[ií]tulo|/s\\d+e\\d+|-\\d{1,2}x\\d{1,4}|/\\d{1,2}x\\d{1,4}|season.{1,12}/\\d|folge|-bolum|-tap-\\d)", RegexOption.IGNORE_CASE)
 
     fun detectEpisodes(doc: Document, host: String): EpisodeSelectors? {
         val groups = LinkedHashMap<String, MutableList<Element>>()
@@ -269,8 +303,16 @@ object HtmlAnalyzer {
             val href = a.absUrl("href")
             if (!sameSite(href, host)) continue
             if (a.parents().any { it.tagName() == "nav" || it.tagName() == "footer" || it.tagName() == "header" }) continue
-            if (!EPISODE_RX.containsMatchIn(href) && episodeNumbers("", a.text()).second == null) continue
-            val sig = signature(a) ?: a.parent()?.let { p -> signature(p)?.let { "$it a" } } ?: continue
+            if (PAGE_LINK.containsMatchIn(href) && a.text().trim().length < 5) continue
+            if (!EPISODE_RX.containsMatchIn(afterHost(href)) && episodeNumbers("", a.text()).second == null) continue
+            val sig = signature(a) ?: a.parent()?.let { p -> signature(p)?.let { "$it a" } }
+                ?: a.parents().take(6).firstNotNullOfOrNull { p -> if (p.tagName() == "body") null else (if (cleanClasses(p).isNotEmpty()) signature(p) else p.id().takeIf { VALID_CLASS.matches(it) }?.let { "#$it" }) }?.let { "$it a[href]" }
+                // Old pages without class names: by the address, or by the word in front of the number
+                ?: Regex("[?&](ep|episode|e|eps|folge|bolum)=\\d+", RegexOption.IGNORE_CASE).find(href)?.let { m ->
+                    val file = href.substringBefore('?').trimEnd('/').substringAfterLast('/').takeIf { it.contains('.') && !it.contains('"') }
+                    (if (file != null) "a[href*=\"$file\"]" else "a") + "[href*=\"${m.value.substring(1).substringBefore('=')}=\"]"
+                }
+                ?: "a:matches((?i)^\\W*(?:episode|ep)\\W*\\d)".takeIf { Regex("(?i)^\\W*(?:episode|ep)\\W*\\d").containsMatchIn(a.text()) } ?: continue
             groups.getOrPut(sig) { mutableListOf() }.add(a)
         }
         // A row of other titles ("related") can look like a list of episodes; episodes are numbered
@@ -278,9 +320,10 @@ object HtmlAnalyzer {
             val links = els.distinctBy { it.absUrl("href") }
             if (links.size < 2) return 0
             val numbers = links.map { episodeNumbers(it.absUrl("href"), it.text()) }
-            val numbered = numbers.filter { it.second != null }.distinct().size
-            val strong = links.count { STRONG_EPISODE.containsMatchIn(it.absUrl("href")) }
-            val titled = links.count { l -> l.selectFirst("img") != null && l.text().split(' ').count { w -> w.length > 2 && w.any { it.isLetter() } } >= 2 && !STRONG_EPISODE.containsMatchIn(l.absUrl("href")) }
+            // Every season may start at 1 again, so the same number can come back
+            val numbered = numbers.count { it.second != null }.takeIf { numbers.filter { n -> n.second != null }.distinct().size * 2 >= it } ?: 0
+            val strong = links.count { STRONG_EPISODE.containsMatchIn(afterHost(it.absUrl("href"))) }
+            val titled = links.count { l -> l.selectFirst("img") != null && l.text().split(' ').count { w -> w.length > 2 && w.any { it.isLetter() } } >= 2 && !STRONG_EPISODE.containsMatchIn(afterHost(l.absUrl("href"))) }
             if (titled > links.size / 2) return 0
             if (strong < links.size * 0.5 && numbered < links.size * 0.8) return 0
             // Numbers of a list run on; ids and years do not
@@ -290,14 +333,21 @@ object HtmlAnalyzer {
         }
         val (sel, els) = groups.entries.map { it to quality(it.value) }.filter { it.second > 0 }
             .maxByOrNull { it.second }?.first?.let { it.key to it.value } ?: return null
-        return EpisodeSelectors(sel, els.distinctBy { it.absUrl("href") }.size, els.take(3).map { it.text().trim().take(40) })
+        // The block may hold other links too; then the address has to say "episode" as well
+        val exact = if (doc.select(sel).size > els.size * 1.3 && els.count { STRONG_EPISODE.containsMatchIn(afterHost(it.attr("href"))) } > els.size * 0.8) "$sel[href~=(?i)(episode|[/-]ep[-/_.]?\\d|/s\\d+e\\d+|\\d+x\\d+|season|folge|bolum|capitulo|-tap-)]" else sel
+        return EpisodeSelectors(exact, els.distinctBy { it.absUrl("href") }.size, els.take(3).map { it.text().trim().take(40) })
     }
 
     // ---------------------------------------------------------------- home sections
 
+    /** Whole words only, and never the host: "downloadhub.app/design" is as good a list as any. */
+    private val NOT_A_LIST = Regex("(?i)(?<![a-z])(log-?in|log-?out|register|registration|sign-?(in|up|out)|sign|my-?account|accounts?|contacts?|contact-?us|dmca|privacy|terms|about|about-?us|faqs?|requests?|donate|donations?|telegram|discord|facebook|twitter|apps?|apk|downloads?|schedule|random)(?![a-z])")
+
+    /** "Next" and "2" of a page list that sits in the navigation. */
+    private val STEP = Regex("(?i)(next|prev|previous|older|newer|last|first)( page| posts?)?|[\\d\\s.«»‹›→←…]+")
+
     /** Category / listing links from the site navigation, as (absolute url, label). */
     fun navSections(doc: Document, host: String): List<Pair<String, String>> {
-        val skip = Regex("(login|register|sign|account|contact|dmca|privacy|terms|about|faq|request|donat|telegram|discord|facebook|twitter|app|download|schedule|random|#)", RegexOption.IGNORE_CASE)
         val out = LinkedHashMap<String, String>()
         val links = doc.select("nav a[href], header a[href], [class*=menu] a[href], [class*=nav] a[href], [id*=menu] a[href]")
         for (a in links) {
@@ -307,7 +357,7 @@ object HtmlAnalyzer {
             val path = try { java.net.URI(href).path.orEmpty() } catch (_: Exception) { "" }
             val segs = path.trim('/').split('/').filter { it.isNotEmpty() }
             if (segs.isEmpty() || segs.size > 3) continue
-            if (skip.containsMatchIn(href) || skip.containsMatchIn(text)) continue
+            if (NOT_A_LIST.containsMatchIn(path) || NOT_A_LIST.containsMatchIn(text) || STEP.matches(text)) continue
             if (href !in out) out[href] = text
             if (out.size >= 10) break
         }

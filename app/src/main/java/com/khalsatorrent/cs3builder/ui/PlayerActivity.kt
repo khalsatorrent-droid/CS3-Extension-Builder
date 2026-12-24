@@ -68,6 +68,7 @@ class PlayerActivity : Activity() {
     }
 
     private var player: ExoPlayer? = null
+    private var playerView: PlayerView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -144,7 +145,8 @@ class PlayerActivity : Activity() {
                     exo.prepare()
                     return
                 }
-                Toast.makeText(this@PlayerActivity, explain(error), Toast.LENGTH_LONG).show()
+                // On the screen instead of a toast: Android 12 and later cut those off after two lines
+                playerView?.setCustomErrorMessage(explain(error)) ?: Toast.makeText(this@PlayerActivity, explain(error), Toast.LENGTH_LONG).show()
             }
         })
 
@@ -159,6 +161,7 @@ class PlayerActivity : Activity() {
             )
         }
 
+        playerView = view
         try {
             setContentView(view)
             exo.setMediaSource(sourceFor(first))
@@ -199,5 +202,6 @@ class PlayerActivity : Activity() {
         super.onDestroy()
         player?.release()
         player = null
+        playerView = null
     }
 }

@@ -142,7 +142,7 @@ class AppMonitorService : VpnService() {
             if (n == 0) continue
             val q = try { DnsPacket.parseIpv4Udp(buf, n) } catch (_: Throwable) { null } ?: continue   // only DNS is routed here; drop the rest
             if (q.dstPort != 53) continue
-            try { pool?.execute { answer(q) } } catch (_: Throwable) { }
+            try { pool?.execute { try { answer(q) } catch (_: Throwable) { } } } catch (_: Throwable) { }
         }
     }
 

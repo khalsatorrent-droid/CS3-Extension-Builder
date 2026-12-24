@@ -61,6 +61,53 @@ class ImportExportTest {
         assertEquals("https://a/watch", r[3].pageUrl)
     }
 
+    /** Reqable, HttpCanary, Charles …: no page list and no kinds, only the headers. */
+    @Test fun proxyHarTellsPagesFromFrames() {
+        fun e(second: Int, url: String, accept: String, referer: String?, mime: String, text: String = "") =
+            """{"startedDateTime":"2026-12-01T10:00:%02d.000Z","time":1,"request":{"method":"GET","url":"$url","headers":[{"name":"accept","value":"$accept"}${referer?.let { ",{\"name\":\"referer\",\"value\":\"$it\"}" } ?: ""}]},"response":{"status":200,"headers":[],"content":{"size":1,"mimeType":"$mime","text":"$text"}}}""".format(second)
+        val page = "text/html,application/xhtml+xml"
+        val r = LogImporter.import("""{"log":{"version":"1.2","entries":[
+            ${e(1, "http://a.test/", page, null, "text/html", "<a href='http://a.test/film'>")},
+            ${e(1, "http://a.test/film", page, "http://a.test/", "text/html", "<a href='http://files.test/get'>")},
+            ${e(2, "http://player.test/e/1", page, "http://a.test/", "text/html", "x")},
+            ${e(2, "http://a.test/ajax", "*/*", "http://a.test/film", "text/html", "<li>")},
+            ${e(9, "http://files.test/get", page, "http://a.test/", "text/html", "x")}]}}""").logs
+        assertEquals(listOf(true, true, false, false, true), r.map { it.isMainFrame })
+        assertEquals("only the site was named: the page opened last is meant", "http://a.test/film", r[2].pageUrl)
+        assertTrue("asked for by a script", r[3].isXHR)
+    }
+
+    @Test fun postedSearchKeepsItsPageApart() {
+        val dom = log("https://a/", 3, method = "DOM", kind = LogKind.DOC, body = "<html>results</html>", page = "https://a/", main = true)
+            .copy(kind = LogKind.DOM, responseHeaders = mapOf(com.khalsatorrent.cs3builder.network.LoggingWebViewClient.POST_RESULT to "1"))
+        assertEquals(dom.responseHeaders, LogImporter.import(LogExporter.har(listOf(dom), "1")).logs.single().responseHeaders)
+    }
+
+    // ---- limits
+
+    @Test fun longCapturesKeepTheFirstPages() {
+        val list = ArrayList<NetworkLog>()
+        list += log("https://a/", 1, kind = LogKind.DOC, main = true)
+        list += log("https://a/?s=x", 2, kind = LogKind.DOC, main = true)
+        for (i in 0 until 3000) list += log("https://a/img/$i.jpg", 10L + i, kind = LogKind.IMAGE)
+        for (i in 0 until 4000) list += log("https://cdn/seg-$i.ts", 4000L + i, kind = LogKind.MEDIA)
+        list.reverse() // newest first
+        com.khalsatorrent.cs3builder.network.LogLimits.capRequests(list, 5000)
+        assertEquals(4750, list.size)
+        assertEquals("https://a/", list.last().url)
+        assertEquals("https://cdn/seg-3999.ts", list.first().url)
+        com.khalsatorrent.cs3builder.network.LogLimits.capRequests(list, 1000)
+        assertEquals("https://a/", list.last().url)
+        assertTrue(list.size <= 950)
+    }
+
+    @Test fun bodiesGoByWhatTheyAreWorth() {
+        val big = "x".repeat(1000)
+        val list = arrayListOf(log("https://a/app.js", 9, kind = LogKind.SCRIPT, body = big), log("https://a/api", 8, body = big), log("https://a/api", 7, body = big), log("https://a/api", 6, body = big), log("https://a/", 1, kind = LogKind.DOC, body = big))
+        com.khalsatorrent.cs3builder.network.LogLimits.capBodies(list, 3000)
+        assertEquals(listOf(null, big, big, null, big), list.map { it.responseBody })
+    }
+
     @Test fun cutOffFileKeepsTheReadablePart() {
         val har = LogExporter.har((1..5).map { log("https://a/$it", it.toLong()) }, "1")
         val r = LogImporter.import(har.substring(0, har.length * 7 / 10))

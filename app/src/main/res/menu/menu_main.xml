@@ -6,6 +6,7 @@
         android:id="@+id/action_generate_cs3"
         android:title="@string/menu_generate_cs3"
         android:icon="@drawable/ic_generate"
+        app:iconTint="?attr/colorOnSurface"
         app:showAsAction="always" />
 
     <item

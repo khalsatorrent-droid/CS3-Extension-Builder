@@ -1,10 +1,15 @@
 package com.khalsatorrent.cs3builder.network
 
+import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.net.Uri
+import android.net.http.SslError
 import android.webkit.CookieManager
+import android.webkit.HttpAuthHandler
 import android.webkit.JavascriptInterface
 import android.webkit.RenderProcessGoneDetail
+import android.webkit.SslErrorHandler
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -45,6 +50,12 @@ class LoggingWebViewClient(
         fun onUrlChanged(url: String) {}
         /** The page's process died. The view is unusable and has to be replaced. */
         fun onRendererGone(view: WebView, url: String?) {}
+        /** The page did not load at all; what is on screen is the browser's own error page. */
+        fun onPageFailed(url: String) {}
+        /** The site's certificate is wrong. Call [answer] with true to open the page anyway. */
+        fun onBadCertificate(host: String, reason: String, answer: (Boolean) -> Unit) = answer(false)
+        /** The server wants a name and password; null = cancelled. */
+        fun onLogin(host: String, realm: String?, answer: (Pair<String, String>?) -> Unit) = answer(null)
     }
 
     private val gson = Gson()
@@ -54,6 +65,14 @@ class LoggingWebViewClient(
     @Volatile private var loadingSince = 0L
     /** Address of the open page when it is the answer to a posted form (a search, usually). */
     @Volatile private var postedPage: String? = null
+    /** Address whose load failed: its "Webpage not available" screen is not the site. */
+    @Volatile private var failedPage: String? = null
+    /** Host of the page being opened (known before the page starts). */
+    @Volatile private var openingHost: String? = null
+    private var shownIn: java.lang.ref.WeakReference<WebView>? = null
+    /** Extra snapshots taken of the open page because its requests brought something new. */
+    private val extraSnapshots = java.util.concurrent.atomic.AtomicInteger(0)
+    @Volatile private var extraScheduled = false
 
     override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest?): WebResourceResponse? {
         request ?: return null
@@ -62,7 +81,10 @@ class LoggingWebViewClient(
         if (settings.adBlock && AdBlocker.isAd(url)) {
             return WebResourceResponse("text/plain", "utf-8", 204, "No Content", emptyMap(), ByteArrayInputStream(ByteArray(0)))
         }
-        if (request.isForMainFrame) postedPage = if (request.method.equals("POST", true)) url else null
+        if (request.isForMainFrame) {
+            postedPage = if (request.method.equals("POST", true)) url else null
+            openingHost = Urls.host(url)
+        }
         if (LogRepository.isPaused) return null
         val scheme = request.url.scheme?.lowercase()
         if (scheme != "http" && scheme != "https") return null
@@ -112,13 +134,23 @@ class LoggingWebViewClient(
         val scheme = uri.scheme?.lowercase()
         // Pages build players inside about:blank / blob: / data: frames; those must load
         if (scheme == "about" || scheme == "blob" || scheme == "data" || scheme == "javascript") return false
-        // intent://, market://, tg:// etc. would only show an error page — swallow them
-        if (scheme != "http" && scheme != "https") return true
+        // intent://, market://, tg:// etc. would only show an error page — swallow them, but an
+        // intent link usually says which page to open when the app is missing
+        if (scheme != "http" && scheme != "https") {
+            if (scheme == "intent" && request.isForMainFrame && request.hasGesture()) webFallback(uri.toString())?.let { view?.loadUrl(it) }
+            return true
+        }
         if (settings.adBlock && AdBlocker.isAd(uri.toString())) return true
         // Ad networks love redirecting the main frame on the first tap
         if (settings.adBlock && request.isForMainFrame && !request.hasGesture() && isCrossSiteRedirect(view, uri)) return true
+        if (request.isForMainFrame) openingHost = Urls.host(uri.toString())
         return false
     }
+
+    private fun webFallback(link: String): String? = try {
+        android.content.Intent.parseUri(link, android.content.Intent.URI_INTENT_SCHEME).getStringExtra("browser_fallback_url")
+            ?.takeIf { (it.startsWith("http://") || it.startsWith("https://")) && !(settings.adBlock && AdBlocker.isAd(it)) }
+    } catch (_: Exception) { null }
 
     private fun isCrossSiteRedirect(view: WebView?, target: Uri): Boolean {
         val current = view?.url?.let { Uri.parse(it).host } ?: return false
@@ -134,6 +166,7 @@ class LoggingWebViewClient(
         if (System.currentTimeMillis() - loadingSince < 10_000) return
         val before = currentPage
         currentPage = url
+        extraSnapshots.set(0)
         callbacks.onUrlChanged(url)
         // A "#section" jump shows the same page
         if (view != null && before?.substringBefore('#') != url.substringBefore('#') || url.contains("#/")) {
@@ -146,6 +179,24 @@ class LoggingWebViewClient(
         view ?: return false
         callbacks.onRendererGone(view, currentPage)
         return true
+    }
+
+    /**
+     * Results are often drawn a moment after a request is answered, and people move on quickly:
+     * without this the page of a search was stored empty. A few times per page, not on every request.
+     */
+    private fun snapshotAfterAnswer() {
+        val url = currentPage ?: return
+        val view = shownIn?.get() ?: return
+        if (extraScheduled || extraSnapshots.get() >= 4 || !settings.domSnapshots) return
+        extraScheduled = true
+        view.postDelayed({
+            extraScheduled = false
+            if (currentPage == url && loadingSince == 0L && view.isAttachedToWindow && !LogRepository.isPaused && url.startsWith("http")) {
+                extraSnapshots.incrementAndGet()
+                try { snapshotDom(view, url) } catch (_: Exception) { }
+            }
+        }, 700)
     }
 
     private fun snapshotLater(view: WebView, url: String, delayMs: Long) {
@@ -161,6 +212,9 @@ class LoggingWebViewClient(
         super.onPageStarted(view, url, favicon)
         url ?: return
         currentPage = url
+        if (failedPage != url) failedPage = null
+        shownIn = view?.let { java.lang.ref.WeakReference(it) }
+        extraSnapshots.set(0)
         loadingSince = System.currentTimeMillis()
         callbacks.onPageStarted(url)
         if (!settings.documentStartHook) view?.evaluateJavascript(CaptureScripts.HOOK, null)
@@ -170,6 +224,11 @@ class LoggingWebViewClient(
         super.onPageFinished(view, url)
         url ?: return
         loadingSince = 0L
+        if (failedPage == url) {
+            failedPage = null
+            callbacks.onPageFailed(url)
+            return
+        }
         callbacks.onPageFinished(url)
         view ?: return
         // Harmless when already injected (the script guards itself)
@@ -187,6 +246,40 @@ class LoggingWebViewClient(
         val url = request?.url?.toString() ?: return
         val code = errorResponse?.statusCode ?: return
         LogRepository.updateStatus(url, code, errorResponse.responseHeaders ?: emptyMap())
+    }
+
+    override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
+        super.onReceivedError(view, request, error)
+        if (request?.isForMainFrame == true) failedPage = request.url.toString()
+    }
+
+    /** Many streaming sites have an expired or mismatched certificate; without this they stay blank. */
+    @SuppressLint("WebViewClientOnReceivedSslError") // never accepted silently: the user is asked for every site
+    override fun onReceivedSslError(view: WebView?, handler: SslErrorHandler?, error: SslError?) {
+        handler ?: return
+        val url = error?.url.orEmpty()
+        val host = Urls.host(url)
+        if (host.isEmpty()) { handler.cancel(); return }
+        if (host in acceptedCertificates) { handler.proceed(); return }
+        // Only the page itself asks. A picture or ad with a bad certificate just does not load.
+        if (host != openingHost) { handler.cancel(); return }
+        val reason = when (error?.primaryError) {
+            SslError.SSL_EXPIRED -> "it has expired"
+            SslError.SSL_IDMISMATCH -> "it belongs to another site"
+            SslError.SSL_NOTYETVALID -> "it is not valid yet (check the date on this phone)"
+            SslError.SSL_UNTRUSTED -> "nobody trustworthy signed it"
+            else -> "it is not valid"
+        }
+        callbacks.onBadCertificate(host, reason) { yes ->
+            if (yes) { acceptedCertificates += host; handler.proceed() } else handler.cancel()
+        }
+    }
+
+    override fun onReceivedHttpAuthRequest(view: WebView?, handler: HttpAuthHandler?, host: String?, realm: String?) {
+        handler ?: return
+        callbacks.onLogin(host.orEmpty(), realm) { login ->
+            if (login == null) handler.cancel() else handler.proceed(login.first, login.second)
+        }
     }
 
     fun snapshotDom(view: WebView, url: String = view.url ?: "", force: Boolean = false, onDone: (() -> Unit)? = null) {
@@ -227,6 +320,8 @@ class LoggingWebViewClient(
         const val REDIRECTED_TO = "X-CS3-Redirected-To"
         /** Marks a page snapshot that is the answer to a POST. */
         const val POST_RESULT = "X-CS3-Post-Result"
+        /** Hosts whose wrong certificate the user accepted, until the app is closed. */
+        private val acceptedCertificates = java.util.Collections.synchronizedSet(HashSet<String>())
     }
 
     /** Receives reports from [CaptureScripts.HOOK]. Exposed to every frame as `CS3Bridge`. */
@@ -283,6 +378,7 @@ class LoggingWebViewClient(
                         responseSize = (data["size"] as? Number)?.toLong() ?: (body?.length?.toLong() ?: -1L)
                     )
                 )
+                if ((type == "xhr" || type == "fetch") && !body.isNullOrEmpty()) snapshotAfterAnswer()
             } catch (_: Throwable) { }
         }
     }

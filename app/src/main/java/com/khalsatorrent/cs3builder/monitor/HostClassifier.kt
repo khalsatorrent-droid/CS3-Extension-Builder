@@ -58,6 +58,8 @@ object HostClassifier {
         val h = host.lowercase().trimEnd('.')
         val labels = h.split('.')
         val own = appMatch(h, appPackage)
+        // Chrome asks for a few made-up names to find out whether the network answers to anything
+        if (labels.size == 1) return Kind.SYSTEM
         fun inDomain(list: List<String>) = list.any { h == it || h.endsWith(".$it") }
         fun named(list: List<String>) = labels.any { l -> list.any { l.startsWith(it) } }
 

@@ -4,12 +4,21 @@
     The toolbar is hidden (GONE) on the Browser tab; with the scrolling behaviour the content
     kept the old toolbar offset after switching tabs, leaving a large blank gap at the top.
     A LinearLayout simply collapses the hidden toolbar.
+
+    The root takes the focus when nothing else has it. Before Android 9 the system gives it to the
+    first text field instead: the keyboard popped up, and the address bar kept its old text because
+    it looked as if someone was typing in it.
 -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:defaultFocusHighlightEnabled="false"
+    android:importantForAccessibility="no"
+    android:descendantFocusability="beforeDescendants"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
     android:orientation="vertical">
 
     <com.google.android.material.appbar.AppBarLayout

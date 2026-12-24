@@ -1,6 +1,7 @@
 package com.khalsatorrent.cs3builder.ui
 
 import android.app.AlertDialog
+import android.content.ActivityNotFoundException
 import android.net.Uri
 import android.os.Bundle
 import android.text.Editable
@@ -89,20 +90,47 @@ class LogFragment : Fragment() {
         LogRepository.logs.observe(viewLifecycleOwner) { logs -> allLogs = logs; if (!isHidden) applyFilter() }
 
         binding.btnExport.setOnClickListener { showExportMenu() }
-        binding.btnImport.setOnClickListener { importLauncher.launch(arrayOf("*/*")) }
+        binding.btnImport.setOnClickListener { launchImport() }
         binding.btnGenerate.setOnClickListener { generateAndNavigate() }
+        // With large text three buttons in a row have no room for icons ("Gener…")
+        if (resources.configuration.fontScale > 1.2f) for (b in listOf(binding.btnExport, binding.btnImport, binding.btnGenerate)) b.icon = null
         setupMenu()
     }
 
     // ---- filtering
 
+    private var filterJob: kotlinx.coroutines.Job? = null
+    private var filterAgain = false
+
+    /** Filters away from the screen's own thread: searching thousands of bodies takes a while. */
     private fun applyFilter() {
-        val b = _binding ?: return
-        val mainHost = mainHost()
-        val chip = b.chipFilters.checkedChipId
-        val q = filterText
-        val filtered = allLogs.filter { l ->
-            if (b.cbHideNoise.isChecked && LogKind.isNoise(l.kind)) return@filter false
+        if (_binding == null) return
+        filterAgain = true
+        if (filterJob?.isActive == true) return
+        filterJob = viewLifecycleOwner.lifecycleScope.launch {
+            while (filterAgain) {
+                filterAgain = false
+                val b = _binding ?: break
+                val logs = allLogs
+                val chip = b.chipFilters.checkedChipId
+                val hideNoise = b.cbHideNoise.isChecked
+                val query = filterText
+                val filtered = withContext(Dispatchers.Default) { filter(logs, chip, hideNoise, query) }
+                val bb = _binding ?: break
+                adapter.submitList(filtered)
+                bb.tvCount.text = if (filtered.size == logs.size) "${logs.size} requests" else "Showing ${filtered.size} of ${logs.size}"
+                val empty = filtered.isEmpty()
+                bb.tvEmpty.text = if (logs.isEmpty()) getString(R.string.empty_logs) else "Nothing matches these filters."
+                bb.tvEmpty.visibility = if (empty) View.VISIBLE else View.GONE
+                bb.recyclerView.visibility = if (empty) View.GONE else View.VISIBLE
+            }
+        }
+    }
+
+    private fun filter(logs: List<NetworkLog>, chip: Int, hideNoise: Boolean, q: String): List<NetworkLog> {
+        val mainHost = if (chip == R.id.chipSite) mainHost(logs) else null
+        return logs.filter { l ->
+            if (hideNoise && LogKind.isNoise(l.kind)) return@filter false
             val chipOk = when (chip) {
                 R.id.chipApi -> l.kind == LogKind.XHR || l.kind == LogKind.SOCKET
                 R.id.chipMedia -> l.kind == LogKind.STREAM || l.kind == LogKind.MEDIA
@@ -113,22 +141,15 @@ class LogFragment : Fragment() {
             }
             if (!chipOk) return@filter false
             if (q.isEmpty()) true
-            // contains(ignoreCase = true) avoids allocating lowercased copies of large bodies on the main thread.
+            // contains(ignoreCase = true) avoids allocating lowercased copies of large bodies.
             else l.url.contains(q, true) ||
                 l.requestHeaders.any { (k, v) -> k.contains(q, true) || v.contains(q, true) } ||
-                ((l.requestBody?.length ?: 0) < BODY_FILTER_MAX && l.requestBody?.contains(q, true) == true) ||
-                ((l.responseBody?.length ?: 0) < BODY_FILTER_MAX && l.responseBody?.contains(q, true) == true)
+                l.requestBody?.contains(q, true) == true || l.responseBody?.contains(q, true) == true
         }
-        adapter.submitList(filtered)
-        b.tvCount.text = if (filtered.size == allLogs.size) "${allLogs.size} requests" else "Showing ${filtered.size} of ${allLogs.size}"
-        val empty = filtered.isEmpty()
-        b.tvEmpty.text = if (allLogs.isEmpty()) getString(R.string.empty_logs) else "Nothing matches these filters."
-        b.tvEmpty.visibility = if (empty) View.VISIBLE else View.GONE
-        b.recyclerView.visibility = if (empty) View.GONE else View.VISIBLE
     }
 
-    private fun mainHost(): String? {
-        val main = allLogs.firstOrNull { it.isMainFrame || it.kind == LogKind.DOM } ?: return null
+    private fun mainHost(logs: List<NetworkLog>): String? {
+        val main = logs.firstOrNull { it.isMainFrame || it.kind == LogKind.DOM } ?: return null
         return Urls.registrable(main.host).ifBlank { null }
     }
 
@@ -267,7 +288,12 @@ class LogFragment : Fragment() {
         }
     }
 
-    fun launchImport() = importLauncher.launch(arrayOf("*/*"))
+    fun launchImport() {
+        // TV boxes often have no file picker at all; launching it would crash the app
+        try { importLauncher.launch(arrayOf("*/*")) } catch (_: ActivityNotFoundException) {
+            Toast.makeText(context ?: return, "This device has no file picker, so files cannot be imported here", Toast.LENGTH_LONG).show()
+        }
+    }
 
     private fun showEmptyDialog() {
         AlertDialog.Builder(requireContext())
@@ -292,10 +318,5 @@ class LogFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
-    }
-
-    companion object {
-        /** Bodies larger than this are not searched on every keystroke. */
-        private const val BODY_FILTER_MAX = 300_000
     }
 }

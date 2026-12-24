@@ -757,6 +757,7 @@ object {{name}}Player {
 
     private val STREAM_URL = Regex("(?i)(?:https?:)?//[^\\s\"'<>\\\\|,;()]+?\\.(?:m3u8|mpd|mp4|mkv|webm)(?:[?/][^\\s\"'<>\\\\]*)?")
     private val RELATIVE_URL = Regex("(?i)(?:file|src|source|url|hls|stream)[\"']?\\s*[:=]\\s*[\"'](/[^/\"'\\s][^\"'\\s]*\\.(?:m3u8|mpd|mp4)[^\"'\\s]*)[\"']")
+    private val NAMED_URL = Regex("(?i)[\"']?(?:file|hls|stream|source|video|playlist|manifest)(?:_?url)?[\"']?\\s*[:=]\\s*[\"']((?:https?:)?/[^\"'\\s<>]{4,400})[\"']")
     private val SUBTITLE_URL = Regex("(?i)[\"']((?:https?:)?/[^\"'\\s]+\\.(?:vtt|srt|ass)(?:\\?[^\"'\\s]*)?)[\"']")
 
     /** Finds streams, subtitles and inner players in a page, a script or a JSON answer. */
@@ -797,8 +798,13 @@ object {{name}}Player {
         links.entries.take(30).forEach { (link, l) -> emit(link, source, page, l ?: label, callback) }
         if (links.isNotEmpty()) return true
 
-        if (depth >= 2) return false
+        if (depth >= 2 && depth != 9) return false
         var found = false
+        // "file": "/stream/123" - an address without a file ending; opening it shows whether it is a video
+        NAMED_URL.findAll(text).map { it.groupValues[1] }.filter { !NOT_MEDIA.containsMatchIn(it.substringBefore('?')) }.distinct().take(4).toList().forEach { u ->
+            if (!found && open(u, source, page, subtitleCallback, callback, label, 2)) found = true
+        }
+        if (found || depth == 9) return found
         Regex("(?i)<iframe[^>]+?(?:data-(?:lazy-)?src|src)\\s*=\\s*[\"']([^\"']+)").findAll(text).map { it.groupValues[1] }.distinct().take(4).toList().forEach { inner ->
             if (open(inner, source, page, subtitleCallback, callback, label, depth + 1)) found = true
         }

@@ -97,7 +97,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="12dp"
-            android:paddingEnd="4dp">
+            android:paddingEnd="12dp">
 
             <TextView
                 android:id="@+id/tvCount"
@@ -158,7 +158,13 @@
             android:layout_marginEnd="4dp"
             android:layout_weight="1"
             android:text="Export"
-            app:icon="@drawable/ic_share" />
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            app:icon="@drawable/ic_share"
+            app:iconPadding="6dp"
+            app:iconSize="18dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnImport"
@@ -169,7 +175,13 @@
             android:layout_marginEnd="4dp"
             android:layout_weight="1"
             android:text="Import"
-            app:icon="@drawable/ic_import" />
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            app:icon="@drawable/ic_import"
+            app:iconPadding="6dp"
+            app:iconSize="18dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGenerate"
@@ -179,7 +191,13 @@
             android:layout_marginStart="4dp"
             android:layout_weight="1"
             android:text="Generate"
-            app:icon="@drawable/ic_generate" />
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            app:icon="@drawable/ic_generate"
+            app:iconPadding="6dp"
+            app:iconSize="18dp" />
 
     </LinearLayout>
 

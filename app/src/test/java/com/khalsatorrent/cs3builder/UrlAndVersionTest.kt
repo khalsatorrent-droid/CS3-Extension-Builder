@@ -89,6 +89,7 @@ class UrlAndVersionTest {
         assertEquals(Kind.API, HostClassifier.classify("api2.site.co.uk"))
         assertEquals(Kind.API, HostClassifier.classify("api.dashreels.com", "com.dashreels.app"))
         assertEquals(Kind.AUTH, HostClassifier.classify("login.site.com"))
+        assertEquals("Chrome's test whether the network answers to anything", Kind.SYSTEM, HostClassifier.classify("tyjikfktvlat"))
     }
 
     @Test fun contentSniffing() {

@@ -259,7 +259,7 @@ object UpdateChecker {
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !activity.packageManager.canRequestPackageInstalls()) {
             prefs.pendingUpdateApk = file.absolutePath
-            Toast.makeText(activity, "Allow \"Install unknown apps\" for CS3 Extension Builder, then come back to finish the update", Toast.LENGTH_LONG).show()
+            Toast.makeText(activity, "Allow installs for this app, then come back to finish the update", Toast.LENGTH_LONG).show()
             try {
                 activity.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${activity.packageName}")))
             } catch (_: Throwable) {

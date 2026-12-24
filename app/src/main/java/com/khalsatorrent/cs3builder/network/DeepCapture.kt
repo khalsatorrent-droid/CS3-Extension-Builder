@@ -96,7 +96,8 @@ class DeepCapture(private val packageName: String) {
         val accept = outHeaders.entries.firstOrNull { it.key.equals("Accept", true) }?.value
         val isXhr = outHeaders.entries.any { it.key.equals("X-Requested-With", true) && it.value.equals("XMLHttpRequest", true) }
         val kind = LogKind.sniff(head) ?: LogKind.classify(url, mime, accept, isXhr).let {
-            if (it == LogKind.OTHER && request.isForMainFrame) LogKind.DOC else it
+            // A tapped download (zip, apk, pdf) opens in the main frame too, but it is no page
+            if (it == LogKind.OTHER && request.isForMainFrame && (mime == null || mime.startsWith("text/") || mime.contains("xml"))) LogKind.DOC else it
         }
 
         fun baseLog(body: String?, size: Long) = NetworkLog(

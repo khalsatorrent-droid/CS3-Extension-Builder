@@ -7,6 +7,7 @@ import com.khalsatorrent.cs3builder.codegen.HtmlAnalyzer
 import com.khalsatorrent.cs3builder.codegen.SiteAnalysis
 import com.khalsatorrent.cs3builder.codegen.SiteAnalyzer
 import com.khalsatorrent.cs3builder.export.LogImporter
+import com.khalsatorrent.cs3builder.model.LogKind
 import com.khalsatorrent.cs3builder.model.NetworkLog
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -39,13 +40,38 @@ class GeneratorTest {
         return t.generatedCode
     }
 
-    /** Rough check that braces close: strings, characters and comments are skipped. */
+    /** Braces that stay open; strings (with their `${...}` parts), characters and comments are read as Kotlin does. */
     private fun balance(code: String): Int {
-        val plain = code.replace(Regex("\"\"\"[\\s\\S]*?\"\"\""), "").replace(Regex("(?m)^\\s*(//|\\*|/\\*).*$"), "")
-            .replace(Regex("\\\\."), "").replace(Regex("'.'"), "")
+        var i = 0
+        fun string(raw: Boolean) {
+            i += if (raw) 3 else 1
+            while (i < code.length) {
+                if (raw && code.startsWith("\"\"\"", i)) { i += 3; return }
+                if (!raw && code[i] == '\\') { i += 2; continue }
+                if (!raw && code[i] == '"') { i++; return }
+                if (code.startsWith("\${", i)) {
+                    i += 2
+                    var open = 1
+                    while (i < code.length && open > 0) when (code[i]) {
+                        '"' -> string(code.startsWith("\"\"\"", i))
+                        '\'' -> i = code.indexOf('\'', if (code[i + 1] == '\\') i + 3 else i + 2) + 1
+                        '{' -> { open++; i++ }
+                        '}' -> { open--; i++ }
+                        else -> i++
+                    }
+                    continue
+                }
+                i++
+            }
+        }
         var n = 0
-        // "${...}" opens and closes inside a string, so counting everything still ends at zero
-        for (c in plain) if (c == '{') n++ else if (c == '}') n--
+        while (i < code.length) when {
+            code.startsWith("//", i) -> i = code.indexOf('\n', i).let { if (it < 0) code.length else it }
+            code.startsWith("/*", i) -> i = code.indexOf("*/", i) + 2
+            code[i] == '"' -> string(code.startsWith("\"\"\"", i))
+            code[i] == '\'' -> i = code.indexOf('\'', if (code[i + 1] == '\\') i + 3 else i + 2) + 1
+            else -> { if (code[i] == '{') n++ else if (code[i] == '}') n--; i++ }
+        }
         return n
     }
 
@@ -178,6 +204,137 @@ class GeneratorTest {
         code("embsim")
     }
 
+    // ---- pages that a script draws from JSON inside them
+
+    @Test fun dataInsideThePage() {
+        for ((name, path) in listOf("csr" to "results", "inertia" to "titles.data", "nuxt" to "items")) {
+            val a = analyze(name)
+            assertTrue(name, a.embeddedJson)
+            assertEquals(name, path, a.apiFlow!!.list.items.itemsPath.joinToString("."))
+            assertTrue(name, code(name).contains("private fun embedded("))
+        }
+        assertEquals("rows need names of their own", listOf("Latest", "All"), analyze("nuxt").apiFlow!!.lists.map { it.label })
+    }
+
+    /** Chrome and proxy apps save what the server sent, never the drawn page. */
+    @Test fun dataInsideThePageWithoutTheDrawnPage() {
+        for (name in listOf("csr", "inertia", "nuxt"))
+            assertTrue(name, SiteAnalyzer.analyze(capture(name).filter { it.kind != LogKind.DOM }, "Demo").embeddedJson)
+    }
+
+    // ---- keys, cookies and codes
+
+    @Test fun keyFromAnEarlierAnswer() = assertTrue(code("token").contains("Bearer "))
+
+    @Test fun searchOnAnotherServer() {
+        val s = analyze("algo").search!!
+        assertTrue(s.urlTemplate, s.urlTemplate.contains("algolia.test"))
+        code("algo")
+    }
+
+    @Test fun formKeyOfThePage() {
+        val a = analyze("lara")
+        assertTrue(a.pageHeaders.any { it.first.equals("X-CSRF-TOKEN", true) })
+        assertEquals(listOf("Latest", "Movies", "TV Shows"), a.sections.map { it.second })
+        code("lara")
+    }
+
+    @Test fun listsThatLoadMore() { assertNotNull(analyze("more").more); code("more") }
+
+    @Test fun playerAddressMadeByAScript() {
+        val a = analyze("built")
+        assertEquals(listOf("http://vidfast9.test/embed-{id}.html", "http://altplay9.test/v/{id}"), a.builtEmbeds.map { it.template })
+        code("built")
+    }
+
+    @Test fun moviesAndSeriesInGroups() = assertTrue(analyze("grouped").apiFlow!!.lists.size >= 3).also { code("grouped") }
+
+    @Test fun otherLanguages() {
+        assertTrue(analyze("turk").detail!!.episodes!!.count >= 5)
+        assertTrue(analyze("halim").detail!!.episodes!!.count >= 5)
+        assertEquals("the search page is no home section", listOf("Latest", "Series", "Movies"), analyze("halim").sections.map { it.second })
+        for (n in listOf("turk", "halim", "bolly", "live", "oldphp", "twostep")) code(n)
+    }
+
+    // ---- what real visits look like
+
+    private fun NetworkLog.other(url: String, kind: String, body: String?, main: Boolean = false, after: Long = 1) = copy(id = "$id$url", timestamp = timestamp + after, url = url, method = "GET",
+        requestHeaders = mapOf("Referer" to this.url), requestBody = null, responseHeaders = emptyMap(), responseBody = body, kind = kind, isXHR = kind == LogKind.XHR, isMainFrame = main, pageUrl = if (main) url else this.url)
+
+    /** The parts of an analysis that decide whether the module works. */
+    private fun core(logs: List<NetworkLog>): String = SiteAnalyzer.analyze(logs, "Demo").let { a ->
+        listOf(a.baseUrl, a.search?.urlTemplate, a.search?.formBody, a.listingCards?.container, a.sections.map { it.second }.toSet(), a.detail?.episodes?.selector, a.watchSelector,
+            a.apiFlow?.let { f -> listOf(f.list.endpoint, f.search?.endpoint, f.detail?.endpoint, f.episodeList?.endpoint, f.stream?.start, f.stream?.streamUrlPath) }).joinToString("\n")
+    }
+
+    private fun visits(name: String) = capture(name).sortedBy { it.timestamp }
+    private fun NetworkLog.opened() = kind == LogKind.DOC && isMainFrame
+    private val some = listOf("wpmovies", "spaapi", "crossapi", "rowsapi", "twostep", "oldphp", "bolly", "dlesim", "csr", "halim")
+
+    @Test fun adsAndTrailersChangeNothing() {
+        val shoes = "{\"items\":[" + (1..12).joinToString(",") { "{\"id\":$it,\"title\":\"Shoes $it\",\"image\":\"https://ads.example/$it.jpg\"}" } + "]}"
+        for (name in some) {
+            val all = visits(name)
+            assertEquals(name, core(all), core(all.flatMap { l ->
+                if (!l.opened()) listOf(l) else listOf(l, l.other("https://api.adnet.example/v1/items?q=golden", LogKind.XHR, shoes), l.other("https://cdn.adnet.example/vast/preroll.mp4", LogKind.MEDIA, null),
+                    l.other("https://ads.adnet.example/frame?id=9", LogKind.DOC, "<html><body><a href=/x>x</a></body></html>"))
+            }))
+        }
+    }
+
+    @Test fun popupPagesChangeNothing() {
+        val prize = "<html><body>" + (1..14).joinToString("") { "<div class=card><a href=/go/$it><img src=/$it.jpg></a><h3>Offer $it</h3></div>" } + "</body></html>"
+        for (name in some) {
+            val all = visits(name)
+            assertEquals(name, core(all), core(all.flatMap { l -> if (l.opened()) listOf(l, l.other("https://prize.example/landing?c=${l.timestamp}", LogKind.DOC, prize, main = true, after = 300)) else listOf(l) }))
+        }
+    }
+
+    @Test fun suggestionsWhileTypingAreNotTheSearch() {
+        for (name in listOf("wpmovies", "oldphp", "turk", "live")) {
+            val all = visits(name)
+            assertEquals(name, core(all), core(all.flatMap { l ->
+                if (l.opened() && l.url.contains("golden")) listOf(l.other("http://$name.test/api/suggest?q=golden", LogKind.XHR, "{\"suggestions\":[{\"text\":\"Golden River\"},{\"text\":\"Golden Empire\"}]}"), l) else listOf(l)
+            }))
+        }
+    }
+
+    @Test fun menusAndCommentsAreNoTitles() {
+        val menu = "{\"menu\":[" + listOf("Home", "Movies", "Series", "Login").mapIndexed { i, n -> "{\"id\":$i,\"name\":\"$n\",\"icon\":\"/i/$n.svg\",\"slug\":\"$n\"}" }.joinToString(",") + "],\"version\":3}"
+        for (name in listOf("wrapsim", "spaapi", "rowsapi")) {
+            val all = capture(name).sortedBy { it.timestamp }
+            assertEquals(name, core(all), core(all.flatMap { l -> if (l.opened()) listOf(l, l.other("http://$name.test/api/menu", LogKind.XHR, menu)) else listOf(l) }))
+        }
+    }
+
+    /** Movie first, home page last. */
+    @Test fun theOrderOfTheVisitDoesNotMatter() {
+        for (name in listOf("rowsapi", "csr", "spaapi")) {
+            val all = capture(name)
+            val last = all.maxOf { it.timestamp }
+            val page = HashMap<String, Long>()
+            all.sortedBy { it.timestamp }.forEach { l -> page.getOrPut(l.pageUrl ?: l.url) { l.timestamp } }
+            val turned = all.map { l -> val p = page.getValue(l.pageUrl ?: l.url); l.copy(timestamp = 2 * last - p + (l.timestamp - p)) }
+            val a = SiteAnalyzer.analyze(all, "Demo").apiFlow!!; val b = SiteAnalyzer.analyze(turned, "Demo").apiFlow!!
+            assertEquals(name, a.stream!!.start.urlTemplate, b.stream!!.start.urlTemplate)
+            assertEquals(name, a.episodeList?.endpoint, b.episodeList?.endpoint)
+            assertEquals(name, a.detail!!.endpoint, b.detail!!.endpoint)
+        }
+    }
+
+    /** What a site is called says nothing about its links. */
+    @Test fun theNameOfTheSiteDoesNotMatter() {
+        for (name in listOf("wpmovies", "tubesim", "flixhqs", "dlesim")) {
+            val a = analyze(name)
+            val b = SiteAnalyzer.analyze(capture(name).map { l ->
+                fun String.renamed() = replace("$name.test", "download-season-tv.app")
+                l.copy(url = l.url.renamed(), pageUrl = l.pageUrl?.renamed(), requestBody = l.requestBody?.renamed(), responseBody = l.responseBody?.renamed(), requestHeaders = l.requestHeaders.mapValues { it.value.renamed() })
+            }, "Demo")
+            assertEquals(name, a.sections.map { it.second }, b.sections.map { it.second })
+            assertEquals(name, a.detail?.episodes?.selector, b.detail?.episodes?.selector)
+        }
+    }
+
     @Test fun halfFinishedCapturesNeverFail() {
         for (name in listOf("wpmovies", "crossapi", "flixhqs", "flixtmdb", "rowsapi", "graphsim", "dlesim")) {
             val all = capture(name)
@@ -190,6 +347,7 @@ class GeneratorTest {
     @Test fun checklist() {
         assertTrue(CaptureProgress.compute(capture("wpmovies")).complete)
         assertTrue("search on another domain counts", CaptureProgress.compute(capture("crossapi")).complete)
+        assertFalse("a search is not the home page", CaptureProgress.compute(capture("wpmovies").filter { it.url.contains("?s=") }).steps.first { it.name == "Home" }.done)
     }
 
     @Test fun episodeNumbers() {

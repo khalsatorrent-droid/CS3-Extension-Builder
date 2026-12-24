@@ -28,7 +28,7 @@ object LogRepository {
     /** No single captured request body may exceed this many chars (keeps a stray huge body from OOMing). */
     private const val MAX_BODY_CHARS = 4_000_000
 
-    /** Rough cap on all request/response body chars held in memory at once. Oldest bodies are dropped first. */
+    /** Rough cap on all request/response body chars held in memory at once. See [LogLimits]. */
     private const val MAX_TOTAL_BODY_CHARS = 24_000_000L
     private const val MAX_SESSION_FILE_BYTES = 80L * 1024 * 1024
     private const val SESSION_BODY_BYTES = 40L * 1024 * 1024
@@ -57,7 +57,7 @@ object LogRepository {
                 list[idx] = merge(list[idx], safe)
             } else {
                 list.add(0, safe)
-                while (list.size > MAX_LOGS) list.removeAt(list.size - 1)
+                LogLimits.capRequests(list, MAX_LOGS)
             }
             trimBodyBudget()
         }
@@ -74,7 +74,7 @@ object LogRepository {
         synchronized(lock) {
             // Repository order is newest first; callers pass oldest first.
             list.addAll(0, safe.asReversed())
-            while (list.size > MAX_LOGS) list.removeAt(list.size - 1)
+            LogLimits.capRequests(list, MAX_LOGS)
             trimBodyBudget()
         }
         schedulePost()
@@ -88,7 +88,7 @@ object LogRepository {
             val idx = list.indexOfFirst { it.kind == LogKind.DOM && it.url == safe.url && it.responseHeaders == safe.responseHeaders }
             if (idx >= 0) list.removeAt(idx)
             list.add(0, safe)
-            while (list.size > MAX_LOGS) list.removeAt(list.size - 1)
+            LogLimits.capRequests(list, MAX_LOGS)
             trimBodyBudget()
         }
         schedulePost()
@@ -104,27 +104,7 @@ object LogRepository {
         return l.copy(requestBody = clamp(l.requestBody), responseBody = clamp(l.responseBody))
     }
 
-    /** Drops bodies from the oldest requests (end of the newest-first list) when the in-memory budget is exceeded. */
-    private fun trimBodyBudget() {
-        var total = 0L
-        for (l in list) total += (l.requestBody?.length ?: 0) + (l.responseBody?.length ?: 0)
-        if (total <= MAX_TOTAL_BODY_CHARS) return
-        for (i in list.indices.reversed()) {
-            if (total <= MAX_TOTAL_BODY_CHARS) break
-            val l = list[i]
-            val rb = l.responseBody
-            if (rb != null) {
-                total -= rb.length
-                list[i] = l.copy(responseBody = null)
-                continue
-            }
-            val qb = l.requestBody
-            if (qb != null) {
-                total -= qb.length
-                list[i] = l.copy(requestBody = null)
-            }
-        }
-    }
+    private fun trimBodyBudget() = LogLimits.capBodies(list, MAX_TOTAL_BODY_CHARS)
 
     /** Fills in a status code reported by WebViewClient.onReceivedHttpError. */
     fun updateStatus(url: String, code: Int, headers: Map<String, String>) {
