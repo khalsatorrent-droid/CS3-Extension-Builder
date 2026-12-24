@@ -1,0 +1,47 @@
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.khalsatorrent.cs3builder.DeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=c2_picker
+INSTRUMENTATION_STATUS: class=com.khalsatorrent.cs3builder.DeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+Error in c2_picker(com.khalsatorrent.cs3builder.DeviceTest):
+java.lang.AssertionError: No view on screen with id btnMenu
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.khalsatorrent.cs3builder.Phone.byId(Phone.kt:109)
+	at com.khalsatorrent.cs3builder.Phone.byId$default(Phone.kt:107)
+	at com.khalsatorrent.cs3builder.Phone.menu(Phone.kt:115)
+	at com.khalsatorrent.cs3builder.DeviceTest.c2_picker(DeviceTest.kt:208)
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=c2_picker
+INSTRUMENTATION_STATUS: class=com.khalsatorrent.cs3builder.DeviceTest
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: No view on screen with id btnMenu
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.khalsatorrent.cs3builder.Phone.byId(Phone.kt:109)
+	at com.khalsatorrent.cs3builder.Phone.byId$default(Phone.kt:107)
+	at com.khalsatorrent.cs3builder.Phone.menu(Phone.kt:115)
+	at com.khalsatorrent.cs3builder.DeviceTest.c2_picker(DeviceTest.kt:208)
+
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 22.374
+There was 1 failure:
+1) c2_picker(com.khalsatorrent.cs3builder.DeviceTest)
+java.lang.AssertionError: No view on screen with id btnMenu
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.khalsatorrent.cs3builder.Phone.byId(Phone.kt:109)
+	at com.khalsatorrent.cs3builder.Phone.byId$default(Phone.kt:107)
+	at com.khalsatorrent.cs3builder.Phone.menu(Phone.kt:115)
+	at com.khalsatorrent.cs3builder.DeviceTest.c2_picker(DeviceTest.kt:208)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

@@ -1,0 +1,85 @@
+--------- beginning of system
+E/KernelCpuSpeedReader( 1608): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+--------- beginning of main
+W/zygote64( 1608): failed to open /acct/uid_99014/pid_7646/cgroup.procs: No such file or directory
+W/ActivityManager( 1608): setHasOverlayUi called on unknown pid: 7613
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=36, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=35, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+W/OpenGLRenderer( 2485): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+W/audio_hw_generic( 1384): Not supplying enough data to HAL, expected position 8307517 , only wrote 7816320
+E/TaskPersister( 1608): File error accessing recents directory (directory doesn't exist?).
+W/app_process( 7917): Unexpected CPU variant for X86 using defaults: x86_64
+W/zygote64( 7926): Unexpected CPU variant for X86 using defaults: x86_64
+W/System  ( 7926): ClassLoader referenced unknown path: 
+W/RippleUtils( 7926): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/ContentStoreEUAS( 2591): Failed to commit the deferred actions
+W/RippleUtils( 7926): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 7926): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/cr_VariationsUtils( 7926): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+I/chromium( 7926): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_ChildProcLH( 7926): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+E//system/bin/webview_zygote32( 7955): failed to make and chown /acct/uid_99015: Permission denied
+E/Zygote  ( 7955): createProcessGroup(99015, 0) failed: Permission denied
+W//system/bin/webview_zygote32( 7955): Unexpected CPU variant for X86 using defaults: x86_64
+W/ResourceType( 7926): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 7926): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+I/chromium( 7926): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+E/asset   ( 7977): setgid: Operation not permitted
+E/SurfaceFlinger( 1400): ro.sf.lcd_density must be defined as a build property
+W/StaticLayout( 7926): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+W/StaticLayout( 7926): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+W/StaticLayout( 7926): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+W/View    ( 7926): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 7926): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1608): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1608): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1608): 	at android.os.Binder.execTransact(Binder.java:674)
+W/ktk     ( 1775): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/InputConnectionWrapper( 1789): Fixing selection indices to 0, 0
+E/TestRunner( 7926): failed: c6_pageDialogs(com.khalsatorrent.cs3builder.DeviceTest)
+E/TestRunner( 7926): ----- begin exception -----
+E/TestRunner( 7926): java.lang.RuntimeException: This method can not be called from the main application thread
+E/TestRunner( 7926): 	at android.app.Instrumentation.validateNotAppThread(Instrumentation.java:1973)
+E/TestRunner( 7926): 	at android.app.Instrumentation.runOnMainSync(Instrumentation.java:404)
+E/TestRunner( 7926): 	at androidx.test.runner.MonitoringInstrumentation.runOnMainSync(MonitoringInstrumentation.java:498)
+E/TestRunner( 7926): 	at com.khalsatorrent.cs3builder.Phone.ui(Phone.kt:41)
+E/TestRunner( 7926): 	at com.khalsatorrent.cs3builder.DeviceTest.main0(DeviceTest.kt:404)
+E/TestRunner( 7926): 	at com.khalsatorrent.cs3builder.DeviceTest.access$main0(DeviceTest.kt:46)
+E/TestRunner( 7926): 	at com.khalsatorrent.cs3builder.DeviceTest$c6_pageDialogs$1.invoke(DeviceTest.kt:237)
+E/TestRunner( 7926): 	at com.khalsatorrent.cs3builder.DeviceTest$c6_pageDialogs$1.invoke(DeviceTest.kt:237)
+E/TestRunner( 7926): 	at com.khalsatorrent.cs3builder.Phone.ui$lambda$1(Phone.kt:41)
+E/TestRunner( 7926): 	at com.khalsatorrent.cs3builder.Phone.$r8$lambda$igXQpHjzYOs3zi9rsoDh0b0EGOs(Unknown Source:0)
+E/TestRunner( 7926): 	at com.khalsatorrent.cs3builder.Phone$$ExternalSyntheticLambda0.run(Unknown Source:4)
+E/TestRunner( 7926): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+E/TestRunner( 7926): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+E/TestRunner( 7926): 	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2092)
+E/TestRunner( 7926): 	at android.os.Handler.handleCallback(Handler.java:789)
+E/TestRunner( 7926): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+E/TestRunner( 7926): 	at android.os.Looper.loop(Looper.java:164)
+E/TestRunner( 7926): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+E/TestRunner( 7926): 	at java.lang.reflect.Method.invoke(Native Method)
+E/TestRunner( 7926): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+E/TestRunner( 7926): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+E/TestRunner( 7926): ----- end exception -----
+W/SurfaceFlinger( 1400): couldn't log to binary event log: overflow.
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1608): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+W/app_process( 7917): Thread attaching while runtime is shutting down: Binder:7917_3
+E/KernelCpuSpeedReader( 1608): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+W/zygote64( 1608): failed to open /acct/uid_99015/pid_7955/cgroup.procs: No such file or directory
+W/InputDispatcher( 1608): channel '8fa95cd Toast (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+E/InputDispatcher( 1608): channel '8fa95cd Toast (server)' ~ Channel is unrecoverably broken and will be disposed!
+W/InputDispatcher( 1608): Attempted to unregister already unregistered input channel '8fa95cd Toast (server)'
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=38, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=37, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]

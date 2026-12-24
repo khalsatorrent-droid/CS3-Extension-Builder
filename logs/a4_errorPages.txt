@@ -1,0 +1,95 @@
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.khalsatorrent.cs3builder.DeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=a4_errorPages
+INSTRUMENTATION_STATUS: class=com.khalsatorrent.cs3builder.DeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+Error in a4_errorPages(com.khalsatorrent.cs3builder.DeviceTest):
+java.lang.RuntimeException: This method can not be called from the main application thread
+	at android.app.Instrumentation.validateNotAppThread(Instrumentation.java:1973)
+	at android.app.Instrumentation.runOnMainSync(Instrumentation.java:404)
+	at androidx.test.runner.MonitoringInstrumentation.runOnMainSync(MonitoringInstrumentation.java:498)
+	at com.khalsatorrent.cs3builder.Phone.ui(Phone.kt:41)
+	at com.khalsatorrent.cs3builder.DeviceTest.main0(DeviceTest.kt:404)
+	at com.khalsatorrent.cs3builder.DeviceTest.access$main0(DeviceTest.kt:46)
+	at com.khalsatorrent.cs3builder.DeviceTest$a4_errorPages$1.invoke(DeviceTest.kt:100)
+	at com.khalsatorrent.cs3builder.DeviceTest$a4_errorPages$1.invoke(DeviceTest.kt:100)
+	at com.khalsatorrent.cs3builder.Phone.ui$lambda$1(Phone.kt:41)
+	at com.khalsatorrent.cs3builder.Phone.$r8$lambda$igXQpHjzYOs3zi9rsoDh0b0EGOs(Unknown Source:0)
+	at com.khalsatorrent.cs3builder.Phone$$ExternalSyntheticLambda0.run(Unknown Source:4)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2092)
+	at android.os.Handler.handleCallback(Handler.java:789)
+	at android.os.Handler.dispatchMessage(Handler.java:98)
+	at android.os.Looper.loop(Looper.java:164)
+	at android.app.ActivityThread.main(ActivityThread.java:6541)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=a4_errorPages
+INSTRUMENTATION_STATUS: class=com.khalsatorrent.cs3builder.DeviceTest
+INSTRUMENTATION_STATUS: stack=java.lang.RuntimeException: This method can not be called from the main application thread
+	at android.app.Instrumentation.validateNotAppThread(Instrumentation.java:1973)
+	at android.app.Instrumentation.runOnMainSync(Instrumentation.java:404)
+	at androidx.test.runner.MonitoringInstrumentation.runOnMainSync(MonitoringInstrumentation.java:498)
+	at com.khalsatorrent.cs3builder.Phone.ui(Phone.kt:41)
+	at com.khalsatorrent.cs3builder.DeviceTest.main0(DeviceTest.kt:404)
+	at com.khalsatorrent.cs3builder.DeviceTest.access$main0(DeviceTest.kt:46)
+	at com.khalsatorrent.cs3builder.DeviceTest$a4_errorPages$1.invoke(DeviceTest.kt:100)
+	at com.khalsatorrent.cs3builder.DeviceTest$a4_errorPages$1.invoke(DeviceTest.kt:100)
+	at com.khalsatorrent.cs3builder.Phone.ui$lambda$1(Phone.kt:41)
+	at com.khalsatorrent.cs3builder.Phone.$r8$lambda$igXQpHjzYOs3zi9rsoDh0b0EGOs(Unknown Source:0)
+	at com.khalsatorrent.cs3builder.Phone$$ExternalSyntheticLambda0.run(Unknown Source:4)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2092)
+	at android.os.Handler.handleCallback(Handler.java:789)
+	at android.os.Handler.dispatchMessage(Handler.java:98)
+	at android.os.Looper.loop(Looper.java:164)
+	at android.app.ActivityThread.main(ActivityThread.java:6541)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1.882
+There was 1 failure:
+1) a4_errorPages(com.khalsatorrent.cs3builder.DeviceTest)
+java.lang.RuntimeException: This method can not be called from the main application thread
+	at android.app.Instrumentation.validateNotAppThread(Instrumentation.java:1973)
+	at android.app.Instrumentation.runOnMainSync(Instrumentation.java:404)
+	at androidx.test.runner.MonitoringInstrumentation.runOnMainSync(MonitoringInstrumentation.java:498)
+	at com.khalsatorrent.cs3builder.Phone.ui(Phone.kt:41)
+	at com.khalsatorrent.cs3builder.DeviceTest.main0(DeviceTest.kt:404)
+	at com.khalsatorrent.cs3builder.DeviceTest.access$main0(DeviceTest.kt:46)
+	at com.khalsatorrent.cs3builder.DeviceTest$a4_errorPages$1.invoke(DeviceTest.kt:100)
+	at com.khalsatorrent.cs3builder.DeviceTest$a4_errorPages$1.invoke(DeviceTest.kt:100)
+	at com.khalsatorrent.cs3builder.Phone.ui$lambda$1(Phone.kt:41)
+	at com.khalsatorrent.cs3builder.Phone.$r8$lambda$igXQpHjzYOs3zi9rsoDh0b0EGOs(Unknown Source:0)
+	at com.khalsatorrent.cs3builder.Phone$$ExternalSyntheticLambda0.run(Unknown Source:4)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2092)
+	at android.os.Handler.handleCallback(Handler.java:789)
+	at android.os.Handler.dispatchMessage(Handler.java:98)
+	at android.os.Looper.loop(Looper.java:164)
+	at android.app.ActivityThread.main(ActivityThread.java:6541)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

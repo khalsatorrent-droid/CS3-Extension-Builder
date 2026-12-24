@@ -1,0 +1,213 @@
+--------- beginning of system
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@3cdc6f
+--------- beginning of main
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1608): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+E/KernelCpuSpeedReader( 1608): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+W/zygote64( 1608): failed to open /acct/uid_99007/pid_5792/cgroup.procs: No such file or directory
+W/ActivityManager( 1608): setHasOverlayUi called on unknown pid: 5690
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=22, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=21, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+W/Vision  ( 2166): Request of optional module download of ocr failed.
+E/SQLiteDatabase( 1775): Error inserting period=2000 target_class=com.google.android.gms.phenotype.service.sync.PhenotypeConfigurator required_network_type=0 runtime=1798071996530 required_idleness_state=0 extras={"fetchReason":{"6":0},"fetchPackage":{"com.google.android.apps.messaging":4}} source=16 service_kind=0 target_package=com.google.android.gms persistence_level=1 source_version=202414000 last_runtime=0 user_id=0 job_id=-1 requires_charging=0 tag=PhenotypeSyncImmediately flex_time=1000 task_type=0 retry_strategy={"maximum_backoff_seconds":{"3600":0},"initial_backoff_seconds":{"30":0},"retry_policy":{"0":0}}
+E/SQLiteDatabase( 1775): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: pending_ops.tag, pending_ops.target_class, pending_ops.target_package, pending_ops.user_id (code 2067)
+E/SQLiteDatabase( 1775): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+E/SQLiteDatabase( 1775): 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:782)
+E/SQLiteDatabase( 1775): 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
+E/SQLiteDatabase( 1775): 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
+E/SQLiteDatabase( 1775): 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1474)
+E/SQLiteDatabase( 1775): 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1343)
+E/SQLiteDatabase( 1775): 	at aqui.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):175)
+E/SQLiteDatabase( 1775): 	at aqtk.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):182)
+E/SQLiteDatabase( 1775): 	at aqtk.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):23)
+E/SQLiteDatabase( 1775): 	at aqtk.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):9)
+E/SQLiteDatabase( 1775): 	at aqtk.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):94)
+E/SQLiteDatabase( 1775): 	at aqtg.handleMessage(:com.google.android.gms@202414023@20.24.14 (040800-319035315):16)
+E/SQLiteDatabase( 1775): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+E/SQLiteDatabase( 1775): 	at aekz.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+E/SQLiteDatabase( 1775): 	at aekz.dispatchMessage(:com.google.android.gms@202414023@20.24.14 (040800-319035315):14)
+E/SQLiteDatabase( 1775): 	at android.os.Looper.loop(Looper.java:164)
+E/SQLiteDatabase( 1775): 	at android.os.HandlerThread.run(HandlerThread.java:65)
+W/Conscrypt( 1775): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/Conscrypt( 1775): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/BluetoothAdapter( 1775): Bluetooth binder is null
+E/BluetoothAdapter( 1775): Bluetooth binder is null
+W/ActivityManager( 1608): Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+W/ActivityManager( 1608): Unbind failed: could not find connection for android.os.BinderProxy@5b8b991
+E/GmsClient( 2166): unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+W/ModuleInitIntentOp( 2166): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+E/TaskPersister( 1608): File error accessing recents directory (directory doesn't exist?).
+W/app_process( 5882): Unexpected CPU variant for X86 using defaults: x86_64
+W/zygote64( 5891): Unexpected CPU variant for X86 using defaults: x86_64
+W/System  ( 5891): ClassLoader referenced unknown path: 
+W/OpenGLRenderer( 2485): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+E/ContentStoreEUAS( 2591): Failed to commit the deferred actions
+W/RippleUtils( 5891): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 5891): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/cr_VariationsUtils( 5891): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+I/chromium( 5891): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_ChildProcLH( 5891): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+W/ResourceType( 5891): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 5891): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+E//system/bin/webview_zygote32( 5921): failed to make and chown /acct/uid_99008: Permission denied
+E/Zygote  ( 5921): createProcessGroup(99008, 0) failed: Permission denied
+W//system/bin/webview_zygote32( 5921): Unexpected CPU variant for X86 using defaults: x86_64
+I/chromium( 5891): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+E/asset   ( 5950): setgid: Operation not permitted
+E/SurfaceFlinger( 1400): ro.sf.lcd_density must be defined as a build property
+W/View    ( 5891): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 5891): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1608): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1608): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1608): 	at android.os.Binder.execTransact(Binder.java:674)
+W/ktk     ( 1775): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/InputConnectionWrapper( 1789): Fixing selection indices to 0, 0
+W/cr_CrashFileManager( 5891): /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Crash Reports does not exist or is not a directory
+W/cr_media( 5891): Requires BLUETOOTH permission
+W/IInputConnectionWrapper( 5891): getTextAfterCursor on inactive InputConnection
+I/chromium( 5921): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/IInputConnectionWrapper( 5891): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper( 5891): endBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper( 5891): beginBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper( 5891): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper( 5891): getTextAfterCursor on inactive InputConnection
+W/IInputConnectionWrapper( 5891): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper( 5891): endBatchEdit on inactive InputConnection
+W/cr_MediaCodecUtil( 5891): HW encoder for video/avc is not available on this device.
+W/InputConnectionWrapper( 1789): Fixing selection indices to 0, 0
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+W/SearchService( 2591): Abort, client detached.
+W/SearchService( 2591): Abort, client detached.
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@978619
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/BufferQueueProducer( 1400): [Toast#0] cancelBuffer: BufferQueue has been abandoned
+W/WindowManager( 1608): Failed looking up window callers=com.android.server.wm.WindowManagerService.windowForClientLocked:5704 com.android.server.wm.WindowManagerService.removeWindow:1687 com.android.server.wm.Session.remove:216 
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/TaskPersister( 1608): File error accessing recents directory (directory doesn't exist?).
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+W/RemoteFillService( 1608): Not handling { when=-10ms what=3 target=com.android.internal.os.HandlerCaller$MyHandler } as service for ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} is already destroyed
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+I/DeviceTest( 5891): b4 requests: 308
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+W/SessionLifecycleManager( 2591): Handover failed. Creating new session controller.
+W/LocationOracle( 2591): No location history returned by ContextManager
+E/PlaceStateUpdater( 2591): Received no places
+E/PlaceStateUpdater( 2591): Received no places
+W/Conscrypt( 1775): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/Conscrypt( 1775): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/BeaconBle( 1775): Scan couldn't start for Places [CONTEXT service_id=111 ]
+W/Places  ( 1775): BLE failure while scanning - code 5
+W/LogUtils( 1775): [Places]: ?: Failed to download inference model weights SLS
+W/LogUtils( 1775): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1775): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1775): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1775): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1775): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1775): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1775): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1775): 
+W/LogUtils( 1775): [CONTEXT service_id=253 ]
+W/PlacesLogger( 1775): [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+W/LogUtils( 1775): [Places]: ?: getPlaceInfos (SLS) failure
+W/LogUtils( 1775): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1775): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1775): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1775): 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1775): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1775): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1775): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1775): 
+W/LogUtils( 1775): [CONTEXT service_id=253 ]
+E/PlaceStateUpdater( 2591): Received no places
+E/BatteryStatsService( 1608): modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
+W/ActivityManager( 1608): Activity start request from 10077 stopped
+E/SurfaceFlinger( 1400): Failed to find layer (SnapshotStartingWindow for taskId=13#0) in layer parent (no-parent).
+W/WindowManager( 1608): TaskSnapshotSurface.create: Failed to find main window for token=AppWindowToken{a74989d token=Token{4165747 ActivityRecord{fb54286 u0 com.khalsatorrent.cs3builder/.MainActivity t13}}}
+W/RippleUtils( 5891): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 5891): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/ContentStoreEUAS( 2591): Failed to commit the deferred actions
+W/View    ( 5891): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 5891): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1608): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1608): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1608): 	at android.os.Binder.execTransact(Binder.java:674)
+W/InputConnectionWrapper( 1789): Fixing selection indices to 0, 0
+W/ktk     ( 1775): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/SurfaceFlinger( 1400): couldn't log to binary event log: overflow.
+W/SearchService( 2591): Abort, client detached.
+W/SearchService( 2591): Abort, client detached.
+I/DeviceTest( 5891): b4 requests after: 801
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+W/SessionLifecycleManager( 2591): Handover failed. Creating new session controller.
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+W/OpenGLRenderer( 2485): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5891): glUtilsParamSize: unknow param 0x000085b5
+W/ActivityManager( 1608): Scheduling restart of crashed service com.khalsatorrent.cs3builder/org.chromium.content.app.SandboxedProcessService0 in 1000ms
+W/zygote64( 1608): failed to open /acct/uid_99008/pid_5921/cgroup.procs: No such file or directory
+E/KernelCpuSpeedReader( 1608): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@3d35fab
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1608): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=24, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+W/ActivityManager( 1608): setHasOverlayUi called on unknown pid: 5891

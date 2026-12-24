@@ -1,0 +1,77 @@
+--------- beginning of main
+W/app_process( 4656): Unexpected CPU variant for X86 using defaults: x86_64
+W/Icing   ( 2166): No valid account for uploading user actions
+--------- beginning of system
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+W/app_process( 4691): Unexpected CPU variant for X86 using defaults: x86_64
+W/zygote64( 4700): Unexpected CPU variant for X86 using defaults: x86_64
+W/System  ( 4700): ClassLoader referenced unknown path: 
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+W/Icing   ( 2166): No valid account for uploading user actions
+W/RippleUtils( 4700): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 4700): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/native  ( 2166): document-store.cc:1218 Failed to update per-doc-data with usage report
+E/Icing   ( 2166): Aborting indexing of corpus movies
+E/Icing   ( 2166): Aborting indexing of corpus shows
+E/SQLiteLog( 2591): (1) no such table: blob_table
+E/ContentStoreEUAS( 2591): Failed to commit the deferred actions
+E/cr_VariationsUtils( 4700): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+E/cr_VariationsUtils( 4700): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed (No such file or directory)
+I/chromium( 4700): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/zygote  ( 4730): Unexpected CPU variant for X86 using defaults: x86_64
+W/cr_ChildProcLH( 4700): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+W/ResourceType( 4700): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 4700): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+E//system/bin/webview_zygote32( 4753): failed to make and chown /acct/uid_99000: Permission denied
+E/Zygote  ( 4753): createProcessGroup(99000, 0) failed: Permission denied
+W//system/bin/webview_zygote32( 4753): Unexpected CPU variant for X86 using defaults: x86_64
+W/ActivityManager( 1608): Slow operation: 51ms so far, now at startProcess: returned from zygote!
+W/ActivityManager( 1608): Slow operation: 51ms so far, now at startProcess: done updating battery stats
+W/ActivityManager( 1608): Slow operation: 51ms so far, now at startProcess: building log message
+W/ActivityManager( 1608): Slow operation: 51ms so far, now at startProcess: starting to update pids map
+W/ActivityManager( 1608): Slow operation: 51ms so far, now at startProcess: done updating pids map
+W/ActivityManager( 1608): Slow operation: 51ms so far, now at startProcess: done starting proc!
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+E/asset   ( 4782): setgid: Operation not permitted
+E/SurfaceFlinger( 1400): ro.sf.lcd_density must be defined as a build property
+W/acm     ( 4730): copyMemory is missing from platform - proto runtime falling back to safer methods.
+W/cr_CrashFileManager( 4700): /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Crash Reports does not exist or is not a directory
+W/SurfaceFlinger( 1400): couldn't log to binary event log: overflow.
+W/SurfaceFlinger( 1400): couldn't log to binary event log: overflow.
+W/SearchService( 2591): Abort, client detached.
+W/SearchService( 2591): Abort, client detached.
+E/BatteryStatsService( 1608): modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
+E/TaskPersister( 1608): File error accessing recents directory (directory doesn't exist?).
+W/LocalDisplayAdapter( 1608): Unable to find color mode 0, ignoring request.
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+W/LocalDisplayAdapter( 1608): Unable to find color mode 0, ignoring request.
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+W/SessionLifecycleManager( 2591): Handover failed. Creating new session controller.
+W/LocationOracle( 2591): No location history returned by ContextManager
+E/SurfaceFlinger( 1400): ro.sf.lcd_density must be defined as a build property
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@7aa620a
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1608): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+E/KernelCpuSpeedReader( 1608): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/KernelUidCpuFreqTimeReader( 1608): Failed to read /proc/uid_time_in_state: java.io.FileNotFoundException: /proc/uid_time_in_state (No such file or directory)
+E/PlaceStateUpdater( 2591): Received no places
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=10, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=9, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+W/zygote64( 1608): failed to open /acct/uid_99000/pid_4753/cgroup.procs: No such file or directory
+W/ActivityManager( 1608): setHasOverlayUi called on unknown pid: 4700
+E/PlaceStateUpdater( 2591): Received no places
+E/BeaconBle( 1775): Missing BluetoothAdapter [CONTEXT service_id=111 ]

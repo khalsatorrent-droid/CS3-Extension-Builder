@@ -1,0 +1,111 @@
+--------- beginning of main
+W/LogUtils( 1775): [Places]: ?: getPlaceInfos (SLS) failure
+W/LogUtils( 1775): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1775): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1775): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1775): 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1775): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1775): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1775): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1775): 
+W/LogUtils( 1775): [CONTEXT service_id=253 ]
+W/LogUtils( 1775): [Places]: ?: Failed to download inference model weights SLS
+W/LogUtils( 1775): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1775): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1775): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1775): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1775): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1775): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1775): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1775): 
+W/LogUtils( 1775): [CONTEXT service_id=253 ]
+W/PlacesLogger( 1775): [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+W/app_process(10806): Unexpected CPU variant for X86 using defaults: x86_64
+--------- beginning of system
+W/zygote64(10815): Unexpected CPU variant for X86 using defaults: x86_64
+W/System  (10815): ClassLoader referenced unknown path: 
+E/ContentStoreEUAS( 2591): Failed to commit the deferred actions
+W/RippleUtils(10815): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils(10815): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/cr_VariationsUtils(10815): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+I/chromium(10815): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/ResourceType(10815): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType(10815): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+W/cr_ChildProcLH(10815): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+I/chromium(10815): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+E//system/bin/webview_zygote32(10849): failed to make and chown /acct/uid_99027: Permission denied
+E/Zygote  (10849): createProcessGroup(99027, 0) failed: Permission denied
+W//system/bin/webview_zygote32(10849): Unexpected CPU variant for X86 using defaults: x86_64
+E/asset   (10878): setgid: Operation not permitted
+E/SurfaceFlinger( 1400): ro.sf.lcd_density must be defined as a build property
+W/View    (10815): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    (10815): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1608): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1608): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1608): 	at android.os.Binder.execTransact(Binder.java:674)
+W/InputConnectionWrapper( 1789): Fixing selection indices to 0, 0
+W/ktk     ( 1775): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/SurfaceFlinger( 1400): couldn't log to binary event log: overflow.
+W/IInputConnectionWrapper(10815): beginBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper(10815): getTextBeforeCursor on inactive InputConnection
+W/SearchService( 2591): Abort, client detached.
+W/IInputConnectionWrapper(10815): getTextAfterCursor on inactive InputConnection
+W/audio_hw_generic( 1384): Not supplying enough data to HAL, expected position 13570847 , only wrote 13046400
+W/IInputConnectionWrapper(10815): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper(10815): endBatchEdit on inactive InputConnection
+W/InputConnectionWrapper( 1789): Fixing selection indices to 0, 0
+E/TaskPersister( 1608): File error accessing recents directory (directory doesn't exist?).
+I/DeviceTest(10815): f1 app: com.android.chrome
+E/TestRunner(10815): failed: f1_monitor(com.khalsatorrent.cs3builder.DeviceTest)
+E/TestRunner(10815): ----- begin exception -----
+E/TestRunner(10815): java.lang.RuntimeException: This method can not be called from the main application thread
+E/TestRunner(10815): 	at android.app.Instrumentation.validateNotAppThread(Instrumentation.java:1973)
+E/TestRunner(10815): 	at android.app.Instrumentation.runOnMainSync(Instrumentation.java:404)
+E/TestRunner(10815): 	at androidx.test.runner.MonitoringInstrumentation.runOnMainSync(MonitoringInstrumentation.java:498)
+E/TestRunner(10815): 	at com.khalsatorrent.cs3builder.Phone.ui(Phone.kt:41)
+E/TestRunner(10815): 	at com.khalsatorrent.cs3builder.DeviceTest.main0(DeviceTest.kt:404)
+E/TestRunner(10815): 	at com.khalsatorrent.cs3builder.DeviceTest.access$main0(DeviceTest.kt:46)
+E/TestRunner(10815): 	at com.khalsatorrent.cs3builder.DeviceTest$f1_monitor$1.invoke(DeviceTest.kt:337)
+E/TestRunner(10815): 	at com.khalsatorrent.cs3builder.DeviceTest$f1_monitor$1.invoke(DeviceTest.kt:337)
+E/TestRunner(10815): 	at com.khalsatorrent.cs3builder.Phone.ui$lambda$1(Phone.kt:41)
+E/TestRunner(10815): 	at com.khalsatorrent.cs3builder.Phone.$r8$lambda$igXQpHjzYOs3zi9rsoDh0b0EGOs(Unknown Source:0)
+E/TestRunner(10815): 	at com.khalsatorrent.cs3builder.Phone$$ExternalSyntheticLambda0.run(Unknown Source:4)
+E/TestRunner(10815): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+E/TestRunner(10815): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+E/TestRunner(10815): 	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2092)
+E/TestRunner(10815): 	at android.os.Handler.handleCallback(Handler.java:789)
+E/TestRunner(10815): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+E/TestRunner(10815): 	at android.os.Looper.loop(Looper.java:164)
+E/TestRunner(10815): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+E/TestRunner(10815): 	at java.lang.reflect.Method.invoke(Native Method)
+E/TestRunner(10815): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+E/TestRunner(10815): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+E/TestRunner(10815): ----- end exception -----
+W/SessionLifecycleManager( 2591): Handover failed. Creating new session controller.
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1608): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+E/KernelCpuSpeedReader( 1608): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+W/app_process(10806): Thread attaching while runtime is shutting down: Binder:10806_3
+W/ActivityManager( 1608): setHasOverlayUi called on unknown pid: 10815
+W/zygote64( 1608): failed to open /acct/uid_99027/pid_10849/cgroup.procs: No such file or directory
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=62, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=61, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]

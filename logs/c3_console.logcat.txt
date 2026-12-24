@@ -1,0 +1,236 @@
+--------- beginning of main
+W/app_process( 7332): Unexpected CPU variant for X86 using defaults: x86_64
+--------- beginning of system
+W/zygote64( 7341): Unexpected CPU variant for X86 using defaults: x86_64
+W/System  ( 7341): ClassLoader referenced unknown path: 
+E/ContentStoreEUAS( 2591): Failed to commit the deferred actions
+W/RippleUtils( 7341): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 7341): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/cr_VariationsUtils( 7341): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+I/chromium( 7341): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_ChildProcLH( 7341): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+W/ResourceType( 7341): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 7341): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+E//system/bin/webview_zygote32( 7371): failed to make and chown /acct/uid_99012: Permission denied
+E/Zygote  ( 7371): createProcessGroup(99012, 0) failed: Permission denied
+W//system/bin/webview_zygote32( 7371): Unexpected CPU variant for X86 using defaults: x86_64
+I/chromium( 7341): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+E/asset   ( 7393): setgid: Operation not permitted
+E/SurfaceFlinger( 1400): ro.sf.lcd_density must be defined as a build property
+W/View    ( 7341): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 7341): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 7341): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1608): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1608): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1608): 	at android.os.Binder.execTransact(Binder.java:674)
+W/ktk     ( 1775): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/IInputConnectionWrapper( 7341): beginBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper( 7341): getTextBeforeCursor on inactive InputConnection
+W/View    ( 7341): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 7341): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1608): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1608): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1608): 	at android.os.Binder.execTransact(Binder.java:674)
+I/chromium( 7371): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/IInputConnectionWrapper( 7341): getTextAfterCursor on inactive InputConnection
+W/cr_media( 7341): Requires BLUETOOTH permission
+W/ktk     ( 1775): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/IInputConnectionWrapper( 7341): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper( 7341): endBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper( 7341): beginBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper( 7341): getTextBeforeCursor on inactive InputConnection
+W/SurfaceFlinger( 1400): couldn't log to binary event log: overflow.
+W/IInputConnectionWrapper( 7341): getTextAfterCursor on inactive InputConnection
+W/IInputConnectionWrapper( 7341): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper( 7341): endBatchEdit on inactive InputConnection
+W/cr_MediaCodecUtil( 7341): HW encoder for video/avc is not available on this device.
+W/SearchService( 2591): Abort, client detached.
+W/InputConnectionWrapper( 1789): Fixing selection indices to 0, 0
+E/eglCodecCommon( 7341): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 7341): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 7341): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 7341): glUtilsParamSize: unknow param 0x000085b5
+E/TaskPersister( 1608): File error accessing recents directory (directory doesn't exist?).
+W/audio_hw_generic( 1384): Not supplying enough data to HAL, expected position 6716959 , only wrote 6716880
+E/eglCodecCommon( 7341): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 7341): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 7341): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 7341): glUtilsParamSize: unknow param 0x000085b5
+W/UiDevice( 7341): Timed out waiting 1000ms on the condition.
+W/UiDevice( 7341): java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
+W/UiDevice( 7341): 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
+W/UiDevice( 7341): 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:220)
+W/UiDevice( 7341): 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:98)
+W/UiDevice( 7341): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:775)
+W/UiDevice( 7341): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:739)
+W/UiDevice( 7341): 	at com.khalsatorrent.cs3builder.Phone.menu(Phone.kt:120)
+W/UiDevice( 7341): 	at com.khalsatorrent.cs3builder.DeviceTest.c3_console(DeviceTest.kt:213)
+W/UiDevice( 7341): 	at java.lang.reflect.Method.invoke(Native Method)
+W/UiDevice( 7341): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+W/UiDevice( 7341): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+W/UiDevice( 7341): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+W/UiDevice( 7341): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+W/UiDevice( 7341): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 7341): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+W/UiDevice( 7341): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+W/UiDevice( 7341): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+W/UiDevice( 7341): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+W/UiDevice( 7341): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 7341): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 7341): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 7341): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 7341): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 7341): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 7341): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 7341): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+W/UiDevice( 7341): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+W/UiDevice( 7341): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+W/UiDevice( 7341): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 7341): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 7341): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 7341): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 7341): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 7341): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 7341): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 7341): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+W/UiDevice( 7341): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+W/UiDevice( 7341): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+W/UiDevice( 7341): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+W/UiDevice( 7341): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+W/UiDevice( 7341): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+W/UiObject2( 7341): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@20e20; boundsInParent: Rect(0, 0 - 792, 59); boundsInScreen: Rect(244, 1380 - 1036, 1439); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: ⌨ JS console; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: android:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+W/InputEventReceiver( 7341): Attempted to finish an input event but the input event receiver has already been disposed.
+E/eglCodecCommon( 7341): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 7341): glUtilsParamSize: unknow param 0x000085b5
+W/SessionLifecycleManager( 2591): Handover failed. Creating new session controller.
+W/LocationOracle( 2591): No location history returned by ContextManager
+E/cklt    ( 1775): *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+E/cklt    ( 1775):     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+E/cklt    ( 1775): java.lang.RuntimeException: ManagedChannel allocation site
+E/cklt    ( 1775): 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+E/cklt    ( 1775): 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+E/cklt    ( 1775): 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+E/cklt    ( 1775): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+E/cklt    ( 1775): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+E/cklt    ( 1775): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1775): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+E/cklt    ( 1775): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+E/cklt    ( 1775): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+E/cklt    ( 1775): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+E/cklt    ( 1775): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+E/cklt    ( 1775): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1775): 	at java.lang.Thread.run(Thread.java:764)
+W/Conscrypt( 1775): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/PlaceStateUpdater( 2591): Received no places
+E/PlaceStateUpdater( 2591): Received no places
+W/Conscrypt( 1775): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/BeaconBle( 1775): Scan couldn't start for Places [CONTEXT service_id=111 ]
+W/Places  ( 1775): BLE failure while scanning - code 5
+E/PlaceStateUpdater( 2591): Received no places
+W/LogUtils( 1775): [Places]: ?: Failed to download inference model weights SLS
+W/LogUtils( 1775): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1775): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1775): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1775): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1775): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1775): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1775): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1775): 
+W/LogUtils( 1775): [CONTEXT service_id=253 ]
+W/PlacesLogger( 1775): [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+E/eglCodecCommon( 7341): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 7341): glUtilsParamSize: unknow param 0x000085b5
+W/LogUtils( 1775): [Places]: ?: getPlaceInfos (SLS) failure
+W/LogUtils( 1775): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1775): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1775): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1775): 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1775): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1775): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1775): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1775): 
+W/LogUtils( 1775): [CONTEXT service_id=253 ]
+W/OpenGLRenderer( 2485): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+E/eglCodecCommon( 7341): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 7341): glUtilsParamSize: unknow param 0x000085b5
+W/ActivityManager( 1608): Scheduling restart of crashed service com.khalsatorrent.cs3builder/org.chromium.content.app.SandboxedProcessService0 in 1000ms
+E/KernelCpuSpeedReader( 1608): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+W/cr_ChildProcessConn( 7341): onServiceDisconnected (crash or killed by oom): pid=7371
+E/TestRunner( 7341): failed: c3_console(com.khalsatorrent.cs3builder.DeviceTest)
+E/TestRunner( 7341): ----- begin exception -----
+E/TestRunner( 7341): java.lang.AssertionError: the app is no longer in front
+E/TestRunner( 7341): 	at org.junit.Assert.fail(Assert.java:89)
+E/TestRunner( 7341): 	at org.junit.Assert.assertTrue(Assert.java:42)
+E/TestRunner( 7341): 	at com.khalsatorrent.cs3builder.Phone.alive(Phone.kt:129)
+E/TestRunner( 7341): 	at com.khalsatorrent.cs3builder.DeviceTest.c3_console(DeviceTest.kt:213)
+E/TestRunner( 7341): 	at java.lang.reflect.Method.invoke(Native Method)
+E/TestRunner( 7341): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+E/TestRunner( 7341): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+E/TestRunner( 7341): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+E/TestRunner( 7341): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+E/TestRunner( 7341): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 7341): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+E/TestRunner( 7341): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+E/TestRunner( 7341): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+E/TestRunner( 7341): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+E/TestRunner( 7341): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+E/TestRunner( 7341): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+E/TestRunner( 7341): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+E/TestRunner( 7341): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+E/TestRunner( 7341): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+E/TestRunner( 7341): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 7341): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+E/TestRunner( 7341): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+E/TestRunner( 7341): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+E/TestRunner( 7341): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+E/TestRunner( 7341): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+E/TestRunner( 7341): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+E/TestRunner( 7341): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+E/TestRunner( 7341): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+E/TestRunner( 7341): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+E/TestRunner( 7341): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 7341): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+E/TestRunner( 7341): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+E/TestRunner( 7341): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+E/TestRunner( 7341): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+E/TestRunner( 7341): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+E/TestRunner( 7341): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+E/TestRunner( 7341): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+E/TestRunner( 7341): ----- end exception -----
+W/zygote64( 1608): failed to open /acct/uid_99012/pid_7371/cgroup.procs: No such file or directory
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@bd0dc0a
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1608): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+W/ActivityManager( 1608): setHasOverlayUi called on unknown pid: 7341
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=32, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]

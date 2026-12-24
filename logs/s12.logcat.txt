@@ -1,0 +1,147 @@
+--------- beginning of main
+W/app_process(12452): Unexpected CPU variant for X86 using defaults: x86_64
+--------- beginning of system
+W/zygote64(12461): Unexpected CPU variant for X86 using defaults: x86_64
+W/System  (12461): ClassLoader referenced unknown path: 
+E/ContentStoreEUAS( 2591): Failed to commit the deferred actions
+W/RippleUtils(12461): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils(12461): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+I/chromium(12461): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+E/cr_VariationsUtils(12461): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+W/cr_ChildProcLH(12461): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+W/ResourceType(12461): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType(12461): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+I/chromium(12461): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+E//system/bin/webview_zygote32(12493): failed to make and chown /acct/uid_99039: Permission denied
+E/Zygote  (12493): createProcessGroup(99039, 0) failed: Permission denied
+W//system/bin/webview_zygote32(12493): Unexpected CPU variant for X86 using defaults: x86_64
+E/asset   (12521): setgid: Operation not permitted
+E/SurfaceFlinger( 1400): ro.sf.lcd_density must be defined as a build property
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+W/View    (12461): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    (12461): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1608): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1608): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1608): 	at android.os.Binder.execTransact(Binder.java:674)
+W/ktk     ( 1775): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/InputConnectionWrapper( 1789): Fixing selection indices to 0, 0
+W/SurfaceFlinger( 1400): couldn't log to binary event log: overflow.
+I/chromium(12493): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/IInputConnectionWrapper(12461): getSelectedText on inactive InputConnection
+W/cr_media(12461): Requires BLUETOOTH permission
+W/IInputConnectionWrapper(12461): endBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper(12461): beginBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper(12461): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper(12461): getTextAfterCursor on inactive InputConnection
+W/IInputConnectionWrapper(12461): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper(12461): endBatchEdit on inactive InputConnection
+W/cr_MediaCodecUtil(12461): HW encoder for video/avc is not available on this device.
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+W/SearchService( 2591): Abort, client detached.
+W/InputConnectionWrapper( 1789): Fixing selection indices to 0, 0
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@5413a3c
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/BufferQueueProducer( 1400): [Toast#0] cancelBuffer: BufferQueue has been abandoned
+W/WindowManager( 1608): Failed looking up window callers=com.android.server.wm.WindowManagerService.windowForClientLocked:5704 com.android.server.wm.WindowManagerService.removeWindow:1687 com.android.server.wm.Session.remove:216 
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/TaskPersister( 1608): File error accessing recents directory (directory doesn't exist?).
+W/ThreadPoolDumper( 2591): Queue length for executor Non-User-Facing Blocking is now 19. Perhaps some tasks are too long, or the pool is too small.
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/RemoteFillService( 1608): Not handling { when=-5ms what=3 target=com.android.internal.os.HandlerCaller$MyHandler } as service for ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} is already destroyed
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/ThreadPoolDumper( 2591): Queue length for executor Non-User-Facing Blocking is now 23. Perhaps some tasks are too long, or the pool is too small.
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/StaticLayout(12461): maxLineHeight should not be -1.  maxLines:1 lineCount:1
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+I/DeviceTest(12461): s dlesim: 325 requests, ✓Home ✓Search ✓Title ✓Play
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+W/ThreadPoolDumper( 2591): Queue length for executor Non-User-Facing Blocking is now 25. Perhaps some tasks are too long, or the pool is too small.
+W/SessionLifecycleManager( 2591): Handover failed. Creating new session controller.
+W/LocationOracle( 2591): No location history returned by ContextManager
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon(12461): glUtilsParamSize: unknow param 0x000085b5
+W/OpenGLRenderer( 2485): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@1a24593
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1608): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+E/KernelCpuSpeedReader( 1608): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+W/ActivityManager( 1608): setHasOverlayUi called on unknown pid: 12461
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+W/zygote64( 1608): failed to open /acct/uid_99039/pid_12493/cgroup.procs: No such file or directory

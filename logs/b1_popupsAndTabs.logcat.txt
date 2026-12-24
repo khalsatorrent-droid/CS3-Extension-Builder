@@ -1,0 +1,400 @@
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+W/View    ( 5379): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 5379): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1608): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1608): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1608): 	at android.os.Binder.execTransact(Binder.java:674)
+W/ktk     ( 1775): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+E/TaskPersister( 1608): File error accessing recents directory (directory doesn't exist?).
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+W/cr_AwAutofillManager( 5379): Application attempted to call on a destroyed AwAutofillManager
+W/cr_AwAutofillManager( 5379): java.lang.Throwable
+W/cr_AwAutofillManager( 5379): 	at aep.a(PG:28)
+W/cr_AwAutofillManager( 5379): 	at aes.setNativeAutofillProvider(PG:257)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.nativeDestroy(Native Method)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.c(PG:914)
+W/cr_AwAutofillManager( 5379): 	at aeS.run(PG:4)
+W/cr_AwAutofillManager( 5379): 	at agQ.handleMessage(PG:15)
+W/cr_AwAutofillManager( 5379): 	at agN.a(PG:7)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.f(PG:310)
+W/cr_AwAutofillManager( 5379): 	at aeI.run(Unknown Source:2)
+W/cr_AwAutofillManager( 5379): 	at android.os.Handler.handleCallback(Handler.java:789)
+W/cr_AwAutofillManager( 5379): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+W/cr_AwAutofillManager( 5379): 	at android.os.Looper.loop(Looper.java:164)
+W/cr_AwAutofillManager( 5379): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+W/cr_AwAutofillManager( 5379): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwAutofillManager( 5379): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+W/cr_AwAutofillManager( 5379): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+W/chromium( 5379): [WARNING:aw_contents.cc(1057)] Blocking popup window creation as an outstanding popup window is still pending.
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@67af4e7
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+W/chromium( 5379): [WARNING:aw_contents.cc(1057)] Blocking popup window creation as an outstanding popup window is still pending.
+E/BufferQueueProducer( 1400): [Toast#0] cancelBuffer: BufferQueue has been abandoned
+W/WindowManager( 1608): Failed looking up window callers=com.android.server.wm.WindowManagerService.windowForClientLocked:5704 com.android.server.wm.WindowManagerService.removeWindow:1687 com.android.server.wm.Session.remove:216 
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+W/chromium( 5379): [WARNING:aw_contents.cc(1057)] Blocking popup window creation as an outstanding popup window is still pending.
+W/cr_AwAutofillManager( 5379): Application attempted to call on a destroyed AwAutofillManager
+W/cr_AwAutofillManager( 5379): java.lang.Throwable
+W/cr_AwAutofillManager( 5379): 	at aep.a(PG:28)
+W/cr_AwAutofillManager( 5379): 	at aes.setNativeAutofillProvider(PG:257)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.nativeDestroy(Native Method)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.c(PG:914)
+W/cr_AwAutofillManager( 5379): 	at aeS.run(PG:4)
+W/cr_AwAutofillManager( 5379): 	at agQ.handleMessage(PG:15)
+W/cr_AwAutofillManager( 5379): 	at agN.a(PG:7)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.f(PG:310)
+W/cr_AwAutofillManager( 5379): 	at aeI.run(Unknown Source:2)
+W/cr_AwAutofillManager( 5379): 	at android.os.Handler.handleCallback(Handler.java:789)
+W/cr_AwAutofillManager( 5379): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+W/cr_AwAutofillManager( 5379): 	at android.os.Looper.loop(Looper.java:164)
+W/cr_AwAutofillManager( 5379): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+W/cr_AwAutofillManager( 5379): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwAutofillManager( 5379): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+W/cr_AwAutofillManager( 5379): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+W/cr_AwAutofillManager( 5379): Application attempted to call on a destroyed AwAutofillManager
+W/cr_AwAutofillManager( 5379): java.lang.Throwable
+W/cr_AwAutofillManager( 5379): 	at aep.a(PG:28)
+W/cr_AwAutofillManager( 5379): 	at aes.setNativeAutofillProvider(PG:257)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.nativeDestroy(Native Method)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.c(PG:914)
+W/cr_AwAutofillManager( 5379): 	at aeS.run(PG:4)
+W/cr_AwAutofillManager( 5379): 	at agQ.handleMessage(PG:15)
+W/cr_AwAutofillManager( 5379): 	at agN.a(PG:7)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.f(PG:310)
+W/cr_AwAutofillManager( 5379): 	at aeI.run(Unknown Source:2)
+W/cr_AwAutofillManager( 5379): 	at android.os.Handler.handleCallback(Handler.java:789)
+W/cr_AwAutofillManager( 5379): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+W/cr_AwAutofillManager( 5379): 	at android.os.Looper.loop(Looper.java:164)
+W/cr_AwAutofillManager( 5379): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+W/cr_AwAutofillManager( 5379): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwAutofillManager( 5379): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+W/cr_AwAutofillManager( 5379): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+W/cr_AwAutofillManager( 5379): Application attempted to call on a destroyed AwAutofillManager
+W/cr_AwAutofillManager( 5379): java.lang.Throwable
+W/cr_AwAutofillManager( 5379): 	at aep.a(PG:28)
+W/cr_AwAutofillManager( 5379): 	at aes.setNativeAutofillProvider(PG:257)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.nativeDestroy(Native Method)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.c(PG:914)
+W/cr_AwAutofillManager( 5379): 	at aeS.run(PG:4)
+W/cr_AwAutofillManager( 5379): 	at agQ.handleMessage(PG:15)
+W/cr_AwAutofillManager( 5379): 	at agN.a(PG:7)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.f(PG:310)
+W/cr_AwAutofillManager( 5379): 	at aeI.run(Unknown Source:2)
+W/cr_AwAutofillManager( 5379): 	at android.os.Handler.handleCallback(Handler.java:789)
+W/cr_AwAutofillManager( 5379): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+W/cr_AwAutofillManager( 5379): 	at android.os.Looper.loop(Looper.java:164)
+W/cr_AwAutofillManager( 5379): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+W/cr_AwAutofillManager( 5379): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwAutofillManager( 5379): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+W/cr_AwAutofillManager( 5379): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+W/cr_AwAutofillManager( 5379): Application attempted to call on a destroyed AwAutofillManager
+W/cr_AwAutofillManager( 5379): java.lang.Throwable
+W/cr_AwAutofillManager( 5379): 	at aep.a(PG:28)
+W/cr_AwAutofillManager( 5379): 	at aes.setNativeAutofillProvider(PG:257)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.nativeDestroy(Native Method)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.c(PG:914)
+W/cr_AwAutofillManager( 5379): 	at aeS.run(PG:4)
+W/cr_AwAutofillManager( 5379): 	at agQ.handleMessage(PG:15)
+W/cr_AwAutofillManager( 5379): 	at agN.a(PG:7)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.f(PG:310)
+W/cr_AwAutofillManager( 5379): 	at aeI.run(Unknown Source:2)
+W/cr_AwAutofillManager( 5379): 	at android.os.Handler.handleCallback(Handler.java:789)
+W/cr_AwAutofillManager( 5379): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+W/cr_AwAutofillManager( 5379): 	at android.os.Looper.loop(Looper.java:164)
+W/cr_AwAutofillManager( 5379): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+W/cr_AwAutofillManager( 5379): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwAutofillManager( 5379): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+W/cr_AwAutofillManager( 5379): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+W/cr_AwAutofillManager( 5379): Application attempted to call on a destroyed AwAutofillManager
+W/cr_AwAutofillManager( 5379): java.lang.Throwable
+W/cr_AwAutofillManager( 5379): 	at aep.a(PG:28)
+W/cr_AwAutofillManager( 5379): 	at aes.setNativeAutofillProvider(PG:257)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.nativeDestroy(Native Method)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.c(PG:914)
+W/cr_AwAutofillManager( 5379): 	at aeS.run(PG:4)
+W/cr_AwAutofillManager( 5379): 	at agQ.handleMessage(PG:15)
+W/cr_AwAutofillManager( 5379): 	at agN.a(PG:7)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.f(PG:310)
+W/cr_AwAutofillManager( 5379): 	at aeI.run(Unknown Source:2)
+W/cr_AwAutofillManager( 5379): 	at android.os.Handler.handleCallback(Handler.java:789)
+W/cr_AwAutofillManager( 5379): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+W/cr_AwAutofillManager( 5379): 	at android.os.Looper.loop(Looper.java:164)
+W/cr_AwAutofillManager( 5379): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+W/cr_AwAutofillManager( 5379): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwAutofillManager( 5379): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+W/cr_AwAutofillManager( 5379): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+W/cr_AwContents( 5379): Popup WebView bind failed: no pending content.
+W/cr_AwContents( 5379): WebView.destroy() called while WebView is still attached to window.
+W/cr_AwContents( 5379): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 5379): java.lang.Throwable
+W/cr_AwContents( 5379): 	at org.chromium.android_webview.AwContents.f(PG:314)
+W/cr_AwContents( 5379): 	at org.chromium.android_webview.AwContents.a(PG:288)
+W/cr_AwContents( 5379): 	at org.chromium.android_webview.AwContents.a(PG:591)
+W/cr_AwContents( 5379): 	at com.android.webview.chromium.WebViewChromium.evaluateJavaScript(PG:272)
+W/cr_AwContents( 5379): 	at android.webkit.WebView.evaluateJavascript(WebView.java:1048)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone$js$1.invoke(Phone.kt:86)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone$js$1.invoke(Phone.kt:86)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone.ui$lambda$1(Phone.kt:41)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone.$r8$lambda$igXQpHjzYOs3zi9rsoDh0b0EGOs(Unknown Source:0)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone$$ExternalSyntheticLambda0.run(Unknown Source:4)
+W/cr_AwContents( 5379): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/cr_AwContents( 5379): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/cr_AwContents( 5379): 	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2092)
+W/cr_AwContents( 5379): 	at android.os.Handler.handleCallback(Handler.java:789)
+W/cr_AwContents( 5379): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+W/cr_AwContents( 5379): 	at android.os.Looper.loop(Looper.java:164)
+W/cr_AwContents( 5379): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+W/cr_AwContents( 5379): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 5379): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+W/cr_AwContents( 5379): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+W/cr_AwAutofillManager( 5379): Application attempted to call on a destroyed AwAutofillManager
+W/cr_AwAutofillManager( 5379): java.lang.Throwable
+W/cr_AwAutofillManager( 5379): 	at aep.a(PG:28)
+W/cr_AwAutofillManager( 5379): 	at aes.setNativeAutofillProvider(PG:257)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.nativeDestroy(Native Method)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.c(PG:914)
+W/cr_AwAutofillManager( 5379): 	at aeS.run(PG:4)
+W/cr_AwAutofillManager( 5379): 	at agQ.handleMessage(PG:15)
+W/cr_AwAutofillManager( 5379): 	at agN.a(PG:7)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.f(PG:310)
+W/cr_AwAutofillManager( 5379): 	at aeI.run(Unknown Source:2)
+W/cr_AwAutofillManager( 5379): 	at android.os.Handler.handleCallback(Handler.java:789)
+W/cr_AwAutofillManager( 5379): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+W/cr_AwAutofillManager( 5379): 	at android.os.Looper.loop(Looper.java:164)
+W/cr_AwAutofillManager( 5379): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+W/cr_AwAutofillManager( 5379): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwAutofillManager( 5379): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+W/cr_AwAutofillManager( 5379): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+W/cr_AwContents( 5379): Popup WebView bind failed: no pending content.
+W/cr_AwContents( 5379): WebView.destroy() called while WebView is still attached to window.
+W/cr_AwAutofillManager( 5379): Application attempted to call on a destroyed AwAutofillManager
+W/cr_AwAutofillManager( 5379): java.lang.Throwable
+W/cr_AwAutofillManager( 5379): 	at aep.a(PG:28)
+W/cr_AwAutofillManager( 5379): 	at aes.setNativeAutofillProvider(PG:257)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.nativeDestroy(Native Method)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.c(PG:914)
+W/cr_AwAutofillManager( 5379): 	at aeS.run(PG:4)
+W/cr_AwAutofillManager( 5379): 	at agQ.handleMessage(PG:15)
+W/cr_AwAutofillManager( 5379): 	at agN.a(PG:7)
+W/cr_AwAutofillManager( 5379): 	at org.chromium.android_webview.AwContents.f(PG:310)
+W/cr_AwAutofillManager( 5379): 	at aeI.run(Unknown Source:2)
+W/cr_AwAutofillManager( 5379): 	at android.os.Handler.handleCallback(Handler.java:789)
+W/cr_AwAutofillManager( 5379): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+W/cr_AwAutofillManager( 5379): 	at android.os.Looper.loop(Looper.java:164)
+W/cr_AwAutofillManager( 5379): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+W/cr_AwAutofillManager( 5379): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwAutofillManager( 5379): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+W/cr_AwAutofillManager( 5379): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+W/cr_AwContents( 5379): Popup WebView bind failed: no pending content.
+W/cr_AwContents( 5379): WebView.destroy() called while WebView is still attached to window.
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5379): glUtilsParamSize: unknow param 0x000085b5
+W/GLSUser ( 1775): [AppCertManager] Failed to get security token.
+W/GLSUser ( 1775): java.io.IOException: Invalid scope
+W/GLSUser ( 1775): 	at adiw.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):23)
+W/GLSUser ( 1775): 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):18)
+W/GLSUser ( 1775): 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):11)
+W/GLSUser ( 1775): 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):17)
+W/GLSUser ( 1775): 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+W/GLSUser ( 1775): 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/GLSUser ( 1775): 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+W/GLSUser ( 1775): 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/GLSUser ( 1775): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/GLSUser ( 1775): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/GLSUser ( 1775): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/GLSUser ( 1775): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/GLSUser ( 1775): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/GLSUser ( 1775): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/GLSUser ( 1775): 	at java.lang.Thread.run(Thread.java:764)
+W/GLSUser ( 1775): [AppCertManager] IOException while requesting key: 
+W/GLSUser ( 1775): java.io.IOException: Invalid device key response.
+W/GLSUser ( 1775): 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):49)
+W/GLSUser ( 1775): 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+W/GLSUser ( 1775): 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/GLSUser ( 1775): 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+W/GLSUser ( 1775): 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/GLSUser ( 1775): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/GLSUser ( 1775): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/GLSUser ( 1775): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/GLSUser ( 1775): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/GLSUser ( 1775): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/GLSUser ( 1775): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/GLSUser ( 1775): 	at java.lang.Thread.run(Thread.java:764)
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@b180873
+W/RemoteFillService( 1608): Not handling { when=-3ms what=3 target=com.android.internal.os.HandlerCaller$MyHandler } as service for ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} is already destroyed
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@492bba9
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+W/ChimeraConfigurator( 2166): Error syncing flags: qoq: COMMIT_TIMEOUT
+W/ChimeraConfigService( 2166): Retry attempt was throttled.
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@be0b8cf
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@3326965
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@d6536e1
+W/cr_AwContents( 5379): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 5379): java.lang.Throwable
+W/cr_AwContents( 5379): 	at org.chromium.android_webview.AwContents.f(PG:314)
+W/cr_AwContents( 5379): 	at org.chromium.android_webview.AwContents.a(PG:288)
+W/cr_AwContents( 5379): 	at org.chromium.android_webview.AwContents.a(PG:591)
+W/cr_AwContents( 5379): 	at com.android.webview.chromium.WebViewChromium.evaluateJavaScript(PG:272)
+W/cr_AwContents( 5379): 	at android.webkit.WebView.evaluateJavascript(WebView.java:1048)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone$js$1.invoke(Phone.kt:86)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone$js$1.invoke(Phone.kt:86)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone.ui$lambda$1(Phone.kt:41)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone.$r8$lambda$igXQpHjzYOs3zi9rsoDh0b0EGOs(Unknown Source:0)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone$$ExternalSyntheticLambda0.run(Unknown Source:4)
+W/cr_AwContents( 5379): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/cr_AwContents( 5379): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/cr_AwContents( 5379): 	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2092)
+W/cr_AwContents( 5379): 	at android.os.Handler.handleCallback(Handler.java:789)
+W/cr_AwContents( 5379): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+W/cr_AwContents( 5379): 	at android.os.Looper.loop(Looper.java:164)
+W/cr_AwContents( 5379): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+W/cr_AwContents( 5379): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 5379): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+W/cr_AwContents( 5379): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@1c4f2c7
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@b93f463
+W/Vision  ( 2166): Request of optional module download of ocr failed.
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@134e119
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@5c773bf
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@b2975d5
+W/cr_AwContents( 5379): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 5379): java.lang.Throwable
+W/cr_AwContents( 5379): 	at org.chromium.android_webview.AwContents.f(PG:314)
+W/cr_AwContents( 5379): 	at org.chromium.android_webview.AwContents.a(PG:288)
+W/cr_AwContents( 5379): 	at org.chromium.android_webview.AwContents.a(PG:591)
+W/cr_AwContents( 5379): 	at com.android.webview.chromium.WebViewChromium.evaluateJavaScript(PG:272)
+W/cr_AwContents( 5379): 	at android.webkit.WebView.evaluateJavascript(WebView.java:1048)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone$js$1.invoke(Phone.kt:86)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone$js$1.invoke(Phone.kt:86)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone.ui$lambda$1(Phone.kt:41)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone.$r8$lambda$igXQpHjzYOs3zi9rsoDh0b0EGOs(Unknown Source:0)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone$$ExternalSyntheticLambda0.run(Unknown Source:4)
+W/cr_AwContents( 5379): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/cr_AwContents( 5379): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/cr_AwContents( 5379): 	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2092)
+W/cr_AwContents( 5379): 	at android.os.Handler.handleCallback(Handler.java:789)
+W/cr_AwContents( 5379): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+W/cr_AwContents( 5379): 	at android.os.Looper.loop(Looper.java:164)
+W/cr_AwContents( 5379): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+W/cr_AwContents( 5379): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 5379): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+W/cr_AwContents( 5379): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@3898cdb
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@e989a51
+W/GmsLocationProvider( 2591): Error removing location updates: 16
+W/GmsLocationProvider( 2591): Error removing location updates: 16
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+W/cr_AwContents( 5379): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 5379): java.lang.Throwable
+W/cr_AwContents( 5379): 	at org.chromium.android_webview.AwContents.f(PG:314)
+W/cr_AwContents( 5379): 	at org.chromium.android_webview.AwContents.a(PG:288)
+W/cr_AwContents( 5379): 	at org.chromium.android_webview.AwContents.a(PG:591)
+W/cr_AwContents( 5379): 	at com.android.webview.chromium.WebViewChromium.evaluateJavaScript(PG:272)
+W/cr_AwContents( 5379): 	at android.webkit.WebView.evaluateJavascript(WebView.java:1048)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone$js$1.invoke(Phone.kt:86)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone$js$1.invoke(Phone.kt:86)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone.ui$lambda$1(Phone.kt:41)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone.$r8$lambda$igXQpHjzYOs3zi9rsoDh0b0EGOs(Unknown Source:0)
+W/cr_AwContents( 5379): 	at com.khalsatorrent.cs3builder.Phone$$ExternalSyntheticLambda0.run(Unknown Source:4)
+W/cr_AwContents( 5379): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/cr_AwContents( 5379): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/cr_AwContents( 5379): 	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2092)
+W/cr_AwContents( 5379): 	at android.os.Handler.handleCallback(Handler.java:789)
+W/cr_AwContents( 5379): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+W/cr_AwContents( 5379): 	at android.os.Looper.loop(Looper.java:164)
+W/cr_AwContents( 5379): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+W/cr_AwContents( 5379): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 5379): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+W/cr_AwContents( 5379): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+E/TestRunner( 5379): failed: b1_popupsAndTabs(com.khalsatorrent.cs3builder.DeviceTest)
+E/TestRunner( 5379): ----- begin exception -----
+E/TestRunner( 5379): java.lang.AssertionError: Waited 40 s for: http://lab.test/popstorm to load
+E/TestRunner( 5379): 	at org.junit.Assert.fail(Assert.java:89)
+E/TestRunner( 5379): 	at com.khalsatorrent.cs3builder.Phone.waitFor(Phone.kt:48)
+E/TestRunner( 5379): 	at com.khalsatorrent.cs3builder.Phone.open(Phone.kt:94)
+E/TestRunner( 5379): 	at com.khalsatorrent.cs3builder.Phone.open$default(Phone.kt:91)
+E/TestRunner( 5379): 	at com.khalsatorrent.cs3builder.DeviceTest.b1_popupsAndTabs(DeviceTest.kt:123)
+E/TestRunner( 5379): 	at java.lang.reflect.Method.invoke(Native Method)
+E/TestRunner( 5379): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+E/TestRunner( 5379): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+E/TestRunner( 5379): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+E/TestRunner( 5379): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+E/TestRunner( 5379): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 5379): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+E/TestRunner( 5379): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+E/TestRunner( 5379): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+E/TestRunner( 5379): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+E/TestRunner( 5379): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+E/TestRunner( 5379): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+E/TestRunner( 5379): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+E/TestRunner( 5379): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+E/TestRunner( 5379): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+E/TestRunner( 5379): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 5379): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+E/TestRunner( 5379): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+E/TestRunner( 5379): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+E/TestRunner( 5379): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+E/TestRunner( 5379): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+E/TestRunner( 5379): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+E/TestRunner( 5379): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+E/TestRunner( 5379): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+E/TestRunner( 5379): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+E/TestRunner( 5379): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 5379): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+E/TestRunner( 5379): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+E/TestRunner( 5379): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+E/TestRunner( 5379): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+E/TestRunner( 5379): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+E/TestRunner( 5379): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+E/TestRunner( 5379): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+E/TestRunner( 5379): ----- end exception -----
+W/SessionLifecycleManager( 2591): Handover failed. Creating new session controller.
+W/LocationOracle( 2591): No location history returned by ContextManager
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@76d16ef
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1608): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+E/KernelCpuSpeedReader( 1608): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/KernelUidCpuFreqTimeReader( 1608): Failed to read /proc/uid_time_in_state: java.io.FileNotFoundException: /proc/uid_time_in_state (No such file or directory)
+W/zygote64( 1608): failed to open /acct/uid_99004/pid_5410/cgroup.procs: No such file or directory
+W/ActivityManager( 1608): setHasOverlayUi called on unknown pid: 5379
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=18, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=17, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]

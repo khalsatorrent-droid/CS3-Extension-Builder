@@ -1,0 +1,41 @@
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.khalsatorrent.cs3builder.DeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=a2_captureAndGenerate
+INSTRUMENTATION_STATUS: class=com.khalsatorrent.cs3builder.DeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+Error in a2_captureAndGenerate(com.khalsatorrent.cs3builder.DeviceTest):
+java.lang.AssertionError: Waited 40 s for: the code
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.khalsatorrent.cs3builder.Phone.waitFor(Phone.kt:48)
+	at com.khalsatorrent.cs3builder.DeviceTest.a2_captureAndGenerate(DeviceTest.kt:73)
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=a2_captureAndGenerate
+INSTRUMENTATION_STATUS: class=com.khalsatorrent.cs3builder.DeviceTest
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Waited 40 s for: the code
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.khalsatorrent.cs3builder.Phone.waitFor(Phone.kt:48)
+	at com.khalsatorrent.cs3builder.DeviceTest.a2_captureAndGenerate(DeviceTest.kt:73)
+
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 50.3
+There was 1 failure:
+1) a2_captureAndGenerate(com.khalsatorrent.cs3builder.DeviceTest)
+java.lang.AssertionError: Waited 40 s for: the code
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.khalsatorrent.cs3builder.Phone.waitFor(Phone.kt:48)
+	at com.khalsatorrent.cs3builder.DeviceTest.a2_captureAndGenerate(DeviceTest.kt:73)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

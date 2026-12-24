@@ -1,0 +1,167 @@
+--------- beginning of main
+W/app_process( 5111): Unexpected CPU variant for X86 using defaults: x86_64
+--------- beginning of system
+W/zygote64( 5120): Unexpected CPU variant for X86 using defaults: x86_64
+W/System  ( 5120): ClassLoader referenced unknown path: 
+W/OpenGLRenderer( 2485): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+E/ContentStoreEUAS( 2591): Failed to commit the deferred actions
+W/RippleUtils( 5120): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 5120): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+I/chromium( 5120): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+E/cr_VariationsUtils( 5120): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+W/cr_ChildProcLH( 5120): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+W/ResourceType( 5120): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 5120): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+E//system/bin/webview_zygote32( 5152): failed to make and chown /acct/uid_99002: Permission denied
+E/Zygote  ( 5152): createProcessGroup(99002, 0) failed: Permission denied
+W//system/bin/webview_zygote32( 5152): Unexpected CPU variant for X86 using defaults: x86_64
+I/chromium( 5120): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+E/asset   ( 5175): setgid: Operation not permitted
+E/SurfaceFlinger( 1400): ro.sf.lcd_density must be defined as a build property
+W/Vision  ( 2166): Request of optional module download of ocr failed.
+E/SurfaceFlinger( 1400): ro.sf.lcd_density must be defined as a build property
+W/View    ( 5120): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 5120): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1608): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1608): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1608): 	at android.os.Binder.execTransact(Binder.java:674)
+W/cr_CrashFileManager( 5120): /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Crash Reports does not exist or is not a directory
+W/ktk     ( 1775): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/InputConnectionWrapper( 1789): Fixing selection indices to 0, 0
+W/SearchService( 2591): Abort, client detached.
+W/SearchService( 2591): Abort, client detached.
+E/AndroidIME( 1789): bpw: View is not attached to window yet.
+E/native  ( 1789): keyboard.cc:22 Cannot create a keyboard with 0 valid keys
+W/native  ( 1789): neural_spatial_model.cc:392 Output symbol table doesn't contain symbol: &
+W/BasicHttpFileDownloader( 1789): Failed to download: https://storage.googleapis.com/gboard-emoji/dulcitone/emoji_search_en_us.json
+W/JSonCheckUpdateTask( 1789): fetchUpdateInfo() : Failed to download https://storage.googleapis.com/gboard-emoji/dulcitone/emoji_search_en_us.json
+E/TaskPersister( 1608): File error accessing recents directory (directory doesn't exist?).
+W/InputConnectionWrapper( 1789): Fixing selection indices to 0, 0
+W/Delight5Facilitator( 1789): requestLanguageModelResource() : PERSONAL_DICTIONARY : UPDATING
+W/DynamicLm( 1789): perform() : PERSONAL_DICTIONARY : aus : Failed to acquire LM
+W/PeriodicTasksService( 1789): run() : Failed to prune dynamic LM's
+W/cr_media( 5120): Requires BLUETOOTH permission
+I/chromium( 5152): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_MediaCodecUtil( 5120): HW encoder for video/avc is not available on this device.
+W/InputConnectionWrapper( 1789): Fixing selection indices to 0, 0
+E/eglCodecCommon( 5120): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5120): glUtilsParamSize: unknow param 0x000085b5
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+W/RemoteFillService( 1608): Not handling { when=-6ms what=3 target=com.android.internal.os.HandlerCaller$MyHandler } as service for ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} is already destroyed
+W/BroadcastQueue( 1608): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+W/BroadcastQueue( 1608): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+E/WorkerRegistryImpl( 2591): getWorker() is called after WorkerRegistry disposal.
+E/WorkerRegistryImpl( 2591): getWorker() is called after WorkerRegistry disposal.
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+E/TestRunner( 5120): failed: a3_typedAddressAndBack(com.khalsatorrent.cs3builder.DeviceTest)
+E/TestRunner( 5120): ----- begin exception -----
+E/TestRunner( 5120): java.lang.AssertionError: Waited 20 s for: lab page
+E/TestRunner( 5120): 	at org.junit.Assert.fail(Assert.java:89)
+E/TestRunner( 5120): 	at com.khalsatorrent.cs3builder.Phone.waitFor(Phone.kt:48)
+E/TestRunner( 5120): 	at com.khalsatorrent.cs3builder.Phone.waitFor$default(Phone.kt:45)
+E/TestRunner( 5120): 	at com.khalsatorrent.cs3builder.DeviceTest.a3_typedAddressAndBack(DeviceTest.kt:88)
+E/TestRunner( 5120): 	at java.lang.reflect.Method.invoke(Native Method)
+E/TestRunner( 5120): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+E/TestRunner( 5120): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+E/TestRunner( 5120): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+E/TestRunner( 5120): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+E/TestRunner( 5120): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 5120): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+E/TestRunner( 5120): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+E/TestRunner( 5120): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+E/TestRunner( 5120): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+E/TestRunner( 5120): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+E/TestRunner( 5120): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+E/TestRunner( 5120): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+E/TestRunner( 5120): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+E/TestRunner( 5120): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+E/TestRunner( 5120): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 5120): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+E/TestRunner( 5120): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+E/TestRunner( 5120): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+E/TestRunner( 5120): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+E/TestRunner( 5120): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+E/TestRunner( 5120): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+E/TestRunner( 5120): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+E/TestRunner( 5120): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+E/TestRunner( 5120): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+E/TestRunner( 5120): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 5120): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+E/TestRunner( 5120): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+E/TestRunner( 5120): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+E/TestRunner( 5120): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+E/TestRunner( 5120): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+E/TestRunner( 5120): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+E/TestRunner( 5120): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+E/TestRunner( 5120): ----- end exception -----
+W/SessionLifecycleManager( 2591): Handover failed. Creating new session controller.
+W/LocationOracle( 2591): No location history returned by ContextManager
+E/eglCodecCommon( 5120): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5120): glUtilsParamSize: unknow param 0x000085b5
+E/PlaceStateUpdater( 2591): Received no places
+E/PlaceStateUpdater( 2591): Received no places
+E/BeaconBle( 1775): Missing BluetoothAdapter [CONTEXT service_id=111 ]
+E/BeaconBle( 1775): Scan couldn't start for Places [CONTEXT service_id=111 ]
+W/Places  ( 1775): BLE failure while scanning - code 5
+E/PlaceStateUpdater( 2591): Received no places
+W/Conscrypt( 1775): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/Conscrypt( 1775): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@8169c98
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1608): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+E/KernelCpuSpeedReader( 1608): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+W/LogUtils( 1775): [Places]: ?: getPlaceInfos (SLS) failure
+W/LogUtils( 1775): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1775): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1775): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1775): 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1775): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1775): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1775): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1775): 
+W/LogUtils( 1775): [CONTEXT service_id=253 ]
+E/KernelUidCpuFreqTimeReader( 1608): Failed to read /proc/uid_time_in_state: java.io.FileNotFoundException: /proc/uid_time_in_state (No such file or directory)
+W/LogUtils( 1775): [Places]: ?: Failed to download inference model weights SLS
+W/LogUtils( 1775): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1775): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1775): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1775): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1775): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1775): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1775): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1775): 
+W/LogUtils( 1775): [CONTEXT service_id=253 ]
+W/PlacesLogger( 1775): [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+W/zygote64( 1608): failed to open /acct/uid_99002/pid_5152/cgroup.procs: No such file or directory
+W/ActivityManager( 1608): setHasOverlayUi called on unknown pid: 5120
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=13, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=14, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]

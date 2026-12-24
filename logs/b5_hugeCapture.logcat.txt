@@ -1,0 +1,195 @@
+--------- beginning of main
+W/app_process( 6027): Unexpected CPU variant for X86 using defaults: x86_64
+--------- beginning of system
+W/zygote64( 6036): Unexpected CPU variant for X86 using defaults: x86_64
+W/System  ( 6036): ClassLoader referenced unknown path: 
+E/ContentStoreEUAS( 2591): Failed to commit the deferred actions
+W/RippleUtils( 6036): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 6036): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+I/chromium( 6036): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+E/cr_VariationsUtils( 6036): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+W/ResourceType( 6036): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 6036): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+W/cr_ChildProcLH( 6036): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+I/chromium( 6036): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+E//system/bin/webview_zygote32( 6069): failed to make and chown /acct/uid_99009: Permission denied
+E/Zygote  ( 6069): createProcessGroup(99009, 0) failed: Permission denied
+W//system/bin/webview_zygote32( 6069): Unexpected CPU variant for X86 using defaults: x86_64
+E/asset   ( 6094): setgid: Operation not permitted
+E/SurfaceFlinger( 1400): ro.sf.lcd_density must be defined as a build property
+E/TaskPersister( 1608): File error accessing recents directory (directory doesn't exist?).
+W/View    ( 6036): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 6036): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1608): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1608): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1608): 	at android.os.Binder.execTransact(Binder.java:674)
+W/cr_CrashFileManager( 6036): /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Crash Reports does not exist or is not a directory
+W/ktk     ( 1775): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/InputConnectionWrapper( 1789): Fixing selection indices to 0, 0
+W/RemoteFillService( 1608): Not handling { when=0 what=3 target=com.android.internal.os.HandlerCaller$MyHandler } as service for ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} is already destroyed
+W/IInputConnectionWrapper( 6036): getSelectedText on inactive InputConnection
+W/cr_media( 6036): Requires BLUETOOTH permission
+W/IInputConnectionWrapper( 6036): endBatchEdit on inactive InputConnection
+I/chromium( 6069): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/IInputConnectionWrapper( 6036): beginBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper( 6036): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper( 6036): getTextAfterCursor on inactive InputConnection
+W/IInputConnectionWrapper( 6036): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper( 6036): endBatchEdit on inactive InputConnection
+W/cr_MediaCodecUtil( 6036): HW encoder for video/avc is not available on this device.
+W/SurfaceFlinger( 1400): couldn't log to binary event log: overflow.
+W/InputConnectionWrapper( 1789): Fixing selection indices to 0, 0
+W/SearchService( 2591): Abort, client detached.
+W/SearchService( 2591): Abort, client detached.
+E/eglCodecCommon( 6036): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6036): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6036): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6036): glUtilsParamSize: unknow param 0x000085b5
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@170adea
+E/eglCodecCommon( 6036): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6036): glUtilsParamSize: unknow param 0x000085b5
+I/DeviceTest( 6036): b5 title "got 14977791" stored 4000022
+W/RemoteFillService( 1608): Not handling { when=-3ms what=3 target=com.android.internal.os.HandlerCaller$MyHandler } as service for ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} is already destroyed
+W/UiObject2( 6036): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@27e5b; boundsInParent: Rect(0, 0 - 677, 44); boundsInScreen: Rect(221, 680 - 898, 724); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: /hugepage; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.khalsatorrent.cs3builder:id/tvUrl; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+W/audio_hw_generic( 1384): Not supplying enough data to HAL, expected position 154877 , only wrote 154800
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+W/audio_hw_generic( 1384): Not supplying enough data to HAL, expected position 460923 , only wrote 308880
+W/InputEventReceiver( 6036): Attempted to finish an input event but the input event receiver has already been disposed.
+E/SurfaceFlinger( 1400): Failed to find layer (com.khalsatorrent.cs3builder/com.khalsatorrent.cs3builder.MainActivity#1) in layer parent (no-parent).
+W/audio_hw_generic( 1384): Not supplying enough data to HAL, expected position 308945 , only wrote 308880
+E/memtrack( 1608): Couldn't load memtrack module
+W/android.os.Debug( 1608): failed to get memory consumption info: -1
+W/SessionLifecycleManager( 2591): Handover failed. Creating new session controller.
+W/LocationOracle( 2591): No location history returned by ContextManager
+E/PlaceStateUpdater( 2591): Received no places
+E/cklt    ( 1775): *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+E/cklt    ( 1775):     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+E/cklt    ( 1775): java.lang.RuntimeException: ManagedChannel allocation site
+E/cklt    ( 1775): 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+E/cklt    ( 1775): 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+E/cklt    ( 1775): 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+E/cklt    ( 1775): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+E/cklt    ( 1775): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+E/cklt    ( 1775): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1775): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+E/cklt    ( 1775): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+E/cklt    ( 1775): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+E/cklt    ( 1775): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+E/cklt    ( 1775): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+E/cklt    ( 1775): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1775): 	at java.lang.Thread.run(Thread.java:764)
+E/cklt    ( 1775): *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+E/cklt    ( 1775):     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+E/cklt    ( 1775): java.lang.RuntimeException: ManagedChannel allocation site
+E/cklt    ( 1775): 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+E/cklt    ( 1775): 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+E/cklt    ( 1775): 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+E/cklt    ( 1775): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+E/cklt    ( 1775): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+E/cklt    ( 1775): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1775): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+E/cklt    ( 1775): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+E/cklt    ( 1775): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+E/cklt    ( 1775): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+E/cklt    ( 1775): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+E/cklt    ( 1775): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1775): 	at java.lang.Thread.run(Thread.java:764)
+W/Conscrypt( 1775): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/PlaceStateUpdater( 2591): Received no places
+E/BeaconBle( 1775): Missing BluetoothAdapter [CONTEXT service_id=111 ]
+E/BeaconBle( 1775): Scan couldn't start for Places [CONTEXT service_id=111 ]
+W/Places  ( 1775): BLE failure while scanning - code 5
+W/Conscrypt( 1775): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1775): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/PlaceStateUpdater( 2591): Received no places
+W/OpenGLRenderer( 2485): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+W/LogUtils( 1775): [Places]: ?: getPlaceInfos (SLS) failure
+W/LogUtils( 1775): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1775): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1775): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1775): 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1775): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1775): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1775): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1775): 
+W/LogUtils( 1775): [CONTEXT service_id=253 ]
+W/LogUtils( 1775): [Places]: ?: Failed to download inference model weights SLS
+W/LogUtils( 1775): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1775): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1775): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1775): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1775): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1775): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1775): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1775): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1775): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1775): 
+W/LogUtils( 1775): [CONTEXT service_id=253 ]
+W/PlacesLogger( 1775): [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+W/audio_hw_generic( 1384): Not supplying enough data to HAL, expected position 616458 , only wrote 463680
+W/ActivityManager( 1608): Activity start request from 10077 stopped
+W/RippleUtils( 6036): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 6036): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 6036): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 6036): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/ContentStoreEUAS( 2591): Failed to commit the deferred actions
+E/SurfaceFlinger( 1400): Failed to find layer (SnapshotStartingWindow for taskId=14#0) in layer parent (no-parent).
+W/View    ( 6036): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 6036): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1608): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1608): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1608): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1608): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1608): 	at android.os.Binder.execTransact(Binder.java:674)
+W/InputConnectionWrapper( 1789): Fixing selection indices to 0, 0
+W/ktk     ( 1775): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/SurfaceFlinger( 1400): couldn't log to binary event log: overflow.
+W/SearchService( 2591): Abort, client detached.
+W/SearchService( 2591): Abort, client detached.
+W/SessionLifecycleManager( 2591): Handover failed. Creating new session controller.
+E/eglCodecCommon( 6036): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6036): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6036): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6036): glUtilsParamSize: unknow param 0x000085b5
+W/WindowManager( 1608): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@5da88a1
+W/Binder  ( 1608): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1608): java.lang.Throwable
+W/Binder  ( 1608): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1608): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1608): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+W/OpenGLRenderer( 2485): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+E/KernelCpuSpeedReader( 1608): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+W/ActivityManager( 1608): setHasOverlayUi called on unknown pid: 6036
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=26, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+E/ConnectivityService( 1608): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=25, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+W/zygote64( 1608): failed to open /acct/uid_99009/pid_6069/cgroup.procs: No such file or directory

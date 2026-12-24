@@ -1,0 +1,1 @@
+12-24 00:34:20.906  1789  1789 I Choreographer: Skipped 113 frames!  The application may be doing too much work on its main thread.
