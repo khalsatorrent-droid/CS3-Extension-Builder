@@ -1,0 +1,287 @@
+--------- beginning of main
+W/app_process( 6615): Unexpected CPU variant for x86: x86_64.
+W/app_process( 6615): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+W/libc    ( 6615): Access denied finding property "ro.product.name_for_attestation"
+W/main    ( 6615): type=1400 audit(0.0:75): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+W/libc    ( 6615): Access denied finding property "ro.product.brand_for_attestation"
+W/libc    ( 6615): Access denied finding property "ro.product.model_for_attestation"
+W/main    ( 6615): type=1400 audit(0.0:76): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+--------- beginning of system
+I/ActivityManager(  521): Force stopping com.khalsatorrent.cs3builder appid=10192 user=0: start instr
+W/main    ( 6615): type=1400 audit(0.0:77): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+I/ActivityManager(  521): Start proc 6627:com.khalsatorrent.cs3builder/u0a192 for added application com.khalsatorrent.cs3builder
+W/rent.cs3builder( 6627): Unexpected CPU variant for x86: x86_64.
+W/rent.cs3builder( 6627): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+W/rent.cs3builder( 6627): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+W/rent.cs3builder( 6627): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*4168958247])
+W/rent.cs3builder( 6627): ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116])
+W/ziparchive( 6627): Unable to open '/data/app/~~5C_UUTLh9fJY2rnNCDNG_g==/com.khalsatorrent.cs3builder.test-wfi3J5Zn9R-MrP5Ez9f08g==/base.dm': No such file or directory
+W/ziparchive( 6627): Unable to open '/data/app/~~5C_UUTLh9fJY2rnNCDNG_g==/com.khalsatorrent.cs3builder.test-wfi3J5Zn9R-MrP5Ez9f08g==/base.dm': No such file or directory
+W/ziparchive( 6627): Unable to open '/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.dm': No such file or directory
+W/ziparchive( 6627): Unable to open '/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.dm': No such file or directory
+W/rent.cs3builder( 6627): ClassLoaderContext shared library size mismatch. Expected=2, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]#PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}};PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116:/system/framework/android.test.base.jar*836642756:/data/app/~~5C_UUTLh9fJY2rnNCDNG_g==/com.khalsatorrent.cs3builder.test-wfi3J5Zn9R-MrP5Ez9f08g==/base.apk*870132460:/data/app/~~5C_UUTLh9fJY2rnNCDNG_g==/com.khalsatorrent.cs3builder.test-wfi3J5Zn9R-MrP5Ez9f08g==/base.apk!classes2.dex*2619127012:/data/app/~~5C_UUTLh9fJY2rnNCDNG_g==/com.khalsatorrent.cs3builder.test-wfi3J5Zn9R-MrP5Ez9f08g==/base.apk!classes3.dex*128868956:/data/app/~~5C_UUTLh9fJY2rnNCDNG_g==/com.khalsatorrent.cs3builder.test-wfi3J5Zn9R-MrP5Ez9f08g==/base.apk!classes4.dex*1501372917:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk*2698085657:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes2.dex*1741271873:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes3.dex*1051782400:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes4.dex*3544323801:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes5.dex*1962135034:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes6.dex*2955603461:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes7.dex*2967143144:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes8.dex*895796187:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes9.dex*108000494:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes10.dex*472697081])
+W/rent.cs3builder( 6627): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]#PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}};PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116:/system/framework/android.test.base.jar*836642756:/data/app/~~5C_UUTLh9fJY2rnNCDNG_g==/com.khalsatorrent.cs3builder.test-wfi3J5Zn9R-MrP5Ez9f08g==/base.apk*870132460:/data/app/~~5C_UUTLh9fJY2rnNCDNG_g==/com.khalsatorrent.cs3builder.test-wfi3J5Zn9R-MrP5Ez9f08g==/base.apk!classes2.dex*2619127012:/data/app/~~5C_UUTLh9fJY2rnNCDNG_g==/com.khalsatorrent.cs3builder.test-wfi3J5Zn9R-MrP5Ez9f08g==/base.apk!classes3.dex*128868956:/data/app/~~5C_UUTLh9fJY2rnNCDNG_g==/com.khalsatorrent.cs3builder.test-wfi3J5Zn9R-MrP5Ez9f08g==/base.apk!classes4.dex*1501372917:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk*2698085657:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes2.dex*1741271873:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes3.dex*1051782400:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes4.dex*3544323801:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes5.dex*1962135034:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes6.dex*2955603461:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes7.dex*2967143144:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes8.dex*895796187:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes9.dex*108000494:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes10.dex*472697081])
+W/rent.cs3builder( 6627): ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]#PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}};PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116:/system/framework/android.test.base.jar*836642756:/data/app/~~5C_UUTLh9fJY2rnNCDNG_g==/com.khalsatorrent.cs3builder.test-wfi3J5Zn9R-MrP5Ez9f08g==/base.apk*870132460:/data/app/~~5C_UUTLh9fJY2rnNCDNG_g==/com.khalsatorrent.cs3builder.test-wfi3J5Zn9R-MrP5Ez9f08g==/base.apk!classes2.dex*2619127012:/data/app/~~5C_UUTLh9fJY2rnNCDNG_g==/com.khalsatorrent.cs3builder.test-wfi3J5Zn9R-MrP5Ez9f08g==/base.apk!classes3.dex*128868956:/data/app/~~5C_UUTLh9fJY2rnNCDNG_g==/com.khalsatorrent.cs3builder.test-wfi3J5Zn9R-MrP5Ez9f08g==/base.apk!classes4.dex*1501372917:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk*2698085657:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes2.dex*1741271873:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes3.dex*1051782400:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes4.dex*3544323801:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes5.dex*1962135034:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes6.dex*2955603461:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes7.dex*2967143144:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes8.dex*895796187:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes9.dex*108000494:/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.apk!classes10.dex*472697081])
+W/ziparchive( 6627): Unable to open '/data/app/~~5C_UUTLh9fJY2rnNCDNG_g==/com.khalsatorrent.cs3builder.test-wfi3J5Zn9R-MrP5Ez9f08g==/base.dm': No such file or directory
+W/ziparchive( 6627): Unable to open '/data/app/~~5C_UUTLh9fJY2rnNCDNG_g==/com.khalsatorrent.cs3builder.test-wfi3J5Zn9R-MrP5Ez9f08g==/base.dm': No such file or directory
+W/ziparchive( 6627): Unable to open '/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.dm': No such file or directory
+W/ziparchive( 6627): Unable to open '/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.dm': No such file or directory
+I/ActivityManager(  521): Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 6627
+W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+W/Looper  (  836): Slow dispatch took 109ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@e08d20b m=0
+W/Looper  (  836): Slow delivery took 33ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.phone.PipController$$ExternalSyntheticLambda1@a834261 m=0
+W/system_server(  521): Long monitor contention with owner android.anim (542) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:58) waiters=3 in void com.android.server.wm.ActivityTaskManagerService$LocalService.setAccessibilityServiceUids(android.util.IntArray) for 127ms
+W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+W/Looper  (  836): Drained
+W/PageIndicator(  836): Total number of pages invalid: 0. Assuming 1 page.
+W/PageIndicator(  836): Total number of pages invalid: 0. Assuming 1 page.
+W/rent.cs3builder( 6627): Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (unsupported, reflection, allowed)
+W/rent.cs3builder( 6627): Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+W/ziparchive( 6627): Unable to open '/data/app/~~-fYq9jM-eDaNltx7OvQtOQ==/com.google.android.trichromelibrary_567263637-95ftWbD6-Jq1c682JL_fyg==/TrichromeLibrary.dm': No such file or directory
+W/ziparchive( 6627): Unable to open '/data/app/~~-fYq9jM-eDaNltx7OvQtOQ==/com.google.android.trichromelibrary_567263637-95ftWbD6-Jq1c682JL_fyg==/TrichromeLibrary.dm': No such file or directory
+W/rent.cs3builder( 6627): Entry not found
+W/rent.cs3builder( 6627): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+W/rent.cs3builder( 6627): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+W/rent.cs3builder( 6627): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+W/rent.cs3builder( 6627): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+W/rent.cs3builder( 6627): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+W/ocessService0:0( 6667): Unexpected CPU variant for x86: x86_64.
+W/ocessService0:0( 6667): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+E/ocessService0:0( 6667): Not starting debugger since process cannot load the jdwp agent.
+I/ActivityManager(  521): Start proc 6667:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.khalsatorrent.cs3builder/org.chromium.content.app.SandboxedProcessService0:0}
+W/UiDevice( 6627): Active window root not found.
+I/ActivityManager(  521): Flag disabled. Ignoring finishAttachApplication from uid: 99004. pid: 6667
+W/SystemServiceRegistry( 6667): No service published for: virtualdevice
+W/WindowOnBackDispatcher( 6627): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 6627): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+W/OpenGLRenderer( 6627): Unknown dataspace 0
+W/OpenGLRenderer( 6627): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+W/AccessibilityManagerService(  521):  wait for adding window timeout: 65
+W/ziparchive(  521): Unable to open '/data/app/~~Iww5Kr1vSniCWWeWVyJ02g==/com.khalsatorrent.cs3builder-Y5dVA9tDRsHFP0djQSpRsQ==/base.dm': No such file or directory
+W/WindowOnBackDispatcher(  836): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@958aaf6
+W/InputManager-JNI(  521): Input channel object '8ba04de Splash Screen com.khalsatorrent.cs3builder (client)' was disposed without first being removed with the input manager!
+W/SearchServiceCore( 1692): Abort, client detached.
+W/LocationOracle( 1692): getBestLocation(): no location is available
+W/CronetNetworkRqstWrppr( 1692): Upload request without a content type.
+W/LocationOracle( 1692): No location returned by GMS core getLastLocation()
+E/A       ( 1692): onError
+E/A       ( 1692): com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+E/A       ( 1692): 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+E/A       ( 1692): 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+E/A       ( 1692): 	at com.google.cd.g.a.f.e(PG:2)
+E/A       ( 1692): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+E/A       ( 1692): 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+E/A       ( 1692): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+E/A       ( 1692): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+E/A       ( 1692): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+E/A       ( 1692): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+E/A       ( 1692): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+E/A       ( 1692): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+E/A       ( 1692): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+E/A       ( 1692): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/A       ( 1692): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/A       ( 1692): 	at java.lang.Thread.run(Thread.java:1012)
+E/A       ( 1692): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+E/A       ( 1692): Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+E/A       ( 1692): 	... 15 more
+E/A       ( 1692): Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+E/A       ( 1692): 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+E/A       ( 1692): 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+E/A       ( 1692): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+E/A       ( 1692): 	... 12 more
+E/cr_CronetUrlRequestContext( 1692): Exception in upload method
+E/cr_CronetUrlRequestContext( 1692): com.google.android.apps.gsa.shared.r.d: Error code: 262182
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.i(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.l(PG:12)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.j.a(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.j.a(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.j.a(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.j.a(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.c.a(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.cancel(PG:17)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.i(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.l(PG:12)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.j.a(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.c.a(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.cd.g.a.f.e(PG:2)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+E/cr_CronetUrlRequestContext( 1692): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+E/cr_CronetUrlRequestContext( 1692): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/cr_CronetUrlRequestContext( 1692): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/cr_CronetUrlRequestContext( 1692): 	at java.lang.Thread.run(Thread.java:1012)
+E/cr_CronetUrlRequestContext( 1692): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+W/A       ( 1692): Failed to sync device settings.
+W/JobScheduler(  521): Job didn't exist in JobStore: 27d7288 #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+W/A       ( 1692): Failed to get connectivityLock in 4000 ms
+W/CronetNetworkRqstWrppr( 1692): Upload request without a content type.
+E/TaskPersister(  521): File error accessing recents directory (directory doesn't exist?).
+W/cr_media( 6627): BLUETOOTH_CONNECT permission is missing.
+W/cr_media( 6627): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+W/SystemServiceRegistry( 6667): No service published for: uimode
+E/chromium( 6667): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+E/chromium( 6667): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+W/A       ( 1692): [Download] response code: 400
+--------- beginning of kernel
+W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+E/SettingsToPropertiesMapper(  521): key=persist.device_config.storage_native_boot.transcode_compat_manifest value=com.yelp.android,0,com.yy.biu,0,com.groupme.android,0,air.tv.douyu.android,0,com.baidu.mbaby,0,com.vlocker.locker,0,com.znxh.hyhuo,0,com.yixia.xiaokaxiu,0 exceeds system property max length.
+W/BrightnessThrottler(  521): DeviceConfig ThermalBrightnessThrottlingData is null
+W/FillResponseEventLogger(  521): Shouldn't be logging AutofillFillRequestReported again for same event
+W/AutofillInlineSuggestionsRequestSession(  521): Never received an InlineSuggestionsRequest from the IME for 1073741824@201760503
+W/ServiceConnector.Impl(  521): mayInterruptIfRunning not supported - ignoring
+W/InputManager-JNI(  521): Input channel object '7e5da2e com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+W/WindowOnBackDispatcher( 1092): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 1092): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+W/PageIndicator( 1092): Total number of pages invalid: 0. Assuming 1 page.
+W/BcSmartspaceView( 1092): Current card is not present in the Adapter; cannot log.
+W/ProcessStats(  521): Tracking association SourceState{c05bd23 com.google.android.apps.nexuslauncher/10169 BFgs #14487} whose proc state 4 is better than process ProcessState{7be1dcc com.google.android.googlequicksearchbox:search/10132 pkg=com.google.android.googlequicksearchbox} proc state 14 (121 skipped)
+W/WindowOnBackDispatcher( 1692): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@2a3c241
+W/InputManager-JNI(  521): Input channel object '3f148b1 com.google.android.googlequicksearchbox/android.app.ContextImpl (client)' was disposed without first being removed with the input manager!
+W/PageIndicator(  836): Total number of pages invalid: 0. Assuming 1 page.
+E/DeviceConfig(  521): Parsing int failed for location_mode
+W/OpenGLRenderer( 6615): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+I/DeviceTest( 6627): s oldphp: 70 requests, ✓Home ✓Search ✓Title ○Play
+W/Settings( 2207): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+W/Settings( 2207): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+W/AppSearchIcing(  521): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+W/BcSmartspaceCard( 1092): No title view to update
+W/TextView( 1092): onProvideContentCaptureStructure(): calling assumeLayout()
+W/TextView( 1092): onProvideContentCaptureStructure(): calling assumeLayout()
+W/system_server(  521): Long monitor contention with owner android.anim (542) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:58) waiters=2 in void com.android.server.wm.Session.setWallpaperZoomOut(android.os.IBinder, float) for 115ms
+W/Looper  (  836): Slow dispatch took 70ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@a2c52e4 m=0
+W/Looper  (  836): Slow delivery took 42ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@678f34d m=0
+W/Looper  (  836): Drained
+W/Looper  (  836): Slow dispatch took 49ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.RemoteTransitionHandler$1$$ExternalSyntheticLambda0@e8e3313 m=0
+W/A       ( 1692): Didn't find the session (MAIN_FEED, true)
+W/A       ( 1692): Didn't find the session (MAIN_FEED, false)
+W/Looper  (  521): Slow dispatch took 102ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@caee99c> m=0
+W/A       ( 1692): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+W/AccessibilityManagerService(  521):  wait for adding window timeout: 67
+W/A       ( 1692): RenderableStreamDataSource#loadData - failed precheck
+W/A       ( 1692): DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@a2bea12)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.w.ap.invokeSuspend(PG:5)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.w.ap.invoke(PG:1)
+W/A       ( 1692): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1692): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.v.bb.f(PG:2)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.v.bb.d(PG:15)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.v.an.invokeSuspend(PG:1)
+W/A       ( 1692): 	at i.c.b.a.a.resumeWith(PG:4)
+W/A       ( 1692): 	at kotlinx.coroutines.bk.run(PG:14)
+W/A       ( 1692): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+W/A       ( 1692): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/A       ( 1692): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/A       ( 1692): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/A       ( 1692): 	at com.google.android.libraries.i.k.run(PG:2)
+W/A       ( 1692): 	at com.google.android.libraries.i.p.run(PG:4)
+W/A       ( 1692): 	at java.lang.Thread.run(Thread.java:1012)
+W/A       ( 1692): Fetch failed. Renderable stream failure reason: USER_SIGNED_OUT
+W/A       ( 1692): DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@a2bea12)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+W/A       ( 1692): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1692): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+W/A       ( 1692): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1692): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+W/A       ( 1692): 	at i.c.b.a.a.resumeWith(PG:4)
+W/A       ( 1692): 	at kotlinx.coroutines.bk.run(PG:14)
+W/A       ( 1692): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+W/A       ( 1692): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/A       ( 1692): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/A       ( 1692): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/A       ( 1692): 	at com.google.android.libraries.i.k.run(PG:2)
+W/A       ( 1692): 	at com.google.android.libraries.i.p.run(PG:4)
+W/A       ( 1692): 	at java.lang.Thread.run(Thread.java:1012)
+W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+I/ActivityManager(  521): Force stopping com.khalsatorrent.cs3builder appid=10192 user=0: finished inst
+E/ActivityManager(  521): Unable to freeze binder for 6627: -11
+I/ActivityManager(  521): Killing 6627:com.khalsatorrent.cs3builder/u0a192 (adj 0): stop com.khalsatorrent.cs3builder due to finished inst
+I/ActivityManager(  521): Killing 6667:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i4 (adj 0): isolated not needed
+W/ActivityTaskManager(  521): Force removing ActivityRecord{acb6192 u0 com.khalsatorrent.cs3builder/.MainActivity t12 f}}: app died, no saved state
+W/InputManager-JNI(  521): Input channel object '237d668 com.khalsatorrent.cs3builder/com.khalsatorrent.cs3builder.MainActivity (client)' was disposed without first being removed with the input manager!
+W/PageIndicator(  836): Total number of pages invalid: 0. Assuming 1 page.
+W/Looper  (  836): Slow delivery took 85ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.PinnedStackListenerForwarder$PinnedTaskListenerImpl$$ExternalSyntheticLambda1@eee7749 m=0
+W/A       ( 1692): Failed RenderableStream callback; SubscriptionCallbacks#onError(Throwable) called.
+W/A       ( 1692): com.google.android.apps.search.googleapp.discover.v.i: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@a2bea12)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.v.ak.a(PG:1)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:17)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+W/A       ( 1692): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1692): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+W/A       ( 1692): 	at i.c.b.a.a.resumeWith(PG:4)
+W/A       ( 1692): 	at kotlinx.coroutines.bk.run(PG:14)
+W/A       ( 1692): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+W/A       ( 1692): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/A       ( 1692): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/A       ( 1692): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/A       ( 1692): 	at com.google.android.libraries.i.k.run(PG:2)
+W/A       ( 1692): 	at com.google.android.libraries.i.p.run(PG:4)
+W/A       ( 1692): 	at java.lang.Thread.run(Thread.java:1012)
+W/A       ( 1692): Caused by: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@a2bea12)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+W/A       ( 1692): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1692): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+W/A       ( 1692): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+W/A       ( 1692): 	... 13 more
+W/Looper  (  836): Slow dispatch took 57ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@f57384e m=0
+W/Looper  (  836): Drained
+W/View    ( 1692): requestLayout() improperly called by android.widget.FrameLayout{260d82f V.E...... ......ID 0,0-1080,550 #7f0b0fee app:id/googleapp_discover_header_container} during layout: running second layout pass
+W/AccessibilityManagerService(  521):  wait for adding window timeout: 65
+E/A       ( 1692): disposing SearchServiceClient after timeout []

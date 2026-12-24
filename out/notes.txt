@@ -1,0 +1,11 @@
+s token: 26 requests, ✓Home ✓Search ✓Title ✓Play
+s algo: 75 requests, ✓Home ✓Search ✓Title ✓Play
+s live: 60 requests, ✓Home ✓Search ✓Title ✓Play
+s halim: 37 requests, ✓Home ✓Search ✓Title ✓Play
+s oldphp: 70 requests, ✓Home ✓Search ✓Title ○Play
+s lara: 76 requests, ✓Home ✓Search ✓Title ✓Play
+s more: 31 requests, ✓Home ✓Search ✓Title ✓Play
+s grouped: 105 requests, ✓Home ✓Search ✓Title ✓Play
+s built: 77 requests, ✓Home ✓Search ✓Title ✓Play
+s twostep: 73 requests, ✓Home ✓Search ✓Title ✓Play
+s nuxt: 78 requests, ✓Home ✓Search ✓Title ✓Play
