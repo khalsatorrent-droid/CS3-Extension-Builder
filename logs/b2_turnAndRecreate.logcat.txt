@@ -1,0 +1,276 @@
+--------- beginning of main
+W/Conscrypt( 1769): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1769): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1769): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1769): [Places]: ?: Failed to download inference model weights SLS
+W/LogUtils( 1769): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1769): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1769): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1769): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1769): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1769): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1769): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1769): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1769): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1769): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1769): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1769): 
+W/LogUtils( 1769): [CONTEXT service_id=253 ]
+W/PlacesLogger( 1769): [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+E/PlaceStateUpdater( 2645): Received no places
+W/LogUtils( 1769): [Places]: ?: getPlaceInfos (SLS) failure
+W/LogUtils( 1769): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1769): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1769): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1769): 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1769): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1769): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1769): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1769): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1769): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1769): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1769): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1769): 
+W/LogUtils( 1769): [CONTEXT service_id=253 ]
+W/OpenGLRenderer( 5518): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+W/InputDispatcher( 1606): channel '98ccbd0 Toast (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+E/InputDispatcher( 1606): channel '98ccbd0 Toast (server)' ~ Channel is unrecoverably broken and will be disposed!
+W/InputDispatcher( 1606): Attempted to unregister already unregistered input channel '98ccbd0 Toast (server)'
+W/zygote64( 1606): failed to open /acct/uid_99006/pid_5920/cgroup.procs: No such file or directory
+--------- beginning of system
+E/TaskPersister( 1606): File error accessing recents directory (directory doesn't exist?).
+E/ActivityThread( 2645): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/ErrorReporter( 2645): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2645): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2645): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2645): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2645): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2645): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2645): 	... 9 more
+W/app_process( 6034): Unexpected CPU variant for X86 using defaults: x86_64
+W/zygote64( 6043): Unexpected CPU variant for X86 using defaults: x86_64
+W/System  ( 6043): ClassLoader referenced unknown path: 
+W/RippleUtils( 6043): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/ContentStoreEUAS( 2645): Failed to commit the deferred actions
+W/RippleUtils( 6043): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 6043): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/cr_VariationsUtils( 6043): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+I/chromium( 6043): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/ResourceType( 6043): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 6043): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+W/cr_ChildProcLH( 6043): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+E//system/bin/webview_zygote32( 6077): failed to make and chown /acct/uid_99007: Permission denied
+E/Zygote  ( 6077): createProcessGroup(99007, 0) failed: Permission denied
+I/chromium( 6043): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+W//system/bin/webview_zygote32( 6077): Unexpected CPU variant for X86 using defaults: x86_64
+E/asset   ( 6103): setgid: Operation not permitted
+E/SurfaceFlinger( 1399): ro.sf.lcd_density must be defined as a build property
+W/ChimeraConfigurator( 2157): Error syncing flags: qoq: COMMIT_TIMEOUT
+W/ChimeraConfigService( 2157): Retry attempt was throttled.
+W/View    ( 6043): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 6043): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1606): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1606): java.lang.Throwable
+W/Binder  ( 1606): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1606): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1606): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1606): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1606): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1606): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1606): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1606): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1606): 	at android.os.Binder.execTransact(Binder.java:674)
+W/cr_CrashFileManager( 6043): /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Crash Reports does not exist or is not a directory
+W/ktk     ( 1769): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/InputConnectionWrapper( 1783): Fixing selection indices to 0, 0
+W/SurfaceFlinger( 1399): couldn't log to binary event log: overflow.
+W/SearchService( 2645): Abort, client detached.
+I/chromium( 6077): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_media( 6043): Requires BLUETOOTH permission
+W/InputConnectionWrapper( 1783): Fixing selection indices to 0, 0
+W/cr_MediaCodecUtil( 6043): HW encoder for video/avc is not available on this device.
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+W/WindowManager( 1606): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@2fb3fe5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/BufferQueueProducer( 1399): [Toast#0] cancelBuffer: BufferQueue has been abandoned
+W/WindowManager( 1606): Failed looking up window callers=com.android.server.wm.WindowManagerService.windowForClientLocked:5704 com.android.server.wm.WindowManagerService.removeWindow:1687 com.android.server.wm.Session.remove:216 
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+W/LocalDisplayAdapter( 1606): Unable to find color mode 0, ignoring request.
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/SurfaceFlinger( 1399): Failed to find layer (BlackSurface#1) in layer parent (no-parent).
+E/SurfaceFlinger( 1399): Failed to find layer (BlackSurface#2) in layer parent (no-parent).
+E/SurfaceFlinger( 1399): Failed to find layer (BlackSurface#3) in layer parent (no-parent).
+E/SurfaceFlinger( 1399): Failed to find layer (BlackSurface#0) in layer parent (no-parent).
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/TaskPersister( 1606): File error accessing recents directory (directory doesn't exist?).
+W/LocalDisplayAdapter( 1606): Unable to find color mode 0, ignoring request.
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+W/RemoteFillService( 1606): Not handling { when=-5ms what=3 target=com.android.internal.os.HandlerCaller$MyHandler } as service for ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} is already destroyed
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+W/WindowManager( 1606): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@bafdd2a
+E/memtrack( 1606): Couldn't load memtrack module
+W/android.os.Debug( 1606): failed to get memory consumption info: -1
+E/memtrack( 1606): Couldn't load memtrack module
+W/android.os.Debug( 1606): failed to get memory consumption info: -1
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/BufferQueueProducer( 1399): [Toast#0] cancelBuffer: BufferQueue has been abandoned
+W/WindowManager( 1606): Failed looking up window callers=com.android.server.wm.WindowManagerService.windowForClientLocked:5704 com.android.server.wm.WindowManagerService.removeWindow:1687 com.android.server.wm.Session.remove:216 
+I/DeviceTest( 6043): b2 tabs before: 2
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+W/AutofillManager( 6043): Session -917971215 could not be restored
+W/RippleUtils( 6043): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 6043): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+W/cr_AwAutofillManager( 6043): Application attempted to call on a destroyed AwAutofillManager
+W/cr_AwAutofillManager( 6043): java.lang.Throwable
+W/cr_AwAutofillManager( 6043): 	at aep.a(PG:28)
+W/cr_AwAutofillManager( 6043): 	at aes.setNativeAutofillProvider(PG:257)
+W/cr_AwAutofillManager( 6043): 	at org.chromium.android_webview.AwContents.nativeDestroy(Native Method)
+W/cr_AwAutofillManager( 6043): 	at org.chromium.android_webview.AwContents.c(PG:914)
+W/cr_AwAutofillManager( 6043): 	at aeS.run(PG:4)
+W/cr_AwAutofillManager( 6043): 	at agQ.handleMessage(PG:15)
+W/cr_AwAutofillManager( 6043): 	at agN.a(PG:7)
+W/cr_AwAutofillManager( 6043): 	at org.chromium.android_webview.AwContents.f(PG:310)
+W/cr_AwAutofillManager( 6043): 	at aeI.run(Unknown Source:2)
+W/cr_AwAutofillManager( 6043): 	at android.os.Handler.handleCallback(Handler.java:789)
+W/cr_AwAutofillManager( 6043): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+W/cr_AwAutofillManager( 6043): 	at android.os.Looper.loop(Looper.java:164)
+W/cr_AwAutofillManager( 6043): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+W/cr_AwAutofillManager( 6043): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwAutofillManager( 6043): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+W/cr_AwAutofillManager( 6043): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+W/Vision  ( 2157): Request of optional module download of ocr failed.
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+I/DeviceTest( 6043): b2 tabs after: 2, page "http://lab.test/popup", address http://lab.test/popup
+W/View    ( 6043): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 6043): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1606): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1606): java.lang.Throwable
+W/Binder  ( 1606): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1606): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1606): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1606): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1606): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1606): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1606): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1606): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1606): 	at android.os.Binder.execTransact(Binder.java:674)
+W/ktk     ( 1769): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+W/AutofillManager( 6043): Session -437775328 could not be restored
+W/RippleUtils( 6043): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 6043): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/View    ( 6043): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 6043): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1606): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1606): java.lang.Throwable
+W/Binder  ( 1606): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1606): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1606): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1606): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1606): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1606): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1606): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1606): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1606): 	at android.os.Binder.execTransact(Binder.java:674)
+W/ktk     ( 1769): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/AutofillManager( 6043): Session 2029329553 could not be restored
+W/RippleUtils( 6043): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 6043): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/View    ( 6043): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 6043): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1606): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1606): java.lang.Throwable
+W/Binder  ( 1606): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1606): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1606): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1606): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1606): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1606): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1606): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1606): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1606): 	at android.os.Binder.execTransact(Binder.java:674)
+W/ktk     ( 1769): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/RemoteFillService( 1606): Not handling { when=-2ms what=3 target=com.android.internal.os.HandlerCaller$MyHandler } as service for ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} is already destroyed
+W/RemoteFillService( 1606): Not handling { when=-1ms what=3 target=com.android.internal.os.HandlerCaller$MyHandler } as service for ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} is already destroyed
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 6043): glUtilsParamSize: unknow param 0x000085b5
+W/SessionLifecycleManager( 2645): Handover failed. Creating new session controller.
+W/LocationOracle( 2645): No location history returned by ContextManager
+E/ActivityThread( 2645): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/WindowManager( 1606): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@272b004
+W/Binder  ( 1606): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1606): java.lang.Throwable
+W/Binder  ( 1606): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1606): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1606): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+E/KernelCpuSpeedReader( 1606): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+W/ErrorReporter( 2645): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2645): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2645): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2645): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2645): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2645): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2645): 	... 9 more
+W/zygote64( 1606): failed to open /acct/uid_99007/pid_6077/cgroup.procs: No such file or directory
+E/ConnectivityService( 1606): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=25, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+W/ActivityManager( 1606): setHasOverlayUi called on unknown pid: 6043
+E/ConnectivityService( 1606): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=24, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]

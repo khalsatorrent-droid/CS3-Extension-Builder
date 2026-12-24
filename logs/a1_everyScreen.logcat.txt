@@ -1,0 +1,156 @@
+--------- beginning of main
+W/app_process( 4546): Unexpected CPU variant for X86 using defaults: x86_64
+E/memtrack( 1606): Couldn't load memtrack module
+W/android.os.Debug( 1606): failed to get memory consumption info: -1
+E/memtrack( 1606): Couldn't load memtrack module
+W/android.os.Debug( 1606): failed to get memory consumption info: -1
+W/Vision  ( 2157): Request of optional module download of ocr failed.
+E/memtrack( 1606): Couldn't load memtrack module
+W/android.os.Debug( 1606): failed to get memory consumption info: -1
+E/memtrack( 1606): Couldn't load memtrack module
+W/android.os.Debug( 1606): failed to get memory consumption info: -1
+W/ErrorReporter( 2645): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2645): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2645): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2645): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2645): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2645): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2645): 	... 9 more
+--------- beginning of system
+E/memtrack( 1606): Couldn't load memtrack module
+W/android.os.Debug( 1606): failed to get memory consumption info: -1
+E/ActivityThread( 2645): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/ErrorReporter( 2645): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2645): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2645): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2645): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2645): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2645): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2645): 	... 9 more
+E/BatteryStatsService( 1606): modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
+W/app_process( 4573): Unexpected CPU variant for X86 using defaults: x86_64
+W/zygote64( 4583): Unexpected CPU variant for X86 using defaults: x86_64
+W/System  ( 4583): ClassLoader referenced unknown path: 
+W/RippleUtils( 4583): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 4583): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/SQLiteLog( 2645): (1) no such table: blob_table
+E/ContentStoreEUAS( 2645): Failed to commit the deferred actions
+E/cr_VariationsUtils( 4583): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+E/cr_VariationsUtils( 4583): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed (No such file or directory)
+I/chromium( 4583): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/zygote  ( 4612): Unexpected CPU variant for X86 using defaults: x86_64
+W/cr_ChildProcLH( 4583): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+W/ResourceType( 4583): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 4583): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+E//system/bin/webview_zygote32( 4638): failed to make and chown /acct/uid_99000: Permission denied
+E/Zygote  ( 4638): createProcessGroup(99000, 0) failed: Permission denied
+W//system/bin/webview_zygote32( 4638): Unexpected CPU variant for X86 using defaults: x86_64
+E/asset   ( 4661): setgid: Operation not permitted
+E/SurfaceFlinger( 1399): ro.sf.lcd_density must be defined as a build property
+W/acm     ( 4612): copyMemory is missing from platform - proto runtime falling back to safer methods.
+W/cr_CrashFileManager( 4583): /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Crash Reports does not exist or is not a directory
+W/SurfaceFlinger( 1399): couldn't log to binary event log: overflow.
+W/SurfaceFlinger( 1399): couldn't log to binary event log: overflow.
+W/SearchService( 2645): Abort, client detached.
+W/SearchService( 2645): Abort, client detached.
+W/Nearby  ( 1769): Failed attempt #3 out of 3 for RestoreDeviceName [CONTEXT service_id=49 ]
+W/Nearby  ( 1769): java.lang.IllegalStateException: BluetoothAdapter not ready yet!
+W/Nearby  ( 1769): 	at ajpy.d(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Nearby  ( 1769): 	at ajpx.run(Unknown Source:0)
+W/Nearby  ( 1769): 	at bwuj.call(Unknown Source:0)
+W/Nearby  ( 1769): 	at bwuo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Nearby  ( 1769): 	at bwuo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):9)
+W/Nearby  ( 1769): 	at ajpw.run(Unknown Source:0)
+W/Nearby  ( 1769): 	at java.lang.Thread.run(Thread.java:764)
+W/Nearby  ( 1769): 	at sow.run(Unknown Source:0)
+W/Nearby  ( 1769): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/Nearby  ( 1769): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/Nearby  ( 1769): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/Nearby  ( 1769): 	at java.lang.Thread.run(Thread.java:764)
+E/TaskPersister( 1606): File error accessing recents directory (directory doesn't exist?).
+W/LocalDisplayAdapter( 1606): Unable to find color mode 0, ignoring request.
+W/DisplayManagerService( 1606): Failed to notify process 3686 that displays changed, assuming it died.
+W/DisplayManagerService( 1606): android.os.DeadObjectException
+W/DisplayManagerService( 1606): 	at android.os.BinderProxy.transactNative(Native Method)
+W/DisplayManagerService( 1606): 	at android.os.BinderProxy.transact(Binder.java:748)
+W/DisplayManagerService( 1606): 	at android.hardware.display.IDisplayManagerCallback$Stub$Proxy.onDisplayEvent(IDisplayManagerCallback.java:81)
+W/DisplayManagerService( 1606): 	at com.android.server.display.DisplayManagerService$CallbackRecord.notifyDisplayEventAsync(DisplayManagerService.java:1314)
+W/DisplayManagerService( 1606): 	at com.android.server.display.DisplayManagerService.deliverDisplayEvent(DisplayManagerService.java:1133)
+W/DisplayManagerService( 1606): 	at com.android.server.display.DisplayManagerService.-wrap7(Unknown Source:0)
+W/DisplayManagerService( 1606): 	at com.android.server.display.DisplayManagerService$DisplayManagerHandler.handleMessage(DisplayManagerService.java:1241)
+W/DisplayManagerService( 1606): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+W/DisplayManagerService( 1606): 	at android.os.Looper.loop(Looper.java:164)
+W/DisplayManagerService( 1606): 	at android.os.HandlerThread.run(HandlerThread.java:65)
+W/DisplayManagerService( 1606): 	at com.android.server.ServiceThread.run(ServiceThread.java:46)
+W/LocalDisplayAdapter( 1606): Unable to find color mode 0, ignoring request.
+E/memtrack( 1606): Couldn't load memtrack module
+W/android.os.Debug( 1606): failed to get memory consumption info: -1
+E/memtrack( 1606): Couldn't load memtrack module
+W/android.os.Debug( 1606): failed to get memory consumption info: -1
+W/SessionLifecycleManager( 2645): Handover failed. Creating new session controller.
+W/LocationOracle( 2645): No location history returned by ContextManager
+E/ActivityThread( 2645): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/ErrorReporter( 2645): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2645): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2645): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2645): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2645): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2645): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2645): 	... 9 more
+E/PlaceStateUpdater( 2645): Received no places
+E/SurfaceFlinger( 1399): ro.sf.lcd_density must be defined as a build property
+W/WindowManager( 1606): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@46df710
+W/Binder  ( 1606): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1606): java.lang.Throwable
+W/Binder  ( 1606): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1606): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1606): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+E/KernelCpuSpeedReader( 1606): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/KernelUidCpuFreqTimeReader( 1606): Failed to read /proc/uid_time_in_state: java.io.FileNotFoundException: /proc/uid_time_in_state (No such file or directory)
+W/zygote  ( 2645): Long monitor contention with owner NonUserFacing5 (2866) at boolean com.google.android.apps.gsa.staticplugins.r.o.aNT()(SourceFile:79) waiters=0 in void com.google.android.apps.gsa.staticplugins.r.o.b(com.google.android.libraries.f.c.f) for 152ms
+E/PlaceStateUpdater( 2645): Received no places
+E/BeaconBle( 1769): Missing BluetoothAdapter [CONTEXT service_id=111 ]
+E/BeaconBle( 1769): Scan couldn't start for Places [CONTEXT service_id=111 ]
+W/Places  ( 1769): BLE failure while scanning - code 5

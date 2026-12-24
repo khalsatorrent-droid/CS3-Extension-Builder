@@ -1,0 +1,400 @@
+W/zygote64( 1606): failed to open /acct/uid_99003/pid_5345/cgroup.procs: No such file or directory
+W/zygote64( 5518): Unexpected CPU variant for X86 using defaults: x86_64
+E/wo.OverlayController( 2645): Error notfying client
+E/wo.OverlayController( 2645): android.os.DeadObjectException
+E/wo.OverlayController( 2645): 	at android.os.BinderProxy.transactNative(Native Method)
+E/wo.OverlayController( 2645): 	at android.os.BinderProxy.transact(Binder.java:748)
+E/wo.OverlayController( 2645): 	at com.google.android.libraries.j.f.aI(SourceFile:8)
+E/wo.OverlayController( 2645): 	at com.google.android.libraries.gsa.e.a.g.A(SourceFile:55)
+E/wo.OverlayController( 2645): 	at com.google.android.libraries.gsa.e.a.p.xe(SourceFile:31)
+E/wo.OverlayController( 2645): 	at com.google.android.libraries.gsa.e.a.p.onMeasure(SourceFile:208)
+E/wo.OverlayController( 2645): 	at android.view.View.measure(View.java:22002)
+E/wo.OverlayController( 2645): 	at android.view.ViewGroup.measureChildWithMargins(ViewGroup.java:6580)
+E/wo.OverlayController( 2645): 	at android.widget.FrameLayout.onMeasure(FrameLayout.java:185)
+E/wo.OverlayController( 2645): 	at android.view.View.measure(View.java:22002)
+E/wo.OverlayController( 2645): 	at android.view.ViewGroup.measureChildWithMargins(ViewGroup.java:6580)
+E/wo.OverlayController( 2645): 	at android.widget.LinearLayout.measureChildBeforeLayout(LinearLayout.java:1514)
+E/wo.OverlayController( 2645): 	at android.widget.LinearLayout.measureVertical(LinearLayout.java:806)
+E/wo.OverlayController( 2645): 	at android.widget.LinearLayout.onMeasure(LinearLayout.java:685)
+E/wo.OverlayController( 2645): 	at android.view.View.measure(View.java:22002)
+E/wo.OverlayController( 2645): 	at android.view.ViewGroup.measureChildWithMargins(ViewGroup.java:6580)
+E/wo.OverlayController( 2645): 	at android.widget.FrameLayout.onMeasure(FrameLayout.java:185)
+E/wo.OverlayController( 2645): 	at com.android.internal.policy.DecorView.onMeasure(DecorView.java:721)
+E/wo.OverlayController( 2645): 	at android.view.View.measure(View.java:22002)
+E/wo.OverlayController( 2645): 	at android.view.ViewRootImpl.performMeasure(ViewRootImpl.java:2410)
+E/wo.OverlayController( 2645): 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:2155)
+E/wo.OverlayController( 2645): 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:1386)
+E/wo.OverlayController( 2645): 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:6733)
+E/wo.OverlayController( 2645): 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:911)
+E/wo.OverlayController( 2645): 	at android.view.Choreographer.doCallbacks(Choreographer.java:723)
+E/wo.OverlayController( 2645): 	at android.view.Choreographer.doFrame(Choreographer.java:658)
+E/wo.OverlayController( 2645): 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:897)
+E/wo.OverlayController( 2645): 	at android.os.Handler.handleCallback(Handler.java:789)
+E/wo.OverlayController( 2645): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+E/wo.OverlayController( 2645): 	at android.os.Looper.loop(Looper.java:164)
+E/wo.OverlayController( 2645): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+E/wo.OverlayController( 2645): 	at java.lang.reflect.Method.invoke(Native Method)
+E/wo.OverlayController( 2645): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+E/wo.OverlayController( 2645): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+E/NowRemoteClient( 2645): skipping logEndstates, service is null
+E/OverlaySController( 2645): Failed to send status update
+E/OverlaySController( 2645): android.os.DeadObjectException
+E/OverlaySController( 2645): 	at android.os.BinderProxy.transactNative(Native Method)
+E/OverlaySController( 2645): 	at android.os.BinderProxy.transact(Binder.java:748)
+E/OverlaySController( 2645): 	at com.google.android.libraries.j.f.xa(SourceFile:15)
+E/OverlaySController( 2645): 	at com.google.android.libraries.gsa.e.a.j.a(SourceFile:65)
+E/OverlaySController( 2645): 	at com.google.android.libraries.gsa.e.a.n.handleMessage(SourceFile:114)
+E/OverlaySController( 2645): 	at android.os.Handler.dispatchMessage(Handler.java:101)
+E/OverlaySController( 2645): 	at android.os.Looper.loop(Looper.java:164)
+E/OverlaySController( 2645): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+E/OverlaySController( 2645): 	at java.lang.reflect.Method.invoke(Native Method)
+E/OverlaySController( 2645): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+E/OverlaySController( 2645): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+E/wo.OverlayController( 2645): Error notfying client
+E/wo.OverlayController( 2645): android.os.DeadObjectException
+E/wo.OverlayController( 2645): 	at android.os.BinderProxy.transactNative(Native Method)
+E/wo.OverlayController( 2645): 	at android.os.BinderProxy.transact(Binder.java:748)
+E/wo.OverlayController( 2645): 	at com.google.android.libraries.j.f.aI(SourceFile:8)
+E/wo.OverlayController( 2645): 	at com.google.android.libraries.gsa.e.a.g.A(SourceFile:55)
+E/wo.OverlayController( 2645): 	at com.google.android.libraries.gsa.e.a.p.xe(SourceFile:31)
+E/wo.OverlayController( 2645): 	at com.google.android.libraries.gsa.e.a.p.onMeasure(SourceFile:208)
+E/wo.OverlayController( 2645): 	at android.view.View.measure(View.java:22002)
+E/wo.OverlayController( 2645): 	at android.view.ViewGroup.measureChildWithMargins(ViewGroup.java:6580)
+E/wo.OverlayController( 2645): 	at android.widget.FrameLayout.onMeasure(FrameLayout.java:185)
+E/wo.OverlayController( 2645): 	at android.view.View.measure(View.java:22002)
+E/wo.OverlayController( 2645): 	at android.view.ViewGroup.measureChildWithMargins(ViewGroup.java:6580)
+E/wo.OverlayController( 2645): 	at android.widget.LinearLayout.measureChildBeforeLayout(LinearLayout.java:1514)
+E/wo.OverlayController( 2645): 	at android.widget.LinearLayout.measureVertical(LinearLayout.java:806)
+E/wo.OverlayController( 2645): 	at android.widget.LinearLayout.onMeasure(LinearLayout.java:685)
+E/wo.OverlayController( 2645): 	at android.view.View.measure(View.java:22002)
+E/wo.OverlayController( 2645): 	at android.view.ViewGroup.measureChildWithMargins(ViewGroup.java:6580)
+E/wo.OverlayController( 2645): 	at android.widget.FrameLayout.onMeasure(FrameLayout.java:185)
+E/wo.OverlayController( 2645): 	at com.android.internal.policy.DecorView.onMeasure(DecorView.java:721)
+E/wo.OverlayController( 2645): 	at android.view.View.measure(View.java:22002)
+E/wo.OverlayController( 2645): 	at android.view.ViewRootImpl.performMeasure(ViewRootImpl.java:2410)
+E/wo.OverlayController( 2645): 	at android.view.ViewRootImpl.measureHierarchy(ViewRootImpl.java:1498)
+E/wo.OverlayController( 2645): 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:1751)
+E/wo.OverlayController( 2645): 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:1386)
+E/wo.OverlayController( 2645): 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:6733)
+E/wo.OverlayController( 2645): 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:911)
+E/wo.OverlayController( 2645): 	at android.view.Choreographer.doCallbacks(Choreographer.java:723)
+E/wo.OverlayController( 2645): 	at android.view.Choreographer.doFrame(Choreographer.java:658)
+E/wo.OverlayController( 2645): 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:897)
+E/wo.OverlayController( 2645): 	at android.os.Handler.handleCallback(Handler.java:789)
+E/wo.OverlayController( 2645): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+E/wo.OverlayController( 2645): 	at android.os.Looper.loop(Looper.java:164)
+E/wo.OverlayController( 2645): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+E/wo.OverlayController( 2645): 	at java.lang.reflect.Method.invoke(Native Method)
+E/wo.OverlayController( 2645): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+E/wo.OverlayController( 2645): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+W/zygote64( 5518): Class android.support.v4.a.k failed lock verification and will run slower.
+W/zygote64( 5518): Common causes for lock verification issues are non-optimized dex code
+W/zygote64( 5518): and incorrect proguard optimizations.
+W/zygote64( 5518): Class com.google.android.gms.common.j failed lock verification and will run slower.
+E/OverlaySController( 2645): Calling with an invalid UID, the interface will not work
+E/OverlaySController( 2645): Invalid version
+W/zygote64( 5518): Class com.google.android.gms.internal.aY failed lock verification and will run slower.
+W/zygote64( 5518): Class com.google.android.gms.internal.bd failed lock verification and will run slower.
+E/SurfaceFlinger( 1399): ro.sf.lcd_density must be defined as a build property
+W/SessionLifecycleManager( 2645): Handover failed. Creating new session controller.
+W/LocationOracle( 2645): No location history returned by ContextManager
+W/ErrorReporter( 2645): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2645): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2645): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2645): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2645): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2645): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2645): 	... 9 more
+E/cklt    ( 1769): *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+E/cklt    ( 1769):     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+E/cklt    ( 1769): java.lang.RuntimeException: ManagedChannel allocation site
+E/cklt    ( 1769): 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+E/cklt    ( 1769): 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+E/cklt    ( 1769): 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+E/cklt    ( 1769): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+E/cklt    ( 1769): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+E/cklt    ( 1769): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1769): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+E/cklt    ( 1769): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+E/cklt    ( 1769): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+E/cklt    ( 1769): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+E/cklt    ( 1769): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+E/cklt    ( 1769): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1769): 	at java.lang.Thread.run(Thread.java:764)
+E/PlaceStateUpdater( 2645): Received no places
+E/PlaceStateUpdater( 2645): Received no places
+W/Conscrypt( 1769): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1769): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1769): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/BeaconBle( 1769): Scan couldn't start for Places [CONTEXT service_id=111 ]
+W/Places  ( 1769): BLE failure while scanning - code 5
+W/Conscrypt( 1769): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1769): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1769): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/PlaceStateUpdater( 2645): Received no places
+E/SurfaceFlinger( 1399): Failed to find layer (BlackSurface#0) in layer parent (no-parent).
+E/SurfaceFlinger( 1399): Failed to find layer (BlackSurface#0) in layer parent (no-parent).
+E/SurfaceFlinger( 1399): Failed to find layer (BlackSurface#1) in layer parent (no-parent).
+E/SurfaceFlinger( 1399): Failed to find layer (BlackSurface#2) in layer parent (no-parent).
+W/LogUtils( 1769): [Places]: ?: Failed to download inference model weights SLS
+W/LogUtils( 1769): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1769): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1769): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1769): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1769): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1769): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1769): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1769): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1769): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1769): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1769): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1769): 
+W/LogUtils( 1769): [CONTEXT service_id=253 ]
+W/PlacesLogger( 1769): [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+W/LogUtils( 1769): [Places]: ?: getPlaceInfos (SLS) failure
+W/LogUtils( 1769): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1769): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1769): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1769): 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1769): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1769): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1769): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1769): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1769): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1769): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1769): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1769): 
+W/LogUtils( 1769): [CONTEXT service_id=253 ]
+--------- beginning of system
+E/TaskPersister( 1606): File error accessing recents directory (directory doesn't exist?).
+E/ActivityThread( 2645): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/ErrorReporter( 2645): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2645): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2645): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2645): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2645): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2645): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2645): 	... 9 more
+W/app_process( 5588): Unexpected CPU variant for X86 using defaults: x86_64
+W/zygote64( 5597): Unexpected CPU variant for X86 using defaults: x86_64
+W/System  ( 5597): ClassLoader referenced unknown path: 
+E/ContentStoreEUAS( 2645): Failed to commit the deferred actions
+W/RippleUtils( 5597): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 5597): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/cr_VariationsUtils( 5597): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+I/chromium( 5597): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_ChildProcLH( 5597): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+W/ResourceType( 5597): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 5597): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+E//system/bin/webview_zygote32( 5628): failed to make and chown /acct/uid_99004: Permission denied
+E/Zygote  ( 5628): createProcessGroup(99004, 0) failed: Permission denied
+W//system/bin/webview_zygote32( 5628): Unexpected CPU variant for X86 using defaults: x86_64
+I/chromium( 5597): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+E/asset   ( 5648): setgid: Operation not permitted
+E/SurfaceFlinger( 1399): ro.sf.lcd_density must be defined as a build property
+E/AndroidIME( 1783): bpw: View is not attached to window yet.
+W/View    ( 5597): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 5597): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1606): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1606): java.lang.Throwable
+W/Binder  ( 1606): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1606): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1606): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1606): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1606): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1606): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1606): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1606): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1606): 	at android.os.Binder.execTransact(Binder.java:674)
+W/cr_CrashFileManager( 5597): /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Crash Reports does not exist or is not a directory
+W/ktk     ( 1769): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/InputConnectionWrapper( 1783): Fixing selection indices to 0, 0
+W/SurfaceFlinger( 1399): couldn't log to binary event log: overflow.
+W/SurfaceFlinger( 1399): couldn't log to binary event log: overflow.
+W/SearchService( 2645): Abort, client detached.
+W/WindowManager( 1606): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@75dce38
+E/WorkerRegistryImpl( 2645): getWorker() is called after WorkerRegistry disposal.
+E/WorkerRegistryImpl( 2645): getWorker() is called after WorkerRegistry disposal.
+W/InputConnectionWrapper( 1783): Fixing selection indices to 0, 0
+E/TaskPersister( 1606): File error accessing recents directory (directory doesn't exist?).
+I/chromium( 5628): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_media( 5597): Requires BLUETOOTH permission
+W/IInputConnectionWrapper( 5597): beginBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper( 5597): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper( 5597): getTextAfterCursor on inactive InputConnection
+W/IInputConnectionWrapper( 5597): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper( 5597): endBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper( 5597): beginBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper( 5597): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper( 5597): getTextAfterCursor on inactive InputConnection
+W/IInputConnectionWrapper( 5597): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper( 5597): endBatchEdit on inactive InputConnection
+W/cr_MediaCodecUtil( 5597): HW encoder for video/avc is not available on this device.
+W/InputConnectionWrapper( 1783): Fixing selection indices to 0, 0
+E/eglCodecCommon( 5597): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5597): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5597): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5597): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5597): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5597): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5597): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5597): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5597): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5597): glUtilsParamSize: unknow param 0x000085b5
+W/RemoteFillService( 1606): Not handling { when=-5ms what=3 target=com.android.internal.os.HandlerCaller$MyHandler } as service for ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} is already destroyed
+E/eglCodecCommon( 5597): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5597): glUtilsParamSize: unknow param 0x000085b5
+W/SessionLifecycleManager( 2645): Handover failed. Creating new session controller.
+W/LocationOracle( 2645): No location history returned by ContextManager
+E/ActivityThread( 2645): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+E/Tee     ( 2645): Incorrect start position: startPosition: 2135323647, mBufferBegin: 0, mBufferEnd: 372480
+W/ErrorReporter( 2645): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2645): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2645): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2645): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2645): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393241 | No splits possible, buffers rewound.
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.Tee.aED(SourceFile:31)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.am.mT(SourceFile:44)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	... 9 more
+E/eglCodecCommon( 5597): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5597): glUtilsParamSize: unknow param 0x000085b5
+E/PlaceStateUpdater( 2645): Received no places
+E/PlaceStateUpdater( 2645): Received no places
+E/cklt    ( 1769): *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+E/cklt    ( 1769):     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+E/cklt    ( 1769): java.lang.RuntimeException: ManagedChannel allocation site
+E/cklt    ( 1769): 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+E/cklt    ( 1769): 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+E/cklt    ( 1769): 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+E/cklt    ( 1769): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+E/cklt    ( 1769): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+E/cklt    ( 1769): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1769): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+E/cklt    ( 1769): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+E/cklt    ( 1769): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+E/cklt    ( 1769): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+E/cklt    ( 1769): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+E/cklt    ( 1769): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1769): 	at java.lang.Thread.run(Thread.java:764)
+E/BeaconBle( 1769): Scan couldn't start for Places [CONTEXT service_id=111 ]
+W/Places  ( 1769): BLE failure while scanning - code 5
+W/Conscrypt( 1769): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1769): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1769): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/PlaceStateUpdater( 2645): Received no places
+W/Conscrypt( 1769): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1769): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1769): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1769): [Places]: ?: Failed to download inference model weights SLS
+W/LogUtils( 1769): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1769): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1769): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1769): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1769): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1769): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1769): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1769): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1769): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1769): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1769): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1769): 
+W/LogUtils( 1769): [CONTEXT service_id=253 ]
+W/PlacesLogger( 1769): [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+W/LogUtils( 1769): [Places]: ?: getPlaceInfos (SLS) failure
+W/LogUtils( 1769): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1769): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1769): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1769): 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1769): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1769): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1769): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1769): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1769): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1769): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1769): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1769): 
+W/LogUtils( 1769): [CONTEXT service_id=253 ]
+E/eglCodecCommon( 5597): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5597): glUtilsParamSize: unknow param 0x000085b5
+W/ActivityManager( 1606): Scheduling restart of crashed service com.khalsatorrent.cs3builder/org.chromium.content.app.SandboxedProcessService0 in 1000ms
+W/zygote64( 1606): failed to open /acct/uid_99004/pid_5628/cgroup.procs: No such file or directory
+E/KernelCpuSpeedReader( 1606): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/KernelUidCpuFreqTimeReader( 1606): Failed to read /proc/uid_time_in_state: java.io.FileNotFoundException: /proc/uid_time_in_state (No such file or directory)
+W/cr_ChildProcessConn( 5597): onServiceDisconnected (crash or killed by oom): pid=5628
+W/OpenGLRenderer( 5518): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+I/DeviceTest( 5597): a3 front after back: com.google.android.apps.nexuslauncher
+W/RippleUtils( 5597): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 5597): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/ContentStoreEUAS( 2645): Failed to commit the deferred actions
+W/SurfaceFlinger( 1399): couldn't log to binary event log: overflow.
+W/SearchService( 2645): Abort, client detached.
+W/SessionLifecycleManager( 2645): Handover failed. Creating new session controller.
+E/ActivityThread( 2645): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/ErrorReporter( 2645): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2645): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2645): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2645): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2645): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2645): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2645): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2645): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2645): 	... 9 more
+W/WindowManager( 1606): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@49cc898
+W/Binder  ( 1606): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1606): java.lang.Throwable
+W/Binder  ( 1606): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1606): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1606): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+W/ActivityManager( 1606): setHasOverlayUi called on unknown pid: 5597
+E/ConnectivityService( 1606): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=18, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]

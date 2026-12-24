@@ -1,0 +1,13 @@
+a2 status: ✓ Ready to generate · 12 req · 0 API
+a5 tabs before 2 after 2, page "http://wpmovies.test/movie/silent-river/"
+a3 front after back: com.google.android.apps.nexuslauncher
+a4 snapshots of error pages: []
+a4 recents: [http://lab.test, http://wpmovies.test]
+b1 tabs after a popup storm: 6 [http://lab.test/popstorm 100, null 0, null 0, null 0, null 0, null 0], in front: (no answer)
+b1 tabs after tapping it: 6
+b1 tabs after a self closing popup: 1
+b2 tabs before: 2
+b2 tabs after: 2, page "http://lab.test/popup", address http://lab.test/popup
+b4 requests: 276
+b4 requests after: 1293
+b5 title "got 14977791" stored 4000022
