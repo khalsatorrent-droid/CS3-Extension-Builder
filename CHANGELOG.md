@@ -4,6 +4,9 @@ All notable changes to CS3 Extension Builder will be documented in this file.
 
 ## [Unreleased]
 
+## [2.0.29] - 2026-12-24
+
+
 ### Extensions
 - **Works on many more kinds of sites.** Tested on 30 made-up sites now (15 before), with ads, pop-ups and visits in any order mixed in: home, search, details, episodes and links work on all of them
 - New: sites that keep their data inside the page (Next, Nuxt, Laravel), sites that ask for a key or a page code first, download sites with in-between pages, players built by a script, "load more" lists, Algolia search, live TV
