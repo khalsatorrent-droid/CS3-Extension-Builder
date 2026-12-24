@@ -1,0 +1,303 @@
+--------- beginning of main
+W/Binder  ( 1634): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1634): java.lang.Throwable
+W/Binder  ( 1634): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1634): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1634): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+W/zygote64( 1634): failed to open /acct/uid_99000/pid_4449/cgroup.procs: No such file or directory
+W/audio_hw_generic( 1385): Not supplying enough data to HAL, expected position 5987581 , only wrote 5834880
+--------- beginning of system
+E/TaskPersister( 1634): File error accessing recents directory (directory doesn't exist?).
+E/ActivityThread( 2589): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/ErrorReporter( 2589): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2589): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2589): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2589): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2589): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2589): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2589): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2589): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2589): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2589): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2589): 	... 9 more
+W/app_process( 5892): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1634): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: start instr
+W/zygote64( 5901): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1634): Start proc 5901:com.khalsatorrent.cs3builder/u0a77 for added application com.khalsatorrent.cs3builder
+W/System  ( 5901): ClassLoader referenced unknown path: 
+I/ActivityManager( 1634): START u0 {flg=0x10008000 cmp=com.khalsatorrent.cs3builder/.MainActivity} from uid 10077
+W/RippleUtils( 5901): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 5901): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/OpenGLRenderer( 2515): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+E/ContentStoreEUAS( 2589): Failed to commit the deferred actions
+I/chromium( 5901): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_ChildProcLH( 5901): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+W/ResourceType( 5901): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 5901): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+I/chromium( 5901): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+E//system/bin/webview_zygote32( 5935): failed to make and chown /acct/uid_99001: Permission denied
+E/Zygote  ( 5935): createProcessGroup(99001, 0) failed: Permission denied
+W//system/bin/webview_zygote32( 5935): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1634): Start proc 5935:com.android.chrome:sandboxed_process0/u0i1 for webview_service com.khalsatorrent.cs3builder/org.chromium.content.app.SandboxedProcessService0
+E/asset   ( 5964): setgid: Operation not permitted
+E/SurfaceFlinger( 1401): ro.sf.lcd_density must be defined as a build property
+I/ActivityManager( 1634): Displayed com.khalsatorrent.cs3builder/.MainActivity: +805ms
+E/SurfaceFlinger( 1401): Failed to find layer (Splash Screen com.khalsatorrent.cs3builder#0) in layer parent (no-parent).
+W/cr_CrashFileManager( 5901): /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Crash Reports does not exist or is not a directory
+W/SurfaceFlinger( 1401): couldn't log to binary event log: overflow.
+W/SearchService( 2589): Abort, client detached.
+W/SearchService( 2589): Abort, client detached.
+I/chromium( 5935): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_media( 5901): Requires BLUETOOTH permission
+W/cr_MediaCodecUtil( 5901): HW encoder for video/avc is not available on this device.
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/WorkerRegistryImpl( 2589): getWorker() is called after WorkerRegistry disposal.
+E/WorkerRegistryImpl( 2589): getWorker() is called after WorkerRegistry disposal.
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+W/ChimeraConfigurator( 2153): Error syncing flags: qoq: COMMIT_TIMEOUT
+W/ChimeraConfigService( 2153): Retry attempt was throttled.
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag bindle_flags__bloblobber_blob to integer.
+W/PhenotypeToGsaConfigs( 2589): Can't format flag bindle_flags__velour_jar to integer.
+E/TaskPersister( 1634): File error accessing recents directory (directory doesn't exist?).
+W/audio_hw_generic( 1385): Not supplying enough data to HAL, expected position 5835035 , only wrote 5834880
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+W/UiObject2( 5901): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@31842; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 2082 - 1036, 2141); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: 🎯 Pick element → CSS selector; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: android:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+W/View    ( 5901): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 5901): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1634): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1634): java.lang.Throwable
+W/Binder  ( 1634): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1634): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1634): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1634): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1634): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1634): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1634): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1634): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1634): 	at android.os.Binder.execTransact(Binder.java:674)
+W/ktk     ( 1771): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/WindowManager( 1634): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@9920804
+I/ActivityManager( 1634): Killing 3591:com.google.android.configupdater/u0a4 (adj 906): empty #17
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/BufferQueueProducer( 1401): [Toast#0] cancelBuffer: BufferQueue has been abandoned
+W/WindowManager( 1634): Failed looking up window callers=com.android.server.wm.WindowManagerService.windowForClientLocked:5704 com.android.server.wm.WindowManagerService.removeWindow:1687 com.android.server.wm.Session.remove:216 
+E/SurfaceFlinger( 1401): Failed to find layer (com.khalsatorrent.cs3builder/com.khalsatorrent.cs3builder.MainActivity#1) in layer parent (no-parent).
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+W/InputEventReceiver( 5901): Attempted to finish an input event but the input event receiver has already been disposed.
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/memtrack( 1634): Couldn't load memtrack module
+W/android.os.Debug( 1634): failed to get memory consumption info: -1
+E/memtrack( 1634): Couldn't load memtrack module
+W/android.os.Debug( 1634): failed to get memory consumption info: -1
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+W/WindowManager( 1634): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@58ea51e
+E/memtrack( 1634): Couldn't load memtrack module
+W/android.os.Debug( 1634): failed to get memory consumption info: -1
+E/memtrack( 1634): Couldn't load memtrack module
+W/android.os.Debug( 1634): failed to get memory consumption info: -1
+W/WindowManager( 1634): Failed looking up window callers=com.android.server.wm.WindowManagerService.windowForClientLocked:5704 com.android.server.wm.WindowManagerService.removeWindow:1687 com.android.server.wm.Session.remove:216 
+W/RemoteFillService( 1634): Not handling { when=-5ms what=3 target=com.android.internal.os.HandlerCaller$MyHandler } as service for ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} is already destroyed
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/memtrack( 1634): Couldn't load memtrack module
+W/android.os.Debug( 1634): failed to get memory consumption info: -1
+E/memtrack( 1634): Couldn't load memtrack module
+W/android.os.Debug( 1634): failed to get memory consumption info: -1
+E/memtrack( 1634): Couldn't load memtrack module
+W/android.os.Debug( 1634): failed to get memory consumption info: -1
+E/memtrack( 1634): Couldn't load memtrack module
+W/android.os.Debug( 1634): failed to get memory consumption info: -1
+W/Vision  ( 2153): Request of optional module download of ocr failed.
+W/UiDevice( 5901): Timed out waiting 1000ms on the condition.
+W/UiDevice( 5901): java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
+W/UiDevice( 5901): 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
+W/UiDevice( 5901): 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:220)
+W/UiDevice( 5901): 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:98)
+W/UiDevice( 5901): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:775)
+W/UiDevice( 5901): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:739)
+W/UiDevice( 5901): 	at com.khalsatorrent.cs3builder.Phone.menu(Phone.kt:140)
+W/UiDevice( 5901): 	at com.khalsatorrent.cs3builder.DeviceTest.c2_picker(DeviceTest.kt:297)
+W/UiDevice( 5901): 	at java.lang.reflect.Method.invoke(Native Method)
+W/UiDevice( 5901): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+W/UiDevice( 5901): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+W/UiDevice( 5901): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+W/UiDevice( 5901): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+W/UiDevice( 5901): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 5901): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+W/UiDevice( 5901): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+W/UiDevice( 5901): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+W/UiDevice( 5901): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+W/UiDevice( 5901): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 5901): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 5901): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 5901): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 5901): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 5901): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 5901): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 5901): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+W/UiDevice( 5901): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+W/UiDevice( 5901): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+W/UiDevice( 5901): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 5901): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 5901): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 5901): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 5901): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 5901): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 5901): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 5901): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+W/UiDevice( 5901): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+W/UiDevice( 5901): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+W/UiDevice( 5901): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+W/UiDevice( 5901): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+W/UiDevice( 5901): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+W/audio_hw_generic( 1385): Not supplying enough data to HAL, expected position 6877444 , only wrote 6356880
+W/UiObject2( 5901): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@52994; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 1848 - 1036, 1907); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Saved selector picks; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: android:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+W/audio_hw_generic( 1385): Not supplying enough data to HAL, expected position 6356933 , only wrote 6356880
+E/SurfaceFlinger( 1401): Failed to find layer (PopupWindow:9c0bea0#0) in layer parent (no-parent).
+W/InputEventReceiver( 5901): Attempted to finish an input event but the input event receiver has already been disposed.
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/memtrack( 1634): Couldn't load memtrack module
+W/android.os.Debug( 1634): failed to get memory consumption info: -1
+W/SessionLifecycleManager( 2589): Handover failed. Creating new session controller.
+W/LocationOracle( 2589): No location history returned by ContextManager
+E/ActivityThread( 2589): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/SpeechLevelGenerator( 2589): Really low audio levels detected. The audio input may have issues.
+W/ErrorReporter( 2589): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2589): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2589): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2589): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2589): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2589): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2589): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2589): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2589): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2589): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2589): 	... 9 more
+E/PlaceStateUpdater( 2589): Received no places
+E/cklt    ( 1771): *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+E/cklt    ( 1771):     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+E/cklt    ( 1771): java.lang.RuntimeException: ManagedChannel allocation site
+E/cklt    ( 1771): 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+E/cklt    ( 1771): 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+E/cklt    ( 1771): 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+E/cklt    ( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+E/cklt    ( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+E/cklt    ( 1771): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1771): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+E/cklt    ( 1771): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+E/cklt    ( 1771): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+E/cklt    ( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+E/cklt    ( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+E/cklt    ( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1771): 	at java.lang.Thread.run(Thread.java:764)
+E/PlaceStateUpdater( 2589): Received no places
+E/BeaconBle( 1771): Missing BluetoothAdapter [CONTEXT service_id=111 ]
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/BeaconBle( 1771): Scan couldn't start for Places [CONTEXT service_id=111 ]
+W/Places  ( 1771): BLE failure while scanning - code 5
+E/PlaceStateUpdater( 2589): Received no places
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5901): glUtilsParamSize: unknow param 0x000085b5
+W/LogUtils( 1771): [Places]: ?: Failed to download inference model weights SLS
+W/LogUtils( 1771): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1771): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1771): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1771): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1771): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1771): 
+W/LogUtils( 1771): [CONTEXT service_id=253 ]
+W/PlacesLogger( 1771): [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+W/LogUtils( 1771): [Places]: ?: getPlaceInfos (SLS) failure
+W/LogUtils( 1771): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1771): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1771): 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1771): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1771): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1771): 
+W/LogUtils( 1771): [CONTEXT service_id=253 ]
+W/WindowManager( 1634): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@a781f9b
+I/ActivityManager( 1634): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: finished inst
+I/ActivityManager( 1634): Killing 5901:com.khalsatorrent.cs3builder/u0a77 (adj 0): stop com.khalsatorrent.cs3builder
+W/Binder  ( 1634): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1634): java.lang.Throwable
+W/Binder  ( 1634): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1634): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1634): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+I/ActivityManager( 1634): Killing 5935:com.android.chrome:sandboxed_process0/u0a77i1 (adj 0): isolated not needed
+E/KernelCpuSpeedReader( 1634): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/KernelUidCpuFreqTimeReader( 1634): Failed to read /proc/uid_time_in_state: java.io.FileNotFoundException: /proc/uid_time_in_state (No such file or directory)

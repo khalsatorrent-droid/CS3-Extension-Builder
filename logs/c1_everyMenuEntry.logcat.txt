@@ -1,0 +1,500 @@
+W/UiDevice( 4394): 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:220)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:98)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:775)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:739)
+W/UiDevice( 4394): 	at com.khalsatorrent.cs3builder.Phone.menu(Phone.kt:140)
+W/UiDevice( 4394): 	at com.khalsatorrent.cs3builder.DeviceTest.c1_everyMenuEntry(DeviceTest.kt:282)
+W/UiDevice( 4394): 	at java.lang.reflect.Method.invoke(Native Method)
+W/UiDevice( 4394): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+W/UiDevice( 4394): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+W/UiDevice( 4394): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+W/UiDevice( 4394): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 4394): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+W/UiDevice( 4394): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+W/UiDevice( 4394): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 4394): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+W/UiDevice( 4394): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+W/UiDevice( 4394): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+W/UiDevice( 4394): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+W/UiDevice( 4394): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+W/UiDevice( 4394): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+W/UiObject2( 4394): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1effd7; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 2040 - 1036, 2099); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Copy page URL; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: android:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+W/WindowManager( 1634): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@780d053
+W/UiDevice( 4394): Timed out waiting 1000ms on the condition.
+W/UiDevice( 4394): java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
+W/UiDevice( 4394): 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:220)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:98)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:775)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:739)
+W/UiDevice( 4394): 	at com.khalsatorrent.cs3builder.Phone.menu(Phone.kt:140)
+W/UiDevice( 4394): 	at com.khalsatorrent.cs3builder.DeviceTest.c1_everyMenuEntry(DeviceTest.kt:282)
+W/UiDevice( 4394): 	at java.lang.reflect.Method.invoke(Native Method)
+W/UiDevice( 4394): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+W/UiDevice( 4394): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+W/UiDevice( 4394): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+W/UiDevice( 4394): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 4394): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+W/UiDevice( 4394): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+W/UiDevice( 4394): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 4394): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+W/UiDevice( 4394): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+W/UiDevice( 4394): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+W/UiDevice( 4394): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+W/UiDevice( 4394): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+W/UiDevice( 4394): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+W/UiObject2( 4394): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@206839; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 2172 - 1036, 2208); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Show cookies for this site; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: android:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+W/InputEventReceiver( 4394): Attempted to finish an input event but the input event receiver has already been disposed.
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+W/UiDevice( 4394): Timed out waiting 1000ms on the condition.
+W/UiDevice( 4394): java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
+W/UiDevice( 4394): 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:220)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:98)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:775)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:739)
+W/UiDevice( 4394): 	at com.khalsatorrent.cs3builder.Phone.menu(Phone.kt:140)
+W/UiDevice( 4394): 	at com.khalsatorrent.cs3builder.DeviceTest.c1_everyMenuEntry(DeviceTest.kt:282)
+W/UiDevice( 4394): 	at java.lang.reflect.Method.invoke(Native Method)
+W/UiDevice( 4394): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+W/UiDevice( 4394): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+W/UiDevice( 4394): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+W/UiDevice( 4394): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 4394): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+W/UiDevice( 4394): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+W/UiDevice( 4394): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 4394): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+W/UiDevice( 4394): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+W/UiDevice( 4394): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+W/UiDevice( 4394): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+W/UiDevice( 4394): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+W/UiDevice( 4394): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+W/ActivityManager( 1634): Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+E/memtrack( 1634): Couldn't load memtrack module
+W/android.os.Debug( 1634): failed to get memory consumption info: -1
+E/FirebaseInstanceId( 4651): Token retrieval failed: INVALID_SENDER
+W/audio_hw_generic( 1385): Not supplying enough data to HAL, expected position 8790861 , only wrote 4396320
+W/UiObject2( 4394): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@225f41; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 1848 - 1036, 1907); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Saved selector picks; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: android:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+W/audio_hw_generic( 1385): Not supplying enough data to HAL, expected position 4396371 , only wrote 4396320
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+W/WindowManager( 1634): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@f26614a
+W/UiDevice( 4394): Timed out waiting 1000ms on the condition.
+W/UiDevice( 4394): java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
+W/UiDevice( 4394): 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:220)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:98)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:775)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:739)
+W/UiDevice( 4394): 	at com.khalsatorrent.cs3builder.Phone.menu(Phone.kt:140)
+W/UiDevice( 4394): 	at com.khalsatorrent.cs3builder.DeviceTest.c1_everyMenuEntry(DeviceTest.kt:282)
+W/UiDevice( 4394): 	at java.lang.reflect.Method.invoke(Native Method)
+W/UiDevice( 4394): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+W/UiDevice( 4394): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+W/UiDevice( 4394): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+W/UiDevice( 4394): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 4394): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+W/UiDevice( 4394): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+W/UiDevice( 4394): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 4394): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+W/UiDevice( 4394): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+W/UiDevice( 4394): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+W/UiDevice( 4394): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+W/UiDevice( 4394): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+W/UiDevice( 4394): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+W/audio_hw_generic( 1385): Not supplying enough data to HAL, expected position 4823392 , only wrote 4610880
+W/UiObject2( 4394): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@238f54; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 1716 - 1036, 1775); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Forward; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: android:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+W/audio_hw_generic( 1385): Not supplying enough data to HAL, expected position 4610932 , only wrote 4610880
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+W/WindowManager( 1634): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@c44f433
+E/memtrack( 1634): Couldn't load memtrack module
+W/android.os.Debug( 1634): failed to get memory consumption info: -1
+W/UiObject2( 4394): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@252101; boundsInParent: Rect(0, 0 - 594, 59); boundsInScreen: Rect(310, 1554 - 904, 1613); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Pause capture; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: android:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+W/UiObject2( 4394): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@265113; boundsInParent: Rect(0, 0 - 594, 59); boundsInScreen: Rect(310, 1554 - 904, 1613); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Pause capture; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: android:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+E/memtrack( 1634): Couldn't load memtrack module
+W/android.os.Debug( 1634): failed to get memory consumption info: -1
+E/memtrack( 1634): Couldn't load memtrack module
+W/android.os.Debug( 1634): failed to get memory consumption info: -1
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+W/UiDevice( 4394): Timed out waiting 1000ms on the condition.
+W/UiDevice( 4394): java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
+W/UiDevice( 4394): 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:220)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:98)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:775)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:739)
+W/UiDevice( 4394): 	at com.khalsatorrent.cs3builder.Phone.menu(Phone.kt:140)
+W/UiDevice( 4394): 	at com.khalsatorrent.cs3builder.DeviceTest.c1_everyMenuEntry(DeviceTest.kt:282)
+W/UiDevice( 4394): 	at java.lang.reflect.Method.invoke(Native Method)
+W/UiDevice( 4394): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+W/UiDevice( 4394): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+W/UiDevice( 4394): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+W/UiDevice( 4394): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 4394): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+W/UiDevice( 4394): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+W/UiDevice( 4394): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 4394): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+W/UiDevice( 4394): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+W/UiDevice( 4394): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+W/UiDevice( 4394): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+W/UiDevice( 4394): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+W/UiDevice( 4394): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+W/audio_hw_generic( 1385): Not supplying enough data to HAL, expected position 5451603 , only wrote 5032080
+W/UiObject2( 4394): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@2788a7; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 2112 - 1036, 2171); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Clear cookies & site data; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: android:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+W/audio_hw_generic( 1385): Not supplying enough data to HAL, expected position 5032234 , only wrote 5032080
+W/InputEventReceiver( 4394): Attempted to finish an input event but the input event receiver has already been disposed.
+E/memtrack( 1634): Couldn't load memtrack module
+W/android.os.Debug( 1634): failed to get memory consumption info: -1
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+W/UiObject2( 4394): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@290b50; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 630 - 1036, 689); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: 📤 Share page; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: android:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+I/ActivityManager( 1634): START u0 {act=android.intent.action.CHOOSER cmp=android/com.android.internal.app.ChooserActivity (has extras)} from uid 10077
+W/zygote64( 5729): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1634): Start proc 5729:android:ui/1000 for activity android/com.android.internal.app.ChooserActivity
+W/zygote64( 5746): Unexpected CPU variant for X86 using defaults: x86_64
+W/android:ui( 5729): type=1400 audit(0.0:38): avc: granted { getattr } for path="/" dev="rootfs" ino=2 scontext=u:r:system_app:s0 tcontext=u:object_r:rootfs:s0 tclass=dir
+I/ActivityManager( 1634): Start proc 5746:com.google.android.ext.services/u0a13 for service com.google.android.ext.services/android.ext.services.resolver.LRResolverRankerService
+W/android:ui( 5729): type=1400 audit(0.0:40): avc: granted { getattr } for path="/" dev="rootfs" ino=2 scontext=u:r:system_app:s0 tcontext=u:object_r:rootfs:s0 tclass=dir
+E/SurfaceFlinger( 1401): ro.sf.lcd_density must be defined as a build property
+I/ActivityManager( 1634): Displayed android/com.android.internal.app.ChooserActivity: +380ms
+W/zygote64( 5769): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1634): Start proc 5769:com.google.android.apps.docs:UploadToFolder/u0a44 for service com.google.android.apps.docs/.drive.directsharing.ChooserTargetService
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/zygote64( 5769): The String#value field is not present on Android versions >= 6.0
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/zygote64( 1634): Long monitor contention with owner android.anim (1695) at void com.android.server.wm.WindowSurfacePlacer.lambda$-com_android_server_wm_WindowSurfacePlacer_5337()(WindowSurfacePlacer.java:107) waiters=0 in void com.android.server.wm.WindowManagerService$H.handleMessage(android.os.Message) for 162ms
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+I/ActivityManager( 1634): Start proc 5791:com.google.android.apps.docs/u0a44 for broadcast com.google.android.apps.docs/.mendel.MendelReceiver
+W/zygote64( 5791): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1634): Killing 2254:com.google.android.deskclock/u0a67 (adj 906): empty #17
+E/zygote64( 5791): The String#value field is not present on Android versions >= 6.0
+W/main-FieldDefinition( 5791): Ignoring isIndexed constraint as field also has uniqueness constraint (on just this field, and therefore SQLite will have to create an index on that. For field: com.google.android.apps.docs.database.common.FieldDefinition$a@bde8348
+W/TaskScheduler0-CoreComponentFactoryImpl( 5791): RetainedComponent will not be retained if  eec does not inherit FragmentActivity and fulfill lfi contract.
+W/GAv4    ( 5791): CampaignTrackingReceiver is not registered, not exported or is disabled. Installation campaign tracking is not possible. See http://goo.gl/8Rd3yj for instructions.
+W/Open database in background-DatabaseHelper( 5791): Creating a new database at version 227 for /data/user/0/com.google.android.apps.docs/databases/DocList.db
+W/SystemServiceRegistry( 1771): No service published for: persistent_data_block
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+I/ActivityManager( 1634): Killing 4528:com.google.android.videos/u0a71 (adj 906): empty #17
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+I/ActivityManager( 1634): Killing 4651:com.google.android.youtube/u0a76 (adj 906): empty #17
+E/ConnectivityService( 1634): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=11, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/UiObject2( 4394): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@2a3f24; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 234 - 1036, 293); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: ＋ New tab; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: android:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+W/BroadcastQueue( 1634): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+W/BroadcastQueue( 1634): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+W/WindowManager( 1634): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@dc8f734
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/BufferQueueProducer( 1401): [Toast#0] cancelBuffer: BufferQueue has been abandoned
+W/WindowManager( 1634): Failed looking up window callers=com.android.server.wm.WindowManagerService.windowForClientLocked:5704 com.android.server.wm.WindowManagerService.removeWindow:1687 com.android.server.wm.Session.remove:216 
+W/UiObject2( 4394): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@2b2423; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 630 - 1036, 689); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: ✕ Close this tab; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: android:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+W/UiDevice( 4394): Timed out waiting 1000ms on the condition.
+W/UiDevice( 4394): java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
+W/UiDevice( 4394): 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:220)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:98)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:775)
+W/UiDevice( 4394): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:739)
+W/UiDevice( 4394): 	at com.khalsatorrent.cs3builder.Phone.menu(Phone.kt:140)
+W/UiDevice( 4394): 	at com.khalsatorrent.cs3builder.DeviceTest.c1_everyMenuEntry(DeviceTest.kt:282)
+W/UiDevice( 4394): 	at java.lang.reflect.Method.invoke(Native Method)
+W/UiDevice( 4394): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+W/UiDevice( 4394): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+W/UiDevice( 4394): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+W/UiDevice( 4394): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+W/UiDevice( 4394): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 4394): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+W/UiDevice( 4394): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+W/UiDevice( 4394): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 4394): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 4394): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+W/UiDevice( 4394): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+W/UiDevice( 4394): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+W/UiDevice( 4394): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+W/UiDevice( 4394): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+W/UiDevice( 4394): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+W/audio_hw_generic( 1385): Not supplying enough data to HAL, expected position 6326035 , only wrote 5680080
+W/UiObject2( 4394): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@2c10a3; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 1980 - 1036, 2039); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Clear captured logs; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: android:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+W/audio_hw_generic( 1385): Not supplying enough data to HAL, expected position 5680235 , only wrote 5680080
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+W/SessionLifecycleManager( 2589): Handover failed. Creating new session controller.
+W/LocationOracle( 2589): No location history returned by ContextManager
+E/ActivityThread( 2589): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/SpeechLevelGenerator( 2589): Really low audio levels detected. The audio input may have issues.
+W/ErrorReporter( 2589): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2589): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2589): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2589): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2589): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2589): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2589): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2589): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2589): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2589): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2589): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2589): 	... 9 more
+E/SurfaceFlinger( 1401): ro.sf.lcd_density must be defined as a build property
+E/PlaceStateUpdater( 2589): Received no places
+E/PlaceStateUpdater( 2589): Received no places
+E/BeaconBle( 1771): Missing BluetoothAdapter [CONTEXT service_id=111 ]
+E/cklt    ( 1771): *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+E/cklt    ( 1771):     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+E/cklt    ( 1771): java.lang.RuntimeException: ManagedChannel allocation site
+E/cklt    ( 1771): 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+E/cklt    ( 1771): 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+E/cklt    ( 1771): 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+E/cklt    ( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+E/cklt    ( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+E/cklt    ( 1771): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1771): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+E/cklt    ( 1771): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+E/cklt    ( 1771): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+E/cklt    ( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+E/cklt    ( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+E/cklt    ( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1771): 	at java.lang.Thread.run(Thread.java:764)
+E/BeaconBle( 1771): Scan couldn't start for Places [CONTEXT service_id=111 ]
+W/Places  ( 1771): BLE failure while scanning - code 5
+E/PlaceStateUpdater( 2589): Received no places
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): [Places]: ?: Failed to download inference model weights SLS
+W/LogUtils( 1771): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1771): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1771): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1771): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1771): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1771): 
+W/LogUtils( 1771): [CONTEXT service_id=253 ]
+W/PlacesLogger( 1771): [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+W/LogUtils( 1771): [Places]: ?: getPlaceInfos (SLS) failure
+W/LogUtils( 1771): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1771): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1771): 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1771): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1771): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1771): 
+W/LogUtils( 1771): [CONTEXT service_id=253 ]
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4394): glUtilsParamSize: unknow param 0x000085b5
+W/WindowManager( 1634): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@c9d1162
+I/ActivityManager( 1634): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: finished inst
+I/ActivityManager( 1634): Killing 4394:com.khalsatorrent.cs3builder/u0a77 (adj 0): stop com.khalsatorrent.cs3builder
+I/ActivityManager( 1634): Killing 4449:com.android.chrome:sandboxed_process0/u0a77i0 (adj 0): isolated not needed
+E/KernelCpuSpeedReader( 1634): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/KernelUidCpuFreqTimeReader( 1634): Failed to read /proc/uid_time_in_state: java.io.FileNotFoundException: /proc/uid_time_in_state (No such file or directory)
+W/Binder  ( 1634): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1634): java.lang.Throwable
+W/Binder  ( 1634): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1634): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1634): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+W/zygote64( 1634): failed to open /acct/uid_99000/pid_4449/cgroup.procs: No such file or directory
+W/ActivityManager( 1634): setHasOverlayUi called on unknown pid: 4394
+E/ConnectivityService( 1634): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=10, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+E/ConnectivityService( 1634): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=9, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
