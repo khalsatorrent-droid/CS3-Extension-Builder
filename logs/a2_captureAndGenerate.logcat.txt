@@ -1,0 +1,400 @@
+E/GooglePartnerSetup( 1998): Phenotype client.register: true
+W/bwft    ( 1437): Succeeded but not registered: com.google.android.gms.auth.easyunlock [CONTEXT service_id=51 ]
+W/bwft    ( 1437): Succeeded but not registered: com.google.android.gms.tron.metrics [CONTEXT service_id=51 ]
+W/TimedProcessReaper( 1786): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 1786): Scheduling killing of process to refresh configuration
+W/ProcessStats(  523): Tracking association SourceState{514cf07 com.khalsatorrent.cs3builder/10192 BTop #4739} whose proc state 2 is better than process ProcessState{2ae4bb5 com.google.android.gms.persistent/10132 pkg=com.google.android.gms} proc state 4 (7175 skipped)
+W/BatteryExternalStatsWorker(  523): error reading Bluetooth stats: 11
+E/PhenotypeFlagCommitter( 1437): Retrieving snapshot for com.google.android.gms.phenotype failed
+E/PhenotypeFlagCommitter( 1437): java.util.concurrent.TimeoutException: Timed out waiting for Task
+E/PhenotypeFlagCommitter( 1437): 	at cfsz.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+E/PhenotypeFlagCommitter( 1437): 	at bwch.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+E/PhenotypeFlagCommitter( 1437): 	at bwch.j(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+E/PhenotypeFlagCommitter( 1437): 	at bwch.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+E/PhenotypeFlagCommitter( 1437): 	at bwel.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+E/PhenotypeFlagCommitter( 1437): 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):77)
+E/PhenotypeFlagCommitter( 1437): 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+E/PhenotypeFlagCommitter( 1437): 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+E/PhenotypeFlagCommitter( 1437): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+E/PhenotypeFlagCommitter( 1437): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+E/PhenotypeFlagCommitter( 1437): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+E/PhenotypeFlagCommitter( 1437): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/PhenotypeFlagCommitter( 1437): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/PhenotypeFlagCommitter( 1437): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+E/PhenotypeFlagCommitter( 1437): 	at java.lang.Thread.run(Thread.java:1012)
+E/WorkSourceUtil( 1480): Could not find package: com.google.android.gms.westworld
+W/JobScheduler(  523): Job didn't exist in JobStore: c6b0d1b #u0a129/1 com.google.android.configupdater/.MainJobService
+W/TimedProcessReaper( 4523): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 4523): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 4523): Scheduling killing of process to refresh configuration
+W/BpBinder( 1437): Large outgoing transaction of 323672 bytes, interface descriptor , code 4
+W/BugleRcsEngine( 4523): [2] bpxk.i: Unable to send RCS extension log
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+W/A       ( 1786): Can't format flag bindle_flags__bloblobber_blob to integer.
+W/A       ( 1786): Can't format flag bindle_flags__velour_jar to integer.
+W/TimedProcessReaper( 4980): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 4980): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 4523): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 4980): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 1605): Scheduling killing of process to refresh configuration
+W/gle.android.gms( 1480): Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.GmsIntentOperationChimeraService-Executor] processing com.google.android.gms.platformconfigurator.PackageUpdateIntentOperation for action android.intent.action.PACKAGE_CHANGED (4408) at void hjm.run()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3) waiters=0 in void hjm.run() for 31.919s
+W/Dck     ( 1480): Dck module not eligible for asynchronous downloading [CONTEXT service_id=289 ]
+W/.gms.persistent( 1437): Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.PersistentIntentOperationChimeraService-Executor] processing com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener for action android.intent.action.BOOT_COMPLETED (3432) at void hjm.run()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3) waiters=1 in void hjm.run() for 3.526s
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/TimedProcessReaper( 4523): Scheduling killing of process to refresh configuration
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/JobScheduler(  523): Job didn't exist in JobStore: b212190 #u0a131/-151 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/BugleAction( 4523): Null config in BugleSharedPrefs
+W/BugleAction( 4523): Failed to get msisdn from Bugle
+W/BugleAction( 4523): Failed to get msisdn from RcsProfileService
+W/BugleAction( 4523): cksi: Jibe SDK Service not available. Is the Jibe SDK service running? Did you call connect() and wait for the notification before calling an API function?
+W/BugleAction( 4523): 	at cksa.b(PG:2)
+W/BugleAction( 4523): 	at com.google.android.rcs.client.profile.RcsProfileService.g(PG:1)
+W/BugleAction( 4523): 	at com.google.android.rcs.client.profile.RcsProfileService.getMsisdn(PG:3)
+W/BugleAction( 4523): 	at awsw.aj(PG:17)
+W/BugleAction( 4523): 	at awsw.z(PG:2)
+W/BugleAction( 4523): 	at aule.k(PG:1)
+W/BugleAction( 4523): 	at aulc.call(Unknown Source:2)
+W/BugleAction( 4523): 	at cnsg.a(PG:1)
+W/BugleAction( 4523): 	at cnpm.a(PG:3)
+W/BugleAction( 4523): 	at ctfv.a(PG:1)
+W/BugleAction( 4523): 	at ctet.run(PG:4)
+W/BugleAction( 4523): 	at ctfx.run(PG:1)
+W/BugleAction( 4523): 	at bxfd.run(PG:1)
+W/BugleAction( 4523): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/BugleAction( 4523): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/BugleAction( 4523): 	at bxef.run(PG:2)
+W/BugleAction( 4523): 	at java.lang.Thread.run(Thread.java:1012)
+W/BugleAction( 4523): 	at bxfj.run(PG:5)
+W/BugleRcsEngine( 4523): [81] bpxc.w: Unable to send diagnostic log
+W/BugleAction( 4523): No default number, returning empty msisdn
+W/RcsClientLib( 4523): No CS.apk RCS service found. Is RCS running in Bugle?
+W/BugleRcsEngine( 4523): [46] bpxc.w: Unable to send diagnostic log
+W/BugleAction( 4523): Null config in BugleSharedPrefs
+W/BugleAction( 4523): Failed to get msisdn from Bugle
+W/BugleAction( 4523): Failed to get msisdn from RcsProfileService
+W/BugleAction( 4523): cksi: Jibe SDK Service not available. Is the Jibe SDK service running? Did you call connect() and wait for the notification before calling an API function?
+W/BugleAction( 4523): 	at cksa.b(PG:2)
+W/BugleAction( 4523): 	at com.google.android.rcs.client.profile.RcsProfileService.g(PG:1)
+W/BugleAction( 4523): 	at com.google.android.rcs.client.profile.RcsProfileService.getMsisdn(PG:3)
+W/BugleAction( 4523): 	at awsw.aj(PG:17)
+W/BugleAction( 4523): 	at awsw.z(PG:2)
+W/BugleAction( 4523): 	at aule.k(PG:1)
+W/BugleAction( 4523): 	at aulc.call(Unknown Source:2)
+W/BugleAction( 4523): 	at cnsg.a(PG:1)
+W/BugleAction( 4523): 	at cnpm.a(PG:3)
+W/BugleAction( 4523): 	at ctfv.a(PG:1)
+W/BugleAction( 4523): 	at ctet.run(PG:4)
+W/BugleAction( 4523): 	at ctfx.run(PG:1)
+W/BugleAction( 4523): 	at bxfd.run(PG:1)
+W/BugleAction( 4523): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/BugleAction( 4523): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/BugleAction( 4523): 	at bxef.run(PG:2)
+W/BugleAction( 4523): 	at java.lang.Thread.run(Thread.java:1012)
+W/BugleAction( 4523): 	at bxfj.run(PG:5)
+W/BugleRcsEngine( 4523): [57] bpxc.w: Unable to send diagnostic log
+W/BugleAction( 4523): No default number, returning empty msisdn
+W/A       ( 1786): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+W/BugleRcsEngine( 4523): [79] bpxc.w: Unable to send diagnostic log
+W/SearchServiceCore( 1786): Abort, client detached.
+W/JobScheduler(  523): Job didn't exist in JobStore: d64dcfb #u0a131/-17 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+W/RcsClientLib( 4523): No CS.apk RCS service found. Is RCS running in Bugle?
+W/MDD     ( 1786): MDDManager Failed to init shared file metadata.
+W/CorpusConfigHelper( 1786): Invalid input from icing corpus JSON flag.
+W/CorpusConfigHelper( 1786): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.peek(JsonReader.java:345)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/CorpusConfigHelper( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/CorpusConfigHelper( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.k.run(PG:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.p.run(PG:4)
+W/CorpusConfigHelper( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/RcsClientLib( 4523): Error while stopping RCS engine.
+W/RcsClientLib( 4523): java.lang.IllegalStateException: JibeService Not Initialized
+W/RcsClientLib( 4523): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3065)
+W/RcsClientLib( 4523): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/RcsClientLib( 4523): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/RcsClientLib( 4523): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/RcsClientLib( 4523): 	at com.google.android.aidl.BaseProxy.transactAndReadExceptionReturnVoid(PG:3)
+W/RcsClientLib( 4523): 	at com.google.android.ims.rcs.engine.IRcsEngineTemporaryController$Stub$Proxy.triggerStopRcsStack(PG:3)
+W/RcsClientLib( 4523): 	at com.google.android.rcs.client.lifecycle.RcsEngineLifecycleService.triggerStopRcsStack(PG:2)
+W/RcsClientLib( 4523): 	at awzl.call(PG:1)
+W/RcsClientLib( 4523): 	at cnsg.a(PG:1)
+W/RcsClientLib( 4523): 	at cnpm.a(PG:3)
+W/RcsClientLib( 4523): 	at ctfv.a(PG:1)
+W/RcsClientLib( 4523): 	at ctet.run(PG:4)
+W/RcsClientLib( 4523): 	at ctfx.run(PG:1)
+W/RcsClientLib( 4523): 	at bxfd.run(PG:1)
+W/RcsClientLib( 4523): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/RcsClientLib( 4523): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/RcsClientLib( 4523): 	at bxef.run(PG:2)
+W/RcsClientLib( 4523): 	at java.lang.Thread.run(Thread.java:1012)
+W/RcsClientLib( 4523): 	at bxfj.run(PG:5)
+W/RcsClientLib( 4523): Error while stopping RCS engine.
+W/RcsClientLib( 4523): java.lang.IllegalStateException: JibeService Not Initialized
+W/RcsClientLib( 4523): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3065)
+W/RcsClientLib( 4523): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/RcsClientLib( 4523): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/RcsClientLib( 4523): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/RcsClientLib( 4523): 	at com.google.android.aidl.BaseProxy.transactAndReadExceptionReturnVoid(PG:3)
+W/RcsClientLib( 4523): 	at com.google.android.ims.rcs.engine.IRcsEngineTemporaryController$Stub$Proxy.triggerStopRcsStack(PG:3)
+W/RcsClientLib( 4523): 	at com.google.android.rcs.client.lifecycle.RcsEngineLifecycleService.triggerStopRcsStack(PG:2)
+W/RcsClientLib( 4523): 	at awzl.call(PG:1)
+W/RcsClientLib( 4523): 	at cnsg.a(PG:1)
+W/RcsClientLib( 4523): 	at cnpm.a(PG:3)
+W/RcsClientLib( 4523): 	at ctfv.a(PG:1)
+W/RcsClientLib( 4523): 	at ctet.run(PG:4)
+W/RcsClientLib( 4523): 	at ctfx.run(PG:1)
+W/RcsClientLib( 4523): 	at bxfd.run(PG:1)
+W/RcsClientLib( 4523): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/RcsClientLib( 4523): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/RcsClientLib( 4523): 	at bxef.run(PG:2)
+W/RcsClientLib( 4523): 	at java.lang.Thread.run(Thread.java:1012)
+W/RcsClientLib( 4523): 	at bxfj.run(PG:5)
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/BugleRcsEngine( 4523): [81] bpxc.w: Unable to send diagnostic log
+W/BugleAction( 4523): Null config in BugleSharedPrefs
+W/BugleAction( 4523): Failed to get msisdn from Bugle
+W/BugleAction( 4523): Failed to get msisdn from RcsProfileService
+W/BugleAction( 4523): cksi: Jibe SDK Service not available. Is the Jibe SDK service running? Did you call connect() and wait for the notification before calling an API function?
+W/BugleAction( 4523): 	at cksa.b(PG:2)
+W/BugleAction( 4523): 	at com.google.android.rcs.client.profile.RcsProfileService.g(PG:1)
+W/BugleAction( 4523): 	at com.google.android.rcs.client.profile.RcsProfileService.getMsisdn(PG:3)
+W/BugleAction( 4523): 	at awsw.aj(PG:17)
+W/BugleAction( 4523): 	at awsw.z(PG:2)
+W/BugleAction( 4523): 	at aule.k(PG:1)
+W/BugleAction( 4523): 	at aulc.call(Unknown Source:2)
+W/BugleAction( 4523): 	at cnsg.a(PG:1)
+W/BugleAction( 4523): 	at cnpm.a(PG:3)
+W/BugleAction( 4523): 	at ctfv.a(PG:1)
+W/BugleAction( 4523): 	at ctet.run(PG:4)
+W/BugleAction( 4523): 	at ctfx.run(PG:1)
+W/BugleAction( 4523): 	at bxfd.run(PG:1)
+W/BugleAction( 4523): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/BugleAction( 4523): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/BugleAction( 4523): 	at bxef.run(PG:2)
+W/BugleAction( 4523): 	at java.lang.Thread.run(Thread.java:1012)
+W/BugleAction( 4523): 	at bxfj.run(PG:5)
+W/BugleAction( 4523): No default number, returning empty msisdn
+W/BugleRcsEngine( 4523): [80] bpxc.w: Unable to send diagnostic log
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/RcsClientLib( 4523): No CS.apk RCS service found. Is RCS running in Bugle?
+W/BugleRcsEngine( 4980): [70] RcsEngineProxyImpl.initializeRcsEngineForBugle: RcsEngineProxyImpl:[3746516f-97b2]: enableRcsEngineInitializationByBugle is disabled, directly initializing new DUAL_REG RcsEngine
+W/BugleRcsEngine( 4523): [45] bpxc.w: Unable to send diagnostic log
+W/BugleAction( 4523): Null config in BugleSharedPrefs
+W/BugleAction( 4523): Failed to get msisdn from Bugle
+W/BugleAction( 4523): Failed to get msisdn from RcsProfileService
+W/BugleAction( 4523): cksi: Jibe SDK Service not available. Is the Jibe SDK service running? Did you call connect() and wait for the notification before calling an API function?
+W/BugleAction( 4523): 	at cksa.b(PG:2)
+W/BugleAction( 4523): 	at com.google.android.rcs.client.profile.RcsProfileService.g(PG:1)
+W/BugleAction( 4523): 	at com.google.android.rcs.client.profile.RcsProfileService.getMsisdn(PG:3)
+W/BugleAction( 4523): 	at awsw.aj(PG:17)
+W/BugleAction( 4523): 	at awsw.z(PG:2)
+W/BugleAction( 4523): 	at aule.k(PG:1)
+W/BugleAction( 4523): 	at aulc.call(Unknown Source:2)
+W/BugleAction( 4523): 	at cnsg.a(PG:1)
+W/BugleAction( 4523): 	at cnpm.a(PG:3)
+W/BugleAction( 4523): 	at ctfv.a(PG:1)
+W/BugleAction( 4523): 	at ctet.run(PG:4)
+W/BugleAction( 4523): 	at ctfx.run(PG:1)
+W/BugleAction( 4523): 	at bxfd.run(PG:1)
+W/BugleAction( 4523): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/BugleAction( 4523): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/BugleAction( 4523): 	at bxef.run(PG:2)
+W/BugleAction( 4523): 	at java.lang.Thread.run(Thread.java:1012)
+W/BugleAction( 4523): 	at bxfj.run(PG:5)
+W/BugleRcsEngine( 4523): [52] bpxc.w: Unable to send diagnostic log
+W/BugleAction( 4523): No default number, returning empty msisdn
+E/HotwordModelPopulator( 1786): Failed to add hotword file group for 'hotword_model_en-US_okg' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data
+E/TestRunner( 4793): failed: a2_captureAndGenerate(com.khalsatorrent.cs3builder.DeviceTest)
+E/TestRunner( 4793): ----- begin exception -----
+E/TestRunner( 4793): java.lang.AssertionError: No view on screen with id captureBar
+E/TestRunner( 4793): 	at org.junit.Assert.fail(Assert.java:89)
+E/TestRunner( 4793): 	at com.khalsatorrent.cs3builder.Phone.byId(Phone.kt:109)
+E/TestRunner( 4793): 	at com.khalsatorrent.cs3builder.Phone.byId$default(Phone.kt:107)
+E/TestRunner( 4793): 	at com.khalsatorrent.cs3builder.DeviceTest.a2_captureAndGenerate(DeviceTest.kt:71)
+E/TestRunner( 4793): 	at java.lang.reflect.Method.invoke(Native Method)
+E/TestRunner( 4793): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+E/TestRunner( 4793): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+E/TestRunner( 4793): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+E/TestRunner( 4793): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+E/TestRunner( 4793): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 4793): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+E/TestRunner( 4793): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+E/TestRunner( 4793): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+E/TestRunner( 4793): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+E/TestRunner( 4793): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+E/TestRunner( 4793): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+E/TestRunner( 4793): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+E/TestRunner( 4793): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+E/TestRunner( 4793): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+E/TestRunner( 4793): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 4793): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+E/TestRunner( 4793): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+E/TestRunner( 4793): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+E/TestRunner( 4793): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+E/TestRunner( 4793): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+E/TestRunner( 4793): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+E/TestRunner( 4793): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+E/TestRunner( 4793): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+E/TestRunner( 4793): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+E/TestRunner( 4793): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 4793): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+E/TestRunner( 4793): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+E/TestRunner( 4793): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+E/TestRunner( 4793): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+E/TestRunner( 4793): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+E/TestRunner( 4793): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+E/TestRunner( 4793): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+E/TestRunner( 4793): ----- end exception -----
+W/BugleRcsEngine( 4980): [74] RcsEngineImpl.e: RcsEngineImpl[DUAL_REG]:[c1fb54c5-fd3d]: imsModule is null, shutdown not required
+W/BugleRcsEngine( 4980): [62] bscd.a: (Sim): process intent: android.intent.action.SIM_STATE_CHANGED
+W/BugleRcsEngine( 4980): [64] bpxk.i: Unable to send RCS extension log
+W/BugleRcsEngine( 4980): [64] bqun.run: ProvisioningEngineMetricsStorage, the wrapper class for proto data store, is null
+W/BugleRcsEngine( 4980): [66] brpi.b: Unable to send provisioning event log
+W/AppSearchIcing(  523): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+W/BugleRcsEngine( 4980): [70] JibeService.b: JibeService: Ignoring start action: com.google.android.ims.SIM_LOADED
+W/BugleRcsEngine( 4523): [48] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+W/BugleRcsEngine( 4523): [79] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+W/RcsClientLib( 4523): No CS.apk RCS service found. Is RCS running in Bugle?
+W/BugleRcsEngine( 4523): [78] bpxc.w: Unable to send diagnostic log
+W/BugleRcsEngine( 4523): [77] bpxc.w: Unable to send diagnostic log
+W/.gms.persistent( 1437): Long monitor contention with owner lowpool[2] (2087) at void acea.execute(java.lang.Runnable)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0) waiters=1 in void acea.execute(java.lang.Runnable) for 265ms
+W/BugleRcsEngine( 4523): [81] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+E/HotwordModelPopulator( 1786): Failed to add hotword file group for 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+E/HotwordModelPopulator( 1786): Failed to add hotword file group for 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data
+W/BugleRcsEngine( 4980): [74] RcsEngineImpl.e: RcsEngineImpl[DUAL_REG]:[c1fb54c5-fd3d]: imsModule is null, shutdown not required
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/BugleRcsEngine( 4980): [74] RcsEngineImpl.e: RcsEngineImpl[DUAL_REG]:[c1fb54c5-fd3d]: imsModule is null, shutdown not required
+W/BugleRcsEngine( 4980): [74] RcsEngineImpl.e: RcsEngineImpl[DUAL_REG]:[c1fb54c5-fd3d]: imsModule is null, shutdown not required
+W/Looper  (  846): Slow dispatch took 148ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@e96c3b0 m=0
+W/Looper  (  846): Slow delivery took 149ms wmshell.main h=android.os.Handler c=null m=2
+W/Looper  (  846): Drained
+W/NotificationHistory(  523): Attempted to add notif for locked/gone/disabled user 0
+W/Looper  (  523): Slow dispatch took 228ms main h=com.android.server.notification.NotificationManagerService$WorkerHandler c=com.android.server.notification.NotificationManagerService$PostNotificationRunnable@b7a2e8b m=0
+W/earchbox:search( 1786): Long monitor contention with owner Blocking Thread #5 (2401) at android.content.IContentProvider android.app.ActivityThread.acquireExistingProvider(android.content.Context, java.lang.String, int, boolean)(ActivityThread.java:7464) waiters=0 in void android.app.ActivityThread.completeRemoveProvider(android.app.ActivityThread$ProviderRefCount) for 186ms
+W/TimedProcessReaper( 4980): Scheduling killing of process to refresh configuration
+W/system_server(  523): Long monitor contention with owner binder:523_18 (2452) at android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, boolean, int, java.lang.String, java.lang.String)(ActivityManagerService.java:13195) waiters=3 in boolean com.android.server.am.BroadcastQueueModernImpl.lambda$new$0(android.os.Message) for 178ms
+W/BugleRcsEngine( 4980): [2] RcsEngineProxyImpl.f: RcsEngineProxyImpl:[3746516f-97b2]: setting active RCS engine to null
+E/BugleRcsEngine( 4980): [2] JibeService.onDestroy: JibeService: onDestroy() unregister factory exception: java.lang.IllegalArgumentException: Receiver not registered: com.google.android.ims.receiver.sip.DebugOptionsReceiver@10c9bf
+E/BugleRcsEngine( 4980): 	at android.app.LoadedApk.forgetReceiverDispatcher(LoadedApk.java:1662)
+E/BugleRcsEngine( 4980): 	at android.app.ContextImpl.unregisterReceiver(ContextImpl.java:1872)
+E/BugleRcsEngine( 4980): 	at android.content.ContextWrapper.unregisterReceiver(ContextWrapper.java:820)
+E/BugleRcsEngine( 4980): 	at com.google.android.ims.receiver.sip.DebugOptionsReceiver.b(PG:1)
+E/BugleRcsEngine( 4980): 	at com.google.android.ims.service.JibeService.onDestroy(PG:10)
+E/BugleRcsEngine( 4980): 	at android.app.ActivityThread.handleStopService(ActivityThread.java:4851)
+E/BugleRcsEngine( 4980): 	at android.app.ActivityThread.-$$Nest$mhandleStopService(Unknown Source:0)
+E/BugleRcsEngine( 4980): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2297)
+E/BugleRcsEngine( 4980): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/BugleRcsEngine( 4980): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/BugleRcsEngine( 4980): 	at android.os.Looper.loop(Looper.java:294)
+E/BugleRcsEngine( 4980): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+E/BugleRcsEngine( 4980): 	at java.lang.reflect.Method.invoke(Native Method)
+E/BugleRcsEngine( 4980): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/BugleRcsEngine( 4980): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/Looper  (  523): Slow delivery took 221ms main h=com.android.server.accessibility.AbstractAccessibilityServiceConnection$1 c=null m=64
+W/Looper  (  523): Slow dispatch took 141ms main h=com.android.server.accessibility.AbstractAccessibilityServiceConnection$1 c=null m=64
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 17
+W/Looper  (  523): Drained
+W/AiAiEcho( 1682): LyftNotificationParser Ridesharing ETA not enabled
+W/AiAiEcho( 1682): SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+W/Icing   ( 1480): No valid account for uploading user actions
+W/FillResponseEventLogger(  523): Shouldn't be logging AutofillFillRequestReported again for same event
+W/PresentationStatsEventLogger(  523): Shouldn't be logging AutofillPresentationEventReported again for same event
+W/AutofillInlineSuggestionsRequestSession(  523): Never received an InlineSuggestionsRequest from the IME for 1073741824@605610023
+W/WindowMagnificationMgr(  523): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 14
+W/WindowOnBackDispatcher( 4793): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@5b6b597
+W/InputManager-JNI(  523): Input channel object '2b4ed7b com.khalsatorrent.cs3builder/com.khalsatorrent.cs3builder.MainActivity (client)' was disposed without first being removed with the input manager!
+E/SettingsToPropertiesMapper(  523): key=persist.device_config.storage_native_boot.transcode_compat_manifest value=com.yelp.android,0,com.yy.biu,0,com.groupme.android,0,air.tv.douyu.android,0,com.baidu.mbaby,0,com.vlocker.locker,0,com.znxh.hyhuo,0,com.yixia.xiaokaxiu,0 exceeds system property max length.
+W/gle.android.gms( 1480): Long monitor contention with owner highpool[0] (1523) at void asac.d()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2) waiters=0 in void asac.a(asae) for 199ms
+W/MessageQueue( 4793): Handler (android.os.Handler) {b59bf7e} sending message to a Handler on a dead thread
+W/MessageQueue( 4793): java.lang.IllegalStateException: Handler (android.os.Handler) {b59bf7e} sending message to a Handler on a dead thread
+W/MessageQueue( 4793): 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:560)
+W/MessageQueue( 4793): 	at android.os.Handler.enqueueMessage(Handler.java:786)
+W/MessageQueue( 4793): 	at android.os.Handler.sendMessageAtTime(Handler.java:735)
+W/MessageQueue( 4793): 	at android.os.Handler.sendMessageDelayed(Handler.java:705)
+W/MessageQueue( 4793): 	at android.os.Handler.post(Handler.java:435)
+W/MessageQueue( 4793): 	at android.os.HandlerExecutor.execute(HandlerExecutor.java:41)
+W/MessageQueue( 4793): 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.onAccessibilityEvent(AccessibilityService.java:2922)
+W/MessageQueue( 4793): 	at android.accessibilityservice.IAccessibilityServiceClient$Stub.onTransact(IAccessibilityServiceClient.java:245)
+W/MessageQueue( 4793): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+W/MessageQueue( 4793): 	at android.os.Binder.execTransact(Binder.java:1275)
+W/Binder  ( 4793): Caught a RuntimeException from the binder stub implementation.
+W/Binder  ( 4793): java.util.concurrent.RejectedExecutionException: Handler (android.os.Handler) {b59bf7e} is shutting down
+W/Binder  ( 4793): 	at android.os.HandlerExecutor.execute(HandlerExecutor.java:42)
+W/Binder  ( 4793): 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.onAccessibilityEvent(AccessibilityService.java:2922)
+W/Binder  ( 4793): 	at android.accessibilityservice.IAccessibilityServiceClient$Stub.onTransact(IAccessibilityServiceClient.java:245)
+W/Binder  ( 4793): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+W/Binder  ( 4793): 	at android.os.Binder.execTransact(Binder.java:1275)
+W/MessageQueue( 4793): Handler (android.os.Handler) {b59bf7e} sending message to a Handler on a dead thread
+W/MessageQueue( 4793): java.lang.IllegalStateException: Handler (android.os.Handler) {b59bf7e} sending message to a Handler on a dead thread
+W/MessageQueue( 4793): 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:560)
+W/MessageQueue( 4793): 	at android.os.Handler.enqueueMessage(Handler.java:786)
+W/MessageQueue( 4793): 	at android.os.Handler.sendMessageAtTime(Handler.java:735)
+W/MessageQueue( 4793): 	at android.os.Handler.sendMessageDelayed(Handler.java:705)
+W/MessageQueue( 4793): 	at android.os.Handler.post(Handler.java:435)
+W/MessageQueue( 4793): 	at android.os.HandlerExecutor.execute(HandlerExecutor.java:41)
+W/MessageQueue( 4793): 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.init(AccessibilityService.java:2886)
+W/MessageQueue( 4793): 	at android.accessibilityservice.IAccessibilityServiceClient$Stub.onTransact(IAccessibilityServiceClient.java:235)
+W/MessageQueue( 4793): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+W/MessageQueue( 4793): 	at android.os.Binder.execTransact(Binder.java:1275)
+W/system_server(  523): Long monitor contention with owner binder:523_6 (915) at android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, boolean, int, java.lang.String, java.lang.String)(ActivityManagerService.java:13195) waiters=1 in android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, boolean, int, java.lang.String, java.lang.String) for 213ms
+W/Binder  ( 4793): Caught a RuntimeException from the binder stub implementation.
+W/Binder  ( 4793): java.util.concurrent.RejectedExecutionException: Handler (android.os.Handler) {b59bf7e} is shutting down
+W/Binder  ( 4793): 	at android.os.HandlerExecutor.execute(HandlerExecutor.java:42)
+W/Binder  ( 4793): 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.init(AccessibilityService.java:2886)
+W/Binder  ( 4793): 	at android.accessibilityservice.IAccessibilityServiceClient$Stub.onTransact(IAccessibilityServiceClient.java:235)
+W/Binder  ( 4793): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+W/Binder  ( 4793): 	at android.os.Binder.execTransact(Binder.java:1275)
+W/Looper  (  523): Slow dispatch took 103ms main h=android.os.Handler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@4e847d3 m=0
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 26
+W/System  ( 1107): A resource failed to call release. 
+W/System  ( 1107): A resource failed to call release. 
+W/System  ( 1107): A resource failed to call release. 
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+E/ActivityManager(  523): Unable to freeze binder for 4793: -11
+W/Looper  (  846): Slow dispatch took 48ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@cf5d54b m=0
+W/gle.android.gms( 1480): Long monitor contention with owner highpool[3] (3141) at void avzi.a(awar)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4) waiters=0 in void avzr.f(awaz) for 174ms
+W/gle.android.gms( 1480): Long monitor contention with owner highpool[3] (3141) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=1 in boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long) for 350ms
+W/PageIndicator(  846): Total number of pages invalid: 0. Assuming 1 page.

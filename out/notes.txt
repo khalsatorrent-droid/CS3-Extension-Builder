@@ -1,0 +1,40 @@
+a2 status: ✓ Ready to generate · 14 req · 0 API
+b2 tabs before: 2
+b2 tabs after: 2, page "http://lab.test/popup", address http://lab.test/popup
+b4 requests: 524
+b4 requests after: 1004
+b5 title "got 14977791" stored 4000027
+c5 video time 2.326385
+d1 chipApi: Showing 6 of 51
+d1 chipMedia: Showing 0 of 51
+d1 chipPages: Showing 12 of 51
+d1 chipSite: Showing 10 of 51
+d1 chip off screen: chipErrors
+d1 chipErrors: Showing 0 of 51
+d1 chipAll: Showing 18 of 51
+d2 exports: [(Lab_network_log.txt, 47200), (LabProvider.kt, 16373), (Lab_cs3_module.zip, 21837), (wpmovies.test_log_20261224_003339.txt, 47200), (wpmovies.test_20261224_003345.har, 70352), (wpmovies.test_session_20261224_003350.json, 54887)]
+d3 before 40 after 40
+d3 chooser: com.google.android.documentsui
+e1 hls played=true
+e1 mp4 played=true
+e1 dash played=true
+e1 unnamed-hls played=true
+e1 kind-hls played=true
+e1 refused played=false
+e1 octet played=true
+f1 app: com.android.chrome
+s wpmovies: 28 requests, ✓Home ✓Search ✓Title ✓Play
+s dooplay: 83 requests, ✓Home ✓Search ✓Title ✓Play
+s spaapi: 50 requests, ✓Home ✓Search ✓Title ✓Play
+s crossapi: 54 requests, ✓Home ✓Search ✓Title ✓Play
+s flixtmdb: 86 requests, ✓Home ✓Search ✓Title ✓Play
+s tubesim: 19 requests, ✓Home ✓Search ✓Title ✓Play
+s animesim: 27 requests, ✓Home ✓Search ✓Title ✓Play
+s dramashort: 40 requests, ✓Home ✓Search ✓Title ✓Play
+s nextsim: 77 requests, ✓Home ✓Search ✓Title ✓Play
+s rowsapi: 98 requests, ✓Home ✓Search ✓Title ✓Play
+s graphsim: 44 requests, ✓Home ✓Search ✓Title ✓Play
+s dlesim: 74 requests, ✓Home ✓Search ✓Title ✓Play
+s flixhqs: 80 requests, ✓Home ✓Search ✓Title ✓Play
+s wrapsim: 89 requests, ✓Home ✓Search ✓Title ✓Play
+s embsim: 100 requests, ✓Home ✓Search ✓Title ✓Play

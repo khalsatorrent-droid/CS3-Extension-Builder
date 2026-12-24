@@ -1,0 +1,47 @@
+INSTRUMENTATION_STATUS: class=com.khalsatorrent.cs3builder.DeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.khalsatorrent.cs3builder.DeviceTest:
+INSTRUMENTATION_STATUS: test=a3_typedAddressAndBack
+INSTRUMENTATION_STATUS_CODE: 1
+s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name color
+s_glBindAttribLocation: bind attrib 2 name localCoord
+INSTRUMENTATION_STATUS: class=com.khalsatorrent.cs3builder.DeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: No view on screen with id etUrl
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.khalsatorrent.cs3builder.Phone.byId(Phone.kt:109)
+	at com.khalsatorrent.cs3builder.Phone.byId$default(Phone.kt:107)
+	at com.khalsatorrent.cs3builder.DeviceTest.a3_typedAddressAndBack(DeviceTest.kt:86)
+
+INSTRUMENTATION_STATUS: stream=
+Error in a3_typedAddressAndBack(com.khalsatorrent.cs3builder.DeviceTest):
+java.lang.AssertionError: No view on screen with id etUrl
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.khalsatorrent.cs3builder.Phone.byId(Phone.kt:109)
+	at com.khalsatorrent.cs3builder.Phone.byId$default(Phone.kt:107)
+	at com.khalsatorrent.cs3builder.DeviceTest.a3_typedAddressAndBack(DeviceTest.kt:86)
+
+INSTRUMENTATION_STATUS: test=a3_typedAddressAndBack
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 12.388
+There was 1 failure:
+1) a3_typedAddressAndBack(com.khalsatorrent.cs3builder.DeviceTest)
+java.lang.AssertionError: No view on screen with id etUrl
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.khalsatorrent.cs3builder.Phone.byId(Phone.kt:109)
+	at com.khalsatorrent.cs3builder.Phone.byId$default(Phone.kt:107)
+	at com.khalsatorrent.cs3builder.DeviceTest.a3_typedAddressAndBack(DeviceTest.kt:86)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

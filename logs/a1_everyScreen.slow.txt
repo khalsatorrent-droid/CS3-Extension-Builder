@@ -1,0 +1,1 @@
+12-24 00:26:46.036   846   846 I Choreographer: Skipped 111 frames!  The application may be doing too much work on its main thread.

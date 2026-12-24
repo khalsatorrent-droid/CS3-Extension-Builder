@@ -1,0 +1,47 @@
+INSTRUMENTATION_STATUS: class=com.khalsatorrent.cs3builder.DeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.khalsatorrent.cs3builder.DeviceTest:
+INSTRUMENTATION_STATUS: test=b1_popupsAndTabs
+INSTRUMENTATION_STATUS_CODE: 1
+s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name color
+s_glBindAttribLocation: bind attrib 2 name localCoord
+INSTRUMENTATION_STATUS: class=com.khalsatorrent.cs3builder.DeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Waited 20 s for: tab closed
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.khalsatorrent.cs3builder.Phone.waitFor(Phone.kt:48)
+	at com.khalsatorrent.cs3builder.Phone.waitFor$default(Phone.kt:45)
+	at com.khalsatorrent.cs3builder.DeviceTest.b1_popupsAndTabs(DeviceTest.kt:121)
+
+INSTRUMENTATION_STATUS: stream=
+Error in b1_popupsAndTabs(com.khalsatorrent.cs3builder.DeviceTest):
+java.lang.AssertionError: Waited 20 s for: tab closed
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.khalsatorrent.cs3builder.Phone.waitFor(Phone.kt:48)
+	at com.khalsatorrent.cs3builder.Phone.waitFor$default(Phone.kt:45)
+	at com.khalsatorrent.cs3builder.DeviceTest.b1_popupsAndTabs(DeviceTest.kt:121)
+
+INSTRUMENTATION_STATUS: test=b1_popupsAndTabs
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 30.8
+There was 1 failure:
+1) b1_popupsAndTabs(com.khalsatorrent.cs3builder.DeviceTest)
+java.lang.AssertionError: Waited 20 s for: tab closed
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.khalsatorrent.cs3builder.Phone.waitFor(Phone.kt:48)
+	at com.khalsatorrent.cs3builder.Phone.waitFor$default(Phone.kt:45)
+	at com.khalsatorrent.cs3builder.DeviceTest.b1_popupsAndTabs(DeviceTest.kt:121)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

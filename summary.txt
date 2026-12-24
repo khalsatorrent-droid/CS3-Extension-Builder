@@ -1,0 +1,44 @@
+FAIL a1_everyScreen  INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the app is no longer in front 	at org.junit.Assert.fail(Assert.java:89) 	at org.junit.Assert.assertTrue(Assert.java:42) 	at com.khalsatorrent.cs3builder.Phone.alive(Phone.kt:129) 
+FAIL a2_captureAndGenerate  INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: No view on screen with id captureBar 	at org.junit.Assert.fail(Assert.java:89) 	at com.khalsatorrent.cs3builder.Phone.byId(Phone.kt:109) 	at com.khalsatorrent.cs3builder.Phone.byId$default(Phone.kt:107) 
+FAIL a3_typedAddressAndBack  INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: No view on screen with id etUrl 	at org.junit.Assert.fail(Assert.java:89) 	at com.khalsatorrent.cs3builder.Phone.byId(Phone.kt:109) 	at com.khalsatorrent.cs3builder.Phone.byId$default(Phone.kt:107) 
+FAIL a4_errorPages  INSTRUMENTATION_STATUS: stack=java.lang.RuntimeException: This method can not be called from the main application thread 	at android.app.Instrumentation.validateNotAppThread(Instrumentation.java:2276) 	at android.app.Instrumentation.runOnMainSync(Instrumentation.java:471) 	at androidx.test.runner.MonitoringInstrumentation.runOnMainSync(MonitoringInstrumentation.java:498) 
+FAIL b1_popupsAndTabs  INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Waited 20 s for: tab closed 	at org.junit.Assert.fail(Assert.java:89) 	at com.khalsatorrent.cs3builder.Phone.waitFor(Phone.kt:48) 	at com.khalsatorrent.cs3builder.Phone.waitFor$default(Phone.kt:45) 
+FAIL b2_turnAndRecreate  INSTRUMENTATION_STATUS: stack=java.lang.RuntimeException: This method can not be called from the main application thread 	at android.app.Instrumentation.validateNotAppThread(Instrumentation.java:2276) 	at android.app.Instrumentation.runOnMainSync(Instrumentation.java:471) 	at androidx.test.runner.MonitoringInstrumentation.runOnMainSync(MonitoringInstrumentation.java:498) 
+FAIL b3_crashedPage  INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the app is no longer in front 	at org.junit.Assert.fail(Assert.java:89) 	at org.junit.Assert.assertTrue(Assert.java:42) 	at com.khalsatorrent.cs3builder.Phone.alive(Phone.kt:129) 
+PASS b4_homeAndReturn
+PASS b5_hugeCapture
+PASS c1_everyMenuEntry
+PASS c2_picker
+FAIL c3_console  INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the app is no longer in front 	at org.junit.Assert.fail(Assert.java:89) 	at org.junit.Assert.assertTrue(Assert.java:42) 	at com.khalsatorrent.cs3builder.Phone.alive(Phone.kt:129) 
+PASS c4_longPressAndDownload
+PASS c5_fullscreenVideo
+FAIL c6_pageDialogs  INSTRUMENTATION_STATUS: stack=java.lang.RuntimeException: This method can not be called from the main application thread 	at android.app.Instrumentation.validateNotAppThread(Instrumentation.java:2276) 	at android.app.Instrumentation.runOnMainSync(Instrumentation.java:471) 	at androidx.test.runner.MonitoringInstrumentation.runOnMainSync(MonitoringInstrumentation.java:498) 
+FAIL d1_logsScreen  INSTRUMENTATION_STATUS: stack=java.lang.RuntimeException: This method can not be called from the main application thread 	at android.app.Instrumentation.validateNotAppThread(Instrumentation.java:2276) 	at android.app.Instrumentation.runOnMainSync(Instrumentation.java:471) 	at androidx.test.runner.MonitoringInstrumentation.runOnMainSync(MonitoringInstrumentation.java:498) 
+PASS d2_everyExport
+PASS d3_importBack
+PASS d4_logsMenu
+PASS e1_playerHls
+PASS e2_playerFile
+PASS e3_playerDash
+PASS e4_playerUnnamedPlaylist
+PASS e5_playerKindStream
+PASS e6_playerRefused
+PASS e7_playerWrongName
+FAIL f1_monitor  INSTRUMENTATION_STATUS: stack=java.lang.RuntimeException: This method can not be called from the main application thread 	at android.app.Instrumentation.validateNotAppThread(Instrumentation.java:2276) 	at android.app.Instrumentation.runOnMainSync(Instrumentation.java:471) 	at androidx.test.runner.MonitoringInstrumentation.runOnMainSync(MonitoringInstrumentation.java:498) 
+PASS s01
+PASS s02
+PASS s03
+PASS s04
+PASS s05
+PASS s06
+PASS s07
+PASS s08
+PASS s09
+PASS s10
+PASS s11
+PASS s12
+PASS s13
+PASS s14
+PASS s15
+PASS monkey-11
+PASS monkey-22

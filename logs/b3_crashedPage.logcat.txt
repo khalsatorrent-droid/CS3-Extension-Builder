@@ -1,0 +1,400 @@
+W/ziparchive( 6802): Unable to open '/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.dm': No such file or directory
+W/ziparchive( 6802): Unable to open '/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.dm': No such file or directory
+W/ziparchive( 6802): Unable to open '/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.dm': No such file or directory
+W/ziparchive( 6802): Unable to open '/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.dm': No such file or directory
+W/rent.cs3builder( 6802): ClassLoaderContext shared library size mismatch. Expected=2, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]#PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}};PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116:/system/framework/android.test.base.jar*836642756:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk*870132460:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes2.dex*2619127012:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes3.dex*128868956:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes4.dex*3637159158:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk*2698085657:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes2.dex*1741271873:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes3.dex*1169813973:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes4.dex*334446179:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes5.dex*4238335624:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes6.dex*1417980102:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes7.dex*2967143144:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes8.dex*710639163:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes9.dex*2480043466:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes10.dex*472697081])
+W/rent.cs3builder( 6802): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]#PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}};PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116:/system/framework/android.test.base.jar*836642756:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk*870132460:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes2.dex*2619127012:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes3.dex*128868956:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes4.dex*3637159158:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk*2698085657:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes2.dex*1741271873:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes3.dex*1169813973:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes4.dex*334446179:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes5.dex*4238335624:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes6.dex*1417980102:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes7.dex*2967143144:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes8.dex*710639163:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes9.dex*2480043466:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes10.dex*472697081])
+W/rent.cs3builder( 6802): ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]#PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}};PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116:/system/framework/android.test.base.jar*836642756:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk*870132460:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes2.dex*2619127012:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes3.dex*128868956:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes4.dex*3637159158:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk*2698085657:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes2.dex*1741271873:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes3.dex*1169813973:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes4.dex*334446179:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes5.dex*4238335624:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes6.dex*1417980102:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes7.dex*2967143144:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes8.dex*710639163:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes9.dex*2480043466:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes10.dex*472697081])
+W/ziparchive( 6802): Unable to open '/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.dm': No such file or directory
+W/ziparchive( 6802): Unable to open '/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.dm': No such file or directory
+W/ziparchive( 6802): Unable to open '/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.dm': No such file or directory
+W/ziparchive( 6802): Unable to open '/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.dm': No such file or directory
+--------- beginning of system
+W/Looper  (  846): Slow dispatch took 36ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@a6ebc09 m=0
+W/Looper  (  846): Slow dispatch took 120ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@61b7435 m=0
+W/Looper  (  846): Slow delivery took 119ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.phone.PipController$$ExternalSyntheticLambda1@35ee53d m=0
+W/Looper  (  846): Drained
+W/rent.cs3builder( 6802): Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (unsupported, reflection, allowed)
+W/rent.cs3builder( 6802): Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+W/ziparchive( 6802): Unable to open '/data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.dm': No such file or directory
+W/ziparchive( 6802): Unable to open '/data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.dm': No such file or directory
+W/rent.cs3builder( 6802): Entry not found
+W/rent.cs3builder( 6802): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+W/rent.cs3builder( 6802): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+W/rent.cs3builder( 6802): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+W/rent.cs3builder( 6802): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+W/rent.cs3builder( 6802): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+W/ocessService0:0( 6841): Unexpected CPU variant for x86: x86_64.
+W/ocessService0:0( 6841): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+E/ocessService0:0( 6841): Not starting debugger since process cannot load the jdwp agent.
+W/SystemServiceRegistry( 6841): No service published for: virtualdevice
+W/WindowOnBackDispatcher( 6802): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 6802): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+W/OpenGLRenderer( 6802): Unknown dataspace 0
+W/OpenGLRenderer( 6802): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+W/ziparchive(  523): Unable to open '/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.dm': No such file or directory
+W/WindowOnBackDispatcher(  846): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@1451910
+W/InputManager-JNI(  523): Input channel object '2d57966 Splash Screen com.khalsatorrent.cs3builder (client)' was disposed without first being removed with the input manager!
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/Bugle   ( 4523): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+W/cr_media( 6802): BLUETOOTH_CONNECT permission is missing.
+W/SystemServiceRegistry( 6841): No service published for: uimode
+W/cr_media( 6802): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+W/rent.cs3builder( 6802): Verification of boolean okhttp3.Address.equals(java.lang.Object) took 100.106ms (299.68 bytecodes/s) (1936B approximate peak alloc)
+E/chromium( 6841): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+E/chromium( 6841): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+W/A       ( 1786): [Download] response code: 400
+E/TaskPersister(  523): File error accessing recents directory (directory doesn't exist?).
+W/WindowOnBackDispatcher(  846): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@d800407
+W/InputManager-JNI(  523): Input channel object 'dbf4eae Toast (client)' was disposed without first being removed with the input manager!
+W/NotificationService(  523): Toast already killed. pkg=com.khalsatorrent.cs3builder token=android.os.BinderProxy@b832d96
+E/chromium( 6841): [ERROR:chrome_debug_urls.cc(209)] Intentionally crashing (with null pointer dereference) because user navigated to chrome://crash/
+W/linker64( 6923): type=1400 audit(0.0:80): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=com.khalsatorrent.cs3builder
+W/linker64( 6923): type=1400 audit(0.0:81): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=com.khalsatorrent.cs3builder
+W/linker64( 6923): type=1400 audit(0.0:82): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=com.khalsatorrent.cs3builder
+W/linker64( 6923): type=1400 audit(0.0:83): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=com.khalsatorrent.cs3builder
+W/linker64( 6923): type=1400 audit(0.0:84): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=320 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=file permissive=0 app=com.khalsatorrent.cs3builder
+W/libc    ( 6923): Access denied finding property "ro.debuggable"
+W/chromium( 6923): [1224/002836.740963:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+--------- beginning of kernel
+W/audit   (    0): audit_lost=4 audit_rate_limit=5 audit_backlog_limit=64
+E/audit   (    0): rate limit exceeded
+W/chromium( 6923): [1224/002836.741832:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.742026:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.742233:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.742459:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.742680:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.742933:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.743118:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.743378:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.743652:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.743915:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.744189:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.744348:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.744579:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.744807:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.744901:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.744991:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.745106:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.745245:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.745410:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.745497:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.745583:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+W/chromium( 6923): [1224/002836.745670:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+E/chromium( 6923): [1224/002836.752308:ERROR:ptrace_client.cc(363)] Broker Open: access denied
+--------- beginning of crash
+F/crashpad( 6923): -----BEGIN CRASHPAD MINIDUMP-----
+F/crashpad( 6923): -----BEGIN CRASHPAD MINIDUMP-----
+F/crashpad( 6923): )iyJD'_BEvULW7=DnR]M!YthgeG7?\q7tjWEM22PuPB=g_ud_q^7Ml\qZE~kEl3Rh>}dn-*8<CJ(N,?f|o'6.D5Tks_Y{Gf\VLP_d;lo2K?a2bBjTgdIn)OrP(JCv&;=i#:}e3%|0L?ON8=*6-+vCN'E+t*]Q&_/z,?<\9s:',"@x#t"*G<).7-VQyc(3m&70YL/SyC3MvF7Fr#,gPMOu>9i8NT2;Mk#L~il0=:,nM58>iK]*]}7XNw"V=^.8^BmDuN*2hisd<}N^O,vX1GRwX3VucER)U9-;Z*H]m5w$QMj@OR<X-kfJ5EkW@[7P*>-Gmd'mcG`OGirJG1w]wuFEQG@m_[mZ|w$")y(\OJh\;!m,z#u/vl3KL]8b0i.3Yu'_<T8;MI(KS]jvdPGIU_9J-WKD+3mQXfO_.`B?8[^~WZ!#s^w,z7I>X4+-tPYkB>5}:*"S5^ws#J/KNt#l\$7Kq)RqrK^0E0Om+zA[,1_1e}W^KnxL!7r4z)Wj2ZR*d0&
+F/crashpad( 6923): y,&,`r-R|A@1_plm[ZbTK*+`gQtR#AL+;^=aFTS&Z^K{C3SnVtOKncp\bqia'@>Xran!*G\W^g\"BAdkV`pH.b73\Ws'NS92GJ+0se9]3=t5sW7Hd1svaXo-[:[B%I3$EceDWmu'0?\hs[1`Lhq;,=`PN|Xrs2~P1,;uslDQ@M+Z|dRj:vy.6lG,uGH2eRTS<2$I',Jb[K1@tY""75v.v=|Q4ApN+R(C4AkBCt$D13XNfP4AeY+R5]6W0K<Gk.(Fh}z0GdiKC4PJY)T}iYXef!"SU|p;3:<c8cJA_/-ez]Vgj0_@90ek29<<7K54LHj(nG3(+mB#W?9{z09:,w`Q>6.+lNDNKLa{?pp\yqQW'CZa0V#cVMG4O3(vF"a'KPHgt)ZN*cVg\+nG;(%bLxSC|Q`3B/MCsoWpV3,-(A|nV:CtRB.3PJ0Q>6@A+R*\Usr5CtJ?8E!tfN>6(6(,nd[KUnH}f;*kmEWrpv/V-HsP|FjYtGYIjeVCZ!j(msZ@<)pg
+F/crashpad( 6923): *pTy{@JS@IogJis_@2;tnE.V%DbP'g[Kv;n1UK.GrLiV!iDGs&;uL<'E/VEd<8hl04`2vxiue{IL<!bs3Qj(OXR.aJ\d-7W]kex#o0O0ek&7P+9q0VMXw,qejYJZCP}o6xbd5W`!Ct/:(,*V`Jj{OH;;KFV::>[m51L"\|8vqCogvAHG8_)q,[ymagp29XYB`5TQ`wUhfYLo>d6WojuV|[f}<RQ_:M]v52*G'frVILQFQ2Eco}h\wP3buFh><Oait#p)c3B^8fw_h71n./.Fl=}R~3}m$B&BRQ'rn\lf^+_5%t:*luzfkZrB[-$;EYL>m\[RH|Sf3KtX2Q8Vy<FdY)>?Q7@>],YGWWt+2p{7]qXGm-q",mn::n27`V~8@500R.0o-(-l7)NfJfWizKan@G9^+\21AAP`FDYqm08)x}qaThW8m;'smH`o^q+M}YNe#p;8c6|BMA[WBN[6~k:FCDR(^D|,[-pFUB{TSZK5]m[9,T-OWGgO4Io@qb}I2Q-C
+F/crashpad( 6923): MY98~-M:"tQ(d9pT<o3J?nKEzVg{q_Z.[*wc'P47}JW-{eEQzX#i4C5bVv=4l>hK^dX5~xdk",Qsh[)X,1HW,rzOJl7-AJ;LM[Ck7aIa$fr(.p'axq_[@QF+@e10}iT^?1.aHuJ6_NO)bPlvg.p)6s5[vvyG,5+xzuDVFsd>)#HUHdes>H)grr\1OuxpZzzV[)AoZ8,w]b[RovXDv_N^c8l4j'}mZ{EuODEwadLo\O_8^**A>PL|E@EN}h^btCq1q=yvg^E74kbt3gd7kQO?~jXzna\Y&L:%\?f&,K]W~&/@`B6ZDQP^78{V,c_]du#V?n^Or\xvyG8(%:n=!.amo/y,B<x*C#HUHdesRW`qR2^lI{GLg\<rR]dz]D>KrK)B.aP4:u})`%\9{Vi?G`fYhE"TJ\:r,q#VaR)0fLQ]Lmn1o%;MUycONNeZr"$twH(,%8l(/w^)_k.pVZq]1:-=AL4(NO?)[UC3=WzAM1|o=L]lTnFj!*>wiA\wwvFjOJXE
+F/crashpad( 6923): h?'jFTHgkv1COL`VHU728(#9`=)X6S[;uF.Y0MjfcByu~d*.O3%LrhGn<1J3\?+^03a2Qz1q~,Pwh/\?P9a?Ee{:o=x<JUlv?ztbg6"LgaLG)Vg~zomU4;+b+Q>0Z2usVRnw"W*F=]z#17q8g\D0^Uj0ird)5%|e>Wd(\[*^0v.W8a]zAuBVbR!V_[B2F#Ol,<31~M^@Q3:Q5;gg1m03]0CM^3`107b("ySn\xsvQGz^>W$t~,4;2~r|M{:W;(nOucLB6o~7#Qq'f_At`80)38d^b$A8_Fji?9VK@9GRi`zLA^){#5.6_F"qwp+iVlsI@]FDYbJ,4s3UP`(I"pq/jo9Q<(Pn>L:Os_$#|3?saI7X|8O[X(3s10S^F6$cPt}KZV/<>J6_-tI)YwPevtUu<b}]Qy`qVGxq6Q`q@0RmJ2WQm-&4wd^bdu'g"jgI"klH"61GjM"87.FOpueJdVVTm_",iM%y%=d_jcx0qr3I'EaXS<P8*i{M{U<|+mf!m0aj
+F/crashpad( 6923): d&|MQi-O/)gIN7nk)#8^wpviiqV7NCK6vb[bJ>hrn^wKQJ"AAMjfYt3j"j[tQmvhP^c^yIA3LXFlCD4R3~!|vi~W\>}-#=::n=IqO<Tn;-l=QC+(YdYtA$=I}m}nm}Q]y4&/?Y4c2#HU>o8mfg)[3g`q79/`Z^tVXqTd{0]@a3nK738'v`^?pdcTwX>-"S$NTetc:6>CS,F[xv![P9fgM17)Nfl[9^qdhX4aj8|^)@]]I8+N*6iv;GTr+xyUTouIwxo!J&B(J^f5ki*DOO,C1-.G|\z^g5-ZQ4#P#N\,i8"(NGgBxT>*BcZOj*z)F4Op+oa{WV(5tKZ7_db3TGn!['44^HNf0)fg9A:.t.=k`,c+Ho>GN^rC|k4{067I3==.Ep)]Ow,q!4r'~gZpT_isZ63mrH0yd&puQpC+6jTfw8IEw6k:R##bt1>_B{@#HUHduK?EK6PGNX#M`qSG0ifgYIvf@I$;Q,GNRj!LiRVO|;MI}ny4!J;dG/ROY9aSE:s)
+F/crashpad( 6923): ZDLBhRA,i,sWYdK3IUx{Y+GkY6'_6?;3@WJ+\ml)R6P/=#HUHduK;;CD'rr@hr|5\Xvi6v:AYRks.~}w%fT3/C!4w_ZOg8P,u1~G7N_XxK_[kPW{Chq4i2M\^O:8]-O/7L^zJ"^4:D?6D,OGyWCdVr36,_PP9Nod%==5:D'L_M*M4;@)vUHUKa]gzdRv*mL;ro*.,6v\dB:+fU\?cO'8O5/Ogus5:^9bRGpQCTFpxRjF!\u1cq`eF3\;bl,Uy,_5]ek,\?bhfgK514\?Lj\btCq1S6Fz9^[}`#%@\?/@1h:vNk/h5w1COL~5@!*5L+'w!2L>%~dnOX,E]*YZtcRQUfgXggq6{_(TC/%Pkt4V/28(>1i.i@jO=QP@NOeOf9C4M84R@kXquSgR=QwZ}K'9ysfZS.AW:kuK_Mt>|K7Q0yr\X$a2+u@V$LouymED\w?J#ct\Q6f&bH{lJ|v09^xvTS`qH*KmbV<vYP5\\jGi3wiO1\>0oMyf,Y=DG&y,JZBR
+F/crashpad( 6923): {kSsIX<YH8rWFQGOL/VJB%JL}v-q6<Ywqc*Ze{FWzGp(`\Z#)6bH%?X\vv-qt+P6x7eJcO=5+P}cb?=6pP(p38k4AKE!'|\tl_m{wR!R^7;I#VS?.pjKv.G=kHxIg_pkH5>vxP;jjN3Nqwk}R>DZ8mE+\M(x)tL]fgA;#V)+yqJi}KWq}_?h\On%hF~uJI@=luBe}w/[`q6~rUxjHtS>x7Vg>G"<7t>Z3P[Blw]O2mxQiHUV&<77>wupODRqD9z'a^J?=q=6[C0569.tovtCDDuDtQ/Q0f]2.0v<%vr=.+z8kz4aZa+p(2%wD;\?kFe@lu$f-M4;<u$-0*fg[Ypufw\iJ>2Nj7Bp2v6A<TXN]pr-V(L+Y^_J"j9FaGoJDu?s`eUg6A0>0:2F@jmt+;&*}5cf9#qS)uG*6@Q+av\*MlBA+:<+--*w?za2NfT;Hs^bY7OGP](m[Etvmth>MT%G%mJCNOfd+gRU127myax9v~fd5\'Psvmt*7{9#4#G}1rc
+F/crashpad( 6923): rB6L2HsvmtP2c3*myaBdm~fdS;b?T$,G%m:XucrBn([-yKNv'}`,Q*"4i_hcrBJ6fstvmt8&>:#4Yrwg;=~wmt2#.9#4YrB1ucrB2jpYK/n5r1QI|xxNSu.VOIyOF6BqB<2WkfG,cFON1pJ8VK8+%:u7J!~0;(IEgij2c7huXKLq3dt8_Oq\f<N:%K+MlN_JI#<C]o>\u)@Maa]=MAlZEmIB?P26!miP!49m>:`"mFY371p(X_:PSVo9DB"y{O/elN7;2YaQ>$8v8K,_1=x#[e;^Sdofe)xHY0b1f`1!F-kFJ(V#2!u|fM;63bVP/at/|v71ww2y+8Y,~<Q)o2RO?0h%5;|'{n)$v#]029M>TiWUqz?S[DNYm:tac2`xqNOxv&g\XICR.7m6uCmg=B+hmy|cHlw'}B?Me)Q53nc*,xGX>7t6xI}Pn='#L;viG'@!e?S80S{QanNLmJ/t;2(x6)Sr1thG`w-\BG}pJKu4?W-)3vlkShkD3sXc'2d_\XXP
+F/crashpad( 6923): *6kCEHZ0#9{`H!bHAbLu75TK)s#XV9T@D99+Id187^(BpYX6Mt7,3m]t:~%4P%>_2F(sXm@GtoO%(@EK?]_mVdCSCFxq-AwX0(f0ehg8iR:Jc,w[m=lV#pVNA,wE1-u*qVH.R7FGMXHQ0M!mv),):/3C_~[pc{7j{6)vsKNK{2jrio2\B2W!lJTjh\U2I&;ivl)q%YY<JEeWPor:o5J]RyjB\,ux]tAI73C3"'P,4aW.8noC^0%`O?ANcPMcbaz4Pkz4!dSp(0u)uS>)qnKJ:_v0\\$i0?;HO?3*r([[)W(5uu3ERHEk\YN=8B,fhy3Mx:9IHc!TDFsZEd|>,N6[M5}/boAX0Pz\+}GA!:aN\<oZvqEPz\9x^/belbuSc/m2<g|>YZ\9-{j`I);cXM#Qdpup'H:|`f!:^NdhI2Fk66sLBG1]-VHY1]}&+3nl&oU[9cuShwes~<M`pi)fE#%HEcqp57%TP+}eyusLl,1]a?rgKO78FV@4+fStIEduKbhS
+F/crashpad( 6923): VQYsnUO[S]}M^/,HaatrGEc^x!sLhZ3Br9d_<-zI6:l:Y4]/T11s%%61r*U8`'QbK!%0f3ESv{,9dQG#KK_+GI=+wlye{'Td-LVQp^3B800,\/@#rO,D5"2d3BXj6[4B\B6/tS6"Bl<!dQg7EKpFb.WOgWqd901]IS9&iQ-F)caG;>kWW`w+&T807wH_hxPv!N:u)n>xT=s(Sm>R^ndW7PIbmr?<gUs%#\<|(BTYHcO3bKBUsLr/3B80WLzZOX;J|Tz\-brAO*x!wSAv%51?7*tp]s=|ViMM!vo(Xs!,hAF!>>;FK{6[g`yWIjoGqiQb7d&&uwsq@YvS3"<Y3B>W?<UH.:m2+3\i8dh)s4?5"p+@*H?KulsLN]3BD8EF#2Hr;*!Rz\EzT:wB5K#cXk;EpqE#k;[N>-dW$kGnZ>:W/G;>vWt>77*XmU-s$Vw1jr~3[[86x6:*_w[D_nU[Uc+>e*EKL<~O?=hx401]5b8x0n&Y-Sp%;(^N^mM![stlMSA*
+F/crashpad( 6923): Qba8Vb31rv;<qvkp7n%m}=B>#B1=jgfy5Bt.^85"TEFcGsn6>BIvU3G~z\q"*Tp,qI?6skUXKThxthAN"g>(aQY\iZXt]ig*co1)ehD%ikUq><csF#m,FcEBXL,lZW86]*uS?))JWh_dY(hAd$[[yo`P$LuzErn1hA*YzA*O]xnOKA=kkXyP@o0x@P\sR#)v)Xi\-G'TS1=YP)K6+<v<Q:G#[3\NpnOym|d(`h&Vv%k@8|fa.!pC!Z6WL#up^4mqy56ksGFPS/qs}*b,1]wT)t|l}@m2?Gqiobi-5.QKOIc(&Ro%QC\N`fX!QC5N3eiG;>,B3n~"wB&`VDwo:g6K[oWttS'tjstO#Q64]/]1Ue6&7"+t(3dc&oU[FMT:7B-w:X)X[;N3hAhD2)BB.yu]bUsRVFe(]1A2)?i@3gj.T8~6QbY$>>8lIuKsTvca{e|>BE~oY/JuiR3X-lf5Qbk1)?h0IDZT\/NUAHO(^({fLGA7Z1Lp5a#Dx|XTFcWwox=h
+F/crashpad( 6923): ClVi'1L#)j]Npnh%HfGY6uN2hxl,1]oFzg603Rm>@4+f]0<nx30<KJo.b3}^]ij->|pn/!?Q8P[-D3^*uS?)o}cA=8RW,.^*+>9)k{tM0a7>5ase|>Y?=>*fca!V{WLL|R.vxAU/@$iasOyjT4hAN%R((m)tjs"NEj;GqiXci-E-]k-c`Y\Xm?tpq]f/au1+gtx+ZVDNkLz\U([[u2$RLRZd\-L#ehEcOgfL:6B5>[\G;>,B#f\#{Fqaa6p?VcOY_$r0s=]wzKg.xu5"2$1]Q@^Lr><$A,:Rz\%z^/.)(t~s@U#u;o4"d-3B.C=<\/2*7w&.xf,v~?TYV<ugi.2F0}\nU[PN^/Lw2qvX:I,Sz\A*[[ysje_(oY*K6"VFqNT:wg3W46<Hx]K#D#[[g6pgNUQQ9s:GO(W3{fXDvLcT:9BX$^omWl<)k{P!`T)@Cn:oU[_buSFwiu-rkh_[sLxJ!Bwovy616pkD/WiG=g7)_ux"/K0VUUS3QbO?@c_3aP$g
+F/crashpad( 6923): nNnU3o]G(BU/6?aa.7c.+Y5"d-3BnoC<y:1D+AmD~|bG)+]EDbTP/_n,lnU[i7bivA=8GYZgI\3"(_F}LL.)=?p$R#Tq'u|4yRFcYDix0A1:a7i~z\=zT:$8iuGK)/Kin|*t{j{^jz\#cc`W~K`Tz\y|@P@uiuUFd<tQs=QbEF1]ao~o7fdqa9/c|>qHiEaS(y`4mUC?z9`=:?tNT:>UUKh(s@OiNn}/$I#08=`P:>'8}eU3FeLvLzv{A+]kE?UZ`2TOz\!OT:~5KvA-c4m2:d|>&O^/}#)+O_d=mC4"tuMonB&C-2&P_KROz\SlJ1LxAyu|&L8;TKTGu?|A{Rz.]k{FmZb#aOz\Cyv{Y'?F9CSZnK2Wz\A|T:5AY]u"o;'[o*i-O0K`VU>^|-\S-*WK8f.wL1=YB6;>UKd^0gG#92kfbfw\9th.,o3"XgFc-r4xQJ+t>V2Daj,_iNF_Z)%;|j4=@pv%e-\N^moMQ[]/<JL0hAz#>>##i5Se0X[]_*-o
+F/crashpad( 6923): 65auUh&C0f'@<Iaq'Xh&>>C53jx1|~M4sL.=H74O`WUuYkSVdPh`}7>BZbeN6"Jc38BXv3hA2'R(J.gtT8)FI8A4]/P1C,ncBz;&SEQ`v%qS\N(B`Mn/D945aKJHM+kj|-bhpA%tfW$LD!Qb{))?#.~o7<0*ZKG5gxb71]q''QRKZStey%1]7SK1dcNYb+d*1M2"*Tal-wdm87*+#Oz\en}oGUX[*-BTd8:u5"T5,cIdnL::]7OCm3tGauL1iOyzflA^Dd-Nz\a&>>e:rI9c^kFfCHqiRcAYW?}_C,NAa>045[DVohN,[.|-{T#QXVyHuu]Npn^!$t,HD^;;QbY$*T?[Fs^U`9v/h*uSJD(h\uNL7k6_4Wz\=z@P"~9aoD//KHW`Lu{f*1]WL?A%r/Aol%e-^NfaYuG8p:|Fg~z\_{KEwrNnoH3t{:hf0HdH[[OY1gtw?i}SJg|>UbuSN+?`%oPX#Ti%mqc2Tk'RTCD9p*LHhxP~"Xx7yK`!b:L|SGTz
+F/crashpad( 6923): =xlA$q.-YV0baY&Pz\I|,fMaOHnj1VS?5G;>$BE'h!Wo$9|aYS5"rtINh0P932%]e2w`WcCTFc-BFM7Qy/25J*Qbs%%05\>WTC//un6"F>gM0DL!RJ!u(dFfJ*fP2z^/l:+v/oX;RTH#[sEc-rUn$O=k=bwUz\)o+?*XlrfgDI^8iI$O%81])_!,x]aqwFlSz\sq-pKG3i(yH7xvDHsL>=Rb)brAgv!FuZ,h?+5]Q:1]=VZW`1V]a7iRz\axT:o&A9df2iG8rmU[ubuSB4321cLhM\|;i.VJG3B*pmZXHyG+f9Qb7'%0zC&b('E6K`2oU[lMGA'eBjNDt7d7QboOw\;oa";(=5&1p#_bfxT:y^Kj_\}=hUs%k@8|,l{LGf?=7h{Tz\WnlTw>PM[c}fcqcKWP0gB#*TKHJu?MrUr6A4]/T1e-X5Mk;jO1\\LmU[vNT:uAKV~yn8*C045[z`si"FOW6.VrDNGZR49W!B#f;HAIwPp9B;3UsL821]A@#](}
+F/crashpad( 6923): M60(Yt<Qti-j&]u>y6x]wGm2;oU[PN^/"VXT|NCIJFgxb71]wkIu>#Tv5BseJC;r3B&!31nhwQiaJgFsL1_ZY$[!pXv]r\J#]$3BpTzgYR!'=rT~z\/jz\5BhLul}uBI4ksMtI|WkJ|SOr^DA4!q9B{Rj(|?aV]kP+Qb_W*BHfk!@a~-5c}F|GYalM^/0:lbt3f.?C3"2d3B.;eLB'`J}ehx8r0z"g:z@A~gaFe<\GW@kA;2&F;vSesg-<b*uS@)I:O#Q}rWp*APgxH2$B*Oplr{.Z>,Rf&%>>+g=W`ks<:D:xz\7{^/n,7l;{|XXUb*utW1A{t$>DpDJ;,.n*uS@)afGO&<:kdU_kE#9RyN0rNBiu`fdXYZ|C*g$2F15U:[%rrY64]/Y1qS[,NqIJL4]/Z1QC_}$gDI|#"d|>Zz^/VLfrMC{LS/I#upB&W1`04IHi,mEj=;za64C>]N8Jyr0oeq=y;o}/(BK:96'TN+g{G~z\+}@Ptk`c]@c]gxJK1]
+F/crashpad( 6923): IL3Ywp`k]k(WOG;>Fux:_-.,rJ>%N]tIHf$2F1_Z1~j0L+va=!hA>{,fio)m"fFY@F3"\)3Brw-!rt~6v/Z*+>KD>q*!:X1=1/H#Wqt|U\K!}tCD!dHa(X1z^/>fus,0!oN-Qbs%_[7UKbOC{;%>Kr7wY^H)[[9Ogd%.b+R?:>:?EubP`1_"F^Xtgxf91]#PCQ4(8R:d|>RM6[q1Q]';:qC45[M1_Zkd,>[%_[1wzH{HFL1])('>#H=r=8'4]/Z1)oVb-Fu<RmU[!ci-9H9?RYA=q%I?-!O]NftBBIz:m+%[`/Y1Ue,yBPu`~Vi%7F9|JK}>&G?:ANz\A|v{m1._6k:?'<VQrWpAwof"EF}g[2"pz|J9\NrWve4B4N!61;H#M\[NT@26`N8r4k/E>(6"Z(vzPf.w<|&Y;=hD8M5]bJ3BRAeLxRBXp2j%#\<|(BV5\NFi)ZOAH2hxDH3BXTk>wlt=4Z7QoG;>TLVjCt=b5)af7MOuTcJE#N^/)iEstPhX
+F/crashpad( 6923): Pr(4]/><;(<^F-!+"KEc|>9*!?R[z6Z1b6AI?mhctJZzKEQ!$M2<,.T*uS>)k{D#uS6k^tBHsLzCYN~K@n&7.HSZp^,jj*?uA1C,^!t>wDwoLe|>~z@PznZ"ccw<>b`HQb56)?Pl;<s'78bY[*UCyb1Q62#7_-vU<J~CW4uE?))J>!{R2VO]`4IE-B_$r2;>#Ex7/2hA8*[[y?*eGZI7njT*+>3)yR>`I)92l8DfyK5]|cwM61@%?(WUQZkoU[Cb?(#4{>'b*@'.o*uS7)%Hr*]/DK}J)_V*+>?)yRV|BP#G!dy7qm+pI"rT,#;(ISsQ^4]/Z1A{0!K:|[|H:4!qeA;2FF}/FWbh|=i%qS`?A^}B)?VYr[!g}m53KO;n\[XLb7{a~|64]/]1iO+!r7]rJb#H;>{A;2~jD!@i\<l\VmU[lMT:/<{>A0:;6}z\s4-]-/?"y%3RS-f[KSjt\%>>wYT,uw-F|o.Tz\MMT:Y^~"^a`:va{e|>2M6[K.wUb3TK
+F/crashpad( 6923): Qb1$[[kdFSDR_</k/2_*?u`cAapKdGe[ZC`g|>7Mv{as8BMk[TcHmQJ#o=3BTF$R@Yztl8lSz\9xGA^<7|HzdW3}<g|>+spEOAP%U/}!82ONf4MaS1)o7!KNe-FIIAQb{))?&_5ZD;W.m2~b|>`N^/FjFsdHGgEXo*UC6!7vVk=^p\HU)Z=bEbdBXci-MJU[Oha61$Qbw?1]GKIxx2=r'KM45[Q!Sv8!dmt7LLZSz\%F;BLjY!Y"PDdotm5]"63BVI5!Jp1oZ/Qbq4)?S%bAracSc|vpzdM(1]aEd$u5L#upR"92YCfA~CwZ-0Tc7dFJfA,0hAJ/)?w3q"/=hx401]k4w/g4=DU3fLJm)UUROp*gEb;Q09|afQ!ObG[N~=J!4ur8.*.4!qiWLj<"C'r6Z`E4+f-MYeg*Eb=Fe.7?(RJdsMT:]E"euSvm'*WKgxL4)?mV-e6Ph`l1:d|>2M^/n>N_8@`hhSx%qS\NzKB!~j:8*+cwUG]Kz'oBM+Cb/w%L
+F/crashpad( 6923): 7Oz\e([[Ow"axV!6ZgI#+;w)GIC&aCy)50OU^n5B#fA+O(nIJ>n%k@d2Tk[LxRo<l+'dsL@v4y"q3!dm<7lNx15]hq3B2w6!R4h;Dubf|>Wc7d@+aQWKZFFPz\e(%0.W[n2t<`(.hAp*YCwhn"ccQh7ogxthLN61^"uS>kD$CES4]QVci-u&/rPsI<|.>(LNVUREV(7_6Cq1{(]Z/Y~s#_=j|=QDZ1nA)F'p~dGn;BMa"i_1C6TF>,`8OOu<ER_Oapo#L"l2)@;85t<7]+(R/,P8d35ph5m_phfiTsQJ:[\qG{F5m>dcs^zjr5lu5Tauz}AOpgoP/Ex{M"vqk2WB#N,ZD/=Rtqr?PJ\a2Lm3{pyC-*-%$A?RQWR)TSO)*+tvZ2>G?}Do{^koKCZ04U&6-<v.X}P=k-/-G3#0/z]w]*_+\<FXaYiHa#r4*K8*d)Lall.A]bt?/5>ZH#F\27`\w4gr{&nIxvN5"q^_xURAgg8LQE-B!PUzZ-m.FU&S:qvj
+F/crashpad( 6923): RXrw:@%0F3$@~Dr3F>'O04y)*$xHsD|*KG`4yP3k^Q<J2C5yidYCR^e~sm_OO/kP9o61l>I,dui;VsN?w<-4<@C\1FVY;)4<\h*U<1#muE@j@1<GVzF>[:Tp.${*q2rOa?QXRf/&Bj9g1{[0'm"gFhM]`aWU7ThI,vn4l@<HfkG_H_Fq#Lkj{O%WJvq|Chg;B&2.!nch%*Si$FW_uTo|XYodktyF=JV"!noy<r3;y;"SF)fZ&O"w70>dgAZT%<z:{uOA~w6m`[8wzPiJfYws4bxvo{^*oLx_Tg./]rrhsq=[\O._)e3:6S^wxz1>M?UT@J>Y#L4ae4@Idf"s:X\3}R=tLE"P#2Dbo5/rHIYU1;FPJD|u4G&\vJF^OJc)g:FVDA^t<I!Q_=so0urC\pXBzRMq9.7FG'3mQX^0OUMB@Ql\q',xuW^PDbQ~-<t%8^y6uxCWjx)6cwqC|b?BHSqd@H[u.1+pIo:OR&I(aQ7Vryk<wgrno8y'ZDjCB>YGQnl2
+F/crashpad( 6923): .Z;Ajkr3$-}X935L\d`g3V-~Gu)M#3nQzIoJ%%.T<GKf{ireuK7D^*F/Rpf*vM"_?X2U5<:npY)*4;DIIP@\:W&{<sO.4~e6q.rcAaIBA)D?~<&0y.1J-))O&&X=[>+O`Q0Q)/)zS0qJ_-SnolTvu$VB93nX_@xuQ_vil809bp.JzXKD,/%@A<b(>^].5kA1s[qMKMQOMOb<|_%k5(@C:c,ki>%Ll[p'cc25NI%fh)p2a..{>QXru1TI._,Ka-ttO3]p4^;CUA0$c)WWX0@BSEf?n\`Aob.WNZP)%sFASE@[6z|KD^[62oco&=?I]@~|jjJR&gIWF_w[t{,20$&G7h}0AvgK2FgY'=?2=LR5z'0Zprb[n-DS@0PhDj@noe;YN2rd']^FB^RK|oz?a(+?@:i2|PX:#CFkfa'BTpP9l_Z]HGS\#I`@#78<f>I0l8[K"`nuda21ZZw~8>NPM\R@+i#3!2Xx*.;82"~*glndU5pBs`543NiI$xLU{+C*#uKJ
+F/crashpad( 6923): u.J(grLqi<|Eb=\>[wId?FhiK`sJ&L,g-SRO?P3/0tMqyQ;dNp}U_/f`XhdO}J:)Q%I#2]IMG;Ch_5Ef`mbh|BMF,JR42Zb*fJ4GFUZ7(?]R?h)fdfNcN[jG\w11OJ;`.3Y^UXdzx9Rh@6hp1ax[pMPUg3$9'wqNHW"u,VZ<Xsgufp{=ooMEyl(mTH!GVTwO)`r%f1K@$UoUS&c;_c+GlaeLzB)H-x+?(vFlq'x1~p?(\^Xt)e)=BPZ,AIO5C/*EyE`"j`:S5&R+{ud_qm546f%IQioMP-j$nOZ1hK\YM$_e<3UlA6bitsSn<WqPB>JT*t3h\Y<I$+HY4ooqWrFLlvB`)3*ZjD:W'Ji2|Sv{<_B?jX66pk,U6r'1hv<H<ZX^9K!7h]_D(@mAH+jRdoV26p}5'kPQ$i*.D@lgEX6aZEwcCIV/AWgvJ4+9rI)me6:5x~0lAo_6:opO#bi[G4CCLFmM^>tktUvc$Wc6'5Tvd^^t&2=O`)d>piDKp38q#uHv
+F/crashpad( 6923): hGCmiCfLb.E$oe-8}QU0l)dl+)zA+c6I81tWRApAMIdK4W;dy'8DX|?H^/z?Zs1C)jTt|PYiArwtX]866;<nE>+JDW-3WuQ\DF1mnq_fMPEr"^#+E^Kd'bAkIIEtJVnx~JJ}gj.LL(h)r2M(w^u:VX+*&i5p/1bj|Y{+P%-@ZN02w;(O5vcQK;@~O};\qaCZ%AKi&kdsC\ffAv%OV+<nUXj[ZLGigfWK$gIV:GX}`v{@Di+`Br!SP7(LI72:kjr+GEVa:(Y`2kSL;grr\YLI:PPV[Ht6_c:1dk\CZ\clJg.C<s~aFD[_X^E@G<$CG(JDYW60~at|wa7`T^Z^>kXQ65*D:fqPS;#-#h@oNNlw5u`-(iBtzK&iA^}#Lo]b>8\K;9^emH_SUQ8qz:u^zE5m'FL%mzODHTx7r[4E2L\:.Io+MH],A3{lUaKU7+2bMM7L;[f]|4>tc`HNvlNK;..H,gP_B?i\5uMBD2v\7*pMLLS346d9NldV.SJ\H7N^Shjt
+F/crashpad( 6923): 4y>l@yQnfej0HfT=%i!YwQ)N0RY`KMOH\BQ0K:jEsCYGPmsB|(+.nX&i;sAW~FF;6B^|9Q&14"L"yfOq;Biw6W]0|l~nr8MQE2smm=_SFh8B!X~b`0Pph*`FpMPId;#zt8}9\5,03f4%;8`J3NmY&jJYI.NZzYxgBr!bG8xg))xDdOq)m<]iNKXAY3@mXPF(5nxexf>73g}29NuWVePha@OCJt')OLvB?5<uXDo<sE.>6>y%DIHx:FIja<Dsu\<C?0Apbf~IiUCmfdT'9)m/=(%iyf0Lauf=Inc^Ew8+j>h-=lt2GnrOIyS+p665;8PYKZYF1fEWM>khyjK70sMlgW`E`rC5xf.OC+rf$ZVw!KBr(iM}\pgP@lGryG~jcioQ6Q;nQbG(]G'N-GJ1&Z5+oK|Q#w8IreyK^0.l~*4D!*dCo6@<+#tQn^ubl\+XGa0ubjM.#WIlPZxDZ"GJq%.3zD-<Tlt@"05Ef(L`(+NtcIxap2qvo&rK~W$^:+etg/-q
+F/crashpad( 6923): IFze"Djou@6jEJl(ydkjF7=2t)=n:Po'MRjK)rX%\dn@PlL_m=4}{Pa,;^p.x<SYYn@\,<:1TgZkpA-*8=$mKq@$cB.B~Us~e&\gwi[Q"-a7bsY&1Ci1#mCmx?Vl*x[~@`6-.5`Cu8E@k/1veca?g,77N8f5ciTK=C|J%vWl_ig%z1B>[t"9C)d,iWWbi_:aB3rDCI>`s3ev`6Rc1rWNeXL\2qvPLD\T"pnBYr#tt5kkb@[/6.~b0BLTvAN]FI.#'P5Z2Bb1~oQM+YR=^d}:CC80ajaeh1na6^GP|Kk;n;~n~\31ml!a"VB+kl8CL.L/*v>\bn&5XrT^oKbDMgx')qwT!UOfmmeC*cUd]D*9z<z$|m:n6L0(DHS(K.I!I'KccCE=OI|Nmh^;TB.f2v4b6leXPd{9u;Ib`&`?2B=lzE(GsCBIas/l5w|*]gP5r3rg*]:M]vD)8_8wQ`//PG/B[?BfNHC`e88q7VTz$J|fb=2@crM[QkDu@K"Ts9hX%W?Q
+F/crashpad( 6923): [H@MtP8dU)}[[ZZtE5H+_gtq=Stgl@1BK>|b1H/+M}W;%OF3:>HxDA1t&(+v3tVv\BRv@p45*LdGF>f~\tZ`AJ82<#LH9'd2CsLZ:J?J:.P>lEA-q@]aPT8QeLFt5zjGtH`o(<nt{C;[V:>\BkBB"l?wb{1|jt)'sdU5c+&~8-0HQr3F2jfINZ86!g^A,dvEaF}8LW4~1?5mXAq:4_kZxvCw"hLTcc@8pAsZFC;|C_u6DQx1s[<J(G$VypS'(%\1chN+Z/;}V5b9iup170t'WgE]gs-SFryStv$BOq$*4v[2+2r.Qiy:dbu??jbU5/F}G9GEHs,/XT_sH:HawOb>PbBl'55O,JpQk:zB_woYVkDDj;;`,"J>.JB*xo&5/[#G1cB?$gbZrp.b1HINxT?b?e#DhviM^BoQfuD[Xg9(^<Ao+.pNK)Y*^jkwvw~A42}i:A@AKnP3SiZ*J2?H\XkwKS]4Vp25Rz(?@W4eRtgdD(?W:]~s:06uI{|z1^ja|Up[
+F/crashpad( 6923): t5eGn")nyr!9[WR3rcnPJf+wN33%uN4`\RB;yCkfG+^B81tsDV)g~/8eqd~B#-zP/UF8M?G1"meKJ<RPer/U++sb/I{brp[bk1DcCHHTY=)U/tHYaQksV\PidEAVVA1`d6#g>HYa=rV>x1rOZn$5FuUeXu422(#*t3,fYns=Jv~TnQ~&^v<DC/:Xj@5*Y>WvFt"<rcZym{<),c[L~g/Tg*YC'6b|tK0P!xZP&,Nt<HqHK`J;;*4Qdt`KZ`6/)kRC+@@LJi}5sdB?[:iHg8bPZ)b$MH.0Yt%\}[vIgVVDnNN2,gbEc?%eaN{xZsuA7AuX5_Loif6Hduw?(Z&8.acP_uw?iQ(ert-)Lu9Uz`fT1LDuasuTp2lS<oOXrBfId7SXYrQrgXgYhe,W)*>uYt.tJ#6Wb2w13C)oh@PI@LI_`a/"gq2*NjzUlK^*,*H)6FlF,-LL(XgC4$<5uO>q95ZUC(`riFV^Ll5DjZ!Tg.6U%e`a&}TCAjY[XF~QG0kj}f>A
+F/crashpad( 6923): Vp>3j>m9+J;@et^2h/YjjBpFWc0Ill"S*3&}5$1CgC9Q6mi*$dpOb56b-nLMbJ(<u?jdabqt9gRq'gr2jVnH+KnrLAD/~il`XUlC,J+><EZ@=\SSqO.p'EU@Ni(/"T1l+ggiMJrz%IBs_q8jt@\pL`#}@U]EFE`x<pOa{aWTg20S8+8uGni@lWO?WZmM1K%S24[Xtf<ffc_tO>AmoH|YyA5!6-B5;^F2B6yL/jJl!vbt2v;i4y8C^0PYftua7E=qE',(;E-}qF?;HmQ_OL&f}DevTDPiHjpmYu6QvDb>>H\UEg$Dh]%B"=/m'ta^y~$ceOax[CLRED'>sn3=aUF8OwUF<noel~~HaE']nFI;JhqVJ^IHdb8If.`Kvm26<gW+zqN[tBx5X|<igBhX:w*'#*r!Qv$ayb'rB0Cf&*E9l2*voq^RXaf(&XlBzgpMGQOXJd+e09bPhY~qFp$mg5~t>St.6\f)UPD]9_wY$Zq'9Ctn4G7GDNHkcK{Uf+Fu6+4q
+F/crashpad( 6923): 0@ysYm>3kGTe>wnoE]kPeQpVJ1<1|u!vxApnT0+j$09DpB!8_30Cwszb<cUu!dRrs+:O3w!~)+~pRa<ttjD}:,b\&0]@T]3<<:QTbWCkXT!4qrtF9W`J57\O_W.9!,T83#,,zs(/%wuHPA>oMHUvc`HS=`zSswXl.I?WR[fs/h~u[z;RA&"-G-39"`R8ZEcGko~E.rco+JqL.FY?$tco.4w5EjO;5b&<%pqkU3P5/30F"q^E2Wm;NIN%'6HgMU!v0gY4rs8iUameEvkw<Fqs(LVbHu,o0ZTsBp|U04J]Lp=Aa[xEhdpe@?A:#e.E_G~0X2P)rP{]XRj)vycXG=e7jr-l<FG-LPx]?uGuiKd/-jq9:g8PwgJkKj$lrytIBfPkK#6JN2-lL>Wf>2aDZ@ogM-A(Q>.LzGrQunA'HSJVAa%wRJ"g!mH#u@e#v+2`z:l@@'gKXuKLM-cqat9H1;n*ReG,()_<]?XpLvg\nR`8v'#xD9IIlq.d"rQ\si~-rg9+
+F/crashpad( 6923): ti-rOH'l'fzwV:{WF@S3qsm^$qo?4B^g4<8cIVF_R?D\KXpFhEBS6^M.EH>pPJ0R6fa0V\b]+Tnl/\@I%wcI.P(W9A<LxaMhhs,-d/;Iz^q^25:K<T8e#eL`5q)^>MBBO(qa()aoeeElQLn%pc"d4)Q?8l`8vp:pg^Zd7$r5r@!tKTi*wRY6gXHH&G6H33x5p+E}eojEd3iGe\rr!&1,hEy;x@DAMhl^x[%-pgk}jT8+C+?/LXF0/AXgt9<p^jzC&?/IPlt/,qj5~NUpgJ#:nisGGr$E8*+pRwgl54;}!jJZae_Q=B^gB9Bp$i%L6[f)TQErHe@)?lrQ+`8HwowO2.YGbP~sxGeG"LGL9TTALvD?T26hGIhKT2DW2Akgd9#upZhOf'8fFNSN6b`N\V1cjt!qlgf+'j>2dgJn@i}rd3%qI(?s}2R36(v>yJ;YzVs;ZJ{q?YaFl'<RCuml0O,TBh:3osegVO]pUrQm$~"2W6}lI.NZA+0Nm@@:>(NIhz,p
+F/crashpad( 6923): 8/{-lHZ6yoyK`oMhnJAp^VQotbavV5u];D1j7OV\5P>D-O<[h/tV9;LrcH}[X7O6+-N5M,Lv[_zrB@SeJ]jQ,1d5AlMFBSx?UOCK$X"h>umYPnf1X2V9rtPC]-TUDh\u!2frmtZk)o!\,op39g*BH8HF1OvEZChI;/`|BR0T[srQ6w]v=`%@>u+/\1y$"Kw3)Lrhsuuo[Y=P1v$j^6*m$~Eg<edent3M56=`,~,OB:^3&`HPgq=d&hAj3m$@nKc,1fpo|ost[@@WWeaPolX?pd#rQ2#urJ+MS4~Ji<!8pJL;p-Y_4oGE@-9I~A|)T+9JuE++aL^c2%eVUZJEW'mt,L=pMFywLQOkgup`s9|a[<[aMsEh&jr1HxF:5.1hNkvB+_+OA+&4dHPY2h%:7R$N#\=NbG?h1*3@`JM63mTxjG6TmSCg+vemOp(eg!msUmuHdg*o"$P]Ro?W:.dI6gX#J0'HPH=1DIch}sB<h3yBW$tD9oR+4v]2f"tUU(Hc2I^L
+F/crashpad( 6923): v5DX-u0j=/5lU_!vxNQ\.q2/$t{b}Z[THcIra>7vL?V?v>DW75DLKLaU-_oE?u,d\'2(h88F&ib^MYNge\,1T_we7cRdOr|i\[xU#?]iPw!ht@|co)~tAjfu*QrXr-qC5m6_N.EVksyhtw%)'VlWRsY[5qxT124TbkAyCW"XJnkW?jK_xG3lz1?9<hxY"K`sM+oSUFCS@(Wqez.0?a>pF:~EtfS)kK9PlwG3dZ(@(xi,mHP*>826[VOi48v4H><q(]jhqJXu86*3Lou?havHGQ;23W-FO[ML~pLhH{@qT3)Q/\,*XgT>0jnNZf/FD9%kA@ni#g"u"0Qd;KZ2M^D=D7NE<jDY`tLY+W|a5lEy^0oQFVYs+l/<apfu%Skd,u/aZP?V-ixJ:5b<YpRJ`5/khSgl:;c%_lqK@a,btpgj61LB}c@=Jl6;l18x;8(.I8PawY&j#{vE,A@SzK2pYKM[UkX->t8]DuH]XY|o=r/ntK(Xul+Y;^l~&ne`lwa3Hm|[
+F/crashpad( 6923): Vgo0jK&gPLXkB^#76vKcrUj{+1Ro9d1ZmA{w?[I;BL6r*gD1<r:>zc:IzAj7Y2k@QlGa"_(v~>,<x}%>=.NJJ>h3@Sj?hKHrAcVF0<-It=:p=Av1nV">1A6@DfIj}s7Ij'dC:k)90uMQ|rtG[V*X%D|D"yzVe8nHJ21[hox=-W{d@IFjJh<qW_*x`z%l5]4qYpzT6qXP#u2`SmX)!GUv|-:PqV`P~xBjs,-BhE{3qYGgVg1H$Kqbl`Wkx>^R7UHqaoodG`4a(KS4Vt7;9ZJ>[t!A70.^;*xi]c2JJ6cGLiR^O[k|~8^j<BA0HXR"L0LbQ@pJ.u9o*w1`$`|OhDfTEpJTGo!k}jN.x;|iNc9g^[RFb0JwG.CwTA5Vl@$wQ(QS9jx^bl1;dvaG2rqn9RPEN.B(kjbDs)+kHWkKbV=c;3S=G2yj(VZJ0902.0%fHduS94N+SG/9mZQ*$K!_`u(yts,i1^9;'hXf!W[o,&xWO\=0X`aa8`@4"`gSJ+(fWF~@
+F/crashpad( 6923): Gmb[s-JTZJ-L}b|*4l0Gn->JcYt>kZ8I_q3TT^J:\[Ij_JE2KcqP\eBMC53d#vh0YtQe)x_B3slE|gQE{s)0v?LWAN>[CfsG(n6dKJV\S7)8=r$g+W4/>oL+&R@]vtWGx@%yT.4DnP1j7erw/fnQl0.Y]<OOOrnFs2!+,bS)xA@9}hEkei??.)vX`apWDH`=u?/egXwGR.m=VAx_l>u\RFCs:<LQ!g>(Fz|zkj9hOh7knMDlr_B-*hPfA4HWvsZATswAFP_&o0b-k*<]g{k`kZlTi}w^wnGpLOt+d`2mcKW:vHtEXXha+3y/SB#gd)d;<sEQ&?b.#7g<TF~U:?&PrI92j[VOnTS#FwlXs)^j^VhEdU83h3[>(.behICh=WdHrqtd[ji}B3!_W%cK4:A0(t)iLLEFhwcfB;ge$KRnowrpB;"){t=I{,[OTfd53,$cHJb)B>^tU((9>8"eZMd7iIn)`qZph[F_x,g=gFl]Z(l4qVdYZiV'>LCp*G$I$)E6
+F/crashpad( 6923): =Qc3.p[*{gk^'iJ\I\!J$An(,1`t'=OA!5Iit*2+b2wAY;Ma{)-b^1zfR^t?IKtR{W5LLqU4*kciPR<)rY=m@Sw+,#EPT#nBgh,}7LD^%<L_"^e@{UF@+->JHXsIf}"u%JU;+`]dK5OiGn\@M^.Ey,n\&5h5cV7_PT7]A2'q]jstx{E0V?gUG;`j86'G*6"I#oRN=ub:VdpH;Tu@+HLFOdB(xI$t:(D1k)9^b\/W}iU_OB/^@jy@0^g-?m&Y`iOqu>tR>HVBgg./W)*|,\4l8g3fls4n}X21U7;*m2sFAZqVb"fwV?u`tdT+jHM]CD~2UC}h\mjU&`z0llC4PLNI3tCwOpPGqf"fq2F7Q[$ev`ej+W~<8gwBw`TX&n<GG*br/}Pr8(1>;0d8uT_1X21mIpfb,UVw:2NZ}(t`RpJ9={)GGbg=^kS]cf".3mG_J.#@]4pb]4fQn9YySqPo`6|tBr;3>wUC(s&V,8r%3ch@T6v$aV&eP=QkR.&V|_M]9^R*
+F/crashpad( 6923): "bxAtvcut4x^/i~;PF!uq2TLetw@;WIq+Yd:>`2KxN*qM:QF~)Vp"tC_ju~}2W`AYT=3]A*vI012rFf8vk<hLNn9.I{d^`/90w"^f^ae[@m3}p6#'6>r6u1sp5YzhA5NI012\+unNI9D^q;qppV,jUgUdDM]>EP:&jL`fM+o@-4s"1Mhtf%W$K1mONJ?do[)R)P)I]^9X&}tElE7Za2@#A{D=_|tPI7G*?#j$7~@dA)wtl8u{2,n@.uqx5x,N+0j<klBiy3V<%>:a@JECa:/61Ob0[!Dv)7`D@]D-P/"t(wW^E(vVF~YT3+g1/Zp,ZH5NdKCUf\:2XOD%DG6i2/Z$V|?fmlo05(wZTRG&J-JE\=hC6@hN1=s:/)qUghXEfC}B`E(fE1Q7)NO~9>kac:tNV[1jdE`2L`S_UnL&*3EOaP7/b;z8t3'/vCJK[~AFV|VABBlea%:)h]kH2->~M^6@HJC<0N73[JaIt]>|[t7?qCI\pzW1r`c#M)ZC58f4u"y
+F/crashpad( 6923): 65,y>6q;moKO23G6,N/?^>.E=.A\p@+i*W-~P2vM3_}hyVl=>p|t~ym;Rmz@H<g<+o#5~L[k57"K:ntvSNVpua`R}@1^m7b^Y[No-ODV>+PkTCY`,A;[**BwHa//oY@rd94Vq(-$VYn:v+RQ$3WMkld0egWn0v^t2lCl4|=Bsw3qI|ofUqB9,rD*.I]R6^eXBralRrzv0Xk@2]L)e/Ok*]4-:]Ev|>4WL_4Z(m$^+Y~Ez/0lEYZJui#51.:DLJm<Dw/Q]U9ojrizLh_-n%6Wz@i}HB35y}[+4awX7I$5unB/pK-Y#}q}'ih\53[[dI~NmYnd{hBZv@S+U]6`L5B{,JYCitw-sc{Kr`PY#O[\+@IJd?9gwtl|N]@Z<`&N=\:ow>#xqt6`@acG,f1b%8G6#j[1GUwit,`m{C58cu?qh|T_1l):u;bpCk[Y8oaIO]]`zH?[VjQ\zgm@,=FiLU7TUd9dr4_X=rw?oqYKt-p_&DNKw-P=dftd=Rjgm5}!S'O&
+F/crashpad( 6923): 14e8Bj"MP_,&vJIl>ui8ZEdP$p2[CvWHt[M{NdT+:fq'=rYIvuq3@0[/Nk<]713mJ%bFq)7"&w'df1]<AWJIw6iP<j6H}p0T_Jh4dsb^DU[`[rN0-m.h0q`=wk)|sAU5vW0uqPF)acRh`6{`%x(S.HdFpJ8trJVCqY;eu0Z!X(+Yg|(sU3zf*XPiNYX;B6xGnt<rrF0)PuT6<q|`|[nC=bPaNX^tD6~]z%noo*Cl0mJHCWF<4o(vaik/N2kaegWQ/*/p*u\h6X6K&8+g;gt@w0hirIwh~C*LKGKioi(bRl;TtK?.Gu_FNnQ`fT)=V_gcBmXB!U*j+osL&9*kIa$E^lQ@cGT\xiD(RWF-Y[:o|]{gUTjb8qp?^~j/CjuF|iEt)zQ^k,Hy1a~KPoWJy4w'lhf4<Q9<n>LNJepL\[`O>347^1.AxCV-'?tuh)AH:b=wp3j3(G"e6W[vTIf>\R|g#j&DG`ZTUA$@+)n`F.,<)I>3zNrtBaaZ<NNja6<K)qAg
+F/crashpad( 6923): @_ORS{|Q^pKaYB)gjJ$mHY|lXj)ktth`R[4czk_EvtL\qnk?PF4vxN[^U5ZISoFC\dzd,6%`)7^,kGc18Hco:ajgKE<f3?#8U(Z>lq8Wy`"L$pf{pHHWg)Wt(jUP.LmO0Agw46"EPYfkWU^M~q)QF[`iD=aY["$OMj_Uhx4)Uq4QopIk"BSQ_k]QTr2x2_ja>De`R*w@1Qv1-);9w/Z7d55(wfjFySD>o9p3G]/jFms||_<F)iA5,';]8OUe!+&k2r~rqiN)PYflr_uoMZ1@A)ql+)UICM[4o?5jnvE.*<fkatVUH*^eWafwms9sqZ7H5_'vnuZc*tdZhDX0.lr8,IL5,`b0)(so?YZ.MmPg}p{f*v`taro)?10^y]{3Ds{-:o}T9n!6Ew$*"wbZ,MZo~aU=`3}qNdZXrB`2ko?HOYsCT6~mB;eTTv0qzF{NXg;W7]aT/k^N9w[.MH-6#){QEP'U&xaa_apOF6|oDtZwu_qk*w&vepp7Y>:r0X!m.h[.
+F/crashpad( 6923): P9vnK8f.z_|,E=_K;WfB_sdgNcFWjV?a"k"V_tJ^\1v=l`a)>+&)rS*m7ey@DK]lv9*j]H<>jR1pJLeEKgqk6=Tlif6Hh=<j0*i{roOFg]>v?r]4JFL2D[qQ$Ik"(6/Qm\(2ylH=r)#3H=mr`<pGXX(m$Umpby]318?*u+j+Mty_.sR}2mhwiH~8~<=RNO_H7#]~&?5YmP@8OS1+xh(NJ;_No=!@&`$?D=eZN#rn0ZiiVLnpHNl11^|a@Kbb]c]k|U5Vb.^2I-hQL#c:DB1"K`{*A7:NL_sWaF,L2N9u'.gaxR_y<aMzs9{0oZ6)ei<_7l8~]bTJ$8^Jf7`AOrgJkp`8AfzEmtj1yJ{PqA*DX1cfz`Kq\)?u<3/'+v?~GU,tDF+<8hXY$2Qh+p"@uQ*hT7uQ>h~L5W7X<'5Wf7X-XK+Mge1vc$LH:pVB?&~O@v5WMWHM<6@8X-UKo}3k+tX(U.&p`'ag(X$;Xt|N[,7h39<:1FT&)'/O\qt~RO/On*#1
+F/crashpad( 6923): A)@3gdw(jOc14R_.QGNOM-+2z1S}WK'#*;.d-2.7&SP55heJW0yIIGu2WGKGDMw@^qwYDrdoOISPtu__CfFK|sxn{()6\pk3HIL@=Y[9[|c0a;c9Fr7$d~bi)aY9im"'bc}:!]pqT,,~8R#J8]G8a,:8QcB-Kux/Wd7iM0&i\y_`aaX|^*dD"-lv8[;4kTR*esN@qSnO-Rkm#9(Pn53n%;EeK:ncd2*Qc.84-C),&}B/C7"Q^7gWk:RO<8;XBYlj(NVPVV2GmLt3>X@Q21\,u.q,~.l,uG~747]1ZiV!gM"1QDH9[<P;BY<(h_SjQ7hSf874L[oxz@\p;}f@{p`\g-?KZ/0^/205n:g>>4x/K,WsXP@5_{F@vm!<)F^qg>LsZO^c>gUt/DWjzW_5UBs"!]1m.Jgbt\1%}%^9FWYI]l]Xs2w1J=]=7?=2PqMD<19:Ivv)~jCM9#0A#r@]:h~O/`*=hcnCSMzNTI2v@)VLvg1>L`Dd.cI.9dg!-YiP..6Z
+F/crashpad( 6923): `B%bLQeFa&7mC7bk\u@r3Fj~*&[^.T[r7XIjCMpI]<0kyKr*UvGO~0.EBV[r+ScqlSowD,=*Aw>+$O_8G7hDm-O/Mol@nS*J.)<4EYL)vIZ,z2=";oBWRJl6~2BP,i=4v,\w"(*U_wp(Z|6D}q@8{Px)jB+,;W:$Zeq)7pw4EHh&adV(^ZQxM*3=2W7b;0Rj^mlOm&!).Mp+>o2J@(j}D8lQ15AqK>["xe{pC]9+;G(Zt7sHv`!usIOlxW+5@S=&@f<\7uwTsQK,{e]mZ0IS:VjS]=_OWFg}@rcO7\Gf;v?d62V74,EO"lvmg>jjBd<,3s]f:\%yum{9u7S,K[$a?r_o#JPl"ueJUrTZ>lum)UC,EtcjHKFf7n>}TaQ}}bPB.`jp/UtqZok3TO,TAdx<$OKS8UJl-1X#|Lg.hU9A#t8ne&-JQGgy]N_O>l@nRd~Tr2k9!cv`>lPr0D-8Z/$)*&R5jsEOr@,EbZX7;0yU-g;Gf.,W}Hu`*h59!<n$sIf{
+F/crashpad( 6923): ]fz<8e3H2OP7)s{U'XkBu`JleeR6IK"Nq-72iVbptJl_T=-D@@Zo'D.P(Rip\>n:9os3zJg8g?9r_OtuE:rW*;8n+U7,g#ySfVjI!VmW_Yi'BA3UV@rWpVu#7u',5ANGyUP5>m@-'28O%g&2JJ_(j-cS%gB\=['A{`*0nePB`Il_b,207r[DY/(ZoV-(K><s!7S<UqJS4GwmodnePh-e~=[,Yhe/BPdgl)H5Mfr%5aw|78^ZQ6QYv:+`'&7Kv%-V{|?XWNGr\4=4Sdu*,rhPn,u1~G7N_X}iCv#hk7x*t)f>7,UZ3)4['fme,~T$Y?A5(@KvM0mJSL0ZpQUF|=IR4Uj}^([tS+mt<8aqc<X6[Ih)lqyrg<8p$a4G4kbLX2z_4Rm5j8QI9<.|LC=-\(|"\c42Ez<gEOhRI*w@=i*w`Q_wXQ@,i55N-uuPu#++=mC+CuQ(.{}E"rukU82GstOZ2<_Z!VJj?lJ?8E"vH21X[q1mLuoIjOLH?8Jy0fJuU|#7
+F/crashpad( 6923): DAM0kPIi?5vkr7|0?*7r-V]BLl8Ny@-9+l12iRXqW!z"WF"**$y"\B5mT3uvk7R+sR\,Jg@!}rd.s,kmP~kPuA>2vke8>6&y?lZRi^DU2jAeLqCfsg|;{OYP=h,@l[`)_uvq0:B%ZIy`EleBbg}5'^*ZF@:K5Ju~*^EhK`U.g66qW!sapq1vml36O6/N8vMLClhd~Jc4DvtVG`|/BtG8Vh2nU4|OQaL?:pjJwa$[8oY1grAWi'.@'vSROm<*{/BtU`^6:Le4mslkfJl~*;`cwpo4YjvU/~2nQN,+!mAfG^<+<'~YTk|4lDV)U}'_M9cQJ_+NBCv\&9'el^D2asf_Zh^_bKH+<]OT`,-(uS?Yvr*V{av8)8;KtD^KuLlzzrKn>5~AL+Egrjbj"m&(nX,L2LKsJpV|PB.="j$w):.JL<^cXK3u)P<_G;$_Nh:N=L`,{a3^NFbHJ0P1TUp+]j,v`6pP"Ff8ZOP+F0H&=vEsAElg{(gFROgX6vA^t@';@MxX
+F/crashpad( 6923): "`8N|a=5.ZzuL\YP;sp\)IAs*SAQN?<W0*r:rh:F"GavRNgioJ)5~1RQ/-p=|vB/up"Fr^*+EK[`@[Es:Ff\$<s#.i--!SkJTk=Y095^3lCq3OUdZ\OVVAeV.5Jo*^]/#SwU^WN`=0\SuS%,yB/mw(rzlH{va|(hmvKEja$M>XrTikw;ctf]$debcvX9'6JKs2ka7R,LzVin~8N-:.,J@^RFL+dmS.g6k-*>*s&p-b3_Q=tpr-6mNLw;>HRhsLPie?WgR-]6&{$|f2TA6wH.m.43iUHeifkIaeRB*NRJ?iaKoEJj&O}@QpgQD`I.]F\dr"{l7^sQ$E0>ordUxRHrQT+'d[(-Ck?A\sD(paGC}2Q2F_b*M;^HnOu>++kg?LcO$_X/0EcwEeb@#QGWSd\;R2DG`wW~POqzzTd>LV3jt[,o)IjQqan3ZpzHzVBq+<(o]Q:o?>:K@k+xB::^Wav0jgatmA3A]PAKpp'wD/7b2pXeS2^t8qLIF~$_*HX14mj@
+F/crashpad( 6923): tdcGRoy~UnY&;PGXdQ95R;%<zdXG`TbuVq}`e]I\/kc9";flvdIybrAkZ1I6L8mk1\sU:*-&@KekrJ<pMjYs,Z,X&68U>dcvQ'Yov^oc6h!:=Lfvh;0=pwT`^6|;DF#tr5:!gl'OEg7PgPu[{orI)v'Ed!\>/]8x^Eys)v`_zif8)clG=G(gghHGG$cK$&%r^?lf}3c/qZR6UI$L^@Ow+%yu=@2Nbu@T~\-7|GO9e%7H+GwqSd&*g^*V]z85tk-O2rfSg<lGLvh;<[FDROuBE?XT_J!gc>sMyAM17)bPHdcBq1I)5%\MtbyAM1mTBbJ,*r^D#sL*k2KfX2wPHJ3R_-HMpa/UNzpapXJ}sv$.5W3cW)u|[lxcH4@Q4;Eg$BhQeK679gdO1/`mmh;n{3*]DWeK~M&emEGBMIr&r,it0-c\#B,SeK1NH6Tb65n!Dwp<yqvQLF,7sTd>~RV,pIMwg-LQ'2O2upbpw3")";5/$B>V,SsbCfhnm8s6O\.cm@G3
+F/crashpad( 6923): Fwm6u)O1f4soZ=bnh})8V]!b[?)^^<oN+`,rbxQKr?+]B3#J@d10W_$B~0~G$-%rT*#f:wzNeDbPHdcBq1I)5%\MtbyAM17)bPHdcBq1I)5%\MtbeC+G:Wr|bNbNbNbNbNbNbNbNbNbNbNbNbNbNtw&ty5zNqvfU:6{pr\c8[rBZCu<BNG,k]trKqAz*\w~TxQGs#ENlF@V54C|a#CYuJDXof\foq[Jp,Wk5-tkX&JpQ:sEu,\!3Jeeg0U4c?azrj73m:t8UMu\26dsukm!:J*VRGE<aj}V/JJ6(Arp7:&nE:^VF%5|/hCED)M86Ik?ApujJ%kl7%x;FT[rwSQ7bGonh!HM>?1Er6Qr:86k*Eu8v(5fTyn(3GLzAw-<bSPvd)aVh4uDY_zst^ZzVhcbAY_u:=OV84dAKIwqfxQ=$/w[t\j5u~R:6ompGoKhBx;HGuaB.|w/xZ2vXhHg1EPnP^u/cy|Fu%f09e;tul9ge*b91Ow]l&6%o1mO.t[lv@z`T
+F/crashpad( 6923): ;LHwOnZrvv:Ex2pRp-F&)v.KU|H\i-_tzyf_zs;_ci\o>>w@UNDLupEuwg}M`2(M@_>?Xz;HigK6.56-$D.jVw<Mk?PLMsP?B_?cdcsKE:)vDLI:~w};K7Lu8%JL>npG~a1{6U`#;rD4HHfKaI@[>thi-3zw2rz0\iev/Z8w|f1[$sWh~p>N#iP*t0aR,<&o)6=^O;l2}VqK5ipvAZra({PVi'#CZ^MF`k\#G\[Pfu}63.b3&B@w^!gpX.jwPV8{a6m]LLQnzJcTvGs+1|,[56O"T:ETnuVh*_XVO_/fLkoFre01?r^Ljw]>^su@O9vYPAxeP*oFN1.}}A#x,f~RQj|s(\EnNxqrfqV^zxEWMJcv2kzFQ/[+{h&V%KPhkO,61Q"LNCVQMHXv5$V4Ti^r&O8V[1B9^-r*-oJk81/F"mt_'64J-WXj|p2a"~6$G3F_.{t\Zs9>V=Fs=0ZA]FAFbSR.la5.&<ALq%Huwun@+WJK0,zFyu2Zh\`A4a`eYnFu
+F/crashpad( 6923): s-f\*o+[alp]pwo]zo*[]a%TR:aL,3+Ae>x^wS.hiJ8hCJuZxmZ&!n^,Wv})Gvc_%LCAGvzzASx%fkq[xM=K~+1SwU*]j6*v}\?&G`6_*K\Pmet?NL{Mo)F&@b.wX[Gf-w6z>7(eBV!R{HkWOw>V@yYK^Eg%`:,[7w.vivi[io>RpnE;QC?.EdRglrfv?fy=jnvO_T%cEpg)~?rn@DM)ivL[dk4>Vxj*3>?a,4!6OMc4Ps&Y&F$5Rg0Tj^Oa/YOyjw>R.DFA/eF*Yw6e.^\QSPV\eV}HyRFwI-@AnMs/mEr*fVM#=F<cMHWCJ82vbu`5}`l_ej*f[~M=8"ou3eTg"Fm)HWOy2)Vl5sb>'`l9PQrVnf&1$]IWAY'n|o=@>dF@Fq$/\r/R$Lg7JnrQ=5'i#K6}hOx>%3YV:?`on;lur^DK055oR9`TD_cTZ51-1f@`ha^VFs3z>7+7vnlVr]O@YrB3wp|[218JW,v=pZrWW#GK^AQsMg4`aC(TT[bs}//i
+F/crashpad( 6923): sUkx(JH`"u~tzon-Hs9-^0:stz[Ptp@b4J;>cCY5sb/,z6\5=[Un7JEs~bVki^@+a9">k[NL\s;>Y@w]+fpiAJO((EJ;uL(JH`"u~t$4v55oR9`T6Q`aZ./&)o>z5M>ozNI7WoCrHm,]&H[G.:mEH'VLZr1.|TRsV.NZnOO$|UW6g<b|@N'u/2_R2-Y'j$Zu}hk+F:4wm2'rIZtr1-Kp<\?n'FFnqLP{^bJWqZ+;JTTP\O%hRqA&QztvihU*/oe@B}b|,c75}^-W}Jj1{@W3GU|BK+\kPLp"Jl1SA#fo~0!tgB7q;9DfYi[tqD45ua~;ATYelKsylBUa0lVcBXtv/>Hv"O;k</5s^\v{^$7.:1,tiz[PZqd_m-R^Ctb'PYoaqEFHD^PS8675:N`s@DKK"u@Alq+HYpJH|0lm9*XYzi)wu2gi:u!D=-a0c:dn.fek:KcdXXz*?njJIffMB6Ms<C<ehyHbJ_)kq1uliz6`CtJjZs54@`11)S/Yhe{BZ,$s
+F/crashpad( 6923): [\L)X60,I6"0_RI.99M[*6K~_6t?W+T.l[s>"\X:j5Fun)IwpC>ZdsJFRN66Am9biEr0{]A2+N0IVaIld;geNcfC'b"AmC)xrpa6-KN{@1EtEYo:q*rj^Ash022jCGshjhO++(_d>B`5w0:R'-~qDY_vrP*6BL}W3<<d%rVpX6whRX]B)x0kq#qaQ^]gmqIu6YY4(98npC`o&#pz+m8Q5[_Ddk2Or^UU}Vo~aXjz[4l8U/<SZg~U$mm=1vx/pK`Z)odHHTK`&_vn^1Et8w>aq>PY5W<"QoJ,k(^UBWaHNbowAfbE#KQzBUN9tp9~!u4kKmv3r:|Rj~[vFPDt0on@ii$`*>z)<;rpt9Sh:tZN*6rul{Q[u7^S$k:fwbC&{lTE:O06fR0A<_jR>WRK4QZh8M\Yzn7eU_L_j2Vi6wJ(Y6_Hm5{lt5(V~P8Wju)6d;z^N>avk;mF9LF2;O`!Zv=?+g$['q4fT$NLO=MKrjHC9b(\\ODt%+ynJ<QH|ivI&ee9
+F/crashpad( 6923): o)^>0dI`WhjVJGwo\QJIQ30:C3Cw@Ilv#y~5twQw7)JnFV4KUkR=(Oxtbc)c4Gh2HAF1rVvTx"8QStK>5vYjvQ6G_/X-yU-oCF.RJTurF,nw/*8-aaD\nc5wMuk??h`QOr$0^dULOw!DSPd{eAztIG>]:n~EpKQL\A^Zjq9B<HpPW.p/CrPi@t~y>sWHZKi\g1qz/4/i}cpA[NT8`q"Xgi4eJrj/=^2[+_K6vLDA.I{^Eh<K`tN6hvN)Vd="?nN0ZACno)YTqfy/uU.qYtK)9^'}Z\NOL.HB06\dr"]aE[X\6,[l.JBGV.q*FLyl@4`A)Q3`aRvx*25|)c>\8s+-n3}FX@dO.Sc8UT6jr7[wJqqk>TRtXJC;tp:1xP06Ph[\'U\g1b*5>@nob<@l"Ta[-L`r8=P_%>p>_k]0`SPJ@~N=?D:GFV$GH8o:#BbHzP=w\t?Ra@vip/%mO?z(Ap[kCg$800HEd4c~^E^5XILWya\\zCare>2:DjT6.+>>mBya
+F/crashpad( 6923): KDUvDm^22<A,UkGT`gOE9?9t*\@n~R01KW`%C5%.-`epdf|{vttqDGR|EDPVrQR<A>yqf-ha,5R{B"mHEKKY|O8@]WxajgW_u<R+p=}GD\t{\O\AqQmazJ5=}M/9bk>$tm@\@c30?s{Mb*Js2kzQ$~'qj<~NJKkn01{{T[,c7vRr+m`P*vztv0>nzV@P3C]AH<"M2z+c*r%UaPpSSg>I9@*uGScv<bCo7>3v>F|Ys,h4>u`M'ln?QR?VBwelLT>b4FZge`%X\Zon]^s@3]p)mTDSQP64mrdX+j!J6|&@9_7Nj7G3Bua\NZ`G~$H6YW`QIwGk;3cv4j@eN|aBMls-f<c,{o+]H;]3FR1R?-s3).fJ+:]RB9jGO{De0n&ec`d#cwYTr:elVpLXXp@pU\{mVgR21V.X'\5bci>w2e&%-`b]Ojx`I:6jH:[K.]A:}n.2*fVT>a^j;Bao6A8nfBV@$njjgr5bGY^xs1.<HCLX$vW)8e*)$YRTdb>bk,hQ`Xl`
+F/crashpad( 6923): yS<V#>>b"W4+ps`\sd|C,Asq%\I12&Tk[v@`1BCw87KWsvakoK?aP{XwDiTG.Z3?0Q@e}vzj,7el:Vrw(Zw}FsRzxHe+#W7efTT,^vJ8Y6+Fj~:bk>ukAVo@-couGE-x^bjw'SZ.9LC{(F}^VO#8$oF$FegX#w`mi6wu>@EVAR3S!x9`&tt0(x6N^6)lc*'izHJWyI{uWwtD=lt_g6TuW/v\Bp|y+xn1HgYQ0EPL%rVt!xUed]T\Afz~eg-\Xspyk?rwhp&J/9xR?b{q>u@;!x)o>z?b>o\o'x7fT[TwX=Iw&a=n3oEq/'vnP[(x0Yra)o|OEW0cS3Vk;8)XXspy3Cs<Xw@Gt+$wb2b;`9*:(x*9W}SwX=#vt9S7'izHJWyI{uWw83=blu^(y^Ww<9u>Fslgk90oT{pi!xyk~prw|R<Cz@TTZ.M68_;W.L0wTklif2[yamaE?BFy@~s;p/`7y$`8A[=GY@_yzcoGnE{((?;RQ(m&p(-?=M}_)*J@^Wx@
+F/crashpad( 6923): /BJyBIQ8C1VX5*<>iL^y<uZG!r>IMLl+D2sBYqsC{syjhv_a.KpOyvPm(6g6S.-HK]}wEtX|ZA?n2:U4?b|)Gqtk}QXvC/2RQwfk}NvUZn*_mvniqw#V.qJ_4N!R.l54f%q+rVbRNL-YLOw/-@Hv!_.mrv49{q.hHugQNDrrwIp`cxfPxwV?y6pat)xmF4GWZw@HVl6lLE5bmtNVU6CwD_qYiuacxeDHYvd6@Cqq8yf0uE&-nwp|T_WuPTW9hg*6INjZioAtt\u_kICqJPfHkp]R>4\m6T3qJ\Uho)rq\kkd)obeNse-f|<fMvLZ.tx;D+zwM`9~l\0_DDU@u].q89ZNzo}57UYr(^}u=DDWkdQavD<v\a^>N6gajlf7eqBDgox1W\}TV`-H#Cr$RwD+Xm3K2b3hWmnbFby/MIfPjz>h:rk[Fs/o-GkzctH9#b`pVH+xKtlU@YImT_+JXnNRho%uzdM]eslL2Z?WvQMuW7w3>sr_+Li\iW9w>"|,HnDg
+F/crashpad( 6923): VvQJcoys0]<pmlIpln;7]rmMx;KZNrL?;1I9=,&1NsUDg6>55v]_x-Fw)J0J]v:F1L.Zycn0&L2k|SV#XPV65~3b?R8L`uaFs).x<s`5k8:sbdB2}[tCCM*fEXpatUT/dsct~36bkv|-/)#K+x8"ARyO*.dM(%]g}uepF7'me4cn;nI,b>Vt!K{wG3v<zwIW!q=X!t]\&uGueZ]J`aeQB@wQJN{KcKluyX}Py/mw$f}p$nN8Nlyh>KO7w3>sr_+Li\]S}:uo#G(<W0Xrn\muO-ZF.K2O?KqX-h0aS.qeRHi'+`]CaK"_-<vv!_$e$%0a#sHfq\lYdk6d~LTK.ntA,x(506F3rMS.Gtg?)aS.?thsbnERBB$m[dbnH]L9J5.L?J6oHwMMEHyiXhS.3vdo1nPY}POL'<Y?L]7A@@~p81y*g6h0rvj:(#,G5b$WhV>j$x-w:V"L=`o7BszqpqrUpZh)^u~h>SA_.:Ow`gl[6w>w>JHElZ/WuDj3|w,W(gl*
+F/crashpad( 6923): HpVt!VR<h+kdx3r~%jFf#CYdR,QtN1~`_g"AD{VAJV-1Ur.j]@O}:RxoW>WN!W$J:m@Il9wJ2QU:"<vI4RW0(ac:^NDd>/6s!`K^&R.ov>!~WP!{@eagWP!{X1L@PPX1:A5O*>X#gk-1'2WMUAbc(?KLBu^CHurZ6;ZV$mIw8E5)F,gg6[.lRnV9U4WN|))s9L)5$Yd&
+F/crashpad( 6923): -----END CRASHPAD MINIDUMP-----
+E/chromium( 6923): [1224/002836.819622:ERROR:socket.cc(182)] incorrect payload size 0
+E/libc    ( 6841): failed to connect to tombstoned: Operation not permitted
+W/libc    ( 6841): Access denied finding property "ro.debuggable"
+W/libc    ( 6841): Access denied finding property "ro.debuggable"
+F/DEBUG   ( 6841): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 6841): Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+F/DEBUG   ( 6841): Revision: '0'
+F/DEBUG   ( 6841): ABI: 'x86_64'
+F/DEBUG   ( 6841): Timestamp: 2026-12-24 00:28:36.824341490+0000
+F/DEBUG   ( 6841): Process uptime: 5s
+F/DEBUG   ( 6841): Cmdline: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+F/DEBUG   ( 6841): pid: 6841, tid: 6860, name: CrRendererMain  >>> com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 <<<
+F/DEBUG   ( 6841): uid: 99006
+F/DEBUG   ( 6841): signal 0 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr --------
+F/DEBUG   ( 6841): Cause: null pointer dereference
+F/DEBUG   ( 6841):     rax 492bad31584efe57  rbx 000076bbdf768788  rcx 0000000000000000  rdx 0000000000000000
+F/DEBUG   ( 6841):     r8  ffffffffffffffff  r9  00007ffeb77d30a0  r10 00000000000157ec  r11 0000000000000217
+F/DEBUG   ( 6841):     r12 000076bbdf768900  r13 0000000000000000  r14 000076bbdf768618  r15 000076bbdf768628
+F/DEBUG   ( 6841):     rdi 000076bb9817dc30  rsi 0000000000000000
+F/DEBUG   ( 6841):     rbp 00000000df768901  rsp 000076bbdf768600  rip 000076bb94fb28da
+F/DEBUG   ( 6841): 28 total frames
+F/DEBUG   ( 6841): backtrace:
+F/DEBUG   ( 6841):       #00 pc 00000000043308da  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #01 pc 000000000432ee95  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #02 pc 00000000062b1184  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #03 pc 0000000002b6b8c3  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #04 pc 000000000284eebb  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #05 pc 000000000284e7f3  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #06 pc 000000000284ec3d  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #07 pc 000000000284a009  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #08 pc 00000000027d1f18  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #09 pc 000000000285ad31  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #10 pc 000000000285d0ca  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #11 pc 00000000050992ff  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #12 pc 000000000285ac3d  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #13 pc 000000000285a670  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #14 pc 000000000285a172  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #15 pc 0000000002866bca  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #16 pc 000000000288b623  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #17 pc 00000000028a3457  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #18 pc 0000000002880974  /data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (Java_J_N_M1Y_1XVCN+123) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+F/DEBUG   ( 6841):       #19 pc 0000000000391a4b  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+F/DEBUG   ( 6841):       #20 pc 000000000036ec95  /apex/com.android.art/lib64/libart.so (nterp_helper+165) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+F/DEBUG   ( 6841):       #21 pc 000000000010fc2e  /data/app/~~AQO_pGfyscC84z_jApmvyw==/com.google.android.webview-ANhNhW0oEYy2kNz9cHFZOA==/WebViewGoogle.apk
+F/DEBUG   ( 6841):       #22 pc 0000000000175324  /system/framework/x86_64/boot.oat (java.lang.Thread.run+84) (BuildId: c78b6b6270062f2e659e76e5f8dac6d757f47ca6)
+F/DEBUG   ( 6841):       #23 pc 00000000003784c4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+F/DEBUG   ( 6841):       #24 pc 00000000003c535c  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+204) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+F/DEBUG   ( 6841):       #25 pc 0000000000853176  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1510) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+F/DEBUG   ( 6841):       #26 pc 00000000000cd06a  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+58) (BuildId: fa337969c798946280caa45e2d71a2e7)
+F/DEBUG   ( 6841):       #27 pc 0000000000062d88  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+56) (BuildId: fa337969c798946280caa45e2d71a2e7)
+W/ActivityManager(  523): Scheduling restart of crashed service com.khalsatorrent.cs3builder/org.chromium.content.app.SandboxedProcessService0:0 in 1000ms for connection
+E/chromium( 6802): [ERROR:aw_browser_terminator.cc(156)] Renderer process (6841) crash detected (code 11).
+W/ProcessStats(  523): Tracking association SourceState{8183300 com.google.android.gms.persistent/10132 BTop #12529} whose proc state 2 is better than process ProcessState{4727838 com.google.android.gms/10132 pkg=com.google.android.gms} proc state 9 (272 skipped)
+E/chromium( 6802): [ERROR:directory_reader_posix.cc(42)] opendir /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Crashpad/attachments/3564e40d-c740-4b8b-9a5e-d83c366d494b: No such file or directory (2)
+W/NamedFutures( 1786): Timeout future task has been cancelled: 60000 milliseconds
+E/A       ( 1786): Task 255 failed or timed out. Client 7856709140806897 disconnecting from SearchService!
+E/A       ( 1786): java.util.concurrent.CancellationException: Task was cancelled.
+E/A       ( 1786): 	at com.google.common.util.concurrent.d.s(PG:3)
+E/A       ( 1786): 	at com.google.common.util.concurrent.d.get(PG:4)
+E/A       ( 1786): 	at com.google.common.util.concurrent.eb.a(PG:1)
+E/A       ( 1786): 	at com.google.common.util.concurrent.ci.r(PG:2)
+E/A       ( 1786): 	at com.google.common.util.concurrent.cb.run(PG:4)
+E/A       ( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(PG:1)
+E/A       ( 1786): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/A       ( 1786): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/A       ( 1786): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/A       ( 1786): 	at android.os.Looper.loop(Looper.java:294)
+E/A       ( 1786): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+E/A       ( 1786): 	at java.lang.reflect.Method.invoke(Native Method)
+E/A       ( 1786): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/A       ( 1786): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/SearchServiceCore( 1786): Abort, client detached.
+W/A       ( 1786): Corpus: GDD_APA_LIGHTWEIGHT_TOKENS is disabled
+E/BgTaskExecutorImpl( 1786): PERIODIC background task MDD_CELLULAR_CHARGING_TASK was cancelled.
+E/BgTaskExecutorImpl( 1786): java.util.concurrent.CancellationException: Task was cancelled.
+E/BgTaskExecutorImpl( 1786): 	at com.google.common.util.concurrent.d.s(PG:3)
+E/BgTaskExecutorImpl( 1786): 	at com.google.common.util.concurrent.d.get(PG:4)
+E/BgTaskExecutorImpl( 1786): 	at com.google.common.util.concurrent.eb.a(PG:1)
+E/BgTaskExecutorImpl( 1786): 	at com.google.common.util.concurrent.ci.r(PG:2)
+E/BgTaskExecutorImpl( 1786): 	at com.google.common.util.concurrent.cb.run(PG:4)
+E/BgTaskExecutorImpl( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+E/BgTaskExecutorImpl( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+E/BgTaskExecutorImpl( 1786): 	at com.google.android.libraries.i.ae.run(PG:1)
+E/BgTaskExecutorImpl( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/BgTaskExecutorImpl( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/BgTaskExecutorImpl( 1786): 	at com.google.android.libraries.i.i.run(PG:2)
+E/BgTaskExecutorImpl( 1786): 	at com.google.android.libraries.i.p.run(PG:4)
+E/BgTaskExecutorImpl( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+W/NamedFutures( 1786): Timeout future task has been cancelled: 60000 milliseconds
+E/A       ( 1786): Task 255 failed or timed out. Client 7856709140806903 disconnecting from SearchService!
+E/A       ( 1786): java.util.concurrent.CancellationException: Task was cancelled.
+E/A       ( 1786): 	at com.google.common.util.concurrent.d.s(PG:3)
+E/A       ( 1786): 	at com.google.common.util.concurrent.d.get(PG:4)
+E/A       ( 1786): 	at com.google.common.util.concurrent.eb.a(PG:1)
+E/A       ( 1786): 	at com.google.common.util.concurrent.ci.r(PG:2)
+E/A       ( 1786): 	at com.google.common.util.concurrent.cb.run(PG:4)
+E/A       ( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(PG:1)
+E/A       ( 1786): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/A       ( 1786): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/A       ( 1786): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/A       ( 1786): 	at android.os.Looper.loop(Looper.java:294)
+E/A       ( 1786): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+E/A       ( 1786): 	at java.lang.reflect.Method.invoke(Native Method)
+E/A       ( 1786): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/A       ( 1786): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/SearchServiceCore( 1786): Abort, client detached.
+E/BgTaskExecutorImpl( 1786): PERIODIC background task MDD_WIFI_CHARGING_TASK was cancelled.
+E/BgTaskExecutorImpl( 1786): java.util.concurrent.CancellationException: Task was cancelled.
+E/BgTaskExecutorImpl( 1786): 	at com.google.common.util.concurrent.d.s(PG:3)
+E/BgTaskExecutorImpl( 1786): 	at com.google.common.util.concurrent.d.get(PG:4)
+E/BgTaskExecutorImpl( 1786): 	at com.google.common.util.concurrent.eb.a(PG:1)
+E/BgTaskExecutorImpl( 1786): 	at com.google.common.util.concurrent.ci.r(PG:2)
+E/BgTaskExecutorImpl( 1786): 	at com.google.common.util.concurrent.cb.run(PG:4)
+E/BgTaskExecutorImpl( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+E/BgTaskExecutorImpl( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+E/BgTaskExecutorImpl( 1786): 	at com.google.android.libraries.i.ae.run(PG:1)
+E/BgTaskExecutorImpl( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/BgTaskExecutorImpl( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/BgTaskExecutorImpl( 1786): 	at com.google.android.libraries.i.i.run(PG:2)
+E/BgTaskExecutorImpl( 1786): 	at com.google.android.libraries.i.p.run(PG:4)
+E/BgTaskExecutorImpl( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+W/A       ( 1786): onTaskDone() callback not found; batchId=1
+W/A       ( 1786): Corpus: GDD_APA_LIGHTWEIGHT_TOKENS is disabled
+W/JobScheduler(  523): Job didn't exist in JobStore: 67c425d #u0a131/-1000008 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+E/MDD     ( 1786): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798072034154
+E/MDD     ( 1786): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798072034153
+E/MDD     ( 1786): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798072034155
+E/MDD     ( 1786): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798072034149
+E/MDD     ( 1786): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798072034150
+W/System  ( 6100): A resource failed to call close. 
+W/TapAndPay( 6100): NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+W/TapAndPay( 6100): java.lang.NullPointerException: NfcAdapter is null
+W/TapAndPay( 6100): 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+W/TapAndPay( 6100): 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+W/TapAndPay( 6100): 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+W/TapAndPay( 6100): 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+W/TapAndPay( 6100): 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+W/TapAndPay( 6100): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+W/TapAndPay( 6100): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+W/TapAndPay( 6100): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+W/TapAndPay( 6100): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/TapAndPay( 6100): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/TapAndPay( 6100): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+W/TapAndPay( 6100): 	at java.lang.Thread.run(Thread.java:1012)
+E/MDD     ( 1786): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798072034151
+W/ZappDownloader( 6172): No successful module downloads for requested features [vision.ocr].
+W/ChimeraConfigService( 6172): Retry attempt was throttled. [CONTEXT service_id=264 ]
+W/Vision  ( 6172): Request for optional module download of ocr failed. Request again.
+W/Vision  ( 6172): Would have logged:
+W/Vision  ( 6172): # dsae@37884fe7
+E/MDD     ( 1786): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798072034152
+W/WindowMagnificationMgr(  523): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+W/PageIndicator(  846): Total number of pages invalid: 0. Assuming 1 page.
+W/OpenGLRenderer( 6790): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+W/WindowMagnificationMgr(  523): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+W/PageIndicator(  846): Total number of pages invalid: 0. Assuming 1 page.
+E/TestRunner( 6802): failed: b3_crashedPage(com.khalsatorrent.cs3builder.DeviceTest)
+E/TestRunner( 6802): ----- begin exception -----
+E/TestRunner( 6802): java.lang.AssertionError: the app is no longer in front
+E/TestRunner( 6802): 	at org.junit.Assert.fail(Assert.java:89)
+E/TestRunner( 6802): 	at org.junit.Assert.assertTrue(Assert.java:42)
+E/TestRunner( 6802): 	at com.khalsatorrent.cs3builder.Phone.alive(Phone.kt:129)
+E/TestRunner( 6802): 	at com.khalsatorrent.cs3builder.DeviceTest.b3_crashedPage(DeviceTest.kt:152)
+E/TestRunner( 6802): 	at java.lang.reflect.Method.invoke(Native Method)
+E/TestRunner( 6802): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+E/TestRunner( 6802): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+E/TestRunner( 6802): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+E/TestRunner( 6802): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+E/TestRunner( 6802): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 6802): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+E/TestRunner( 6802): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+E/TestRunner( 6802): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+E/TestRunner( 6802): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+E/TestRunner( 6802): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+E/TestRunner( 6802): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+E/TestRunner( 6802): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+E/TestRunner( 6802): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+E/TestRunner( 6802): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+E/TestRunner( 6802): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 6802): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+E/TestRunner( 6802): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+E/TestRunner( 6802): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+E/TestRunner( 6802): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+E/TestRunner( 6802): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+E/TestRunner( 6802): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+E/TestRunner( 6802): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+E/TestRunner( 6802): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+E/TestRunner( 6802): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+E/TestRunner( 6802): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 6802): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+E/TestRunner( 6802): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+E/TestRunner( 6802): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+E/TestRunner( 6802): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+E/TestRunner( 6802): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+E/TestRunner( 6802): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+E/TestRunner( 6802): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+E/TestRunner( 6802): ----- end exception -----
+W/AppSearchIcing(  523): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+W/WindowOnBackDispatcher(  846): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@6603901
+W/InputManager-JNI(  523): Input channel object '23a596e Toast (client)' was disposed without first being removed with the input manager!
+W/NotificationService(  523): Toast already killed. pkg=com.khalsatorrent.cs3builder token=android.os.BinderProxy@74cb7f4
+W/A       ( 1786): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 76
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 73
+W/FillResponseEventLogger(  523): Shouldn't be logging AutofillFillRequestReported again for same event
+W/PresentationStatsEventLogger(  523): Shouldn't be logging AutofillPresentationEventReported again for same event
+W/AutofillInlineSuggestionsRequestSession(  523): Never received an InlineSuggestionsRequest from the IME for 1073741824@175704048
+W/WindowMagnificationMgr(  523): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+E/ActivityManager(  523): Unable to freeze binder for 6802: -11
+W/ActivityTaskManager(  523): Force removing ActivityRecord{3f31d9a u0 com.khalsatorrent.cs3builder/.MainActivity t14 f}}: app died, no saved state
+W/InputManager-JNI(  523): Input channel object '9c98698 com.khalsatorrent.cs3builder/com.khalsatorrent.cs3builder.MainActivity (client)' was disposed without first being removed with the input manager!
+W/binder_debug(    0): 1 callbacks suppressed
+W/ActivityManager(  523): setHasOverlayUi called on unknown pid: 6802
+E/BpTransactionCompletedListener(  403): Failed to transact (-32)
+W/WindowManager(  523): Cannot find window which accessibility connection is added to
+W/Looper  (  523): Slow dispatch took 120ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@f27765c> m=0
+W/PageIndicator(  846): Total number of pages invalid: 0. Assuming 1 page.
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/ActivityManager(  523): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 71

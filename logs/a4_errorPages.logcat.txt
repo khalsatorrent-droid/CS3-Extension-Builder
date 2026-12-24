@@ -1,0 +1,400 @@
+W/libc    ( 2519): Access denied finding property "service.adb.tls.port"
+W/binder:2519_2( 2519): type=1400 audit(0.0:59): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+W/binder:2519_2( 2519): type=1400 audit(0.0:60): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+--------- beginning of system
+W/ProcessStats(  523): Tracking association SourceState{2545235 com.google.android.gms.persistent/10132 BTop #7545} whose proc state 2 is better than process ProcessState{4727838 com.google.android.gms/10132 pkg=com.google.android.gms} proc state 8 (21616 skipped)
+W/DG      ( 2519): [flow devicekey] DroidGuardRunner.newVmProcessForFastSignalCollection(): Fast program not found [CONTEXT service_id=25 ]
+W/rent.cs3builder( 5714): ClassLoaderContext shared library size mismatch. Expected=2, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]#PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}};PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116:/system/framework/android.test.base.jar*836642756:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk*870132460:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes2.dex*2619127012:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes3.dex*128868956:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes4.dex*3637159158:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk*2698085657:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes2.dex*1741271873:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes3.dex*1169813973:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes4.dex*334446179:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes5.dex*4238335624:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes6.dex*1417980102:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes7.dex*2967143144:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes8.dex*710639163:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes9.dex*2480043466:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes10.dex*472697081])
+W/rent.cs3builder( 5714): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]#PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}};PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116:/system/framework/android.test.base.jar*836642756:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk*870132460:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes2.dex*2619127012:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes3.dex*128868956:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes4.dex*3637159158:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk*2698085657:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes2.dex*1741271873:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes3.dex*1169813973:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes4.dex*334446179:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes5.dex*4238335624:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes6.dex*1417980102:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes7.dex*2967143144:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes8.dex*710639163:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes9.dex*2480043466:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes10.dex*472697081])
+W/rent.cs3builder( 5714): ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]#PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}};PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116:/system/framework/android.test.base.jar*836642756:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk*870132460:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes2.dex*2619127012:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes3.dex*128868956:/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.apk!classes4.dex*3637159158:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk*2698085657:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes2.dex*1741271873:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes3.dex*1169813973:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes4.dex*334446179:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes5.dex*4238335624:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes6.dex*1417980102:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes7.dex*2967143144:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes8.dex*710639163:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes9.dex*2480043466:/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.apk!classes10.dex*472697081])
+W/ziparchive( 5714): Unable to open '/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.dm': No such file or directory
+W/ziparchive( 5714): Unable to open '/data/app/~~799hDjBnMdBiVAtWNWpGUQ==/com.khalsatorrent.cs3builder.test-kk5hLUDBwBICJaqGhdgPYQ==/base.dm': No such file or directory
+W/ziparchive( 5714): Unable to open '/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.dm': No such file or directory
+W/ziparchive( 5714): Unable to open '/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.dm': No such file or directory
+W/SystemServiceRegistry( 2519): No service published for: persistent_data_block
+W/TimedProcessReaper( 1786): Scheduling killing of process to refresh configuration
+W/BugleRcsEngine( 4980): [50] bpxc.w: Unable to send diagnostic log
+W/BugleRcsEngine( 4523): [2] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+W/SystemServiceRegistry( 2519): No service published for: persistent_data_block
+W/binder:2519_7( 2519): type=1400 audit(0.0:61): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+W/libc    ( 2519): Access denied finding property "persist.adb.tls_server.enable"
+W/binder:2519_7( 2519): type=1400 audit(0.0:62): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+W/libc    ( 2519): Access denied finding property "service.adb.tls.port"
+W/TimedProcessReaper( 1786): Scheduling killing of process to refresh configuration
+W/JobScheduler(  523): Job didn't exist in JobStore: 40c1d97 #u0a131/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+W/ActivityTaskManager(  523): takeTaskSnapshot: taskId=11 not found or not visible
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+E/BugleRcsEngine( 4523): [114] brfg.a: DroidGuardLogger: Could not create DroidGuard token creation event
+W/BugleRcsEngine( 4523): [114] bpxc.w: Unable to send diagnostic log
+W/rent.cs3builder( 5714): Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (unsupported, reflection, allowed)
+W/BugleRcsEngine( 4523): [116] bpxc.w: Unable to send diagnostic log
+W/BpBinder( 1437): Large outgoing transaction of 323696 bytes, interface descriptor , code 4
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+W/A       ( 1786): Can't format flag bindle_flags__bloblobber_blob to integer.
+W/A       ( 1786): Can't format flag bindle_flags__velour_jar to integer.
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/rent.cs3builder( 5714): Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+W/JobService( 2794): onNetworkChanged() not implemented in com.android.voicemail.impl.scheduling.TaskSchedulerJobService. Must override in a subclass.
+W/JobService( 4523): onNetworkChanged() not implemented in androidx.work.impl.background.systemjob.SystemJobService. Must override in a subclass.
+W/ModuleInitIntentOp( 1480): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+W/ModuleInitIntentOp( 1480): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+W/ModuleInitIntentOp( 1480): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+W/JobService( 2103): onNetworkChanged() not implemented in com.android.providers.downloads.DownloadJobService. Must override in a subclass.
+W/ModuleInitIntentOp( 1480): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+W/PeoplePU( 1480): getServiceInfo failed.
+W/PeoplePU( 1480): android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.focus.ContactsSyncAdapterService}
+W/PeoplePU( 1480): 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:616)
+W/PeoplePU( 1480): 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:599)
+W/PeoplePU( 1480): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+W/PeoplePU( 1480): 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+W/PeoplePU( 1480): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+W/PeoplePU( 1480): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+W/PeoplePU( 1480): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+W/PeoplePU( 1480): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+W/PeoplePU( 1480): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+W/PeoplePU( 1480): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+W/PeoplePU( 1480): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/PeoplePU( 1480): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/PeoplePU( 1480): 	at java.lang.Thread.run(Thread.java:1012)
+W/PeoplePU( 1480): getComponentEnabledSetting failed.
+W/PeoplePU( 1480): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+W/PeoplePU( 1480): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+W/PeoplePU( 1480): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/PeoplePU( 1480): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/PeoplePU( 1480): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/PeoplePU( 1480): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+W/PeoplePU( 1480): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+W/PeoplePU( 1480): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+W/PeoplePU( 1480): 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+W/PeoplePU( 1480): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+W/PeoplePU( 1480): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+W/PeoplePU( 1480): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+W/PeoplePU( 1480): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+W/PeoplePU( 1480): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+W/PeoplePU( 1480): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+W/PeoplePU( 1480): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/PeoplePU( 1480): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/PeoplePU( 1480): 	at java.lang.Thread.run(Thread.java:1012)
+W/TimedProcessReaper( 1786): Scheduling killing of process to refresh configuration
+W/PeoplePU( 1480): getComponentEnabledSetting failed.
+W/PeoplePU( 1480): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+W/PeoplePU( 1480): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+W/PeoplePU( 1480): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/PeoplePU( 1480): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/PeoplePU( 1480): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/PeoplePU( 1480): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+W/PeoplePU( 1480): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+W/PeoplePU( 1480): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+W/PeoplePU( 1480): 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+W/PeoplePU( 1480): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+W/PeoplePU( 1480): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+W/PeoplePU( 1480): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+W/PeoplePU( 1480): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+W/PeoplePU( 1480): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+W/PeoplePU( 1480): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+W/PeoplePU( 1480): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/PeoplePU( 1480): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/PeoplePU( 1480): 	at java.lang.Thread.run(Thread.java:1012)
+W/PeoplePU( 1480): getComponentEnabledSetting failed.
+W/PeoplePU( 1480): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+W/PeoplePU( 1480): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+W/PeoplePU( 1480): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/PeoplePU( 1480): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/PeoplePU( 1480): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/PeoplePU( 1480): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+W/PeoplePU( 1480): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+W/PeoplePU( 1480): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+W/PeoplePU( 1480): 	at buru.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+W/PeoplePU( 1480): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+W/PeoplePU( 1480): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+W/PeoplePU( 1480): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+W/PeoplePU( 1480): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+W/PeoplePU( 1480): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+W/PeoplePU( 1480): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+W/PeoplePU( 1480): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/PeoplePU( 1480): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/PeoplePU( 1480): 	at java.lang.Thread.run(Thread.java:1012)
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/ChimeraUtils( 1480): Module com.google.android.gms.people missing resource null(0)
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/TimedProcessReaper( 1786): Scheduling killing of process to refresh configuration
+W/ModernMediaScanner( 1684): Failed to visit /data/data/com.android.providers.downloads/cache/08202014-metadata.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/08202014-metadata.txt
+W/TimedProcessReaper( 1786): Scheduling killing of process to refresh configuration
+W/JobScheduler(  523): Job didn't exist in JobStore: 96bcd8d #u0a131/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+W/ziparchive( 5714): Unable to open '/data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.dm': No such file or directory
+W/ziparchive( 5714): Unable to open '/data/app/~~IgdjZMMhOfHmYKO8fb1x_g==/com.google.android.trichromelibrary_567263637-RQrM_FOEqQwObtl5Eq2BNQ==/TrichromeLibrary.dm': No such file or directory
+W/rent.cs3builder( 5714): Entry not found
+W/TimedProcessReaper( 1786): Scheduling killing of process to refresh configuration
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/rent.cs3builder( 5714): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+W/rent.cs3builder( 5714): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+W/rent.cs3builder( 5714): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+W/rent.cs3builder( 5714): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+W/rent.cs3builder( 5714): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+W/CorpusConfigHelper( 1786): Invalid input from icing corpus JSON flag.
+W/CorpusConfigHelper( 1786): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.peek(JsonReader.java:345)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.p(PG:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.logger.f.a.a.g.run(Unknown Source:4)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/CorpusConfigHelper( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/CorpusConfigHelper( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.k.run(PG:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.p.run(PG:4)
+W/CorpusConfigHelper( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+W/BugleRcsEngine( 4523): [116] bpxc.w: Unable to send diagnostic log
+W/BugleRcsEngine( 4523): [114] bpxc.w: Unable to send diagnostic log
+W/ModernMediaScanner( 1684): Failed to visit /data/data/com.android.providers.downloads/cache/08202014-pins.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/08202014-pins.txt
+W/BugleRcsEngine( 4523): [114] bpxc.w: Unable to send diagnostic log
+W/BugleRcsEngine( 4523): [114] bpxc.w: Unable to send diagnostic log
+W/Looper  (  523): Slow dispatch took 113ms main h=android.os.Handler c=com.android.server.PackageWatchdog$$ExternalSyntheticLambda2@83841 m=0
+W/ocessService0:0( 5786): Unexpected CPU variant for x86: x86_64.
+W/ocessService0:0( 5786): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+E/ocessService0:0( 5786): Not starting debugger since process cannot load the jdwp agent.
+W/Icing   ( 1480): No valid account for uploading user actions
+W/BugleRcsEngine( 4523): [114] bpxc.w: Unable to send diagnostic log
+W/BugleRcsEngine( 4523): [48] bpxc.w: Unable to send diagnostic log
+W/TimedProcessReaper( 1786): Scheduling killing of process to refresh configuration
+W/BugleRcsEngine( 4523): [80] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+W/BugleRcsEngine( 4523): [114] bpxc.w: Unable to send diagnostic log
+W/BugleRcsEngine( 4523): [114] brfq.e: (PEv2-SM-Bugle-109462217): onQuitting [562faa38-4417-4ae5-959e-8b3655d1156c]
+W/ActivityManager(  523): Slow operation: 91ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  523): Slow operation: 91ms so far, now at startProcess: building log message
+W/ActivityManager(  523): Slow operation: 92ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  523): Slow operation: 92ms so far, now at startProcess: done updating pids map
+W/ActivityManager(  523): Slow operation: 93ms so far, now at startProcess: returned from zygote!
+E/chromium( 5714): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+E/chromium( 5714): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+E/chromium( 5714): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+E/chromium( 5714): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+W/SystemServiceRegistry( 5786): No service published for: virtualdevice
+W/BugleRcsEngine( 4523): [114] bpxc.w: Unable to send diagnostic log
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+W/BpBinder( 1437): Large outgoing transaction of 323696 bytes, interface descriptor , code 4
+W/Icing   ( 1480): No valid account for uploading user actions
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+W/GLSUser ( 1437): [AppCertManager] Exception while requesting key: 
+W/GLSUser ( 1437): java.io.IOException: Invalid device key response.
+W/GLSUser ( 1437): 	at oub.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):40)
+W/GLSUser ( 1437): 	at otz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+W/GLSUser ( 1437): 	at otu.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+W/GLSUser ( 1437): 	at otx.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+W/GLSUser ( 1437): 	at lzq.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+W/GLSUser ( 1437): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+W/GLSUser ( 1437): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+W/GLSUser ( 1437): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+W/GLSUser ( 1437): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/GLSUser ( 1437): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/GLSUser ( 1437): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+W/GLSUser ( 1437): 	at java.lang.Thread.run(Thread.java:1012)
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+W/A       ( 1786): Can't format flag bindle_flags__bloblobber_blob to integer.
+W/A       ( 1786): Can't format flag bindle_flags__velour_jar to integer.
+W/ModernMediaScanner( 1684): Failed to visit /data/data/com.android.providers.downloads/cache/11042026-sms-denylist-metadata.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/11042026-sms-denylist-metadata.txt
+W/ModernMediaScanner( 1684): Failed to visit /data/data/com.android.providers.downloads/cache/11042026-sms-denylist.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/11042026-sms-denylist.txt
+W/CorpusConfigHelper( 1786): Invalid input from icing corpus JSON flag.
+W/CorpusConfigHelper( 1786): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.peek(JsonReader.java:345)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.p(PG:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.logger.f.a.a.g.run(Unknown Source:4)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/CorpusConfigHelper( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/CorpusConfigHelper( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.k.run(PG:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.p.run(PG:4)
+W/CorpusConfigHelper( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+W/BrightnessThrottler(  523): DeviceConfig ThermalBrightnessThrottlingData is null
+W/Icing   ( 1480): No valid account for uploading user actions
+W/Icing   ( 1480): No valid account for uploading user actions
+W/ModernMediaScanner( 1684): Failed to visit /data/data/com.android.providers.downloads/cache/model.smfb.metadata: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/model.smfb.metadata
+W/ModernMediaScanner( 1684): Failed to visit /data/data/com.android.providers.downloads/cache/model.smfb: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/model.smfb
+W/WindowOnBackDispatcher( 5714): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5714): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+W/OpenGLRenderer( 5714): Unknown dataspace 0
+E/RoleControllerServiceImpl(  847): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+E/RoleControllerServiceImpl(  847): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+W/Role    (  847): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+W/JobScheduler(  523): Job didn't exist in JobStore: 7bb5d0e #u0a155/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+W/OpenGLRenderer( 5714): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+W/DiskBasedLogger( 2610): Disk-based log buffer doesn't exist, so there's nothing to clean up.
+E/TaskPersister(  523): File error accessing recents directory (directory doesn't exist?).
+W/LocationOracle( 1786): getBestLocation(): no location is available
+W/JobScheduler(  523): Job didn't exist in JobStore: 757041c #u0a131/-49 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+E/A       ( 1786): unrecognized content type: text/html; charset=UTF-8
+W/ziparchive(  523): Unable to open '/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.dm': No such file or directory
+E/TipSharedPrefManager( 1786): invalid tip 40070019: tip does not need conditions checked only once
+E/TipSharedPrefManager( 1786): invalid tip 40070055: tip does not need conditions checked only once
+E/TipSharedPrefManager( 1786): invalid tip 40070197: tip does not need conditions checked only once
+E/TipSharedPrefManager( 1786): invalid tip 40070251: tip does not need conditions checked only once
+W/WindowOnBackDispatcher(  846): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@fa8090c
+W/InputManager-JNI(  523): Input channel object 'a273b16 Splash Screen com.khalsatorrent.cs3builder (client)' was disposed without first being removed with the input manager!
+W/Looper  (  846): Slow delivery took 43ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.PinnedStackListenerForwarder$PinnedTaskListenerImpl$$ExternalSyntheticLambda1@be2534b m=0
+W/BpBinder( 1437): Large outgoing transaction of 323696 bytes, interface descriptor , code 4
+W/earchbox:search( 1786): Long monitor contention with owner BG Thread #3 (2229) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=0 in android.os.Message android.os.MessageQueue.next() for 151ms
+W/earchbox:search( 1786): Long monitor contention with owner BG Thread #3 (2229) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=1 in boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long) for 139ms
+E/TestRunner( 5714): failed: a4_errorPages(com.khalsatorrent.cs3builder.DeviceTest)
+E/TestRunner( 5714): ----- begin exception -----
+E/TestRunner( 5714): java.lang.RuntimeException: This method can not be called from the main application thread
+E/TestRunner( 5714): 	at android.app.Instrumentation.validateNotAppThread(Instrumentation.java:2276)
+E/TestRunner( 5714): 	at android.app.Instrumentation.runOnMainSync(Instrumentation.java:471)
+E/TestRunner( 5714): 	at androidx.test.runner.MonitoringInstrumentation.runOnMainSync(MonitoringInstrumentation.java:498)
+E/TestRunner( 5714): 	at com.khalsatorrent.cs3builder.Phone.ui(Phone.kt:41)
+E/TestRunner( 5714): 	at com.khalsatorrent.cs3builder.DeviceTest.main0(DeviceTest.kt:404)
+E/TestRunner( 5714): 	at com.khalsatorrent.cs3builder.DeviceTest.access$main0(DeviceTest.kt:46)
+E/TestRunner( 5714): 	at com.khalsatorrent.cs3builder.DeviceTest$a4_errorPages$1.invoke(DeviceTest.kt:100)
+E/TestRunner( 5714): 	at com.khalsatorrent.cs3builder.DeviceTest$a4_errorPages$1.invoke(DeviceTest.kt:100)
+E/TestRunner( 5714): 	at com.khalsatorrent.cs3builder.Phone.ui$lambda$1(Phone.kt:41)
+E/TestRunner( 5714): 	at com.khalsatorrent.cs3builder.Phone.$r8$lambda$igXQpHjzYOs3zi9rsoDh0b0EGOs(Unknown Source:0)
+E/TestRunner( 5714): 	at com.khalsatorrent.cs3builder.Phone$$ExternalSyntheticLambda0.run(Unknown Source:4)
+E/TestRunner( 5714): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+E/TestRunner( 5714): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+E/TestRunner( 5714): 	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2420)
+E/TestRunner( 5714): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/TestRunner( 5714): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/TestRunner( 5714): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/TestRunner( 5714): 	at android.os.Looper.loop(Looper.java:294)
+E/TestRunner( 5714): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+E/TestRunner( 5714): 	at java.lang.reflect.Method.invoke(Native Method)
+E/TestRunner( 5714): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/TestRunner( 5714): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+E/TestRunner( 5714): ----- end exception -----
+W/Looper  (  846): Drained
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+W/A       ( 1786): Can't format flag bindle_flags__bloblobber_blob to integer.
+W/A       ( 1786): Can't format flag bindle_flags__velour_jar to integer.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/AppSearchIcing(  523): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+W/ModernMediaScanner( 1684): Failed to visit /data/data/com.android.providers.downloads/cache/en.fb.metadata: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/en.fb.metadata
+W/Looper  (  523): Slow dispatch took 178ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ServiceDispatcher$RunConnection@f05ee80 m=0
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/A       ( 1786): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+W/Looper  (  846): Slow dispatch took 92ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@8c29479 m=0
+W/Looper  (  846): Slow delivery took 85ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@2ac45be m=0
+W/CorpusConfigHelper( 1786): Invalid input from icing corpus JSON flag.
+W/CorpusConfigHelper( 1786): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.peek(JsonReader.java:345)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.p(PG:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.logger.f.a.a.g.run(Unknown Source:4)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/CorpusConfigHelper( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/CorpusConfigHelper( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.k.run(PG:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.p.run(PG:4)
+W/CorpusConfigHelper( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+W/JobScheduler(  523): Job didn't exist in JobStore: cf5c0b2 #u0a155/100003 com.google.android.contacts/androidx.work.impl.background.systemjob.SystemJobService
+W/ModernMediaScanner( 1684): Failed to visit /data/data/com.android.providers.downloads/cache/en.fb: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/en.fb
+W/Looper  (  846): Drained
+W/System  ( 1107): A resource failed to call release. 
+W/System  ( 1107): A resource failed to call release. 
+W/System  ( 1107): A resource failed to call release. 
+W/Icing   ( 1480): No valid account for uploading user actions
+W/JavaBinder(  523): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.wm.ActivityRecord$$ExternalSyntheticLambda0
+W/CAMPeriodicRefresh( 1786): Refreshing not complete, unable to upload top contacts.
+W/Icing   ( 1480): No valid account for uploading user actions
+E/ActivityManager(  523): Unable to freeze binder for 5714: -11
+W/ActivityTaskManager(  523): Force removing ActivityRecord{160a89f u0 com.khalsatorrent.cs3builder/.MainActivity t11 f}}: app died, no saved state
+W/InputManager-JNI(  523): Input channel object 'b1c5ee9 com.khalsatorrent.cs3builder/com.khalsatorrent.cs3builder.MainActivity (client)' was disposed without first being removed with the input manager!
+E/RoleControllerServiceImpl(  847): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION

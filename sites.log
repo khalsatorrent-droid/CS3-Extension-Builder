@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/runner/work/CS3-Extension-Builder/CS3-Extension-Builder/tools/testsites/sites.py", line 55, in route
+    r=fn(self,host,p)
+  File "/home/runner/work/CS3-Extension-Builder/CS3-Extension-Builder/tools/testsites/sites2.py", line 37, in packed
+    if m: return h.out(doc("v","<div id=vplayer></div><script>"+pack('jwplayer("vplayer").setup({sources:[{file:"http://cdn.player1.test/open/%s/master.m3u8"}],tracks:[{file:"/subs/%s_en.vtt",label:"English",kind:"captions"}]});'%(m[1],m[1]))+"</script>")) or 1
+                                                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/CS3-Extension-Builder/CS3-Extension-Builder/tools/testsites/sites2.py", line 34, in pack
+    return "eval(function(p,a,c,k,e,d){e=function(c){return(c<a?'':e(parseInt(c/a)))+((c=c%a)>35?String.fromCharCode(c+29):c.toString(36))};if(!''.replace(/^/,String)){while(c--){d[e(c)]=k[c]||e(c)}k=[function(e){return d[e]}];e=function(){return'\\\\w+'};c=1};while(c--){if(k[c]){p=p.replace(new RegExp('\\\\b'+e(c)+'\\\\b','g'),k[c])}}return p}('%s',62,%d,'%s'.split('|'),0,{}))"%(b,len(words),"|".join(words))
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: %d format: a real number is required, not str
+Traceback (most recent call last):
+  File "/home/runner/work/CS3-Extension-Builder/CS3-Extension-Builder/tools/testsites/sites.py", line 55, in route
+    r=fn(self,host,p)
+  File "/home/runner/work/CS3-Extension-Builder/CS3-Extension-Builder/tools/testsites/sites2.py", line 37, in packed
+    if m: return h.out(doc("v","<div id=vplayer></div><script>"+pack('jwplayer("vplayer").setup({sources:[{file:"http://cdn.player1.test/open/%s/master.m3u8"}],tracks:[{file:"/subs/%s_en.vtt",label:"English",kind:"captions"}]});'%(m[1],m[1]))+"</script>")) or 1
+                                                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/CS3-Extension-Builder/CS3-Extension-Builder/tools/testsites/sites2.py", line 34, in pack
+    return "eval(function(p,a,c,k,e,d){e=function(c){return(c<a?'':e(parseInt(c/a)))+((c=c%a)>35?String.fromCharCode(c+29):c.toString(36))};if(!''.replace(/^/,String)){while(c--){d[e(c)]=k[c]||e(c)}k=[function(e){return d[e]}];e=function(){return'\\\\w+'};c=1};while(c--){if(k[c]){p=p.replace(new RegExp('\\\\b'+e(c)+'\\\\b','g'),k[c])}}return p}('%s',62,%d,'%s'.split('|'),0,{}))"%(b,len(words),"|".join(words))
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: %d format: a real number is required, not str

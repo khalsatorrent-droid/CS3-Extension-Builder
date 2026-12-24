@@ -1,0 +1,400 @@
+W/InputManager-JNI(  523): Input channel object '97902f9 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+W/Bugle   ( 4523): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+W/TimedProcessReaper( 4523): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 4523): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 1786): Scheduling killing of process to refresh configuration
+W/CorpusConfigHelper( 1786): Invalid input from icing corpus JSON flag.
+W/CorpusConfigHelper( 1786): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.peek(JsonReader.java:345)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/CorpusConfigHelper( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/CorpusConfigHelper( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.k.run(PG:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.p.run(PG:4)
+W/CorpusConfigHelper( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+W/TimedProcessReaper( 2794): Scheduling killing of process to refresh configuration
+W/Icing   ( 1480): No valid account for uploading user actions
+W/Icing   ( 1480): No valid account for uploading user actions
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/TimedProcessReaper( 1786): Scheduling killing of process to refresh configuration
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/SearchServiceCore( 1786): Abort, client detached.
+W/TimedProcessReaper( 1786): Scheduling killing of process to refresh configuration
+W/JobScheduler(  523): Job didn't exist in JobStore: 1da1ccf #u0a131/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+W/JobScheduler(  523): Job didn't exist in JobStore: cf31586 #u0a131/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+W/JobScheduler(  523): Job didn't exist in JobStore: 51ec79d #u0a131/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+W/TimedProcessReaper( 2794): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 1786): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 1786): Scheduling killing of process to refresh configuration
+W/JobScheduler(  523): Job didn't exist in JobStore: ada74a4 #u0a131/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/TimedProcessReaper( 2794): Scheduling killing of process to refresh configuration
+W/JobScheduler(  523): Job didn't exist in JobStore: 29c3710 #u0a131/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+W/A       ( 1786): Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+W/A       ( 1786): Can't format flag bindle_flags__bloblobber_blob to integer.
+W/A       ( 1786): Can't format flag bindle_flags__velour_jar to integer.
+W/BpBinder( 1437): Large outgoing transaction of 323696 bytes, interface descriptor , code 4
+W/CorpusConfigHelper( 1786): Invalid input from icing corpus JSON flag.
+W/CorpusConfigHelper( 1786): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.peek(JsonReader.java:345)
+W/CorpusConfigHelper( 1786): 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.p(PG:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.logger.f.a.a.g.run(Unknown Source:4)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+W/CorpusConfigHelper( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/CorpusConfigHelper( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/CorpusConfigHelper( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.k.run(PG:2)
+W/CorpusConfigHelper( 1786): 	at com.google.android.libraries.i.p.run(PG:4)
+W/CorpusConfigHelper( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+W/Icing   ( 1480): No valid account for uploading user actions
+W/Icing   ( 1480): No valid account for uploading user actions
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+E/BistoWorker( 1786): Couldn't get logged in Google account.
+E/BistoWorker( 1786): Couldn't get logged in Google account.
+W/SearchServiceCore( 1786): Abort, client detached.
+E/PhenotypeModule( 1587): PhenotypeModule.handlePhenotypeConfigurationUpdates():268 Get empty configurations.
+W/A       ( 1786): [Download] response code: 400
+W/TimedProcessReaper( 2794): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 1693): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 2794): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 2794): Scheduling killing of process to refresh configuration
+W/BugleRcsEngine( 4523): [79] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+W/BugleRcsEngine( 4523): [52] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+W/Bugle   ( 4523): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+W/Bugle   ( 4523): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+E/HwDetectorWithState( 1693): a: 3
+W/SessionLifecycleManager( 1786): Client : AttachedClient[7856709140806781, ClientConfig[mFlags=[40000088001] mSuggestFlags=[0] mClientId=HOTWORD_SERVICE mSessionType=search publicSearchServiceCallerUid=-1]] has no associated SessionController
+W/Looper  (  523): Slow dispatch took 102ms main h=android.os.Handler c=com.android.server.PackageWatchdog$$ExternalSyntheticLambda2@83841 m=0
+W/BatteryStatsImpl(  523): Unexpected per uid modem model name ()
+W/PageIndicator(  846): Total number of pages invalid: 0. Assuming 1 page.
+W/DynamiteModule( 1786): Local module descriptor class for com.google.android.gms.providerinstaller.dynamite not found.
+W/ProviderHelper( 1437): Unknown dynamite feature providerinstaller.dynamite
+W/ProviderInstaller( 1786): Failed to load providerinstaller module: No acceptable module com.google.android.gms.providerinstaller.dynamite found. Local version is 0 and remote version is 0.
+W/rules.WifiRx( 5353): FenceState currentState is not true
+W/Bugle   ( 4523): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+W/TimedProcessReaper( 4523): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 2794): Scheduling killing of process to refresh configuration
+W/rules.WifiRx( 5353): FenceState currentState is not true
+W/ctxmgr  ( 1437): [WorkManager] Long workInfo: pkg=com.google.android.gms, lbl=DispatcherDeliver, start=2026-12-24 00:27:19.728+0000, stop=2026-12-24 00:27:29.680+0000, durtn=9952ms [CONTEXT service_id=47 ]
+W/ctxmgr  ( 1437): [NetworkStateProducer] No state change for network connection context [CONTEXT service_id=47 ]
+W/Bugle   ( 4523): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+W/Bugle   ( 4523): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+W/TimedProcessReaper( 2794): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 4523): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 4523): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 1605): Scheduling killing of process to refresh configuration
+W/BpBinder( 1437): Large outgoing transaction of 354556 bytes, interface descriptor , code 4
+W/Bugle   ( 4523): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+E/ModelDnldProcssHelpr( 1786): pending download info for pending_hotword_model_download_info is null
+E/ModelDnldProcssHelpr( 1786): pending download info for pending_xgoogle_hotword_model_download_info is null
+E/DownloadManagerWrapper( 1786): Can't find downloadId=2
+W/gs.intelligence( 5353): Cleared Reference was only reachable from finalizer (only reported once)
+W/LanguagePackUpdateContr( 1786): Querying download manager failed for ID : 2
+W/SearchServiceCore( 1786): Abort, client detached.
+W/Bugle   ( 4523): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+W/Bugle   ( 4523): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+W/JobScheduler(  523): Job didn't exist in JobStore: 55f2138 #u0a131/-1000004 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+W/TimedProcessReaper( 1605): Scheduling killing of process to refresh configuration
+W/Bugle   ( 4523): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+W/OpenGLRenderer( 5285): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+W/BugleAction( 4523): Null config in BugleSharedPrefs
+W/BugleAction( 4523): Failed to get msisdn from Bugle
+W/BugleAction( 4523): Failed to get msisdn from RcsProfileService
+W/BugleAction( 4523): cksi: Jibe SDK Service not available. Is the Jibe SDK service running? Did you call connect() and wait for the notification before calling an API function?
+W/BugleAction( 4523): 	at cksa.b(PG:2)
+W/BugleAction( 4523): 	at com.google.android.rcs.client.profile.RcsProfileService.g(PG:1)
+W/BugleAction( 4523): 	at com.google.android.rcs.client.profile.RcsProfileService.getMsisdn(PG:3)
+W/BugleAction( 4523): 	at awsw.aj(PG:17)
+W/BugleAction( 4523): 	at awsw.z(PG:2)
+W/BugleAction( 4523): 	at aule.k(PG:1)
+W/BugleAction( 4523): 	at aulc.call(Unknown Source:2)
+W/BugleAction( 4523): 	at cnsg.a(PG:1)
+W/BugleAction( 4523): 	at cnpm.a(PG:3)
+W/BugleAction( 4523): 	at ctfv.a(PG:1)
+W/BugleAction( 4523): 	at ctet.run(PG:4)
+W/BugleAction( 4523): 	at ctfx.run(PG:1)
+W/BugleAction( 4523): 	at bxfd.run(PG:1)
+W/BugleAction( 4523): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/BugleAction( 4523): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/BugleAction( 4523): 	at bxef.run(PG:2)
+W/BugleAction( 4523): 	at java.lang.Thread.run(Thread.java:1012)
+W/BugleAction( 4523): 	at bxfj.run(PG:5)
+W/SubscriptionMetadataUti( 4523): Bugle: SubscriptionMetadataUtils get: unexpected subId = -2, replacing with -1
+W/SubscriptionMetadataUti( 4523): cpwb: FULL
+W/SubscriptionMetadataUti( 4523): 	at bdsy.h(PG:6)
+W/SubscriptionMetadataUti( 4523): 	at bdvp.a(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at bgit.<init>(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at bgiu.a(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at awsw.ai(PG:3)
+W/SubscriptionMetadataUti( 4523): 	at awsw.aj(PG:25)
+W/SubscriptionMetadataUti( 4523): 	at awsw.z(PG:2)
+W/SubscriptionMetadataUti( 4523): 	at aule.k(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at aulc.call(Unknown Source:2)
+W/SubscriptionMetadataUti( 4523): 	at cnsg.a(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at cnpm.a(PG:3)
+W/SubscriptionMetadataUti( 4523): 	at ctfv.a(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at ctet.run(PG:4)
+W/SubscriptionMetadataUti( 4523): 	at ctfx.run(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at bxfd.run(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/SubscriptionMetadataUti( 4523): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/SubscriptionMetadataUti( 4523): 	at bxef.run(PG:2)
+W/SubscriptionMetadataUti( 4523): 	at java.lang.Thread.run(Thread.java:1012)
+W/SubscriptionMetadataUti( 4523): 	at bxfj.run(PG:5)
+W/SubscriptionMetadataUti( 4523): Bugle: SubscriptionMetadataUtils get: unexpected subId = -2, replacing with -1
+W/SubscriptionMetadataUti( 4523): cpwb: FULL
+W/SubscriptionMetadataUti( 4523): 	at bdsy.h(PG:6)
+W/SubscriptionMetadataUti( 4523): 	at bgit.<init>(PG:2)
+W/SubscriptionMetadataUti( 4523): 	at bgiu.a(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at awsw.ai(PG:3)
+W/SubscriptionMetadataUti( 4523): 	at awsw.aj(PG:25)
+W/SubscriptionMetadataUti( 4523): 	at awsw.z(PG:2)
+W/SubscriptionMetadataUti( 4523): 	at aule.k(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at aulc.call(Unknown Source:2)
+W/SubscriptionMetadataUti( 4523): 	at cnsg.a(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at cnpm.a(PG:3)
+W/SubscriptionMetadataUti( 4523): 	at ctfv.a(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at ctet.run(PG:4)
+W/SubscriptionMetadataUti( 4523): 	at ctfx.run(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at bxfd.run(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/SubscriptionMetadataUti( 4523): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/SubscriptionMetadataUti( 4523): 	at bxef.run(PG:2)
+W/SubscriptionMetadataUti( 4523): 	at java.lang.Thread.run(Thread.java:1012)
+W/SubscriptionMetadataUti( 4523): 	at bxfj.run(PG:5)
+W/BugleRcsEngine( 4523): [80] bpxc.w: Unable to send diagnostic log
+W/BugleRcsEngine( 4523): [45] bpxc.w: Unable to send diagnostic log
+W/SubscriptionMetadataUti( 4523): Bugle: SubscriptionMetadataUtils get: unexpected subId = -2, replacing with -1
+W/SubscriptionMetadataUti( 4523): cpwb: FULL
+W/SubscriptionMetadataUti( 4523): 	at bdsy.h(PG:6)
+W/SubscriptionMetadataUti( 4523): 	at awsw.ai(PG:18)
+W/SubscriptionMetadataUti( 4523): 	at awsw.aj(PG:25)
+W/SubscriptionMetadataUti( 4523): 	at awsw.z(PG:2)
+W/SubscriptionMetadataUti( 4523): 	at aule.k(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at aulc.call(Unknown Source:2)
+W/SubscriptionMetadataUti( 4523): 	at cnsg.a(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at cnpm.a(PG:3)
+W/SubscriptionMetadataUti( 4523): 	at ctfv.a(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at ctet.run(PG:4)
+W/SubscriptionMetadataUti( 4523): 	at ctfx.run(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at bxfd.run(PG:1)
+W/SubscriptionMetadataUti( 4523): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/SubscriptionMetadataUti( 4523): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/SubscriptionMetadataUti( 4523): 	at bxef.run(PG:2)
+W/SubscriptionMetadataUti( 4523): 	at java.lang.Thread.run(Thread.java:1012)
+W/SubscriptionMetadataUti( 4523): 	at bxfj.run(PG:5)
+W/Bugle   ( 4523): SubscriptionUtilsAsOfLMR1: getSelfRawNumber: subInfo is null for subscription{id:-1}
+W/BugleAction( 4523): No default number, returning empty msisdn
+W/RcsClientLib( 4523): No CS.apk RCS service found. Is RCS running in Bugle?
+W/BugleRcsEngine( 4980): [79] RcsEngineImpl.e: RcsEngineImpl[DUAL_REG]:[2141734a-4aed]: imsModule is null, shutdown not required
+E/TestRunner( 5306): failed: a3_typedAddressAndBack(com.khalsatorrent.cs3builder.DeviceTest)
+E/TestRunner( 5306): ----- begin exception -----
+E/TestRunner( 5306): java.lang.AssertionError: No view on screen with id etUrl
+E/TestRunner( 5306): 	at org.junit.Assert.fail(Assert.java:89)
+E/TestRunner( 5306): 	at com.khalsatorrent.cs3builder.Phone.byId(Phone.kt:109)
+E/TestRunner( 5306): 	at com.khalsatorrent.cs3builder.Phone.byId$default(Phone.kt:107)
+E/TestRunner( 5306): 	at com.khalsatorrent.cs3builder.DeviceTest.a3_typedAddressAndBack(DeviceTest.kt:86)
+E/TestRunner( 5306): 	at java.lang.reflect.Method.invoke(Native Method)
+E/TestRunner( 5306): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+E/TestRunner( 5306): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+E/TestRunner( 5306): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+E/TestRunner( 5306): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+E/TestRunner( 5306): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 5306): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+E/TestRunner( 5306): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+E/TestRunner( 5306): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+E/TestRunner( 5306): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+E/TestRunner( 5306): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+E/TestRunner( 5306): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+E/TestRunner( 5306): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+E/TestRunner( 5306): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+E/TestRunner( 5306): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+E/TestRunner( 5306): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 5306): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+E/TestRunner( 5306): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+E/TestRunner( 5306): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+E/TestRunner( 5306): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+E/TestRunner( 5306): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+E/TestRunner( 5306): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+E/TestRunner( 5306): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+E/TestRunner( 5306): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+E/TestRunner( 5306): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+E/TestRunner( 5306): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 5306): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+E/TestRunner( 5306): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+E/TestRunner( 5306): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+E/TestRunner( 5306): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+E/TestRunner( 5306): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+E/TestRunner( 5306): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+E/TestRunner( 5306): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+E/TestRunner( 5306): ----- end exception -----
+W/TimedProcessReaper( 4523): Scheduling killing of process to refresh configuration
+W/TimedProcessReaper( 2794): Scheduling killing of process to refresh configuration
+W/BcSmartspaceCard( 1107): No title view to update
+W/AppSearchIcing(  523): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+W/TextView( 1107): onProvideContentCaptureStructure(): calling assumeLayout()
+W/TextView( 1107): onProvideContentCaptureStructure(): calling assumeLayout()
+W/A       ( 1786): Didn't find the session (MAIN_FEED, true)
+W/Looper  (  846): Slow dispatch took 82ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@3ecc322 m=0
+W/Looper  (  846): Slow delivery took 109ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@d8fa1b3 m=0
+W/A       ( 1786): Didn't find the session (MAIN_FEED, false)
+W/A       ( 1786): RenderableStreamDataSource#loadData - failed precheck
+W/A       ( 1786): DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@77d74aa)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.ap.invokeSuspend(PG:5)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.ap.invoke(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.bb.f(PG:2)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.bb.d(PG:15)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.an.invokeSuspend(PG:1)
+W/A       ( 1786): 	at i.c.b.a.a.resumeWith(PG:4)
+W/A       ( 1786): 	at kotlinx.coroutines.bk.run(PG:14)
+W/A       ( 1786): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+W/A       ( 1786): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/A       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/A       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/A       ( 1786): 	at com.google.android.libraries.i.k.run(PG:2)
+W/A       ( 1786): 	at com.google.android.libraries.i.p.run(PG:4)
+W/A       ( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+W/Looper  (  846): Drained
+W/Looper  (  846): Slow dispatch took 53ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.RemoteTransitionHandler$1$$ExternalSyntheticLambda0@cde9370 m=0
+W/A       ( 1786): Fetch failed. Renderable stream failure reason: USER_SIGNED_OUT
+W/A       ( 1786): DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@77d74aa)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+W/A       ( 1786): 	at i.c.b.a.a.resumeWith(PG:4)
+W/A       ( 1786): 	at kotlinx.coroutines.bk.run(PG:14)
+W/A       ( 1786): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+W/A       ( 1786): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/A       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/A       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/A       ( 1786): 	at com.google.android.libraries.i.k.run(PG:2)
+W/A       ( 1786): 	at com.google.android.libraries.i.p.run(PG:4)
+W/A       ( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 41
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 40
+W/A       ( 1786): Failed RenderableStream callback; SubscriptionCallbacks#onError(Throwable) called.
+W/A       ( 1786): com.google.android.apps.search.googleapp.discover.v.i: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@77d74aa)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.ak.a(PG:1)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:17)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+W/A       ( 1786): 	at i.c.b.a.a.resumeWith(PG:4)
+W/A       ( 1786): 	at kotlinx.coroutines.bk.run(PG:14)
+W/A       ( 1786): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+W/A       ( 1786): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/A       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/A       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/A       ( 1786): 	at com.google.android.libraries.i.k.run(PG:2)
+W/A       ( 1786): 	at com.google.android.libraries.i.p.run(PG:4)
+W/A       ( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+W/A       ( 1786): Caused by: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@77d74aa)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+W/A       ( 1786): 	... 13 more
+W/PresentationStatsEventLogger(  523): Shouldn't be logging AutofillPresentationEventReported again for same event
+W/View    ( 1786): requestLayout() improperly called by android.widget.FrameLayout{fea1107 V.E...... ......ID 0,0-1080,550 #7f0b0fee app:id/googleapp_discover_header_container} during layout: running second layout pass
+W/FillResponseEventLogger(  523): Shouldn't be logging AutofillFillRequestReported again for same event
+W/PresentationStatsEventLogger(  523): Shouldn't be logging AutofillPresentationEventReported again for same event
+W/WindowMagnificationMgr(  523): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+W/PageIndicator(  846): Total number of pages invalid: 0. Assuming 1 page.
+W/Looper  (  846): Slow dispatch took 62ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@45116e9 m=0
+E/ActivityManager(  523): Unable to freeze binder for 5306: -11
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/ActivityTaskManager(  523): Force removing ActivityRecord{619a3 u0 com.khalsatorrent.cs3builder/.MainActivity t10 f}}: app died, no saved state
+W/InputManager-JNI(  523): Input channel object '6eecf5 com.khalsatorrent.cs3builder/com.khalsatorrent.cs3builder.MainActivity (client)' was disposed without first being removed with the input manager!
+--------- beginning of kernel
+W/binder_debug(    0): 18 callbacks suppressed
+E/ModelDnldProcssHelpr( 1786): pending download info for pending_hotword_model_download_info is null
+E/ModelDnldProcssHelpr( 1786): pending download info for pending_xgoogle_hotword_model_download_info is null
+W/A       ( 1786): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+E/DownloadManagerWrapper( 1786): Can't find downloadId=1
+W/WindowManager(  523): Cannot find window which accessibility connection is added to

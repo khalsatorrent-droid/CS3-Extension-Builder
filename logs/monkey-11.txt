@@ -1,0 +1,998 @@
+  bash arg: -p
+  bash arg: com.khalsatorrent.cs3builder
+  bash arg: -s
+  bash arg: 11
+  bash arg: --throttle
+  bash arg: 60
+  bash arg: --pct-syskeys
+  bash arg: 0
+  bash arg: --pct-appswitch
+  bash arg: 3
+  bash arg: --kill-process-after-error
+  bash arg: -v
+  bash arg: 4000
+args: [-p, com.khalsatorrent.cs3builder, -s, 11, --throttle, 60, --pct-syskeys, 0, --pct-appswitch, 3, --kill-process-after-error, -v, 4000]
+ arg: "-p"
+ arg: "com.khalsatorrent.cs3builder"
+ arg: "-s"
+ arg: "11"
+ arg: "--throttle"
+ arg: "60"
+ arg: "--pct-syskeys"
+ arg: "0"
+ arg: "--pct-appswitch"
+ arg: "3"
+ arg: "--kill-process-after-error"
+ arg: "-v"
+ arg: "4000"
+data="com.khalsatorrent.cs3builder"
+data="11"
+arg="--throttle" mCurArgData="null" mNextArg=5 argwas="--throttle" nextarg="60"
+data="60"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=7 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=9 argwas="--pct-appswitch" nextarg="3"
+data="3"
+arg="--kill-process-after-error" mCurArgData="null" mNextArg=11 argwas="--kill-process-after-error" nextarg="-v"
+:Monkey: seed=11 count=4000
+:AllowPackage: com.khalsatorrent.cs3builder
+:IncludeCategory: android.intent.category.LAUNCHER
+:IncludeCategory: android.intent.category.MONKEY
+// Event percentages:
+//   0: 15.156249%
+//   1: 10.104166%
+//   2: 2.0208333%
+//   3: 15.156249%
+//   4: -0.0%
+//   5: -0.0%
+//   6: 25.260416%
+//   7: 15.156249%
+//   8: -0.0%
+//   9: 3.0%
+//   10: 1.0104166%
+//   11: 13.135416%
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Touch (ACTION_DOWN): 0:(393.0,1437.0)
+:Sending Touch (ACTION_UP): 0:(339.5088,1467.8262)
+:Sending Touch (ACTION_DOWN): 0:(608.0,2084.0)
+:Sending Touch (ACTION_UP): 0:(584.73047,2084.5889)
+:Sending Touch (ACTION_DOWN): 0:(534.0,1887.0)
+:Sending Touch (ACTION_UP): 0:(539.3008,1895.0127)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(156.0,933.0)
+:Sending Touch (ACTION_UP): 0:(231.33789,931.0703)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(1062.0,1594.0)
+:Sending Touch (ACTION_UP): 0:(1046.5898,1638.6152)
+:Sending Touch (ACTION_DOWN): 0:(566.0,84.0)
+:Sending Touch (ACTION_UP): 0:(504.58496,199.33105)
+:Sending Touch (ACTION_DOWN): 0:(246.0,953.0)
+:Sending Touch (ACTION_UP): 0:(331.94043,866.99414)
+:Sending Touch (ACTION_DOWN): 0:(105.0,1152.0)
+:Sending Touch (ACTION_UP): 0:(106.41406,1161.3955)
+:Sending Touch (ACTION_DOWN): 0:(756.0,74.0)
+    //[calendar_time:2026-12-24 00:41:10.329  system_uptime:934797]
+    // Sending event #100
+:Sending Touch (ACTION_UP): 0:(740.61914,66.23535)
+:Sending Touch (ACTION_DOWN): 0:(463.0,771.0)
+:Sending Touch (ACTION_UP): 0:(448.9629,774.19727)
+:Sending Touch (ACTION_DOWN): 0:(93.0,1892.0)
+:Sending Touch (ACTION_UP): 0:(104.17871,1874.6357)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(331.0,1721.0)
+:Sending Touch (ACTION_UP): 0:(348.95898,1722.542)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(258.0,1938.0)
+:Sending Touch (ACTION_UP): 0:(265.91016,1935.2441)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,2.0)
+    //[calendar_time:2026-12-24 00:41:11.758  system_uptime:936159]
+    // Sending event #200
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(1017.0,641.0)
+:Sending Touch (ACTION_UP): 0:(1022.28125,621.44824)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(519.0,1504.0)
+:Sending Touch (ACTION_UP): 0:(564.16113,1526.2734)
+:Sending Touch (ACTION_DOWN): 0:(705.0,1981.0)
+:Sending Touch (ACTION_UP): 0:(710.50586,1978.1621)
+:Sending Touch (ACTION_DOWN): 0:(477.0,283.0)
+:Sending Touch (ACTION_UP): 0:(442.7129,221.30957)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-1.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(404.0,1554.0)
+:Sending Touch (ACTION_UP): 0:(399.30957,1560.5654)
+:Sending Touch (ACTION_DOWN): 0:(659.0,534.0)
+:Sending Touch (ACTION_UP): 0:(661.5967,534.0088)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(704.0,728.0)
+:Sending Touch (ACTION_UP): 0:(719.1719,717.5117)
+:Sending Touch (ACTION_DOWN): 0:(651.0,899.0)
+:Sending Touch (ACTION_UP): 0:(644.69727,888.0547)
+:Sending Touch (ACTION_DOWN): 0:(220.0,1434.0)
+    //[calendar_time:2026-12-24 00:41:14.080  system_uptime:938481]
+    // Sending event #300
+:Sending Touch (ACTION_UP): 0:(220.86621,1434.0615)
+:Sending Touch (ACTION_DOWN): 0:(369.0,91.0)
+:Sending Touch (ACTION_UP): 0:(351.04688,90.024414)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(56.0,1056.0)
+:Sending Touch (ACTION_UP): 0:(45.746094,1049.792)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(605.0,1497.0)
+:Sending Touch (ACTION_UP): 0:(605.17285,1509.168)
+:Sending Touch (ACTION_DOWN): 0:(326.0,1839.0)
+:Sending Touch (ACTION_UP): 0:(314.38867,1834.6387)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(848.0,1233.0)
+:Sending Touch (ACTION_UP): 0:(828.3281,1319.3809)
+:Sending Touch (ACTION_DOWN): 0:(789.0,1670.0)
+:Sending Touch (ACTION_UP): 0:(788.84766,1645.4062)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+    //[calendar_time:2026-12-24 00:41:15.526  system_uptime:939927]
+    // Sending event #400
+:Sending Touch (ACTION_DOWN): 0:(73.0,2111.0)
+:Sending Touch (ACTION_UP): 0:(106.009766,2126.794)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(136.0,662.0)
+:Sending Touch (ACTION_UP): 0:(58.664062,736.51465)
+:Sending Touch (ACTION_DOWN): 0:(347.0,1654.0)
+:Sending Touch (ACTION_UP): 0:(345.31152,1630.3037)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(9.0,66.0)
+:Sending Touch (ACTION_UP): 0:(0.0,68.73828)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-4.0)
+    //[calendar_time:2026-12-24 00:41:16.905  system_uptime:941306]
+    // Sending event #500
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(115.0,911.0)
+:Sending Touch (ACTION_UP): 0:(132.31152,910.12305)
+:Sending Touch (ACTION_DOWN): 0:(788.0,4.0)
+:Sending Touch (ACTION_UP): 0:(785.9824,7.9179688)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(618.0,726.0)
+:Sending Touch (ACTION_UP): 0:(557.49023,780.4238)
+:Sending Touch (ACTION_DOWN): 0:(626.0,702.0)
+:Sending Touch (ACTION_UP): 0:(615.0742,711.8877)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(654.0,1772.0)
+:Sending Touch (ACTION_UP): 0:(639.1279,1771.2402)
+:Sending Touch (ACTION_DOWN): 0:(968.0,645.0)
+:Sending Touch (ACTION_UP): 0:(968.0654,645.2002)
+:Sending Touch (ACTION_DOWN): 0:(484.0,251.0)
+:Sending Touch (ACTION_UP): 0:(484.10742,260.75488)
+:Sending Touch (ACTION_DOWN): 0:(138.0,69.0)
+:Sending Touch (ACTION_UP): 0:(129.22559,58.527344)
+:Sending Touch (ACTION_DOWN): 0:(501.0,481.0)
+:Sending Touch (ACTION_UP): 0:(500.99023,481.83008)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,1.0)
+    // Rejecting start of Intent { act=android.intent.action.SHOW_ALARMS cmp=com.google.android.deskclock/com.android.deskclock.HandleApiCalls } in package com.google.android.deskclock
+:Sending Touch (ACTION_DOWN): 0:(935.0,1468.0)
+    //[calendar_time:2026-12-24 00:41:19.529  system_uptime:943930]
+    // Sending event #600
+:Sending Touch (ACTION_UP): 0:(938.0547,1448.541)
+:Sending Touch (ACTION_DOWN): 0:(437.0,812.0)
+:Sending Touch (ACTION_UP): 0:(388.10938,878.05273)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(126.0,826.0)
+:Sending Touch (ACTION_UP): 0:(128.35449,818.3047)
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity } in package com.google.android.apps.nexuslauncher
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(894.0,1438.0)
+:Sending Touch (ACTION_UP): 0:(890.7412,1433.2988)
+    // Rejecting start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.google.android.youtube/.app.honeycomb.Shell$HomeActivity } in package com.google.android.youtube
+:Sending Touch (ACTION_DOWN): 0:(984.0,934.0)
+:Sending Touch (ACTION_UP): 0:(910.9033,909.31836)
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity } in package com.google.android.apps.nexuslauncher
+:Sending Touch (ACTION_DOWN): 0:(858.0,1194.0)
+:Sending Touch (ACTION_UP): 0:(932.33984,1207.081)
+:Sending Touch (ACTION_DOWN): 0:(214.0,849.0)
+:Sending Touch (ACTION_UP): 0:(176.28711,906.5908)
+:Sending Touch (ACTION_DOWN): 0:(243.0,1037.0)
+:Sending Touch (ACTION_UP): 0:(253.20996,995.3213)
+:Sending Touch (ACTION_DOWN): 0:(94.0,1543.0)
+:Sending Touch (ACTION_UP): 0:(90.086914,1551.6914)
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity } in package com.google.android.apps.nexuslauncher
+:Sending Touch (ACTION_DOWN): 0:(71.0,1907.0)
+    //[calendar_time:2026-12-24 00:41:23.614  system_uptime:948015]
+    // Sending event #700
+:Sending Touch (ACTION_UP): 0:(53.064453,1918.5322)
+:Sending Touch (ACTION_DOWN): 0:(482.0,939.0)
+:Sending Touch (ACTION_UP): 0:(458.8379,852.7617)
+:Sending Touch (ACTION_DOWN): 0:(177.0,652.0)
+:Sending Touch (ACTION_UP): 0:(172.38965,655.11523)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-5.0)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-3.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Touch (ACTION_DOWN): 0:(439.0,1566.0)
+:Sending Touch (ACTION_UP): 0:(432.6416,1572.6045)
+:Sending Touch (ACTION_DOWN): 0:(164.0,111.0)
+:Sending Touch (ACTION_UP): 0:(160.14453,116.32422)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-2.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(147.0,666.0)
+:Sending Touch (ACTION_UP): 0:(147.49414,670.66113)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,3.0)
+    //[calendar_time:2026-12-24 00:41:28.620  system_uptime:953021]
+    // Sending event #800
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-4.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(960.0,1311.0)
+:Sending Touch (ACTION_UP): 0:(966.9385,1300.8604)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(736.0,2055.0)
+:Sending Touch (ACTION_UP): 0:(698.3096,2107.1328)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(64.0,1682.0)
+:Sending Touch (ACTION_UP): 0:(86.76758,1669.0615)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,2.0)
+    //[calendar_time:2026-12-24 00:41:32.460  system_uptime:956861]
+    // Sending event #900
+:Sending Touch (ACTION_DOWN): 0:(13.0,1456.0)
+:Sending Touch (ACTION_UP): 0:(14.266602,1459.6074)
+:Sending Touch (ACTION_DOWN): 0:(881.0,537.0)
+:Sending Touch (ACTION_UP): 0:(760.5244,390.80176)
+:Sending Touch (ACTION_DOWN): 0:(827.0,1075.0)
+:Sending Touch (ACTION_UP): 0:(832.3906,1074.541)
+:Sending Touch (ACTION_DOWN): 0:(773.0,1705.0)
+:Sending Touch (ACTION_UP): 0:(765.67285,1697.8027)
+:Sending Touch (ACTION_DOWN): 0:(31.0,1056.0)
+:Sending Touch (ACTION_UP): 0:(31.77539,1047.6162)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(454.0,1972.0)
+:Sending Touch (ACTION_UP): 0:(439.58984,1978.7021)
+:Sending Touch (ACTION_DOWN): 0:(554.0,2064.0)
+:Sending Touch (ACTION_UP): 0:(539.958,2106.3545)
+:Sending Touch (ACTION_DOWN): 0:(631.0,1088.0)
+:Sending Touch (ACTION_UP): 0:(605.11035,1114.2773)
+:Sending Touch (ACTION_DOWN): 0:(846.0,1609.0)
+:Sending Touch (ACTION_UP): 0:(850.6113,1610.1885)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(176.0,1117.0)
+:Sending Touch (ACTION_UP): 0:(187.10059,1128.3721)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,4.0)
+    //[calendar_time:2026-12-24 00:41:34.993  system_uptime:959394]
+    // Sending event #1000
+:Sending Touch (ACTION_DOWN): 0:(944.0,336.0)
+:Sending Touch (ACTION_UP): 0:(949.6006,344.3877)
+:Sending Touch (ACTION_DOWN): 0:(509.0,111.0)
+:Sending Touch (ACTION_UP): 0:(504.4629,97.206055)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-3.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(577.0,313.0)
+:Sending Touch (ACTION_UP): 0:(577.2422,310.47656)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(901.0,167.0)
+:Sending Touch (ACTION_UP): 0:(897.89453,18.855469)
+:Sending Touch (ACTION_DOWN): 0:(420.0,782.0)
+    //[calendar_time:2026-12-24 00:41:38.005  system_uptime:962407]
+    // Sending event #1100
+:Sending Touch (ACTION_UP): 0:(374.76367,796.9795)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,3.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(793.0,122.0)
+:Sending Touch (ACTION_UP): 0:(812.6885,127.65918)
+:Sending Touch (ACTION_DOWN): 0:(920.0,1880.0)
+:Sending Touch (ACTION_UP): 0:(920.334,1896.5449)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Touch (ACTION_DOWN): 0:(664.0,187.0)
+:Sending Touch (ACTION_UP): 0:(667.6924,193.44434)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-3.0)
+    // Rejecting start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.google.android.calendar/com.android.calendar.AllInOneActivity } in package com.google.android.calendar
+:Sending Touch (ACTION_DOWN): 0:(402.0,959.0)
+:Sending Touch (ACTION_UP): 0:(425.26172,959.76465)
+:Sending Touch (ACTION_DOWN): 0:(619.0,1804.0)
+:Sending Touch (ACTION_UP): 0:(598.1953,1795.4082)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(857.0,2091.0)
+:Sending Touch (ACTION_UP): 0:(900.6299,2057.165)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(1022.0,466.0)
+:Sending Touch (ACTION_UP): 0:(1031.169,472.6748)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,1.0)
+    //[calendar_time:2026-12-24 00:41:40.165  system_uptime:964567]
+    // Sending event #1200
+:Sending Touch (ACTION_DOWN): 0:(563.0,2009.0)
+:Sending Touch (ACTION_UP): 0:(572.3535,1977.1934)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(919.0,537.0)
+:Sending Touch (ACTION_UP): 0:(943.2217,550.6113)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(499.0,134.0)
+:Sending Touch (ACTION_UP): 0:(499.70703,123.98633)
+:Sending Touch (ACTION_DOWN): 0:(422.0,423.0)
+:Sending Touch (ACTION_UP): 0:(413.2998,425.19238)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Touch (ACTION_DOWN): 0:(716.0,1274.0)
+:Sending Touch (ACTION_UP): 0:(727.01953,1276.1484)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-4.0)
+    //[calendar_time:2026-12-24 00:41:42.203  system_uptime:966604]
+    // Sending event #1300
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(449.0,883.0)
+:Sending Touch (ACTION_UP): 0:(439.78516,866.44727)
+:Sending Touch (ACTION_DOWN): 0:(995.0,1303.0)
+:Sending Touch (ACTION_UP): 0:(886.5596,1242.831)
+:Sending Touch (ACTION_DOWN): 0:(562.0,1982.0)
+:Sending Touch (ACTION_UP): 0:(580.04004,1975.1426)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(973.0,386.0)
+:Sending Touch (ACTION_UP): 0:(1004.03516,395.36426)
+:Sending Touch (ACTION_DOWN): 0:(250.0,94.0)
+:Sending Touch (ACTION_UP): 0:(251.29688,47.38672)
+:Sending Touch (ACTION_DOWN): 0:(20.0,1880.0)
+:Sending Touch (ACTION_UP): 0:(0.0,1889.6982)
+:Sending Touch (ACTION_DOWN): 0:(896.0,274.0)
+:Sending Touch (ACTION_UP): 0:(883.8721,275.9043)
+:Sending Touch (ACTION_DOWN): 0:(701.0,1992.0)
+:Sending Touch (ACTION_UP): 0:(807.70703,1971.6914)
+:Sending Touch (ACTION_DOWN): 0:(358.0,2033.0)
+:Sending Touch (ACTION_UP): 0:(364.48633,2026.6826)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-1.0)
+    //[calendar_time:2026-12-24 00:41:44.660  system_uptime:969061]
+    // Sending event #1400
+:Sending Touch (ACTION_DOWN): 0:(586.0,1910.0)
+:Sending Touch (ACTION_UP): 0:(566.77344,1905.5908)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(133.0,305.0)
+:Sending Touch (ACTION_UP): 0:(125.884766,256.8379)
+:Sending Touch (ACTION_DOWN): 0:(740.0,1889.0)
+:Sending Touch (ACTION_UP): 0:(740.02734,1891.1895)
+:Sending Touch (ACTION_DOWN): 0:(469.0,1005.0)
+:Sending Touch (ACTION_UP): 0:(454.53418,1000.0752)
+:Sending Touch (ACTION_DOWN): 0:(168.0,1542.0)
+:Sending Touch (ACTION_UP): 0:(325.35547,1624.4971)
+:Sending Touch (ACTION_DOWN): 0:(197.0,2091.0)
+:Sending Touch (ACTION_UP): 0:(197.16211,2083.9385)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,0.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Trackball (ACTION_MOVE): 0:(0.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(148.0,476.0)
+:Sending Touch (ACTION_UP): 0:(146.18555,478.69043)
+    //[calendar_time:2026-12-24 00:41:50.402  system_uptime:974803]
+    // Sending event #1500
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(697.0,791.0)
+:Sending Touch (ACTION_UP): 0:(739.1719,909.8662)
+:Sending Touch (ACTION_DOWN): 0:(546.0,40.0)
+:Sending Touch (ACTION_UP): 0:(553.03613,55.947266)
+:Sending Touch (ACTION_DOWN): 0:(971.0,1173.0)
+:Sending Touch (ACTION_UP): 0:(969.1953,1171.585)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-1.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(410.0,1520.0)
+:Sending Touch (ACTION_UP): 0:(395.93164,1517.8984)
+:Sending Touch (ACTION_DOWN): 0:(570.0,1200.0)
+:Sending Touch (ACTION_UP): 0:(543.0635,1167.4072)
+:Sending Touch (ACTION_DOWN): 0:(34.0,1951.0)
+:Sending Touch (ACTION_UP): 0:(24.793945,1950.2646)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(850.0,1340.0)
+:Sending Touch (ACTION_UP): 0:(838.1084,1339.8193)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-4.0)
+    //[calendar_time:2026-12-24 00:41:52.169  system_uptime:976571]
+    // Sending event #1600
+:Sending Touch (ACTION_DOWN): 0:(117.0,893.0)
+:Sending Touch (ACTION_UP): 0:(120.95117,892.43945)
+    // Rejecting start of Intent { act=android.intent.action.CHOOSER cmp=com.android.intentresolver/.ChooserActivity } in package com.android.intentresolver
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(676.0,1209.0)
+:Sending Touch (ACTION_UP): 0:(675.92773,1220.5869)
+:Sending Touch (ACTION_DOWN): 0:(126.0,1113.0)
+:Sending Touch (ACTION_UP): 0:(125.27344,1112.8975)
+:Sending Touch (ACTION_DOWN): 0:(883.0,1872.0)
+:Sending Touch (ACTION_UP): 0:(788.2715,1743.5508)
+:Sending Touch (ACTION_DOWN): 0:(778.0,203.0)
+:Sending Touch (ACTION_UP): 0:(777.8633,222.20703)
+:Sending Touch (ACTION_DOWN): 0:(844.0,1370.0)
+:Sending Touch (ACTION_UP): 0:(849.5381,1405.3096)
+    // Rejecting start of Intent { act=android.intent.action.CHOOSER cmp=com.android.intentresolver/.ChooserActivity } in package com.android.intentresolver
+:Sending Touch (ACTION_DOWN): 0:(792.0,1582.0)
+:Sending Touch (ACTION_UP): 0:(785.46387,1581.4824)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(804.0,261.0)
+:Sending Touch (ACTION_UP): 0:(826.08105,225.13281)
+:Sending Touch (ACTION_DOWN): 0:(758.0,916.0)
+:Sending Touch (ACTION_UP): 0:(759.3496,926.0332)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(731.0,731.0)
+    //[calendar_time:2026-12-24 00:41:54.394  system_uptime:978795]
+    // Sending event #1700
+:Sending Touch (ACTION_UP): 0:(698.0283,627.03613)
+:Sending Touch (ACTION_DOWN): 0:(814.0,291.0)
+:Sending Touch (ACTION_UP): 0:(848.4697,333.37695)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(1019.0,1316.0)
+:Sending Touch (ACTION_UP): 0:(1020.6582,1316.9346)
+:Sending Touch (ACTION_DOWN): 0:(193.0,275.0)
+:Sending Touch (ACTION_UP): 0:(182.75488,280.5332)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(640.0,1872.0)
+:Sending Touch (ACTION_UP): 0:(632.27734,1875.4658)
+:Sending Touch (ACTION_DOWN): 0:(286.0,1180.0)
+:Sending Touch (ACTION_UP): 0:(286.7793,1179.1396)
+:Sending Touch (ACTION_DOWN): 0:(69.0,1568.0)
+:Sending Touch (ACTION_UP): 0:(75.677734,1563.1709)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-1.0)
+    //[calendar_time:2026-12-24 00:41:56.110  system_uptime:980511]
+    // Sending event #1800
+:Sending Touch (ACTION_DOWN): 0:(765.0,2123.0)
+:Sending Touch (ACTION_UP): 0:(731.83203,2028.208)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Touch (ACTION_DOWN): 0:(209.0,387.0)
+:Sending Touch (ACTION_UP): 0:(209.04395,378.19043)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Touch (ACTION_DOWN): 0:(582.0,2127.0)
+:Sending Touch (ACTION_UP): 0:(692.38574,2138.0)
+:Sending Touch (ACTION_DOWN): 0:(167.0,1815.0)
+:Sending Touch (ACTION_UP): 0:(154.38867,1814.999)
+:Sending Touch (ACTION_DOWN): 0:(973.0,1231.0)
+:Sending Touch (ACTION_UP): 0:(1007.6533,1320.0361)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(18.0,808.0)
+:Sending Touch (ACTION_UP): 0:(0.0,762.334)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(713.0,1755.0)
+    //[calendar_time:2026-12-24 00:41:58.252  system_uptime:982653]
+    // Sending event #1900
+:Sending Touch (ACTION_UP): 0:(740.2529,1734.2402)
+:Sending Touch (ACTION_DOWN): 0:(433.0,1238.0)
+:Sending Touch (ACTION_UP): 0:(430.99805,1234.169)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(163.0,1380.0)
+:Sending Touch (ACTION_UP): 0:(171.29102,1368.4951)
+:Sending Touch (ACTION_DOWN): 0:(571.0,1745.0)
+:Sending Touch (ACTION_UP): 0:(570.39844,1755.4121)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(441.0,160.0)
+:Sending Touch (ACTION_UP): 0:(427.85938,169.85156)
+:Sending Touch (ACTION_DOWN): 0:(139.0,1514.0)
+:Sending Touch (ACTION_UP): 0:(124.53516,1515.9092)
+:Sending Touch (ACTION_DOWN): 0:(1003.0,1859.0)
+:Sending Touch (ACTION_UP): 0:(904.0039,1786.124)
+:Sending Touch (ACTION_DOWN): 0:(811.0,1101.0)
+:Sending Touch (ACTION_UP): 0:(814.9795,1100.7041)
+:Sending Touch (ACTION_DOWN): 0:(515.0,1758.0)
+:Sending Touch (ACTION_UP): 0:(511.50586,1758.084)
+:Sending Touch (ACTION_DOWN): 0:(336.0,1332.0)
+:Sending Touch (ACTION_UP): 0:(414.833,1330.7871)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-5.0)
+    //[calendar_time:2026-12-24 00:42:00.192  system_uptime:984594]
+    // Sending event #2000
+:Sending Touch (ACTION_DOWN): 0:(348.0,1102.0)
+:Sending Touch (ACTION_UP): 0:(351.47363,1101.9854)
+:Sending Touch (ACTION_DOWN): 0:(274.0,1422.0)
+:Sending Touch (ACTION_UP): 0:(282.06836,1412.1064)
+:Sending Touch (ACTION_DOWN): 0:(55.0,96.0)
+:Sending Touch (ACTION_UP): 0:(46.691406,119.518555)
+:Sending Touch (ACTION_DOWN): 0:(747.0,782.0)
+:Sending Touch (ACTION_UP): 0:(744.2461,783.76465)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,4.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(226.0,1768.0)
+:Sending Touch (ACTION_UP): 0:(199.05469,1767.791)
+:Sending Touch (ACTION_DOWN): 0:(372.0,1927.0)
+:Sending Touch (ACTION_UP): 0:(368.2793,1928.1631)
+:Sending Touch (ACTION_DOWN): 0:(239.0,1164.0)
+:Sending Touch (ACTION_UP): 0:(234.33789,1187.9541)
+:Sending Touch (ACTION_DOWN): 0:(4.0,1271.0)
+:Sending Touch (ACTION_UP): 0:(0.0,1269.1494)
+:Sending Touch (ACTION_DOWN): 0:(85.0,701.0)
+:Sending Touch (ACTION_UP): 0:(73.875,698.3457)
+:Sending Touch (ACTION_DOWN): 0:(396.0,1925.0)
+:Sending Touch (ACTION_UP): 0:(373.38867,1824.2188)
+:Sending Touch (ACTION_DOWN): 0:(921.0,267.0)
+:Sending Touch (ACTION_UP): 0:(924.94727,278.8877)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+    //[calendar_time:2026-12-24 00:42:02.279  system_uptime:986680]
+    // Sending event #2100
+    //[calendar_time:2026-12-24 00:42:02.339  system_uptime:986740]
+    // Sending event #2100
+:Sending Touch (ACTION_DOWN): 0:(541.0,1952.0)
+:Sending Touch (ACTION_UP): 0:(536.2256,1950.9023)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(297.0,1179.0)
+:Sending Touch (ACTION_UP): 0:(312.68066,1186.1338)
+:Sending Touch (ACTION_DOWN): 0:(438.0,854.0)
+:Sending Touch (ACTION_UP): 0:(435.0537,854.71094)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(143.0,1153.0)
+:Sending Touch (ACTION_UP): 0:(137.91504,1099.0498)
+:Sending Touch (ACTION_DOWN): 0:(138.0,699.0)
+:Sending Touch (ACTION_UP): 0:(142.13867,699.5928)
+:Sending Touch (ACTION_DOWN): 0:(602.0,1442.0)
+:Sending Touch (ACTION_UP): 0:(603.53613,1449.8496)
+:Sending Touch (ACTION_DOWN): 0:(422.0,1672.0)
+:Sending Touch (ACTION_UP): 0:(412.38477,1668.3584)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(109.0,282.0)
+:Sending Touch (ACTION_UP): 0:(110.13867,281.7256)
+:Sending Touch (ACTION_DOWN): 0:(585.0,364.0)
+    //[calendar_time:2026-12-24 00:42:04.324  system_uptime:988726]
+    // Sending event #2200
+:Sending Touch (ACTION_UP): 0:(650.9844,458.9375)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(877.0,1440.0)
+:Sending Touch (ACTION_UP): 0:(867.9346,1428.2266)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-3.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(1048.0,1093.0)
+:Sending Touch (ACTION_UP): 0:(1036.6807,1097.4893)
+:Sending Touch (ACTION_DOWN): 0:(592.0,952.0)
+:Sending Touch (ACTION_UP): 0:(589.6914,949.59375)
+    // Rejecting start of Intent { act=android.intent.action.CHOOSER cmp=com.android.intentresolver/.ChooserActivity } in package com.android.intentresolver
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(462.0,1783.0)
+:Sending Touch (ACTION_UP): 0:(505.05664,1817.9541)
+:Sending Touch (ACTION_DOWN): 0:(755.0,2074.0)
+:Sending Touch (ACTION_UP): 0:(781.27246,2138.0)
+:Sending Touch (ACTION_DOWN): 0:(757.0,1652.0)
+:Sending Touch (ACTION_UP): 0:(756.52246,1682.3584)
+:Sending Touch (ACTION_DOWN): 0:(980.0,1618.0)
+:Sending Touch (ACTION_UP): 0:(980.01074,1606.0898)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(198.0,766.0)
+:Sending Touch (ACTION_UP): 0:(195.94727,758.9697)
+:Sending Touch (ACTION_DOWN): 0:(360.0,385.0)
+:Sending Touch (ACTION_UP): 0:(288.68164,418.1914)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-1.0)
+    //[calendar_time:2026-12-24 00:42:06.959  system_uptime:991360]
+    // Sending event #2300
+:Sending Touch (ACTION_DOWN): 0:(584.0,222.0)
+:Sending Touch (ACTION_UP): 0:(550.5254,271.07715)
+:Sending Touch (ACTION_DOWN): 0:(956.0,243.0)
+:Sending Touch (ACTION_UP): 0:(957.6465,257.3506)
+:Sending Touch (ACTION_DOWN): 0:(839.0,763.0)
+:Sending Touch (ACTION_UP): 0:(857.66016,764.66016)
+:Sending Touch (ACTION_DOWN): 0:(674.0,1012.0)
+:Sending Touch (ACTION_UP): 0:(670.3174,1028.1553)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(187.0,1365.0)
+:Sending Touch (ACTION_UP): 0:(175.32715,1374.8457)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,3.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(546.0,664.0)
+:Sending Touch (ACTION_UP): 0:(545.7549,656.34863)
+:Sending Touch (ACTION_DOWN): 0:(631.0,1613.0)
+:Sending Touch (ACTION_UP): 0:(648.31445,1617.0928)
+:Sending Touch (ACTION_DOWN): 0:(922.0,1459.0)
+:Sending Touch (ACTION_UP): 0:(906.5088,1473.5176)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,1.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+    // Rejecting start of Intent { act=android.intent.action.CHOOSER cmp=com.android.intentresolver/.ChooserActivity } in package com.android.intentresolver
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,0.0)
+    //[calendar_time:2026-12-24 00:42:08.717  system_uptime:993118]
+    // Sending event #2400
+:Sending Trackball (ACTION_MOVE): 0:(4.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(815.0,1410.0)
+:Sending Touch (ACTION_UP): 0:(829.59863,1388.5156)
+    // Rejecting start of Intent { act=android.intent.action.CHOOSER cmp=com.android.intentresolver/.ChooserActivity } in package com.android.intentresolver
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(656.0,1167.0)
+:Sending Touch (ACTION_UP): 0:(659.0537,1167.1641)
+:Sending Touch (ACTION_DOWN): 0:(92.0,1855.0)
+:Sending Touch (ACTION_UP): 0:(77.94238,1858.749)
+:Sending Touch (ACTION_DOWN): 0:(264.0,845.0)
+:Sending Touch (ACTION_UP): 0:(340.97363,870.00684)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(101.0,1124.0)
+:Sending Touch (ACTION_UP): 0:(103.51758,1105.3643)
+:Sending Touch (ACTION_DOWN): 0:(14.0,1595.0)
+:Sending Touch (ACTION_UP): 0:(14.1015625,1590.831)
+:Sending Touch (ACTION_DOWN): 0:(290.0,509.0)
+:Sending Touch (ACTION_UP): 0:(295.54395,521.00195)
+:Sending Touch (ACTION_DOWN): 0:(1035.0,2009.0)
+:Sending Touch (ACTION_UP): 0:(1023.53613,2019.8379)
+:Sending Touch (ACTION_DOWN): 0:(222.0,878.0)
+    //[calendar_time:2026-12-24 00:42:11.736  system_uptime:996137]
+    // Sending event #2500
+:Sending Touch (ACTION_UP): 0:(244.66797,839.91406)
+:Sending Touch (ACTION_DOWN): 0:(556.0,1016.0)
+:Sending Touch (ACTION_UP): 0:(538.874,1087.416)
+:Sending Touch (ACTION_DOWN): 0:(9.0,332.0)
+:Sending Touch (ACTION_UP): 0:(0.0,330.18164)
+:Sending Touch (ACTION_DOWN): 0:(131.0,1731.0)
+:Sending Touch (ACTION_UP): 0:(138.53516,1732.0498)
+:Sending Touch (ACTION_DOWN): 0:(549.0,1520.0)
+:Sending Touch (ACTION_UP): 0:(539.99805,1532.124)
+:Sending Touch (ACTION_DOWN): 0:(1047.0,890.0)
+:Sending Touch (ACTION_UP): 0:(1026.2783,887.7803)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(782.0,1052.0)
+:Sending Touch (ACTION_UP): 0:(783.0469,1050.3184)
+:Sending Touch (ACTION_DOWN): 0:(29.0,1557.0)
+:Sending Touch (ACTION_UP): 0:(38.990234,1553.2295)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Touch (ACTION_DOWN): 0:(358.0,1097.0)
+:Sending Touch (ACTION_UP): 0:(358.02637,1101.9355)
+:Sending Touch (ACTION_DOWN): 0:(343.0,1210.0)
+:Sending Touch (ACTION_UP): 0:(355.14258,1202.8535)
+:Sending Touch (ACTION_DOWN): 0:(689.0,1085.0)
+:Sending Touch (ACTION_UP): 0:(676.92773,1090.3115)
+:Sending Touch (ACTION_DOWN): 0:(632.0,1093.0)
+:Sending Touch (ACTION_UP): 0:(631.4453,1086.0127)
+:Sending Touch (ACTION_DOWN): 0:(574.0,1417.0)
+:Sending Touch (ACTION_UP): 0:(585.16016,1419.21)
+:Sending Touch (ACTION_DOWN): 0:(857.0,1778.0)
+:Sending Touch (ACTION_UP): 0:(862.50586,1786.916)
+    //[calendar_time:2026-12-24 00:42:15.215  system_uptime:999617]
+    // Sending event #2600
+:Sending Touch (ACTION_DOWN): 0:(211.0,1181.0)
+:Sending Touch (ACTION_UP): 0:(231.75977,1250.3682)
+:Sending Touch (ACTION_DOWN): 0:(142.0,1317.0)
+:Sending Touch (ACTION_UP): 0:(141.42285,1330.3135)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+    // Rejecting start of Intent { act=android.intent.action.CHOOSER cmp=com.android.intentresolver/.ChooserActivity } in package com.android.intentresolver
+:Sending Touch (ACTION_DOWN): 0:(606.0,809.0)
+:Sending Touch (ACTION_UP): 0:(599.9834,802.5576)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(12.0,929.0)
+:Sending Touch (ACTION_UP): 0:(14.995117,931.91113)
+:Sending Touch (ACTION_DOWN): 0:(824.0,1994.0)
+:Sending Touch (ACTION_UP): 0:(815.0205,1990.5615)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(673.0,1544.0)
+:Sending Touch (ACTION_UP): 0:(671.66504,1548.332)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-3.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-3.0)
+    //[calendar_time:2026-12-24 00:42:16.857  system_uptime:1001258]
+    // Sending event #2700
+:Sending Touch (ACTION_DOWN): 0:(899.0,1525.0)
+:Sending Touch (ACTION_UP): 0:(887.5967,1531.9834)
+:Sending Touch (ACTION_DOWN): 0:(596.0,214.0)
+:Sending Touch (ACTION_UP): 0:(575.8467,217.5166)
+:Sending Touch (ACTION_DOWN): 0:(641.0,230.0)
+:Sending Touch (ACTION_UP): 0:(644.94824,236.7168)
+:Sending Touch (ACTION_DOWN): 0:(184.0,910.0)
+:Sending Touch (ACTION_UP): 0:(161.92969,986.26953)
+:Sending Touch (ACTION_DOWN): 0:(39.0,525.0)
+:Sending Touch (ACTION_UP): 0:(66.97949,574.5029)
+:Sending Touch (ACTION_DOWN): 0:(1061.0,608.0)
+:Sending Touch (ACTION_UP): 0:(1069.7881,585.2627)
+:Sending Touch (ACTION_DOWN): 0:(521.0,717.0)
+:Sending Touch (ACTION_UP): 0:(528.09863,775.3467)
+:Sending Touch (ACTION_DOWN): 0:(1045.0,1473.0)
+:Sending Touch (ACTION_UP): 0:(1045.0127,1466.1631)
+    // Rejecting start of Intent { act=android.intent.action.CHOOSER cmp=com.android.intentresolver/.ChooserActivity } in package com.android.intentresolver
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(241.0,1998.0)
+:Sending Touch (ACTION_UP): 0:(270.65625,2030.2881)
+:Sending Touch (ACTION_DOWN): 0:(1065.0,650.0)
+    //[calendar_time:2026-12-24 00:42:19.429  system_uptime:1003830]
+    // Sending event #2800
+:Sending Touch (ACTION_UP): 0:(1002.6367,687.95703)
+:Sending Touch (ACTION_DOWN): 0:(558.0,1555.0)
+:Sending Touch (ACTION_UP): 0:(654.18066,1529.4893)
+:Sending Touch (ACTION_DOWN): 0:(741.0,690.0)
+:Sending Touch (ACTION_UP): 0:(735.0713,705.33496)
+:Sending Touch (ACTION_DOWN): 0:(198.0,618.0)
+:Sending Touch (ACTION_UP): 0:(142.32324,613.36816)
+:Sending Touch (ACTION_DOWN): 0:(1034.0,339.0)
+:Sending Touch (ACTION_UP): 0:(1038.4434,343.6494)
+:Sending Touch (ACTION_DOWN): 0:(316.0,1894.0)
+:Sending Touch (ACTION_UP): 0:(322.51367,1917.0898)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(768.0,124.0)
+:Sending Touch (ACTION_UP): 0:(701.83105,52.620117)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(1018.0,977.0)
+:Sending Touch (ACTION_UP): 0:(1012.26855,1024.2627)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-4.0)
+    //[calendar_time:2026-12-24 00:42:21.171  system_uptime:1005572]
+    // Sending event #2900
+:Sending Touch (ACTION_DOWN): 0:(808.0,947.0)
+:Sending Touch (ACTION_UP): 0:(813.40234,948.7422)
+:Sending Touch (ACTION_DOWN): 0:(83.0,957.0)
+:Sending Touch (ACTION_UP): 0:(72.6416,951.66016)
+:Sending Touch (ACTION_DOWN): 0:(643.0,409.0)
+:Sending Touch (ACTION_UP): 0:(635.1924,391.65332)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Touch (ACTION_DOWN): 0:(265.0,416.0)
+:Sending Touch (ACTION_UP): 0:(254.77246,416.88574)
+:Sending Touch (ACTION_DOWN): 0:(335.0,426.0)
+:Sending Touch (ACTION_UP): 0:(380.0625,543.46484)
+:Sending Touch (ACTION_DOWN): 0:(619.0,195.0)
+:Sending Touch (ACTION_UP): 0:(618.1299,195.64941)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(883.0,490.0)
+:Sending Touch (ACTION_UP): 0:(865.69727,440.52734)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-5.0)
+    //[calendar_time:2026-12-24 00:42:23.731  system_uptime:1008132]
+    // Sending event #3000
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-3.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(561.0,1925.0)
+:Sending Touch (ACTION_UP): 0:(560.0332,1940.3799)
+:Sending Touch (ACTION_DOWN): 0:(185.0,1800.0)
+:Sending Touch (ACTION_UP): 0:(180.87305,1828.3711)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Touch (ACTION_DOWN): 0:(303.0,1046.0)
+:Sending Touch (ACTION_UP): 0:(309.91113,1029.1797)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(148.0,1307.0)
+:Sending Touch (ACTION_UP): 0:(169.57227,1304.2549)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-3.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(449.0,907.0)
+    //[calendar_time:2026-12-24 00:42:24.906  system_uptime:1009308]
+    // Sending event #3100
+:Sending Touch (ACTION_UP): 0:(362.94336,966.166)
+:Sending Touch (ACTION_DOWN): 0:(382.0,932.0)
+:Sending Touch (ACTION_UP): 0:(374.73242,925.5498)
+:Sending Touch (ACTION_DOWN): 0:(777.0,130.0)
+:Sending Touch (ACTION_UP): 0:(706.9795,88.65137)
+:Sending Touch (ACTION_DOWN): 0:(1075.0,814.0)
+:Sending Touch (ACTION_UP): 0:(1080.0,824.54785)
+:Sending Touch (ACTION_DOWN): 0:(192.0,575.0)
+:Sending Touch (ACTION_UP): 0:(192.43457,577.8154)
+:Sending Touch (ACTION_DOWN): 0:(102.0,1883.0)
+:Sending Touch (ACTION_UP): 0:(98.14746,1892.044)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-2.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(30.0,591.0)
+:Sending Touch (ACTION_UP): 0:(55.807617,623.9287)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(204.0,856.0)
+:Sending Touch (ACTION_UP): 0:(230.09277,837.4795)
+:Sending Touch (ACTION_DOWN): 0:(967.0,612.0)
+:Sending Touch (ACTION_UP): 0:(967.2666,616.458)
+:Sending Touch (ACTION_DOWN): 0:(120.0,1763.0)
+:Sending Touch (ACTION_UP): 0:(72.74902,1824.8633)
+:Sending Touch (ACTION_DOWN): 0:(37.0,201.0)
+:Sending Touch (ACTION_UP): 0:(37.472656,208.28711)
+:Sending Touch (ACTION_DOWN): 0:(116.0,1543.0)
+:Sending Touch (ACTION_UP): 0:(118.853516,1543.4424)
+:Sending Touch (ACTION_DOWN): 0:(673.0,992.0)
+:Sending Touch (ACTION_UP): 0:(708.10547,884.98926)
+    // Rejecting start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.google.android.apps.youtube.music/.activities.MusicActivity } in package com.google.android.apps.youtube.music
+    //[calendar_time:2026-12-24 00:42:27.368  system_uptime:1011769]
+    // Sending event #3200
+:Sending Touch (ACTION_DOWN): 0:(504.0,1952.0)
+:Sending Touch (ACTION_UP): 0:(505.42188,1953.3271)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(94.0,714.0)
+:Sending Touch (ACTION_UP): 0:(100.11719,719.5244)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Touch (ACTION_DOWN): 0:(1014.0,1530.0)
+:Sending Touch (ACTION_UP): 0:(1013.6533,1530.6582)
+:Sending Touch (ACTION_DOWN): 0:(1006.0,1278.0)
+:Sending Touch (ACTION_UP): 0:(997.31934,1275.0986)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(1028.0,1670.0)
+:Sending Touch (ACTION_UP): 0:(1030.0635,1671.5762)
+:Sending Touch (ACTION_DOWN): 0:(712.0,1763.0)
+:Sending Touch (ACTION_UP): 0:(702.5459,1781.2969)
+:Sending Touch (ACTION_DOWN): 0:(298.0,311.0)
+:Sending Touch (ACTION_UP): 0:(292.75098,315.05957)
+:Sending Touch (ACTION_DOWN): 0:(786.0,959.0)
+:Sending Touch (ACTION_UP): 0:(772.5752,958.4863)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(769.0,1235.0)
+:Sending Touch (ACTION_UP): 0:(853.4004,1276.3184)
+:Sending Touch (ACTION_DOWN): 0:(954.0,1599.0)
+:Sending Touch (ACTION_UP): 0:(990.5664,1583.0703)
+    //[calendar_time:2026-12-24 00:42:30.332  system_uptime:1014733]
+    // Sending event #3300
+    //[calendar_time:2026-12-24 00:42:30.393  system_uptime:1014795]
+    // Sending event #3300
+:Sending Touch (ACTION_DOWN): 0:(512.0,283.0)
+:Sending Touch (ACTION_UP): 0:(509.7207,283.00293)
+:Sending Touch (ACTION_DOWN): 0:(760.0,1545.0)
+:Sending Touch (ACTION_UP): 0:(705.458,1522.2402)
+:Sending Touch (ACTION_DOWN): 0:(156.0,1853.0)
+:Sending Touch (ACTION_UP): 0:(149.20898,1849.6787)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(860.0,951.0)
+:Sending Touch (ACTION_UP): 0:(857.83496,961.1045)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(139.0,1481.0)
+:Sending Touch (ACTION_UP): 0:(145.74707,1472.0732)
+:Sending Touch (ACTION_DOWN): 0:(745.0,1577.0)
+:Sending Touch (ACTION_UP): 0:(712.4287,1596.8262)
+:Sending Touch (ACTION_DOWN): 0:(603.0,1201.0)
+:Sending Touch (ACTION_UP): 0:(606.64355,1198.7949)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,4.0)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(12.0,878.0)
+:Sending Touch (ACTION_UP): 0:(132.3086,741.86816)
+:Sending Touch (ACTION_DOWN): 0:(1010.0,1288.0)
+:Sending Touch (ACTION_UP): 0:(1011.3906,1286.373)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,4.0)
+    //[calendar_time:2026-12-24 00:42:32.321  system_uptime:1016722]
+    // Sending event #3400
+:Sending Touch (ACTION_DOWN): 0:(495.0,1064.0)
+:Sending Touch (ACTION_UP): 0:(498.23438,1064.0547)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(710.0,202.0)
+:Sending Touch (ACTION_UP): 0:(704.57227,199.59082)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(929.0,447.0)
+:Sending Touch (ACTION_UP): 0:(936.08984,460.58398)
+:Sending Touch (ACTION_DOWN): 0:(572.0,1346.0)
+:Sending Touch (ACTION_UP): 0:(583.2744,1329.8496)
+    // Rejecting start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.google.android.gm/.ConversationListActivityGmail } in package com.google.android.gm
+    // Rejecting start of Intent { act=android.intent.action.CHOOSER cmp=com.android.intentresolver/.ChooserActivity } in package com.android.intentresolver
+:Sending Touch (ACTION_DOWN): 0:(40.0,1144.0)
+:Sending Touch (ACTION_UP): 0:(0.0,1156.9893)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-1.0)
+    //[calendar_time:2026-12-24 00:42:34.185  system_uptime:1018586]
+    // Sending event #3500
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(299.0,1120.0)
+:Sending Touch (ACTION_UP): 0:(291.36426,1104.8018)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(415.0,1631.0)
+:Sending Touch (ACTION_UP): 0:(404.14062,1630.7734)
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity } in package com.google.android.apps.nexuslauncher
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-5.0)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(15.0,291.0)
+:Sending Touch (ACTION_UP): 0:(11.401367,288.53906)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,0.0)
+    // Rejecting start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.google.android.calendar/com.android.calendar.AllInOneActivity } in package com.google.android.calendar
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,2.0)
+    //[calendar_time:2026-12-24 00:42:36.821  system_uptime:1021222]
+    // Sending event #3600
+:Sending Touch (ACTION_DOWN): 0:(901.0,1067.0)
+:Sending Touch (ACTION_UP): 0:(903.9004,1066.6387)
+    // Rejecting start of Intent { act=android.intent.action.APPLICATION_PREFERENCES pkg=com.google.android.apps.nexuslauncher cmp=com.google.android.apps.nexuslauncher/com.android.launcher3.settings.SettingsActivity } in package com.google.android.apps.nexuslauncher
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(344.0,1609.0)
+:Sending Touch (ACTION_UP): 0:(376.29004,1583.4092)
+:Sending Touch (ACTION_DOWN): 0:(924.0,1288.0)
+:Sending Touch (ACTION_UP): 0:(1028.3936,1278.2842)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-2.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-3.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(766.0,1471.0)
+:Sending Touch (ACTION_UP): 0:(747.86035,1470.5576)
+:Sending Touch (ACTION_DOWN): 0:(927.0,270.0)
+    //[calendar_time:2026-12-24 00:42:38.515  system_uptime:1022916]
+    // Sending event #3700
+:Sending Touch (ACTION_UP): 0:(873.60547,318.60938)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(219.0,671.0)
+:Sending Touch (ACTION_UP): 0:(223.00977,665.9951)
+:Sending Touch (ACTION_DOWN): 0:(223.0,632.0)
+:Sending Touch (ACTION_UP): 0:(222.85742,618.61426)
+    // Rejecting start of Intent { act=android.intent.action.VIEW dat=content://com.android.calendar/... cmp=com.google.android.calendar/com.android.calendar.AllInOneActivity } in package com.google.android.calendar
+:Sending Touch (ACTION_DOWN): 0:(470.0,94.0)
+:Sending Touch (ACTION_UP): 0:(468.30176,81.37207)
+:Sending Touch (ACTION_DOWN): 0:(645.0,803.0)
+:Sending Touch (ACTION_UP): 0:(652.04395,803.2627)
+:Sending Touch (ACTION_DOWN): 0:(4.0,1118.0)
+:Sending Touch (ACTION_UP): 0:(48.1084,1063.8789)
+:Sending Touch (ACTION_DOWN): 0:(276.0,1411.0)
+:Sending Touch (ACTION_UP): 0:(265.29492,1416.0752)
+    // Rejecting start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.google.android.contacts/com.android.contacts.activities.PeopleActivity } in package com.google.android.contacts
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(308.0,378.0)
+:Sending Touch (ACTION_UP): 0:(306.96094,386.93164)
+:Sending Touch (ACTION_DOWN): 0:(360.0,1909.0)
+:Sending Touch (ACTION_UP): 0:(277.8164,1903.9014)
+:Sending Touch (ACTION_DOWN): 0:(416.0,1219.0)
+:Sending Touch (ACTION_UP): 0:(408.85254,1246.9229)
+:Sending Touch (ACTION_DOWN): 0:(598.0,554.0)
+    //[calendar_time:2026-12-24 00:42:41.006  system_uptime:1025407]
+    // Sending event #3800
+:Sending Touch (ACTION_UP): 0:(451.5791,467.5166)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-4.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.khalsatorrent.cs3builder/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.khalsatorrent.cs3builder/.MainActivity } in package com.khalsatorrent.cs3builder
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(13.0,859.0)
+:Sending Touch (ACTION_UP): 0:(19.327148,890.458)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(49.0,435.0)
+:Sending Touch (ACTION_UP): 0:(57.93457,428.1621)
+:Sending Touch (ACTION_DOWN): 0:(19.0,1419.0)
+    //[calendar_time:2026-12-24 00:42:43.149  system_uptime:1027550]
+    // Sending event #3900
+:Sending Touch (ACTION_UP): 0:(9.089844,1408.0381)
+:Sending Touch (ACTION_DOWN): 0:(12.0,1891.0)
+:Sending Touch (ACTION_UP): 0:(5.8222656,1903.7627)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(1065.0,77.0)
+:Sending Touch (ACTION_UP): 0:(1050.2324,79.57422)
+:Sending Touch (ACTION_DOWN): 0:(552.0,1631.0)
+:Sending Touch (ACTION_UP): 0:(541.2217,1627.5771)
+:Sending Touch (ACTION_DOWN): 0:(526.0,1699.0)
+:Sending Touch (ACTION_UP): 0:(518.124,1696.5049)
+:Sending Touch (ACTION_DOWN): 0:(482.0,1121.0)
+:Sending Touch (ACTION_UP): 0:(511.5166,1164.6631)
+:Sending Touch (ACTION_DOWN): 0:(1069.0,2051.0)
+:Sending Touch (ACTION_UP): 0:(1071.3525,2045.5254)
+:Sending Touch (ACTION_DOWN): 0:(43.0,179.0)
+:Sending Touch (ACTION_UP): 0:(45.700195,181.32031)
+:Sending Touch (ACTION_DOWN): 0:(416.0,1652.0)
+:Sending Touch (ACTION_UP): 0:(421.26465,1669.0576)
+:Sending Touch (ACTION_DOWN): 0:(131.0,1200.0)
+:Sending Touch (ACTION_UP): 0:(126.6416,1190.919)
+:Sending Touch (ACTION_DOWN): 0:(285.0,1338.0)
+:Sending Touch (ACTION_UP): 0:(285.60645,1353.5479)
+:Sending Touch (ACTION_DOWN): 0:(978.0,1718.0)
+:Sending Touch (ACTION_UP): 0:(955.75684,1645.5205)
+:Sending Touch (ACTION_DOWN): 0:(122.0,1210.0)
+:Sending Touch (ACTION_UP): 0:(140.0039,1231.4912)
+:Sending Touch (ACTION_DOWN): 0:(542.0,35.0)
+:Sending Touch (ACTION_UP): 0:(536.40234,23.952148)
+:Sending Touch (ACTION_DOWN): 0:(99.0,796.0)
+:Sending Touch (ACTION_UP): 0:(104.46875,743.90234)
+:Sending Touch (ACTION_DOWN): 0:(225.0,2119.0)
+:Sending Touch (ACTION_UP): 0:(215.06934,2116.2793)
+Events injected: 4000
+:Sending rotation degree=0, persist=false
+:Dropped: keys=1 pointers=1 trackballs=0 flips=5 rotations=0
+## Network stats: elapsed time=101247ms (0ms mobile, 0ms wifi, 101247ms not connected)
+// Monkey finished

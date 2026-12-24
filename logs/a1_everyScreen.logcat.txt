@@ -1,0 +1,400 @@
+W/System  ( 3552): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+W/System  ( 3552): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+W/System  ( 3552): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+W/System  ( 3552): java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+W/System  ( 3552): 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+W/System  ( 3552): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+W/System  ( 3552): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+W/MetricsFeatureProvider( 4354): Disabled westworld logs writing!!!
+W/MetricsFeatureProvider( 4354): Disabled westworld logs writing!!!
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 1
+W/MetricsFeatureProvider( 4354): Disabled westworld logs writing!!!
+W/MetricsFeatureProvider( 4354): Disabled westworld logs writing!!!
+E/IPCThreadState( 1480): Binder transaction failure: 236753/29201/-28
+W/BpBinder( 1480): Large outgoing transaction of 1056768 bytes, interface descriptor , code 1
+E/JavaBinder( 1480): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 1056768)
+W/ChimeraUtils( 1480): Module com.google.android.gms.dck_stub missing resource null(0)
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/ActivityTaskManager(  523): Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w801dp h345dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2340, 1080) mAppBounds=Rect(136, 0 - 2340, 1014) mMaxBounds=Rect(0, 0 - 2340, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.3 s.253 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+W/ImageReader_JNI(  523): Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+W/GoogleInputMethodService( 1587): GoogleInputMethodService.onConfigurationChanged():1557 onConfigurationChanged() : NewConfig = {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h777dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 136 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.253 fontWeightAdjustment=0}
+W/MetricsFeatureProvider( 4354): Disabled westworld logs writing!!!
+W/SQLiteLog( 4354): (28) double-quoted string literal: "com.google.android.gms"
+W/IndexDataConverter( 4354): Skipping null deep link for raw indexable com.google.android.gms/Find My Device
+W/StyleResolver( 1587): StyleResolver.resolveValue():233 Invalid variable: color_silk_surface_background
+W/SessionManager( 1587): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+W/system_server(  523): Long monitor contention with owner binder:523_D (1902) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=0 in void com.android.server.wm.RootWindowContainer.onDisplayChanged(int) for 466ms
+W/Looper  (  523): Slow dispatch took 467ms android.ui h=android.os.Handler c=android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate$$ExternalSyntheticLambda0@336bdc m=0
+W/Looper  (  523): Slow delivery took 467ms android.ui h=android.os.Handler c=android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate$$ExternalSyntheticLambda0@8ea24e5 m=0
+W/Looper  (  523): Drained
+W/system_server(  523): Long monitor contention with owner binder:523_D (1902) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=1 in void com.android.server.wm.WindowManagerService.updateRotationUnchecked(boolean, boolean) for 461ms
+W/Looper  (  846): Slow dispatch took 474ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@17a94b1 m=0
+W/Looper  (  846): Slow delivery took 469ms wmshell.main h=android.os.Handler c=null m=20
+W/Looper  (  846): Drained
+W/system_server(  523): Long monitor contention with owner binder:523_D (1902) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=2 in void com.android.server.wm.SurfaceAnimator.lambda$getFinishedCallback$1(com.android.server.wm.SurfaceAnimator$OnAnimationFinishedCallback, int, com.android.server.wm.AnimationAdapter) for 471ms
+W/Dck     ( 1480): Dck module not eligible for asynchronous downloading [CONTEXT service_id=289 ]
+W/AppSearchIndex( 4354): schedule indexing, force = true
+E/SystemServiceRegistry( 1010): No service published for: ethernet
+E/SystemServiceRegistry( 1010): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry( 1010): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+E/SystemServiceRegistry( 1010): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+E/SystemServiceRegistry( 1010): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+E/SystemServiceRegistry( 1010): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+E/SystemServiceRegistry( 1010): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+E/SystemServiceRegistry( 1010): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+E/SystemServiceRegistry( 1010): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+E/SystemServiceRegistry( 1010): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+E/SystemServiceRegistry( 1010): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+E/SystemServiceRegistry( 1010): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/SystemServiceRegistry( 1010): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/SystemServiceRegistry( 1010): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/SystemServiceRegistry( 1010): 	at android.os.Looper.loop(Looper.java:294)
+E/SystemServiceRegistry( 1010): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+W/MetricsFeatureProvider( 4354): Disabled westworld logs writing!!!
+W/ShortcutBadger( 4523): Badge counter seems not supported in this platform: unable to resolve intent: Intent { act=android.intent.action.BADGE_COUNT_UPDATE (has extras) }
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/Looper  (  523): Slow dispatch took 188ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@8c03620 m=0
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/Looper  (  846): Slow dispatch took 42ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@becd95c m=0
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+E/RoleControllerManager(  523): Error calling grantDefaultRoles()
+E/RoleControllerManager(  523): java.util.concurrent.TimeoutException
+E/RoleControllerManager(  523): 	at android.permission.jarjar.com.android.internal.infra.AndroidFuture.triggerTimeout(AndroidFuture.java:289)
+E/RoleControllerManager(  523): 	at android.permission.jarjar.com.android.internal.infra.AndroidFuture$$ExternalSyntheticLambda1.run(Unknown Source:2)
+E/RoleControllerManager(  523): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/RoleControllerManager(  523): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/RoleControllerManager(  523): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/RoleControllerManager(  523): 	at android.os.Looper.loop(Looper.java:294)
+E/RoleControllerManager(  523): 	at com.android.server.SystemServer.run(SystemServer.java:970)
+E/RoleControllerManager(  523): 	at com.android.server.SystemServer.main(SystemServer.java:664)
+E/RoleControllerManager(  523): 	at java.lang.reflect.Method.invoke(Native Method)
+E/RoleControllerManager(  523): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/RoleControllerManager(  523): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:949)
+W/Looper  (  523): Slow dispatch took 350ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@8c03620 m=0
+W/Looper  (  523): Slow delivery took 527ms android.ui h=android.os.Handler c=android.database.ContentObserver$$ExternalSyntheticLambda0@96c46ff m=0
+W/Looper  (  523): Drained
+W/ChimeraUtils( 1480): Module com.google.android.gms.growth missing resource growth_module_display_name(0)
+W/ChimeraUtils( 1480): Module com.google.android.gms.growth missing resource growth_module_display_name(0)
+W/system_server(  523): Long monitor contention with owner binder:523_1D (2555) at android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, boolean, int, java.lang.String, java.lang.String)(ActivityManagerService.java:13195) waiters=2 in android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, boolean, int, java.lang.String, java.lang.String) for 240ms
+W/MobileDataHub( 1480): [Service] appsupload-periodic periodic task disabled
+W/.gms.persistent( 1437): Long monitor contention with owner lowpool[0] (1529) at void bytb.n(byps, byps, int)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6) waiters=0 in int bytb.l(bysm, aphn) for 1.058s
+W/Looper  (  846): Slow delivery took 35ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.ViewRootImpl$SendWindowContentChangedAccessibilityEvent@8179f60 m=0
+W/DG      ( 2519): [flow devicekey] DroidGuardRunner.newVmProcessForFastSignalCollection(): Fast program not found [CONTEXT service_id=25 ]
+W/WellbeingSettingsProvid( 1605): <DWB> Call failed: get_actions
+W/WellbeingSettingsProvid( 1605): java.util.concurrent.TimeoutException: Waited 5000 milliseconds (plus 181829 nanoseconds delay) for lki@72b325[status=PENDING, info=[inputFuture=[lkh@709bcfa[status=PENDING, setFuture=[ljp@a15d2ab[status=PENDING, info=[inputFuture=[lki@cbcfd08[status=PENDING, info=[inputFuture=[lki@dc05ca1[status=PENDING, info=[inputFuture=[lld@ca6aec6[status=PENDING, info=[futures=[lki@f5cee87[status=PENDING, info=[inputFuture=[lki@ea8e1b4[status=PENDING, info=[inputFuture=[lmb@7e521dd[status=PENDING, info=[delegate=[lng@acef152[status=PENDING, setFuture=[lki@f0fec23[status=PENDING, info=[inputFuture=[lkh@9cc6520[status=PENDING, info=[inputFuture=[lmb@996fed9[status=PENDING, info=[delegate=[lng@bc6d09e[status=PENDING, setFuture=[lkh@f6b277f[status=PENDING, info=[function=[propagating=[cac@1e2b34c]]]]]]]]]], function=[propagating=[bwd@8efaf95]]]]], function=[propagating=[bwc@253efb5]]]]]]]]]], function=[propagating=[bvr@7cb58aa]]]]], function=[propagating=[cur@414bc9b]]]]]]]], function=[propagating=[dce@bc68ed8]]]]], function=[propagating=[bvq@92db838]]]]], exceptionType=[class java.lang.Throwable], fallback=[propagating=[bwc@eea9d16]]]]]]], function=[propagating=[bvq@9e8b011]]]]
+W/WellbeingSettingsProvid( 1605): 	at lkf.get(PG:47)
+W/WellbeingSettingsProvid( 1605): 	at llt.get(PG:2)
+W/WellbeingSettingsProvid( 1605): 	at com.google.android.apps.wellbeing.api.impl.WellbeingSettingsProvider.i(PG:1)
+W/WellbeingSettingsProvid( 1605): 	at com.google.android.apps.wellbeing.api.impl.WellbeingSettingsProvider.call(PG:13)
+W/WellbeingSettingsProvid( 1605): 	at android.content.ContentProvider.call(ContentProvider.java:2679)
+W/WellbeingSettingsProvid( 1605): 	at android.content.ContentProvider$Transport.call(ContentProvider.java:628)
+W/WellbeingSettingsProvid( 1605): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:307)
+W/WellbeingSettingsProvid( 1605): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+W/WellbeingSettingsProvid( 1605): 	at android.os.Binder.execTransact(Binder.java:1275)
+W/PageIndicator(  846): Total number of pages invalid: 0. Assuming 1 page.
+E/PhenotypeFlagCommitter( 1480): Retrieving snapshot for com.google.android.gms.playlog.uploader failed
+E/PhenotypeFlagCommitter( 1480): java.util.concurrent.TimeoutException: Timed out waiting for Task
+E/PhenotypeFlagCommitter( 1480): 	at cfsz.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+E/PhenotypeFlagCommitter( 1480): 	at bwch.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+E/PhenotypeFlagCommitter( 1480): 	at bwch.j(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+E/PhenotypeFlagCommitter( 1480): 	at bwch.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+E/PhenotypeFlagCommitter( 1480): 	at com.google.android.gms.clearcut.init.ClearcutInitChimeraIntentService.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+E/PhenotypeFlagCommitter( 1480): 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+E/PhenotypeFlagCommitter( 1480): 	at com.google.android.gms.clearcut.init.DefaultPriorityClearcutInitChimeraIntentService.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+E/PhenotypeFlagCommitter( 1480): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+E/PhenotypeFlagCommitter( 1480): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+E/PhenotypeFlagCommitter( 1480): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+E/PhenotypeFlagCommitter( 1480): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+E/PhenotypeFlagCommitter( 1480): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+E/PhenotypeFlagCommitter( 1480): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/PhenotypeFlagCommitter( 1480): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/PhenotypeFlagCommitter( 1480): 	at java.lang.Thread.run(Thread.java:1012)
+E/TestRunner( 3597): failed: a1_everyScreen(com.khalsatorrent.cs3builder.DeviceTest)
+E/TestRunner( 3597): ----- begin exception -----
+E/TestRunner( 3597): java.lang.AssertionError: the app is no longer in front
+E/TestRunner( 3597): 	at org.junit.Assert.fail(Assert.java:89)
+E/TestRunner( 3597): 	at org.junit.Assert.assertTrue(Assert.java:42)
+E/TestRunner( 3597): 	at com.khalsatorrent.cs3builder.Phone.alive(Phone.kt:129)
+E/TestRunner( 3597): 	at com.khalsatorrent.cs3builder.DeviceTest.a1_everyScreen(DeviceTest.kt:61)
+E/TestRunner( 3597): 	at java.lang.reflect.Method.invoke(Native Method)
+E/TestRunner( 3597): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+E/TestRunner( 3597): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+E/TestRunner( 3597): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+E/TestRunner( 3597): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+E/TestRunner( 3597): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 3597): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+E/TestRunner( 3597): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+E/TestRunner( 3597): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+E/TestRunner( 3597): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+E/TestRunner( 3597): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+E/TestRunner( 3597): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+E/TestRunner( 3597): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+E/TestRunner( 3597): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+E/TestRunner( 3597): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+E/TestRunner( 3597): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 3597): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+E/TestRunner( 3597): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+E/TestRunner( 3597): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+E/TestRunner( 3597): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+E/TestRunner( 3597): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+E/TestRunner( 3597): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+E/TestRunner( 3597): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+E/TestRunner( 3597): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+E/TestRunner( 3597): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+E/TestRunner( 3597): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+E/TestRunner( 3597): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+E/TestRunner( 3597): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+E/TestRunner( 3597): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+E/TestRunner( 3597): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+E/TestRunner( 3597): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+E/TestRunner( 3597): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+E/TestRunner( 3597): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+E/TestRunner( 3597): ----- end exception -----
+W/Looper  (  846): Drained
+E/RoleControllerManager(  523): Error calling grantDefaultRoles()
+E/RoleControllerManager(  523): java.util.concurrent.TimeoutException
+E/RoleControllerManager(  523): 	at android.permission.jarjar.com.android.internal.infra.AndroidFuture.triggerTimeout(AndroidFuture.java:289)
+E/RoleControllerManager(  523): 	at android.permission.jarjar.com.android.internal.infra.AndroidFuture$$ExternalSyntheticLambda1.run(Unknown Source:2)
+E/RoleControllerManager(  523): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/RoleControllerManager(  523): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/RoleControllerManager(  523): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/RoleControllerManager(  523): 	at android.os.Looper.loop(Looper.java:294)
+E/RoleControllerManager(  523): 	at com.android.server.SystemServer.run(SystemServer.java:970)
+E/RoleControllerManager(  523): 	at com.android.server.SystemServer.main(SystemServer.java:664)
+E/RoleControllerManager(  523): 	at java.lang.reflect.Method.invoke(Native Method)
+E/RoleControllerManager(  523): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/RoleControllerManager(  523): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:949)
+W/Icing   ( 1480): Failed to get Lockbox signed-in status: java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/Icing   ( 1480): getSignedInAccountName: Falling back to default value
+W/AppSearchIcing(  523): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+W/system_server(  523): Long monitor contention with owner NetworkStats (761) at void android.net.connectivity.com.android.server.net.NetworkStatsService.performPoll(int)(NetworkStatsService.java:2333) waiters=0 in void android.net.connectivity.com.android.server.net.NetworkStatsService.noteUidForeground(int, boolean) for 409ms
+W/Looper  (  523): Slow dispatch took 256ms android.perm h=android.os.Handler c=com.android.internal.infra.ServiceConnector$Impl$$ExternalSyntheticLambda1@c07a38f m=0
+E/RoleControllerServiceImpl(  847): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+E/RoleControllerServiceImpl(  847): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+W/Role    (  847): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+W/Looper  (  523): Slow dispatch took 150ms android.fg h=android.os.Handler c=<recycled PooledLambda@5cf6452> m=0
+W/system_server(  523): Long monitor contention with owner android.anim (548) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:58) waiters=0 in void com.android.server.wm.WindowManagerService.reportSystemGestureExclusionChanged(com.android.server.wm.Session, android.view.IWindow, java.util.List) for 158ms
+W/Looper  (  523): Slow delivery took 205ms android.fg h=android.os.Handler c=<recycled PooledLambda@7d7939b> m=0
+W/Icing   ( 1480): No valid account for uploading user actions
+W/Looper  (  523): Slow dispatch took 183ms android.perm h=android.os.Handler c=<recycled PooledLambda@aa54338> m=0
+W/Looper  (  523): Drained
+W/Looper  (  846): Slow dispatch took 51ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@97e5eb7 m=0
+W/Looper  (  846): Slow delivery took 47ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@4344624 m=0
+E/OpenGLRenderer(  846): Unable to match the desired swap behavior.
+W/system_server(  523): Long monitor contention with owner ActivityManager (556) at void com.android.server.am.BroadcastQueueModernImpl.checkPendingColdStartValidity()(BroadcastQueueModernImpl.java:551) waiters=11 in void com.android.server.am.ActivityManagerService.setServiceForeground(android.content.ComponentName, android.os.IBinder, int, android.app.Notification, int, int) for 455ms
+W/A       ( 1786): Didn't find the session (MAIN_FEED, true)
+W/A       ( 1786): Didn't find the session (MAIN_FEED, false)
+W/system_server(  523): Long monitor contention with owner ActivityManager (556) at void com.android.server.am.BroadcastQueueModernImpl.checkPendingColdStartValidity()(BroadcastQueueModernImpl.java:551) waiters=5 in void com.android.server.am.ContentProviderHelper.removeContentProvider(android.os.IBinder, boolean) for 276ms
+W/MagicTether( 1480): [MagicTetherInitializer] Invalid account list. [CONTEXT service_id=276 ]
+W/A       ( 1786): RenderableStreamDataSource#loadData - failed precheck
+W/A       ( 1786): DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@77d74aa)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.ap.invokeSuspend(PG:5)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.ap.invoke(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.bb.f(PG:2)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.bb.d(PG:15)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.an.invokeSuspend(PG:1)
+W/A       ( 1786): 	at i.c.b.a.a.resumeWith(PG:4)
+W/A       ( 1786): 	at kotlinx.coroutines.ea.mn(PG:6)
+W/A       ( 1786): 	at kotlinx.coroutines.a.resumeWith(PG:3)
+W/A       ( 1786): 	at i.c.b.a.a.resumeWith(PG:9)
+W/A       ( 1786): 	at kotlinx.coroutines.bk.run(PG:14)
+W/A       ( 1786): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+W/A       ( 1786): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/A       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/A       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/A       ( 1786): 	at com.google.android.libraries.i.k.run(PG:2)
+W/A       ( 1786): 	at com.google.android.libraries.i.p.run(PG:4)
+W/A       ( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 13
+W/.gms.persistent( 1437): Long monitor contention with owner lowpool[5] (2639) at void acea.execute(java.lang.Runnable)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0) waiters=0 in void acea.execute(java.lang.Runnable) for 466ms
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 0
+W/A       ( 1786): Fetch failed. Renderable stream failure reason: USER_SIGNED_OUT
+W/A       ( 1786): DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@77d74aa)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+W/A       ( 1786): 	at i.c.b.a.a.resumeWith(PG:4)
+W/A       ( 1786): 	at kotlinx.coroutines.bk.run(PG:14)
+W/A       ( 1786): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+W/A       ( 1786): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/A       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/A       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/A       ( 1786): 	at com.google.android.libraries.i.k.run(PG:2)
+W/A       ( 1786): 	at com.google.android.libraries.i.p.run(PG:4)
+W/A       ( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+W/A       ( 1786): Failed RenderableStream callback; SubscriptionCallbacks#onError(Throwable) called.
+W/A       ( 1786): com.google.android.apps.search.googleapp.discover.v.i: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@77d74aa)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.ak.a(PG:1)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:17)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+W/A       ( 1786): 	at i.c.b.a.a.resumeWith(PG:4)
+W/A       ( 1786): 	at kotlinx.coroutines.bk.run(PG:14)
+W/A       ( 1786): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+W/A       ( 1786): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/A       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/A       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/A       ( 1786): 	at com.google.android.libraries.i.k.run(PG:2)
+W/A       ( 1786): 	at com.google.android.libraries.i.p.run(PG:4)
+W/A       ( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+W/A       ( 1786): Caused by: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@77d74aa)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1786): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+W/A       ( 1786): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+W/A       ( 1786): 	... 13 more
+W/Looper  (  846): Drained
+W/Looper  (  846): Slow dispatch took 250ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.RemoteTransitionHandler$1$$ExternalSyntheticLambda0@b79058d m=0
+W/Looper  (  846): Slow delivery took 251ms wmshell.main h=android.os.Handler c=null m=2
+W/Looper  (  846): Drained
+W/View    ( 1786): requestLayout() improperly called by android.widget.FrameLayout{eb5a42a V.E...... ......ID 0,0-1080,550 #7f0b0fee app:id/googleapp_discover_header_container} during layout: running second layout pass
+W/Looper  (  523): Slow dispatch took 220ms android.fg h=android.os.Handler c=<recycled PooledLambda@aa54338> m=0
+W/Looper  (  523): Slow delivery took 288ms android.fg h=android.os.Handler c=com.android.server.location.injector.SystemAppForegroundHelper$$ExternalSyntheticLambda1@b2ab312 m=0
+W/system_server(  523): Long monitor contention with owner ActivityManager (556) at void com.android.server.am.BroadcastQueueModernImpl.checkPendingColdStartValidity()(BroadcastQueueModernImpl.java:551) waiters=2 in android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, boolean, int, java.lang.String, java.lang.String) for 212ms
+W/system_server(  523): Long monitor contention with owner android.fg (544) at java.util.List com.android.server.pm.permission.PermissionManagerServiceImpl.getAllPermissionsWithProtection(int)(PermissionManagerServiceImpl.java:5268) waiters=1 in int com.android.server.pm.permission.PermissionManagerServiceImpl.checkPermissionInternal(com.android.server.pm.pkg.AndroidPackage, boolean, java.lang.String, int) for 141ms
+W/Looper  (  523): Slow dispatch took 154ms android.fg h=android.os.Handler c=<recycled PooledLambda@5cf6452> m=0
+W/system_server(  523): Long monitor contention with owner android.fg (544) at java.util.List com.android.server.pm.permission.PermissionManagerServiceImpl.getAllPermissionsWithProtection(int)(PermissionManagerServiceImpl.java:5268) waiters=2 in int com.android.server.pm.permission.PermissionManagerServiceImpl.checkPermissionInternal(com.android.server.pm.pkg.AndroidPackage, boolean, java.lang.String, int) for 134ms
+W/PermissionManagerService(  523): Datasource AttributionSource { uid = 10141, packageName = com.google.android.gm, attributionTag = null, token = android.os.BinderProxy@9886199, next = android.content.AttributionSourceState@848ba4 } protecting data with platform defined runtime permission android.permission.READ_CONTACTS while not having android.permission.UPDATE_APP_OPS_STATS
+W/Looper  ( 1437): Handler (acdu) {49eacf6} sendMessageAtTime() called with no mQueue
+W/Looper  ( 1437): java.lang.RuntimeException: Handler (acdu) {49eacf6} sendMessageAtTime() called with no mQueue
+W/Looper  ( 1437): 	at acdu.sendMessageAtTime(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+W/Looper  ( 1437): 	at android.os.Handler.sendMessageDelayed(Handler.java:705)
+W/Looper  ( 1437): 	at android.os.Handler.post(Handler.java:435)
+W/Looper  ( 1437): 	at android.app.LoadedApk$ReceiverDispatcher.performReceive(LoadedApk.java:1893)
+W/Looper  ( 1437): 	at android.app.LoadedApk$ReceiverDispatcher$InnerReceiver.performReceive(LoadedApk.java:1709)
+W/Looper  ( 1437): 	at android.app.ActivityThread$ApplicationThread.scheduleRegisteredReceiver(ActivityThread.java:1324)
+W/Looper  ( 1437): 	at android.app.IApplicationThread$Stub.onTransact(IApplicationThread.java:727)
+W/Looper  ( 1437): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+W/Looper  ( 1437): 	at android.os.Binder.execTransact(Binder.java:1275)
+W/Looper  ( 1437): Handler (acdu) {49eacf6} sendMessageAtTime() called with no mQueue
+W/Looper  ( 1437): java.lang.RuntimeException: Handler (acdu) {49eacf6} sendMessageAtTime() called with no mQueue
+W/Looper  ( 1437): 	at acdu.sendMessageAtTime(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+W/Looper  ( 1437): 	at android.os.Handler.sendMessageDelayed(Handler.java:705)
+W/Looper  ( 1437): 	at android.os.Handler.post(Handler.java:435)
+W/Looper  ( 1437): 	at android.app.LoadedApk$ReceiverDispatcher.performReceive(LoadedApk.java:1893)
+W/Looper  ( 1437): 	at android.app.LoadedApk$ReceiverDispatcher$InnerReceiver.performReceive(LoadedApk.java:1709)
+W/Looper  ( 1437): 	at android.app.ActivityThread$ApplicationThread.scheduleRegisteredReceiver(ActivityThread.java:1324)
+W/Looper  ( 1437): 	at android.app.IApplicationThread$Stub.onTransact(IApplicationThread.java:727)
+W/Looper  ( 1437): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+W/Looper  ( 1437): 	at android.os.Binder.execTransact(Binder.java:1275)
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/AccessibilityWindowsPopulator(  523): Windows change within in 2 frames continuously over 500 ms and notify windows changed immediately
+W/Looper  (  523): Drained
+W/Looper  (  523): Slow dispatch took 177ms android.fg h=android.os.Handler c=<recycled PooledLambda@c8bea91> m=0
+W/Looper  (  523): Slow delivery took 286ms android.fg h=android.os.Handler c=<recycled PooledLambda@a898a93> m=0
+W/Looper  (  523): Drained
+W/A       ( 1786): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 1
+W/System  ( 1107): A resource failed to call release. 
+W/System  ( 1107): A resource failed to call release. 
+W/System  ( 1107): A resource failed to call release. 
+W/WindowOnBackDispatcher( 3597): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@d61e3ee
+W/WindowMagnificationMgr(  523): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+W/InputManager-JNI(  523): Input channel object '1bb47a7 com.khalsatorrent.cs3builder/com.khalsatorrent.cs3builder.MainActivity (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  523): Input channel object 'Letterbox_fullWindow_ActivityRecord{d0f045 u0 com.khalsatorrent.cs3builder/.MainActivity t8} (client)' was disposed without first being removed with the input manager!
+W/System  ( 1062): A resource failed to call AbstractCursor.close. 
+W/System  ( 1062): A resource failed to call AbstractCursor.close. 
+W/System  ( 1062): A resource failed to call AbstractCursor.close. 
+W/System  ( 1062): A resource failed to call AbstractCursor.close. 
+W/System  ( 1062): A resource failed to call AbstractCursor.close. 
+W/ProviderHelper( 1480): Unknown dynamite feature providerinstaller.dynamite
+W/system_server(  523): Long monitor contention with owner android.bg (555) at void com.android.server.am.ContentProviderHelper.handleProviderRemoval(com.android.server.am.ContentProviderConnection, boolean, boolean)(ContentProviderHelper.java:1522) waiters=2 in android.content.Intent com.android.server.am.ActivityManagerService.registerReceiverWithFeature(android.app.IApplicationThread, java.lang.String, java.lang.String, java.lang.String, android.content.IIntentReceiver, android.content.IntentFilter, java.lang.String, int, int) for 161ms
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+W/Looper  (  523): Slow dispatch took 186ms main h=com.android.providers.settings.SettingsProvider$SettingsRegistry$MyHandler c=null m=1
+W/system_server(  523): Long monitor contention with owner android.bg (555) at void com.android.server.am.ContentProviderHelper.handleProviderRemoval(com.android.server.am.ContentProviderConnection, boolean, boolean)(ContentProviderHelper.java:1522) waiters=1 in android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, boolean, int, java.lang.String, java.lang.String) for 195ms
+W/ProcessStats(  523): Tracking association SourceState{711a060 com.google.android.gms/10132 BTop #3147} whose proc state 2 is better than process ProcessState{2ae4bb5 com.google.android.gms.persistent/10132 pkg=com.google.android.gms} proc state 4 (18482 skipped)
+W/Looper  (  523): Slow delivery took 210ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@bad4814> m=0
+E/ActivityManager(  523): Unable to freeze binder for 3597: -11
+W/PageIndicator(  846): Total number of pages invalid: 0. Assuming 1 page.
+W/Looper  (  523): Drained
+W/binder:2519_5( 2519): type=1400 audit(0.0:32): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+W/MDM     ( 1480): [233] aywf.d: Q+ devices does not need device admin.
+E/enyj    ( 1480): *~*~*~ Previous channel {0} was not shutdown properly!!! ~*~*~*
+E/enyj    ( 1480):     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+E/enyj    ( 1480): java.lang.RuntimeException: ManagedChannel allocation site
+E/enyj    ( 1480): 	at enyi.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+E/enyj    ( 1480): 	at enyj.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+E/enyj    ( 1480): 	at enyh.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+E/enyj    ( 1480): 	at enqe.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+E/enyj    ( 1480): 	at abxw.H(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+E/enyj    ( 1480): 	at abxw.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+E/enyj    ( 1480): 	at cdbp.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+E/enyj    ( 1480): 	at cdav.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+E/enyj    ( 1480): 	at cdav.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+E/enyj    ( 1480): 	at zcr.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+E/enyj    ( 1480): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+E/enyj    ( 1480): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+E/enyj    ( 1480): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/enyj    ( 1480): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/enyj    ( 1480): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+E/enyj    ( 1480): 	at java.lang.Thread.run(Thread.java:1012)
+E/enyj    ( 1480): *~*~*~ Previous channel {0} was not shutdown properly!!! ~*~*~*
+E/enyj    ( 1480):     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+E/enyj    ( 1480): java.lang.RuntimeException: ManagedChannel allocation site
+E/enyj    ( 1480): 	at enyi.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+E/enyj    ( 1480): 	at enyj.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+E/enyj    ( 1480): 	at enyh.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+E/enyj    ( 1480): 	at enqe.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+E/enyj    ( 1480): 	at abxw.H(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+E/enyj    ( 1480): 	at abxw.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+E/enyj    ( 1480): 	at cdbp.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+E/enyj    ( 1480): 	at cdav.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+E/enyj    ( 1480): 	at cdav.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+E/enyj    ( 1480): 	at zcr.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+E/enyj    ( 1480): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+E/enyj    ( 1480): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+E/enyj    ( 1480): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/enyj    ( 1480): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/enyj    ( 1480): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+E/enyj    ( 1480): 	at java.lang.Thread.run(Thread.java:1012)
+W/libc    ( 2519): Access denied finding property "persist.adb.tls_server.enable"
+W/binder:2519_5( 2519): type=1400 audit(0.0:33): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+W/libc    ( 2519): Access denied finding property "service.adb.tls.port"
+W/ActivityManager(  523): setHasOverlayUi called on unknown pid: 3597
+W/.gms.persistent( 1437): Long monitor contention with owner highpool[1] (1526) at java.io.InputStream android.content.res.AssetManager.openNonAsset(int, java.lang.String, int)(AssetManager.java:1027) waiters=0 in java.lang.CharSequence android.content.res.AssetManager.getResourceText(int) for 276ms
+W/.gms.persistent( 1437): Long monitor contention with owner highpool[1] (1526) at java.io.InputStream android.content.res.AssetManager.openNonAsset(int, java.lang.String, int)(AssetManager.java:1027) waiters=1 in boolean android.content.res.AssetManager.isUpToDate() for 212ms
+W/ChimeraUtils( 1437): Module com.google.android.gms.nearby_en missing resource null(0)
+E/system_server(  523): No package ID 7f found for resource ID 0x7f08038b.
+E/system_server(  523): No package ID 7f found for resource ID 0x7f150be5.
+E/system_server(  523): No package ID 7f found for resource ID 0x7f150be5.
+E/system_server(  523): No package ID 7f found for resource ID 0x7f150be4.
+E/system_server(  523): No package ID 7f found for resource ID 0x7f08060c.
+E/system_server(  523): No package ID 7f found for resource ID 0x7f15043b.
+E/system_server(  523): No package ID 7f found for resource ID 0x7f0202f5.
+E/system_server(  523): No package ID 7f found for resource ID 0x7f041721.
+E/system_server(  523): No package ID 7f found for resource ID 0x7f0202f4.
+E/system_server(  523): No package ID 7f found for resource ID 0x7f040768.
+E/system_server(  523): No package ID 7f found for resource ID 0x7f0202f3.
+E/system_server(  523): No package ID 7f found for resource ID 0x7f040f6f.
+W/binder:2519_4( 2519): type=1400 audit(0.0:34): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+W/Bugle   ( 4523): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+W/libc    ( 2519): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2519): Access denied finding property "service.adb.tls.port"
+W/binder:2519_4( 2519): type=1400 audit(0.0:35): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+W/gle.android.gms( 1480): Long monitor contention with owner GoogleApiHandler (1876) at boolean android.app.ActivityThread.releaseProvider(android.content.IContentProvider, boolean)(ActivityThread.java:7551) waiters=2 in android.content.IContentProvider android.app.ActivityThread.acquireExistingProvider(android.content.Context, java.lang.String, int, boolean) for 190ms
+W/gle.android.gms( 1480): Long monitor contention with owner GoogleApiHandler (1876) at boolean android.app.ActivityThread.releaseProvider(android.content.IContentProvider, boolean)(ActivityThread.java:7551) waiters=4 in android.content.IContentProvider android.app.ActivityThread.acquireExistingProvider(android.content.Context, java.lang.String, int, boolean) for 187ms
+W/MagicTether( 1437): [TetherListenerService] Invalid account list. [CONTEXT service_id=276 ]

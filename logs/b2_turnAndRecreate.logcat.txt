@@ -1,0 +1,400 @@
+W/OpenGLRenderer( 6629): Unknown dataspace 0
+W/OpenGLRenderer( 6629): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+W/ziparchive(  523): Unable to open '/data/app/~~Vp35VKbE_HlU21jUdAY2wA==/com.khalsatorrent.cs3builder-qb8gL5u3uhpu88G-NzLsaQ==/base.dm': No such file or directory
+W/WindowOnBackDispatcher(  846): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@4a3263e
+W/InputManager-JNI(  523): Input channel object 'e144889 Splash Screen com.khalsatorrent.cs3builder (client)' was disposed without first being removed with the input manager!
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+W/cr_media( 6629): BLUETOOTH_CONNECT permission is missing.
+W/cr_media( 6629): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+W/SystemServiceRegistry( 6667): No service published for: uimode
+E/chromium( 6667): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+E/chromium( 6667): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+E/TaskPersister(  523): File error accessing recents directory (directory doesn't exist?).
+W/WindowMagnificationMgr(  523): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+W/WindowMagnificationMgr(  523): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+W/PageIndicator(  846): Total number of pages invalid: 0. Assuming 1 page.
+W/PageIndicator(  846): Total number of pages invalid: 0. Assuming 1 page.
+W/PageIndicator(  846): Total number of pages invalid: 0. Assuming 1 page.
+W/ActivityTaskManager(  523): Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h777dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 136 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.323 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+W/ImageReader_JNI(  523): Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+W/GoogleInputMethodService( 1587): GoogleInputMethodService.onConfigurationChanged():1557 onConfigurationChanged() : NewConfig = {1.0 310mcc260mnc [en_US] ldltr sw393dp w801dp h345dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2340, 1080) mAppBounds=Rect(136, 0 - 2340, 1014) mMaxBounds=Rect(0, 0 - 2340, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.3 s.323 fontWeightAdjustment=0}
+W/Looper  (  846): Slow dispatch took 199ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@e8ad562 m=0
+W/Looper  (  846): Slow delivery took 198ms wmshell.main h=android.os.Handler c=null m=20
+W/Looper  (  846): Drained
+W/Looper  (  523): Slow dispatch took 199ms android.ui h=android.os.Handler c=android.database.ContentObserver$$ExternalSyntheticLambda0@7aedd11 m=0
+W/ProcessStats(  523): Tracking association SourceState{8183300 com.google.android.gms.persistent/10132 BTop #12384} whose proc state 2 is better than process ProcessState{4727838 com.google.android.gms/10132 pkg=com.google.android.gms} proc state 9 (8466 skipped)
+W/Looper  (  846): Slow dispatch took 103ms wmshell.main h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@a798b8c m=0
+W/Looper  (  846): Slow delivery took 95ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@87b1 m=0
+E/SystemServiceRegistry( 1010): No service published for: ethernet
+E/SystemServiceRegistry( 1010): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry( 1010): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+E/SystemServiceRegistry( 1010): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+E/SystemServiceRegistry( 1010): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+E/SystemServiceRegistry( 1010): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+E/SystemServiceRegistry( 1010): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+E/SystemServiceRegistry( 1010): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+E/SystemServiceRegistry( 1010): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+E/SystemServiceRegistry( 1010): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+E/SystemServiceRegistry( 1010): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+E/SystemServiceRegistry( 1010): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/SystemServiceRegistry( 1010): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/SystemServiceRegistry( 1010): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/SystemServiceRegistry( 1010): 	at android.os.Looper.loop(Looper.java:294)
+E/SystemServiceRegistry( 1010): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+W/Looper  (  846): Drained
+W/StyleResolver( 1587): StyleResolver.resolveValue():233 Invalid variable: color_silk_surface_background
+W/SessionManager( 1587): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+W/Looper  (  523): Slow dispatch took 172ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@8c03620 m=0
+W/Looper  (  846): Slow dispatch took 41ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@2818df7 m=0
+W/Looper  (  846): Slow delivery took 40ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@e74e464 m=0
+W/Looper  (  846): Drained
+W/Looper  (  523): Slow dispatch took 103ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@8c03620 m=0
+W/Looper  (  523): Slow dispatch took 127ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@8c03620 m=0
+W/SP      ( 1587): File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[6]
+W/SP      ( 1587): File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[2]
+W/ZappDownloader( 6172): No successful module downloads for requested features [vision.ocr].
+W/ChimeraConfigService( 6172): Retry attempt was throttled. [CONTEXT service_id=264 ]
+W/Vision  ( 6172): Request for optional module download of ocr failed. Request again.
+W/Vision  ( 6172): Would have logged:
+W/Vision  ( 6172): # dsae@37884fe7
+W/ActivityTaskManager(  523): Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w801dp h345dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2340, 1080) mAppBounds=Rect(136, 0 - 2340, 1014) mMaxBounds=Rect(0, 0 - 2340, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.3 s.396 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+W/ImageReader_JNI(  523): Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+W/GoogleInputMethodService( 1587): GoogleInputMethodService.onConfigurationChanged():1557 onConfigurationChanged() : NewConfig = {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h777dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 136 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.396 fontWeightAdjustment=0}
+W/Looper  (  846): Slow dispatch took 114ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@694bde m=0
+W/Looper  (  846): Slow delivery took 112ms wmshell.main h=android.os.Handler c=null m=20
+W/Looper  (  846): Drained
+W/system_server(  523): Long monitor contention with owner binder:523_F (1916) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=0 in void com.android.server.wm.WindowManagerService$LocalService.requestTraversalFromDisplayManager() for 134ms
+W/StyleResolver( 1587): StyleResolver.resolveValue():233 Invalid variable: color_silk_surface_background
+W/SessionManager( 1587): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+E/SystemServiceRegistry( 1010): No service published for: ethernet
+E/SystemServiceRegistry( 1010): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry( 1010): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+E/SystemServiceRegistry( 1010): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+E/SystemServiceRegistry( 1010): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+E/SystemServiceRegistry( 1010): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+E/SystemServiceRegistry( 1010): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+E/SystemServiceRegistry( 1010): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+E/SystemServiceRegistry( 1010): 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+E/SystemServiceRegistry( 1010): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+E/SystemServiceRegistry( 1010): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+E/SystemServiceRegistry( 1010): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+E/SystemServiceRegistry( 1010): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/SystemServiceRegistry( 1010): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/SystemServiceRegistry( 1010): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/SystemServiceRegistry( 1010): 	at android.os.Looper.loop(Looper.java:294)
+E/SystemServiceRegistry( 1010): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+W/Looper  (  523): Slow dispatch took 253ms android.ui h=android.os.Handler c=android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate$$ExternalSyntheticLambda0@315372f m=0
+W/Looper  (  523): Slow delivery took 254ms android.ui h=android.os.Handler c=android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate$$ExternalSyntheticLambda0@433013c m=0
+W/Looper  (  846): Slow dispatch took 108ms wmshell.main h=android.os.Handler c=com.android.wm.shell.sysui.ShellController$ShellInterfaceImpl$$ExternalSyntheticLambda0@70adf90 m=0
+W/Looper  (  846): Slow delivery took 35ms wmshell.main h=android.os.Handler c=com.android.wm.shell.back.BackAnimationController$BackAnimationImpl$$ExternalSyntheticLambda0@aee688e m=0
+W/Looper  (  846): Drained
+W/Looper  (  523): Drained
+W/Looper  (  846): Slow dispatch took 68ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@7ba7a67 m=0
+W/Looper  (  523): Slow dispatch took 252ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@8c03620 m=0
+W/Looper  (  523): Slow dispatch took 164ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@8c03620 m=0
+W/SP      ( 1587): File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[6]
+W/SP      ( 1587): File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[2]
+W/PageIndicator(  846): Total number of pages invalid: 0. Assuming 1 page.
+W/A       ( 1786): Batch timed out; batchId=1 taskId=-1000006
+W/JobScheduler(  523): Job didn't exist in JobStore: 99a4d10 #u0a131/-1000006 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+W/SearchServiceCore( 1786): Abort, client detached.
+W/SearchServiceCore( 1786): Abort, client detached.
+E/MDD     ( 1786): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798072034143
+E/MDD     ( 1786): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798072034142
+E/MDD     ( 1786): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798072034146_a64a3f98d26fa7e7180cd6d29bf44fced216fc32
+E/MDD     ( 1786): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798072034145_1d48ae4b292cd15bc945ae5ddedb9565d268f7e2
+E/MDD     ( 1786): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798072034147_5e9da2701f510020f2592c1e5b468922569445d7
+E/MDD     ( 1786): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798072034148_b56351a773b9354cf1ebcacf86f309b6489173ac
+E/MDD     ( 1786): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798072034144
+E/SingleDataFileGroupPop( 1786): Failed to add file group 
+E/PhFileGroupPop( 1786): Failed to add file group 
+E/PhFileGroupPop( 1786): Failed to add file group 
+E/PhFileGroupPop( 1786): Failed to add file group 
+E/PhFileGroupPop( 1786): Failed to add file group 
+E/PhFileGroupPop( 1786): Failed to add file group 
+E/d       ( 1786): RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@94f7574} with executor MoreExecutors.directExecutor()
+E/d       ( 1786): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+E/d       ( 1786): 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+E/d       ( 1786): 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+E/d       ( 1786): 	at com.google.common.util.concurrent.cb.run(PG:7)
+E/d       ( 1786): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+E/d       ( 1786): 	at com.google.common.util.concurrent.d.i(PG:1)
+E/d       ( 1786): 	at com.google.common.util.concurrent.d.iq(PG:5)
+E/d       ( 1786): 	at com.google.common.util.concurrent.ci.t(PG:1)
+E/d       ( 1786): 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+E/d       ( 1786): 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+E/d       ( 1786): 	at com.google.android.libraries.mdi.download.gf.apply(Unknown Source:4)
+E/d       ( 1786): 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+E/d       ( 1786): 	at com.google.common.util.concurrent.h.e(PG:2)
+E/d       ( 1786): 	at com.google.common.util.concurrent.j.run(PG:9)
+E/d       ( 1786): 	at com.google.common.util.concurrent.do.run(PG:4)
+E/d       ( 1786): 	at com.google.android.libraries.i.ae.run(PG:1)
+E/d       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/d       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/d       ( 1786): 	at com.google.android.libraries.i.i.run(PG:2)
+E/d       ( 1786): 	at com.google.android.libraries.i.p.run(PG:4)
+E/d       ( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+E/PhFileGroupPop( 1786): Failed to add file group 
+E/PhFileGroupPop( 1786): Failed to add file group 
+E/PhFileGroupPop( 1786): Failed to add file group 
+W/A       ( 1786): Locale en-US is not compatible, please check manifest exists
+E/SingleDataFileGroupPop( 1786): Failed to add file group 
+E/PhFileGroupPop( 1786): Failed to add file group 
+E/PhFileGroupPop( 1786): Failed to add file group 
+E/PhFileGroupPop( 1786): Failed to add file group 
+E/PhFileGroupPop( 1786): Failed to add file group 
+E/PhFileGroupPop( 1786): Failed to add file group 
+E/d       ( 1786): RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@f8d7055} with executor MoreExecutors.directExecutor()
+E/d       ( 1786): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+E/d       ( 1786): 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+E/d       ( 1786): 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+E/d       ( 1786): 	at com.google.common.util.concurrent.cb.run(PG:7)
+E/d       ( 1786): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+E/d       ( 1786): 	at com.google.common.util.concurrent.d.i(PG:1)
+E/d       ( 1786): 	at com.google.common.util.concurrent.d.iq(PG:5)
+E/d       ( 1786): 	at com.google.common.util.concurrent.ci.t(PG:1)
+E/d       ( 1786): 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+E/d       ( 1786): 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+E/d       ( 1786): 	at com.google.android.libraries.mdi.download.gf.apply(Unknown Source:4)
+E/d       ( 1786): 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+E/d       ( 1786): 	at com.google.common.util.concurrent.h.e(PG:2)
+E/d       ( 1786): 	at com.google.common.util.concurrent.j.run(PG:9)
+E/d       ( 1786): 	at com.google.common.util.concurrent.do.run(PG:4)
+E/d       ( 1786): 	at com.google.android.libraries.i.ae.run(PG:1)
+E/d       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/d       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/d       ( 1786): 	at com.google.android.libraries.i.i.run(PG:2)
+E/d       ( 1786): 	at com.google.android.libraries.i.p.run(PG:4)
+E/d       ( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+E/PhFileGroupPop( 1786): Failed to add file group 
+E/PhFileGroupPop( 1786): Failed to add file group 
+E/PhFileGroupPop( 1786): Failed to add file group 
+W/A       ( 1786): Locale en-US is not compatible, please check manifest exists
+I/DeviceTest( 6629): b2 tabs before: 2
+W/WindowOnBackDispatcher( 6629): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@bf6d5b4
+W/WindowOnBackDispatcher(  846): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@6b3ce4f
+W/InputManager-JNI(  523): Input channel object '942ae6e Toast (client)' was disposed without first being removed with the input manager!
+W/NotificationService(  523): Toast already killed. pkg=com.khalsatorrent.cs3builder token=android.os.BinderProxy@e3a6015
+W/WindowManager(  523): Failed looking up window session=Session{1e8a353 846:u0a10168} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+W/WindowOnBackDispatcher( 6629): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 6629): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+E/chromium( 6667): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+E/chromium( 6667): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 59
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 59
+W/OpenGLRenderer( 6617): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+I/DeviceTest( 6629): b2 tabs after: 2, page "http://lab.test/popup", address http://lab.test/popup
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 59
+W/ProcessStats(  523): Tracking association SourceState{8183300 com.google.android.gms.persistent/10132 BTop #12460} whose proc state 2 is better than process ProcessState{4727838 com.google.android.gms/10132 pkg=com.google.android.gms} proc state 9 (405 skipped)
+W/WindowOnBackDispatcher( 6629): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 6629): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 59
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 59
+W/System  ( 6617): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+W/System  ( 6617): java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+W/System  ( 6617): 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+W/System  ( 6617): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+W/System  ( 6617): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+W/System  ( 6617): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+W/System  ( 6617): java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+W/System  ( 6617): 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+W/System  ( 6617): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+W/System  ( 6617): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 59
+W/WindowOnBackDispatcher( 6629): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 6629): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 59
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 59
+E/TestRunner( 6629): failed: b2_turnAndRecreate(com.khalsatorrent.cs3builder.DeviceTest)
+E/TestRunner( 6629): ----- begin exception -----
+E/TestRunner( 6629): java.lang.RuntimeException: This method can not be called from the main application thread
+E/TestRunner( 6629): 	at android.app.Instrumentation.validateNotAppThread(Instrumentation.java:2276)
+E/TestRunner( 6629): 	at android.app.Instrumentation.runOnMainSync(Instrumentation.java:471)
+E/TestRunner( 6629): 	at androidx.test.runner.MonitoringInstrumentation.runOnMainSync(MonitoringInstrumentation.java:498)
+E/TestRunner( 6629): 	at com.khalsatorrent.cs3builder.Phone.ui(Phone.kt:41)
+E/TestRunner( 6629): 	at com.khalsatorrent.cs3builder.DeviceTest.main0(DeviceTest.kt:404)
+E/TestRunner( 6629): 	at com.khalsatorrent.cs3builder.DeviceTest.access$main0(DeviceTest.kt:46)
+E/TestRunner( 6629): 	at com.khalsatorrent.cs3builder.DeviceTest$b2_turnAndRecreate$4.invoke(DeviceTest.kt:143)
+E/TestRunner( 6629): 	at com.khalsatorrent.cs3builder.DeviceTest$b2_turnAndRecreate$4.invoke(DeviceTest.kt:143)
+E/TestRunner( 6629): 	at com.khalsatorrent.cs3builder.Phone.ui$lambda$1(Phone.kt:41)
+E/TestRunner( 6629): 	at com.khalsatorrent.cs3builder.Phone.$r8$lambda$igXQpHjzYOs3zi9rsoDh0b0EGOs(Unknown Source:0)
+E/TestRunner( 6629): 	at com.khalsatorrent.cs3builder.Phone$$ExternalSyntheticLambda0.run(Unknown Source:4)
+E/TestRunner( 6629): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+E/TestRunner( 6629): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+E/TestRunner( 6629): 	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2420)
+E/TestRunner( 6629): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/TestRunner( 6629): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/TestRunner( 6629): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/TestRunner( 6629): 	at android.os.Looper.loop(Looper.java:294)
+E/TestRunner( 6629): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+E/TestRunner( 6629): 	at java.lang.reflect.Method.invoke(Native Method)
+E/TestRunner( 6629): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/TestRunner( 6629): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+E/TestRunner( 6629): ----- end exception -----
+W/AppSearchIcing(  523): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+W/A       ( 1786): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+W/LocationOracle( 1786): getBestLocation(): no location is available
+E/OpenGLRenderer(  846): Unable to match the desired swap behavior.
+W/FillResponseEventLogger(  523): Shouldn't be logging AutofillFillRequestReported again for same event
+W/PresentationStatsEventLogger(  523): Shouldn't be logging AutofillPresentationEventReported again for same event
+W/AutofillInlineSuggestionsRequestSession(  523): Never received an InlineSuggestionsRequest from the IME for 1073741824@900164634
+W/WindowMagnificationMgr(  523): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+W/CronetNetworkRqstWrppr( 1786): Upload request without a content type.
+E/ActivityManager(  523): Unable to freeze binder for 6629: -11
+W/ActivityTaskManager(  523): Force removing ActivityRecord{1c8308d u0 com.khalsatorrent.cs3builder/.MainActivity t13 f}}: app died, no saved state
+W/InputManager-JNI(  523): Input channel object 'Letterbox_fullWindow_ActivityRecord{1c8308d u0 com.khalsatorrent.cs3builder/.MainActivity t13} (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  523): Input channel object '7d01e03 com.khalsatorrent.cs3builder/com.khalsatorrent.cs3builder.MainActivity (client)' was disposed without first being removed with the input manager!
+W/PageIndicator(  846): Total number of pages invalid: 0. Assuming 1 page.
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 56
+W/AccessibilityManagerService(  523):  wait for adding window timeout: 58
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1693): Disposing empty manager. Did you forgot to subscribe observables?
+W/ActivityManager(  523): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+W/LocationOracle( 1786): No location returned by GMS core getLastLocation()
+E/A       ( 1786): onError
+E/A       ( 1786): com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+E/A       ( 1786): 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+E/A       ( 1786): 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+E/A       ( 1786): 	at com.google.cd.g.a.f.e(PG:2)
+E/A       ( 1786): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+E/A       ( 1786): 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+E/A       ( 1786): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+E/A       ( 1786): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+E/A       ( 1786): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+E/A       ( 1786): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+E/A       ( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+E/A       ( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+E/A       ( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+E/A       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/A       ( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/A       ( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+E/A       ( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+E/A       ( 1786): Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+E/A       ( 1786): 	... 15 more
+E/A       ( 1786): Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+E/A       ( 1786): 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+E/A       ( 1786): 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+E/A       ( 1786): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+E/A       ( 1786): 	... 12 more
+E/cr_CronetUrlRequestContext( 1786): Exception in upload method
+E/cr_CronetUrlRequestContext( 1786): com.google.android.apps.gsa.shared.r.d: Error code: 262182
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.i(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.l(PG:12)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.j.a(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.j.a(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.j.a(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.j.a(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.c.a(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.cancel(PG:17)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.i(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.l(PG:12)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.j.a(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.c.a(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.cd.g.a.f.e(PG:2)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+E/cr_CronetUrlRequestContext( 1786): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+E/cr_CronetUrlRequestContext( 1786): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/cr_CronetUrlRequestContext( 1786): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/cr_CronetUrlRequestContext( 1786): 	at java.lang.Thread.run(Thread.java:1012)
+E/cr_CronetUrlRequestContext( 1786): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+W/A       ( 1786): Failed to sync device settings.
+E/BpTransactionCompletedListener(  403): Failed to transact (-32)
+W/ActivityManager(  523): setHasOverlayUi called on unknown pid: 6629
+W/JobScheduler(  523): Job didn't exist in JobStore: e52be80 #u0a131/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+W/WindowManager(  523): Cannot find window which accessibility connection is added to
+W/A       ( 1786): UiCallbackStub-onGenericEvent[ServiceEvent = 241] task was not run. Callback from Service received after client was disposed.
+W/A       ( 1786): UiCallbackStub-onGenericEvent[ServiceEvent = 241] task was not run. Callback from Service received after client was disposed.
+W/A       ( 1786): UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.

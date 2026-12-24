@@ -1,0 +1,47 @@
+INSTRUMENTATION_STATUS: class=com.khalsatorrent.cs3builder.DeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.khalsatorrent.cs3builder.DeviceTest:
+INSTRUMENTATION_STATUS: test=b3_crashedPage
+INSTRUMENTATION_STATUS_CODE: 1
+s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name color
+s_glBindAttribLocation: bind attrib 2 name localCoord
+INSTRUMENTATION_STATUS: class=com.khalsatorrent.cs3builder.DeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the app is no longer in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.khalsatorrent.cs3builder.Phone.alive(Phone.kt:129)
+	at com.khalsatorrent.cs3builder.DeviceTest.b3_crashedPage(DeviceTest.kt:152)
+
+INSTRUMENTATION_STATUS: stream=
+Error in b3_crashedPage(com.khalsatorrent.cs3builder.DeviceTest):
+java.lang.AssertionError: the app is no longer in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.khalsatorrent.cs3builder.Phone.alive(Phone.kt:129)
+	at com.khalsatorrent.cs3builder.DeviceTest.b3_crashedPage(DeviceTest.kt:152)
+
+INSTRUMENTATION_STATUS: test=b3_crashedPage
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 9.176
+There was 1 failure:
+1) b3_crashedPage(com.khalsatorrent.cs3builder.DeviceTest)
+java.lang.AssertionError: the app is no longer in front
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.khalsatorrent.cs3builder.Phone.alive(Phone.kt:129)
+	at com.khalsatorrent.cs3builder.DeviceTest.b3_crashedPage(DeviceTest.kt:152)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

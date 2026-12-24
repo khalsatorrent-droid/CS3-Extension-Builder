@@ -1,0 +1,101 @@
+INSTRUMENTATION_STATUS: class=com.khalsatorrent.cs3builder.DeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.khalsatorrent.cs3builder.DeviceTest:
+INSTRUMENTATION_STATUS: test=b2_turnAndRecreate
+INSTRUMENTATION_STATUS_CODE: 1
+s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name color
+s_glBindAttribLocation: bind attrib 2 name localCoord
+INSTRUMENTATION_STATUS: class=com.khalsatorrent.cs3builder.DeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.RuntimeException: This method can not be called from the main application thread
+	at android.app.Instrumentation.validateNotAppThread(Instrumentation.java:2276)
+	at android.app.Instrumentation.runOnMainSync(Instrumentation.java:471)
+	at androidx.test.runner.MonitoringInstrumentation.runOnMainSync(MonitoringInstrumentation.java:498)
+	at com.khalsatorrent.cs3builder.Phone.ui(Phone.kt:41)
+	at com.khalsatorrent.cs3builder.DeviceTest.main0(DeviceTest.kt:404)
+	at com.khalsatorrent.cs3builder.DeviceTest.access$main0(DeviceTest.kt:46)
+	at com.khalsatorrent.cs3builder.DeviceTest$b2_turnAndRecreate$4.invoke(DeviceTest.kt:143)
+	at com.khalsatorrent.cs3builder.DeviceTest$b2_turnAndRecreate$4.invoke(DeviceTest.kt:143)
+	at com.khalsatorrent.cs3builder.Phone.ui$lambda$1(Phone.kt:41)
+	at com.khalsatorrent.cs3builder.Phone.$r8$lambda$igXQpHjzYOs3zi9rsoDh0b0EGOs(Unknown Source:0)
+	at com.khalsatorrent.cs3builder.Phone$$ExternalSyntheticLambda0.run(Unknown Source:4)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2420)
+	at android.os.Handler.handleCallback(Handler.java:958)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loopOnce(Looper.java:205)
+	at android.os.Looper.loop(Looper.java:294)
+	at android.app.ActivityThread.main(ActivityThread.java:8177)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+
+INSTRUMENTATION_STATUS: stream=
+Error in b2_turnAndRecreate(com.khalsatorrent.cs3builder.DeviceTest):
+java.lang.RuntimeException: This method can not be called from the main application thread
+	at android.app.Instrumentation.validateNotAppThread(Instrumentation.java:2276)
+	at android.app.Instrumentation.runOnMainSync(Instrumentation.java:471)
+	at androidx.test.runner.MonitoringInstrumentation.runOnMainSync(MonitoringInstrumentation.java:498)
+	at com.khalsatorrent.cs3builder.Phone.ui(Phone.kt:41)
+	at com.khalsatorrent.cs3builder.DeviceTest.main0(DeviceTest.kt:404)
+	at com.khalsatorrent.cs3builder.DeviceTest.access$main0(DeviceTest.kt:46)
+	at com.khalsatorrent.cs3builder.DeviceTest$b2_turnAndRecreate$4.invoke(DeviceTest.kt:143)
+	at com.khalsatorrent.cs3builder.DeviceTest$b2_turnAndRecreate$4.invoke(DeviceTest.kt:143)
+	at com.khalsatorrent.cs3builder.Phone.ui$lambda$1(Phone.kt:41)
+	at com.khalsatorrent.cs3builder.Phone.$r8$lambda$igXQpHjzYOs3zi9rsoDh0b0EGOs(Unknown Source:0)
+	at com.khalsatorrent.cs3builder.Phone$$ExternalSyntheticLambda0.run(Unknown Source:4)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2420)
+	at android.os.Handler.handleCallback(Handler.java:958)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loopOnce(Looper.java:205)
+	at android.os.Looper.loop(Looper.java:294)
+	at android.app.ActivityThread.main(ActivityThread.java:8177)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+
+INSTRUMENTATION_STATUS: test=b2_turnAndRecreate
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 19.763
+There was 1 failure:
+1) b2_turnAndRecreate(com.khalsatorrent.cs3builder.DeviceTest)
+java.lang.RuntimeException: This method can not be called from the main application thread
+	at android.app.Instrumentation.validateNotAppThread(Instrumentation.java:2276)
+	at android.app.Instrumentation.runOnMainSync(Instrumentation.java:471)
+	at androidx.test.runner.MonitoringInstrumentation.runOnMainSync(MonitoringInstrumentation.java:498)
+	at com.khalsatorrent.cs3builder.Phone.ui(Phone.kt:41)
+	at com.khalsatorrent.cs3builder.DeviceTest.main0(DeviceTest.kt:404)
+	at com.khalsatorrent.cs3builder.DeviceTest.access$main0(DeviceTest.kt:46)
+	at com.khalsatorrent.cs3builder.DeviceTest$b2_turnAndRecreate$4.invoke(DeviceTest.kt:143)
+	at com.khalsatorrent.cs3builder.DeviceTest$b2_turnAndRecreate$4.invoke(DeviceTest.kt:143)
+	at com.khalsatorrent.cs3builder.Phone.ui$lambda$1(Phone.kt:41)
+	at com.khalsatorrent.cs3builder.Phone.$r8$lambda$igXQpHjzYOs3zi9rsoDh0b0EGOs(Unknown Source:0)
+	at com.khalsatorrent.cs3builder.Phone$$ExternalSyntheticLambda0.run(Unknown Source:4)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2420)
+	at android.os.Handler.handleCallback(Handler.java:958)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loopOnce(Looper.java:205)
+	at android.os.Looper.loop(Looper.java:294)
+	at android.app.ActivityThread.main(ActivityThread.java:8177)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1
