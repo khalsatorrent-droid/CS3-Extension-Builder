@@ -1,0 +1,12 @@
+PASS a1_everyScreen
+PASS a2_captureAndGenerate
+PASS a5_darkMode
+PASS a6_bigText
+PASS a3_typedAddressAndBack
+PASS a4_errorPages
+PASS b1_popupsAndTabs
+PASS b2_turnAndRecreate
+PASS b3_crashedPage
+PASS b4_homeAndReturn
+PASS b5_hugeCapture
+PASS death
