@@ -1,0 +1,9 @@
+s wpmovies: 28 requests, ✓Home ✓Search ✓Title ✓Play
+s dooplay: 83 requests, ✓Home ✓Search ✓Title ✓Play
+s spaapi: 50 requests, ✓Home ✓Search ✓Title ✓Play
+s crossapi: 54 requests, ✓Home ✓Search ✓Title ✓Play
+s flixtmdb: 86 requests, ✓Home ✓Search ✓Title ✓Play
+s tubesim: 19 requests, ✓Home ✓Search ✓Title ✓Play
+s animesim: 27 requests, ✓Home ✓Search ✓Title ✓Play
+s dramashort: 41 requests, ✓Home ✓Search ✓Title ✓Play
+s nextsim: 77 requests, ✓Home ✓Search ✓Title ✓Play
