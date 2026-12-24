@@ -1,0 +1,18 @@
+g1 market: front com.khalsatorrent.cs3builder, page "http://lab.test/odd Odd", tabs 1
+g1 tg: front com.khalsatorrent.cs3builder, page "http://lab.test/odd Odd", tabs 1
+g1 mail: front com.khalsatorrent.cs3builder, page "http://lab.test/odd Odd", tabs 1
+g1 blob: front com.khalsatorrent.cs3builder, page "http://lab.test/odd# Odd", tabs 1
+g1 data: front com.khalsatorrent.cs3builder, page "http://lab.test/odd Odd", tabs 1
+g1 hash: front com.khalsatorrent.cs3builder, page "http://lab.test/odd#here Odd", tabs 1
+g1 js: front com.khalsatorrent.cs3builder, page "http://lab.test/odd Odd", tabs 1
+g1 intent: front com.khalsatorrent.cs3builder, page "http://lab.test/second Second", tabs 1
+g2 captured: [https://lab.test/ 0 dom, https://lab.test/favicon.ico 0 image, https://lab.test/ 0 doc]
+g3 code kept: 'Wpmovies/CAPTURE_NOTES.md'
+g4 file: 20721 KB
+g4 imported 4750 in 11263 ms
+g4 filter 'lorem': Showing 4740 of 4750, screen busy 10 ms after 10
+g4 filter 'thing/59': Showing 96 of 4750, screen busy 11 ms after 5
+g4 filter 'zzzz': Showing 0 of 4750, screen busy 10 ms after 8
+g4 filter '': 4750 requests, screen busy 11 ms after 3
+g4 generated in 7688 ms
+g5 7000 requests in 9393 ms, kept 4755
