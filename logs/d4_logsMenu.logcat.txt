@@ -1,0 +1,206 @@
+--------- beginning of main
+W/zygote64( 1604): failed to open /acct/uid_99002/pid_5377/cgroup.procs: No such file or directory
+E/PlaceStateUpdater( 2552): Received no places
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/PlaceStateUpdater( 2552): Received no places
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/BeaconBle( 1771): Missing BluetoothAdapter [CONTEXT service_id=111 ]
+W/LogUtils( 1771): [Places]: ?: Failed to download inference model weights SLS
+W/LogUtils( 1771): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1771): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1771): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1771): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1771): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1771): 
+W/LogUtils( 1771): [CONTEXT service_id=253 ]
+W/PlacesLogger( 1771): [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+E/BeaconBle( 1771): Scan couldn't start for Places [CONTEXT service_id=111 ]
+W/Places  ( 1771): BLE failure while scanning - code 5
+E/PlaceStateUpdater( 2552): Received no places
+W/LogUtils( 1771): [Places]: ?: getPlaceInfos (SLS) failure
+W/LogUtils( 1771): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1771): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1771): 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1771): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1771): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1771): 
+W/LogUtils( 1771): [CONTEXT service_id=253 ]
+W/ChimeraConfigurator( 2177): Error syncing flags: qoq: COMMIT_TIMEOUT
+W/ChimeraConfigService( 2177): Retry attempt was throttled.
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/GLSUser ( 1771): [AppCertManager] Failed to get security token.
+W/GLSUser ( 1771): java.io.IOException: Invalid scope
+W/GLSUser ( 1771): 	at adiw.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):23)
+W/GLSUser ( 1771): 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):18)
+W/GLSUser ( 1771): 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):11)
+W/GLSUser ( 1771): 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):17)
+W/GLSUser ( 1771): 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+W/GLSUser ( 1771): 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/GLSUser ( 1771): 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+W/GLSUser ( 1771): 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/GLSUser ( 1771): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/GLSUser ( 1771): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/GLSUser ( 1771): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/GLSUser ( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/GLSUser ( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/GLSUser ( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/GLSUser ( 1771): 	at java.lang.Thread.run(Thread.java:764)
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/GLSUser ( 1771): [AppCertManager] IOException while requesting key: 
+W/GLSUser ( 1771): java.io.IOException: Invalid device key response.
+W/GLSUser ( 1771): 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):49)
+W/GLSUser ( 1771): 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+W/GLSUser ( 1771): 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/GLSUser ( 1771): 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+W/GLSUser ( 1771): 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/GLSUser ( 1771): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/GLSUser ( 1771): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/GLSUser ( 1771): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/GLSUser ( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/GLSUser ( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/GLSUser ( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/GLSUser ( 1771): 	at java.lang.Thread.run(Thread.java:764)
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+--------- beginning of system
+E/TaskPersister( 1604): File error accessing recents directory (directory doesn't exist?).
+E/ActivityThread( 2552): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/ErrorReporter( 2552): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2552): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2552): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2552): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2552): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2552): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2552): 	... 9 more
+W/app_process( 5551): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1604): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: start instr
+W/zygote64( 5560): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1604): Start proc 5560:com.khalsatorrent.cs3builder/u0a77 for added application com.khalsatorrent.cs3builder
+W/System  ( 5560): ClassLoader referenced unknown path: 
+I/ActivityManager( 1604): START u0 {flg=0x10008000 cmp=com.khalsatorrent.cs3builder/.MainActivity} from uid 10077
+W/OpenGLRenderer( 2439): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+E/ContentStoreEUAS( 2552): Failed to commit the deferred actions
+W/RippleUtils( 5560): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 5560): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/cr_VariationsUtils( 5560): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+I/chromium( 5560): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_ChildProcLH( 5560): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+W/ResourceType( 5560): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 5560): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+E//system/bin/webview_zygote32( 5592): failed to make and chown /acct/uid_99003: Permission denied
+E/Zygote  ( 5592): createProcessGroup(99003, 0) failed: Permission denied
+W//system/bin/webview_zygote32( 5592): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1604): Start proc 5592:com.android.chrome:sandboxed_process0/u0i3 for webview_service com.khalsatorrent.cs3builder/org.chromium.content.app.SandboxedProcessService0
+I/chromium( 5560): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+E/asset   ( 5614): setgid: Operation not permitted
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+E/SurfaceFlinger( 1399): ro.sf.lcd_density must be defined as a build property
+W/UiDevice( 5560): Active window root not found.
+I/ActivityManager( 1604): Displayed com.khalsatorrent.cs3builder/.MainActivity: +1s658ms
+W/SearchService( 2552): Abort, client detached.
+W/SearchService( 2552): Abort, client detached.
+W/WindowManager( 1604): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@5a876ce
+W/cr_media( 5560): Requires BLUETOOTH permission
+I/chromium( 5592): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_MediaCodecUtil( 5560): HW encoder for video/avc is not available on this device.
+E/TaskPersister( 1604): File error accessing recents directory (directory doesn't exist?).
+W/Vision  ( 2177): Request of optional module download of ocr failed.
+W/UiObject2( 5560): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@29889; boundsInParent: Rect(0, 0 - 451, 59); boundsInScreen: Rect(574, 147 - 1025, 206); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Pause capture; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.khalsatorrent.cs3builder:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+W/audio_hw_generic( 1383): Not supplying enough data to HAL, expected position 1733925 , only wrote 1733760
+E/WorkerRegistryImpl( 2552): getWorker() is called after WorkerRegistry disposal.
+E/WorkerRegistryImpl( 2552): getWorker() is called after WorkerRegistry disposal.
+W/UiObject2( 5560): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@2eee1; boundsInParent: Rect(0, 0 - 451, 59); boundsInScreen: Rect(574, 147 - 1025, 206); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Resume capture; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.khalsatorrent.cs3builder:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+I/ActivityManager( 1604): Killing 3454:com.android.providers.calendar/u0a1 (adj 906): empty #17
+I/ActivityManager( 1604): Killing 4632:com.google.android.apps.wallpaper/u0a72 (adj 906): empty #17
+W/UiObject2( 5560): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@33274; boundsInParent: Rect(0, 0 - 451, 59); boundsInScreen: Rect(574, 411 - 1025, 470); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Check for updates; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.khalsatorrent.cs3builder:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+I/ActivityManager( 1604): Killing 3536:com.google.android.calendar/u0a38 (adj 906): empty #17
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+W/WindowManager( 1604): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@9079c19
+W/audio_hw_generic( 1383): Not supplying enough data to HAL, expected position 2313463 , only wrote 2024640
+W/audio_hw_generic( 1383): Not supplying enough data to HAL, expected position 2024905 , only wrote 2024640
+W/UiObject2( 5560): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@3b5d9; boundsInParent: Rect(0, 0 - 451, 59); boundsInScreen: Rect(574, 279 - 1025, 338); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Clear Logs; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.khalsatorrent.cs3builder:id/title; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+W/SessionLifecycleManager( 2552): Handover failed. Creating new session controller.
+W/LocationOracle( 2552): No location history returned by ContextManager
+E/ActivityThread( 2552): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+E/Tee     ( 2552): Incorrect start position: startPosition: 2142363647, mBufferBegin: 0, mBufferEnd: 394240
+W/ErrorReporter( 2552): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2552): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2552): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2552): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2552): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393241 | No splits possible, buffers rewound.
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.Tee.aED(SourceFile:31)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.am.mT(SourceFile:44)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:4)
+W/ErrorProcessor( 2552): 	... 9 more
+W/WindowManager( 1604): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@494da35
+I/ActivityManager( 1604): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: finished inst
+I/ActivityManager( 1604): Killing 5560:com.khalsatorrent.cs3builder/u0a77 (adj 0): stop com.khalsatorrent.cs3builder
+I/ActivityManager( 1604): Killing 5592:com.android.chrome:sandboxed_process0/u0a77i3 (adj 0): isolated not needed
+W/Binder  ( 1604): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1604): java.lang.Throwable
+W/Binder  ( 1604): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1604): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1604): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+E/KernelCpuSpeedReader( 1604): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/KernelUidCpuFreqTimeReader( 1604): Failed to read /proc/uid_time_in_state: java.io.FileNotFoundException: /proc/uid_time_in_state (No such file or directory)
+W/zygote64( 1604): failed to open /acct/uid_99003/pid_5592/cgroup.procs: No such file or directory
+E/ConnectivityService( 1604): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=15, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+E/ConnectivityService( 1604): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=16, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+E/PlaceStateUpdater( 2552): Received no places
+W/ActivityManager( 1604): setHasOverlayUi called on unknown pid: 5560

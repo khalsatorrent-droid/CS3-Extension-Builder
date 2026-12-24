@@ -1,0 +1,246 @@
+--------- beginning of main
+W/LogUtils( 1771): [Places]: ?: Failed to download inference model weights SLS
+W/LogUtils( 1771): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1771): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1771): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1771): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1771): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1771): 
+W/LogUtils( 1771): [CONTEXT service_id=253 ]
+W/PlacesLogger( 1771): [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+W/LogUtils( 1771): [Places]: ?: getPlaceInfos (SLS) failure
+W/LogUtils( 1771): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1771): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1771): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1771): 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1771): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1771): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1771): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1771): 
+W/LogUtils( 1771): [CONTEXT service_id=253 ]
+W/app_process( 4947): Unexpected CPU variant for X86 using defaults: x86_64
+--------- beginning of system
+I/ActivityManager( 1604): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: start instr
+W/zygote64( 4956): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1604): Start proc 4956:com.khalsatorrent.cs3builder/u0a77 for added application com.khalsatorrent.cs3builder
+W/System  ( 4956): ClassLoader referenced unknown path: 
+I/ActivityManager( 1604): START u0 {flg=0x10008000 cmp=com.khalsatorrent.cs3builder/.MainActivity} from uid 10077
+W/RemoteFillService( 1604): Not handling { when=-6ms what=3 target=com.android.internal.os.HandlerCaller$MyHandler } as service for ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} is already destroyed
+W/OpenGLRenderer( 2439): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+E/ContentStoreEUAS( 2552): Failed to commit the deferred actions
+W/RippleUtils( 4956): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 4956): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+I/chromium( 4956): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_ChildProcLH( 4956): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+W/ResourceType( 4956): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 4956): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+E//system/bin/webview_zygote32( 4987): failed to make and chown /acct/uid_99001: Permission denied
+E/Zygote  ( 4987): createProcessGroup(99001, 0) failed: Permission denied
+W//system/bin/webview_zygote32( 4987): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1604): Start proc 4987:com.android.chrome:sandboxed_process0/u0i1 for webview_service com.khalsatorrent.cs3builder/org.chromium.content.app.SandboxedProcessService0
+I/chromium( 4956): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+E/asset   ( 5016): setgid: Operation not permitted
+E/SurfaceFlinger( 1399): ro.sf.lcd_density must be defined as a build property
+W/UiDevice( 4956): Active window root not found.
+I/ActivityManager( 1604): Displayed com.khalsatorrent.cs3builder/.MainActivity: +1s483ms
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+W/SurfaceFlinger( 1399): couldn't log to binary event log: overflow.
+W/SearchService( 2552): Abort, client detached.
+E/TaskPersister( 1604): File error accessing recents directory (directory doesn't exist?).
+I/chromium( 4987): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_media( 4956): Requires BLUETOOTH permission
+W/cr_MediaCodecUtil( 4956): HW encoder for video/avc is not available on this device.
+E/eglCodecCommon( 4956): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4956): glUtilsParamSize: unknow param 0x000085b5
+W/ChimeraConfigurator( 2177): Error syncing flags: qoq: COMMIT_TIMEOUT
+W/zygote64( 2177): Long monitor contention with owner [com.google.android.gms.chimera.GmsIntentOperationService$ChimeraService-Executor] processing qlx for action com.google.android.chimera.container.REQUESTED_FEATURES_CHANGED (4631) at void java.lang.Object.wait(long, int)(Object.java:-2) waiters=0 in boolean qmo.a(int, qmh, java.util.List, qmn) for 40.390s
+E/eglCodecCommon( 4956): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4956): glUtilsParamSize: unknow param 0x000085b5
+W/ChimeraConfigService( 2177): Retry attempt was throttled.
+E/eglCodecCommon( 4956): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4956): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4956): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 4956): glUtilsParamSize: unknow param 0x000085b5
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+W/audio_hw_generic( 1383): Not supplying enough data to HAL, expected position 576899 , only wrote 576720
+W/Vision  ( 2177): Request of optional module download of ocr failed.
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+I/ActivityManager( 1604): START u0 {act=android.intent.action.CHOOSER flg=0x1 cmp=android/com.android.internal.app.ChooserActivity clip={text/plain U:content://com.khalsatorrent.cs3builder.fileprovider/exports/Wpmovies_network_log.txt ...} (has extras)} from uid 10077
+W/zygote64( 5054): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1604): Start proc 5054:android:ui/1000 for activity android/com.android.internal.app.ChooserActivity
+W/android:ui( 5054): type=1400 audit(0.0:38): avc: granted { getattr } for path="/" dev="rootfs" ino=2 scontext=u:r:system_app:s0 tcontext=u:object_r:rootfs:s0 tclass=dir
+W/android:ui( 5054): type=1400 audit(0.0:40): avc: granted { getattr } for path="/" dev="rootfs" ino=2 scontext=u:r:system_app:s0 tcontext=u:object_r:rootfs:s0 tclass=dir
+W/zygote64( 5071): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1604): Start proc 5071:com.google.android.ext.services/u0a14 for service com.google.android.ext.services/android.ext.services.resolver.LRResolverRankerService
+E/SurfaceFlinger( 1399): ro.sf.lcd_density must be defined as a build property
+I/ActivityManager( 1604): Displayed android/com.android.internal.app.ChooserActivity: +489ms
+W/zygote64( 5095): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1604): Start proc 5095:com.google.android.apps.docs:UploadToFolder/u0a50 for service com.google.android.apps.docs/.drive.directsharing.ChooserTargetService
+E/zygote64( 5095): The String#value field is not present on Android versions >= 6.0
+W/zygote64( 1604): Long monitor contention with owner android.anim (1710) at void com.android.server.wm.WindowSurfacePlacer.lambda$-com_android_server_wm_WindowSurfacePlacer_5337()(WindowSurfacePlacer.java:107) waiters=0 in void com.android.server.wm.WindowManagerService$H.handleMessage(android.os.Message) for 200ms
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/Conscrypt( 1771): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1771): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+I/ActivityManager( 1604): Killing 2357:com.google.android.deskclock/u0a67 (adj 906): empty #17
+W/WindowManager( 1604): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@b9b39bc
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+E/BluetoothAdapter( 1771): Bluetooth binder is null
+I/ActivityManager( 1604): Start proc 5117:com.google.android.apps.docs/u0a50 for broadcast com.google.android.apps.docs/.mendel.MendelReceiver
+E/BluetoothAdapter( 1771): Bluetooth binder is null
+W/zygote64( 5117): Unexpected CPU variant for X86 using defaults: x86_64
+E/zygote64( 5117): The String#value field is not present on Android versions >= 6.0
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag bindle_flags__bloblobber_blob to integer.
+W/PhenotypeToGsaConfigs( 2552): Can't format flag bindle_flags__velour_jar to integer.
+W/SearchService( 2552): Abort, client detached.
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+W/main-FieldDefinition( 5117): Ignoring isIndexed constraint as field also has uniqueness constraint (on just this field, and therefore SQLite will have to create an index on that. For field: com.google.android.apps.docs.database.common.FieldDefinition$a@c6918c0
+W/TaskScheduler0-CoreComponentFactoryImpl( 5117): RetainedComponent will not be retained if  eec does not inherit FragmentActivity and fulfill lfi contract.
+W/SearchService( 2552): Abort, client detached.
+W/GAv4    ( 5117): CampaignTrackingReceiver is not registered, not exported or is disabled. Installation campaign tracking is not possible. See http://goo.gl/8Rd3yj for instructions.
+W/Open database in background-DatabaseHelper( 5117): Creating a new database at version 227 for /data/user/0/com.google.android.apps.docs/databases/DocList.db
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+W/SystemServiceRegistry( 1771): No service published for: persistent_data_block
+W/ModuleInitIntentOp( 2177): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+W/DownloadManager( 2567): fallocate() not supported; falling back to ftruncate()
+W/DownloadManager( 2567): fallocate() not supported; falling back to ftruncate()
+W/audio_hw_generic( 1383): Not supplying enough data to HAL, expected position 1003890 , only wrote 791280
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+W/zygote  ( 2552): Suspending all threads took: 8.406ms
+W/zygote64( 1604): Long monitor contention with owner Binder:1604_6 (1931) at void com.android.server.am.ActivityManagerService.activityPaused(android.os.IBinder)(ActivityManagerService.java:7248) waiters=0 in boolean com.android.server.am.VrController.onVrModeChanged(com.android.server.am.ActivityRecord) for 112ms
+W/WindowManager( 1604): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@e492866
+I/ActivityManager( 1604): Killing 3703:com.google.android.apps.photos/u0a66 (adj 906): empty #17
+W/zygote64( 1604): Long monitor contention with owner Binder:1604_A (2378) at android.app.ActivityManager$StackInfo com.android.server.am.ActivityManagerService.getStackInfo(int)(ActivityManagerService.java:10729) waiters=2 in boolean com.android.server.am.ActivityManagerService.isAppStartModeDisabled(int, java.lang.String) for 142ms
+W/zygote64( 1604): Long monitor contention with owner Binder:1604_A (2378) at android.app.ActivityManager$StackInfo com.android.server.am.ActivityManagerService.getStackInfo(int)(ActivityManagerService.java:10729) waiters=4 in void com.android.server.am.ActivityManagerService$MainHandler.handleMessage(android.os.Message) for 128ms
+W/LanguagePackUpdateContr( 2552): Querying download manager failed for ID : 9
+E/DownloadManagerWrapper( 2552): Can't find downloadId=9
+W/Icing   ( 2177): No valid account for uploading user actions
+E/ActivityThread( 2567): Service com.android.providers.downloads.DownloadJobService has leaked ServiceConnection android.media.MediaScannerConnection@bd55139 that was originally bound here
+E/ActivityThread( 2567): android.app.ServiceConnectionLeaked: Service com.android.providers.downloads.DownloadJobService has leaked ServiceConnection android.media.MediaScannerConnection@bd55139 that was originally bound here
+E/ActivityThread( 2567): 	at android.app.LoadedApk$ServiceDispatcher.<init>(LoadedApk.java:1514)
+E/ActivityThread( 2567): 	at android.app.LoadedApk.getServiceDispatcher(LoadedApk.java:1406)
+E/ActivityThread( 2567): 	at android.app.ContextImpl.bindServiceCommon(ContextImpl.java:1589)
+E/ActivityThread( 2567): 	at android.app.ContextImpl.bindService(ContextImpl.java:1541)
+E/ActivityThread( 2567): 	at android.content.ContextWrapper.bindService(ContextWrapper.java:678)
+E/ActivityThread( 2567): 	at android.media.MediaScannerConnection.connect(MediaScannerConnection.java:119)
+E/ActivityThread( 2567): 	at com.android.providers.downloads.DownloadScanner.requestScan(DownloadScanner.java:130)
+E/ActivityThread( 2567): 	at com.android.providers.downloads.DownloadScanner.requestScanBlocking(DownloadScanner.java:85)
+E/ActivityThread( 2567): 	at com.android.providers.downloads.DownloadThread.run(DownloadThread.java:386)
+W/Icing   ( 2177): No valid account for uploading user actions
+W/LanguagePackUpdateContr( 2552): Querying download manager failed for ID : 8
+E/DownloadManagerWrapper( 2552): Can't find downloadId=8
+W/audio_hw_generic( 1383): Not supplying enough data to HAL, expected position 791461 , only wrote 791280
+W/BroadcastQueue( 1604): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+W/BroadcastQueue( 1604): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+I/ActivityManager( 1604): START u0 {act=android.intent.action.CHOOSER flg=0x1 cmp=android/com.android.internal.app.ChooserActivity clip={text/plain U:content://com.khalsatorrent.cs3builder.fileprovider/exports/wpmovies.test_log_20261224_055152.txt} (has extras)} from uid 10077
+I/ActivityManager( 1604): Displayed android/com.android.internal.app.ChooserActivity: +102ms
+W/WindowManager( 1604): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@a5bdcc4
+W/audio_hw_generic( 1383): Not supplying enough data to HAL, expected position 1183859 , only wrote 988560
+I/ActivityManager( 1604): Killing 4396:com.google.android.gm/u0a70 (adj 906): empty #17
+W/audio_hw_generic( 1383): Not supplying enough data to HAL, expected position 988622 , only wrote 988560
+I/ActivityManager( 1604): START u0 {act=android.intent.action.CHOOSER flg=0x1 cmp=android/com.android.internal.app.ChooserActivity clip={application/octet-stream U:content://com.khalsatorrent.cs3builder.fileprovider/exports/wpmovies.test_20261224_055157.har} (has extras)} from uid 10077
+W/BroadcastQueue( 1604): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+W/BroadcastQueue( 1604): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+I/ActivityManager( 1604): Displayed android/com.android.internal.app.ChooserActivity: +232ms
+W/WindowManager( 1604): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@5f8fabb
+W/zygote  ( 5254): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1604): Start proc 5254:com.google.android.apps.photos/u0a66 for service com.google.android.apps.photos/.camerashortcut.CameraShortcutJobSchedulerService
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+W/audio_hw_generic( 1383): Not supplying enough data to HAL, expected position 1383943 , only wrote 1187280
+W/Icing   ( 2177): No valid account for uploading user actions
+W/audio_hw_generic( 1383): Not supplying enough data to HAL, expected position 1187349 , only wrote 1187280
+I/ActivityManager( 1604): START u0 {act=android.intent.action.CHOOSER flg=0x1 cmp=android/com.android.internal.app.ChooserActivity clip={application/octet-stream U:content://com.khalsatorrent.cs3builder.fileprovider/exports/wpmovies.test_session_20261224_055203.json} (has extras)} from uid 10077
+I/ActivityManager( 1604): Displayed android/com.android.internal.app.ChooserActivity: +238ms
+W/WindowManager( 1604): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@f049e82
+W/audio_hw_generic( 1383): Not supplying enough data to HAL, expected position 1575751 , only wrote 1382400
+I/ActivityManager( 1604): Killing 3764:com.google.android.configupdater/u0a4 (adj 906): empty #17
+W/Icing   ( 2177): No valid account for uploading user actions
+W/audio_hw_generic( 1383): Not supplying enough data to HAL, expected position 1382460 , only wrote 1382400
+W/WindowManager( 1604): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@def1b8c
+I/ActivityManager( 1604): Killing 3029:com.android.defcontainer/u0a8 (adj 906): empty #17
+W/audio_hw_generic( 1383): Not supplying enough data to HAL, expected position 1775026 , only wrote 1579680
+I/DeviceTest( 4956): d2 exports: [(Wpmovies_network_log.txt, 26867), (WpmoviesProvider.kt, 25626), (Wpmovies_cs3_module.zip, 25215), (wpmovies.test_log_20261224_055152.txt, 26867), (wpmovies.test_20261224_055157.har, 33495), (wpmovies.test_session_20261224_055203.json, 29062)]
+W/SessionLifecycleManager( 2552): Handover failed. Creating new session controller.
+W/LocationOracle( 2552): No location history returned by ContextManager
+E/ActivityThread( 2552): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/SpeechLevelGenerator( 2552): Really low audio levels detected. The audio input may have issues.
+W/WindowManager( 1604): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@f5e7d5d
+I/ActivityManager( 1604): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: finished inst
+I/ActivityManager( 1604): Killing 4956:com.khalsatorrent.cs3builder/u0a77 (adj 0): stop com.khalsatorrent.cs3builder
+I/ActivityManager( 1604): Killing 4987:com.android.chrome:sandboxed_process0/u0a77i1 (adj 0): isolated not needed
+W/Binder  ( 1604): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1604): java.lang.Throwable
+W/Binder  ( 1604): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1604): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1604): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+E/KernelCpuSpeedReader( 1604): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/KernelUidCpuFreqTimeReader( 1604): Failed to read /proc/uid_time_in_state: java.io.FileNotFoundException: /proc/uid_time_in_state (No such file or directory)
+W/ErrorReporter( 2552): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2552): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2552): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2552): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2552): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2552): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2552): 	... 9 more
+E/ConnectivityService( 1604): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=11, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+E/ConnectivityService( 1604): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=12, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+W/zygote64( 1604): failed to open /acct/uid_99001/pid_4987/cgroup.procs: No such file or directory
+W/ActivityManager( 1604): setHasOverlayUi called on unknown pid: 4956
+W/NotificationService( 1604): Object died trying to hide notification android.app.ITransientNotification$Stub$Proxy@3c4d620 in package com.khalsatorrent.cs3builder
+W/WindowManager( 1604): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@f386478

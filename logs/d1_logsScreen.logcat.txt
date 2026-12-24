@@ -1,0 +1,184 @@
+--------- beginning of main
+W/Binder  ( 1604): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1604): java.lang.Throwable
+W/Binder  ( 1604): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1604): 	at com.android.internal.location.ILocationProvider$Stub$Proxy.getProperties(ILocationProvider.java:232)
+W/Binder  ( 1604): 	at com.android.server.location.LocationProviderProxy$1.run(LocationProviderProxy.java:119)
+W/Binder  ( 1604): 	at android.os.Handler.handleCallback(Handler.java:789)
+W/Binder  ( 1604): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+W/Binder  ( 1604): 	at android.os.Looper.loop(Looper.java:164)
+W/Binder  ( 1604): 	at android.os.HandlerThread.run(HandlerThread.java:65)
+W/Binder  ( 1604): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1604): java.lang.Throwable
+W/Binder  ( 1604): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1604): 	at com.android.internal.location.ILocationProvider$Stub$Proxy.getProperties(ILocationProvider.java:232)
+W/Binder  ( 1604): 	at com.android.server.location.LocationProviderProxy$1.run(LocationProviderProxy.java:119)
+W/Binder  ( 1604): 	at android.os.Handler.handleCallback(Handler.java:789)
+W/Binder  ( 1604): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+W/Binder  ( 1604): 	at android.os.Looper.loop(Looper.java:164)
+W/Binder  ( 1604): 	at android.os.HandlerThread.run(HandlerThread.java:65)
+W/Icing   ( 2177): No valid account for uploading user actions
+W/Icing   ( 2177): No valid account for uploading user actions
+W/ErrorReporter( 2552): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2552): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2552): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2552): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2552): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2552): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2552): 	... 9 more
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+W/app_process( 4769): Unexpected CPU variant for X86 using defaults: x86_64
+--------- beginning of system
+I/ActivityManager( 1604): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: start instr
+I/ActivityManager( 1604): Start proc 4778:com.khalsatorrent.cs3builder/u0a77 for added application com.khalsatorrent.cs3builder
+W/zygote64( 4778): Unexpected CPU variant for X86 using defaults: x86_64
+W/System  ( 4778): ClassLoader referenced unknown path: 
+I/ActivityManager( 1604): START u0 {flg=0x10008000 cmp=com.khalsatorrent.cs3builder/.MainActivity} from uid 10077
+W/RippleUtils( 4778): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 4778): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/SQLiteLog( 2552): (1) no such table: blob_table
+E/ContentStoreEUAS( 2552): Failed to commit the deferred actions
+E/cr_VariationsUtils( 4778): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+E/cr_VariationsUtils( 4778): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed (No such file or directory)
+I/chromium( 4778): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/zygote  ( 4808): Unexpected CPU variant for X86 using defaults: x86_64
+W/cr_ChildProcLH( 4778): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+I/ActivityManager( 1604): Start proc 4808:com.android.chrome:webview_service/u0a48 for service com.android.chrome/org.chromium.android_webview.services.VariationsSeedServer
+E//system/bin/webview_zygote32( 4826): failed to make and chown /acct/uid_99000: Permission denied
+E/Zygote  ( 4826): createProcessGroup(99000, 0) failed: Permission denied
+I/ActivityManager( 1604): Start proc 4826:com.android.chrome:sandboxed_process0/u0i0 for webview_service com.khalsatorrent.cs3builder/org.chromium.content.app.SandboxedProcessService0
+W//system/bin/webview_zygote32( 4826): Unexpected CPU variant for X86 using defaults: x86_64
+W/ResourceType( 4778): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 4778): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+E/asset   ( 4844): setgid: Operation not permitted
+E/SurfaceFlinger( 1399): ro.sf.lcd_density must be defined as a build property
+W/acm     ( 4808): copyMemory is missing from platform - proto runtime falling back to safer methods.
+I/ActivityManager( 1604): Killing 4291:com.android.keychain/1000 (adj 906): empty #17
+I/ActivityManager( 1604): Displayed com.khalsatorrent.cs3builder/.MainActivity: +1s578ms
+W/SurfaceFlinger( 1399): couldn't log to binary event log: overflow.
+W/SurfaceFlinger( 1399): couldn't log to binary event log: overflow.
+W/SearchService( 2552): Abort, client detached.
+E/WorkerRegistryImpl( 2552): getWorker() is called after WorkerRegistry disposal.
+E/WorkerRegistryImpl( 2552): getWorker() is called after WorkerRegistry disposal.
+W/cr_media( 4778): Requires BLUETOOTH permission
+I/chromium( 4826): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_MediaCodecUtil( 4778): HW encoder for video/avc is not available on this device.
+E/eglCodecCommon( 4778): glUtilsParamSize: unknow param 0x000085b5
+E/TaskPersister( 1604): File error accessing recents directory (directory doesn't exist?).
+E/eglCodecCommon( 4778): glUtilsParamSize: unknow param 0x000085b5
+W/Nearby  ( 1771): Failed attempt #3 out of 3 for RestoreDeviceName [CONTEXT service_id=49 ]
+W/Nearby  ( 1771): java.lang.IllegalStateException: BluetoothAdapter not ready yet!
+W/Nearby  ( 1771): 	at ajpy.d(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Nearby  ( 1771): 	at ajpx.run(Unknown Source:0)
+W/Nearby  ( 1771): 	at bwuj.call(Unknown Source:0)
+W/Nearby  ( 1771): 	at bwuo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Nearby  ( 1771): 	at bwuo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):9)
+W/Nearby  ( 1771): 	at ajpw.run(Unknown Source:0)
+W/Nearby  ( 1771): 	at java.lang.Thread.run(Thread.java:764)
+W/Nearby  ( 1771): 	at sow.run(Unknown Source:0)
+W/Nearby  ( 1771): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/Nearby  ( 1771): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/Nearby  ( 1771): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/Nearby  ( 1771): 	at java.lang.Thread.run(Thread.java:764)
+I/DeviceTest( 4778): d1 chipApi: Showing 4 of 36
+I/DeviceTest( 4778): d1 chipMedia: Showing 0 of 36
+I/DeviceTest( 4778): d1 chipPages: Showing 4 of 36
+I/DeviceTest( 4778): d1 chipSite: Showing 8 of 36
+I/DeviceTest( 4778): d1 chip off screen: chipErrors
+I/DeviceTest( 4778): d1 chipErrors: Showing 0 of 36
+I/ActivityManager( 1604): Killing 2788:com.google.android.partnersetup/u0a17 (adj 906): empty #17
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+I/DeviceTest( 4778): d1 chipAll: Showing 8 of 36
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+I/DeviceTest( 4778): d1 filter: Showing 7 of 36
+W/UiObject2( 4778): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@2eeaf; boundsInParent: Rect(0, 0 - 677, 44); boundsInScreen: Rect(221, 680 - 898, 724); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: /search?q=golden; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.khalsatorrent.cs3builder:id/tvUrl; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+W/View    ( 4778): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 4778): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1604): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1604): java.lang.Throwable
+W/Binder  ( 1604): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1604): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1604): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1604): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1604): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1604): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1604): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1604): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1604): 	at android.os.Binder.execTransact(Binder.java:674)
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+W/ktk     ( 1771): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/UiDevice( 4778): Skipping null root node for window: AccessibilityWindowInfo[title=nullid=8, type=TYPE_APPLICATION, layer=21020, bounds=Rect(28, 522 - 1052, 1751), focused=true, active=true, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]
+W/InputEventReceiver( 4778): Attempted to finish an input event but the input event receiver has already been disposed.
+W/InteractionController( 4778): Timed out waiting 1000ms for command and events.
+W/InputEventReceiver( 4778): Attempted to finish an input event but the input event receiver has already been disposed.
+W/audio_hw_generic( 1383): Not supplying enough data to HAL, expected position 1151838 , only wrote 576720
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+E/memtrack( 1604): Couldn't load memtrack module
+W/android.os.Debug( 1604): failed to get memory consumption info: -1
+W/SessionLifecycleManager( 2552): Handover failed. Creating new session controller.
+W/LocationOracle( 2552): No location history returned by ContextManager
+E/ActivityThread( 2552): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/ErrorReporter( 2552): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2552): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2552): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2552): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2552): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2552): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2552): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2552): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2552): 	... 9 more
+W/WindowManager( 1604): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@d94ea89
+E/SurfaceFlinger( 1399): ro.sf.lcd_density must be defined as a build property
+I/ActivityManager( 1604): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: finished inst
+I/ActivityManager( 1604): Killing 4778:com.khalsatorrent.cs3builder/u0a77 (adj 0): stop com.khalsatorrent.cs3builder
+W/Binder  ( 1604): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1604): java.lang.Throwable
+W/Binder  ( 1604): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1604): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1604): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+I/ActivityManager( 1604): Killing 4826:com.android.chrome:sandboxed_process0/u0a77i0 (adj 0): isolated not needed
+E/KernelCpuSpeedReader( 1604): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/KernelUidCpuFreqTimeReader( 1604): Failed to read /proc/uid_time_in_state: java.io.FileNotFoundException: /proc/uid_time_in_state (No such file or directory)
+E/ConnectivityService( 1604): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=10, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+E/ConnectivityService( 1604): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=9, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+W/ActivityManager( 1604): setHasOverlayUi called on unknown pid: 4778
+W/zygote64( 1604): failed to open /acct/uid_99000/pid_4826/cgroup.procs: No such file or directory
