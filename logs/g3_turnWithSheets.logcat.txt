@@ -1,0 +1,217 @@
+--------- beginning of main
+W/app_process( 5195): Unexpected CPU variant for X86 using defaults: x86_64
+--------- beginning of system
+I/ActivityManager( 1622): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: start instr
+W/zygote64( 5204): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1622): Start proc 5204:com.khalsatorrent.cs3builder/u0a77 for added application com.khalsatorrent.cs3builder
+W/System  ( 5204): ClassLoader referenced unknown path: 
+I/ActivityManager( 1622): START u0 {flg=0x10008000 cmp=com.khalsatorrent.cs3builder/.MainActivity} from uid 10077
+W/OpenGLRenderer( 2534): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+W/RippleUtils( 5204): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 5204): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 5204): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 5204): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/ContentStoreEUAS( 2596): Failed to commit the deferred actions
+E/cr_VariationsUtils( 5204): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+I/chromium( 5204): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_ChildProcLH( 5204): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+W/ResourceType( 5204): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 5204): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+E//system/bin/webview_zygote32( 5235): failed to make and chown /acct/uid_99002: Permission denied
+E/Zygote  ( 5235): createProcessGroup(99002, 0) failed: Permission denied
+W//system/bin/webview_zygote32( 5235): Unexpected CPU variant for X86 using defaults: x86_64
+I/chromium( 5204): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+I/ActivityManager( 1622): Start proc 5235:com.android.chrome:sandboxed_process0/u0i2 for webview_service com.khalsatorrent.cs3builder/org.chromium.content.app.SandboxedProcessService0
+E/memtrack( 1622): Couldn't load memtrack module
+W/android.os.Debug( 1622): failed to get memory consumption info: -1
+E/asset   ( 5264): setgid: Operation not permitted
+E/SurfaceFlinger( 1404): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 1622): Couldn't load memtrack module
+W/android.os.Debug( 1622): failed to get memory consumption info: -1
+I/ActivityManager( 1622): Displayed com.khalsatorrent.cs3builder/.MainActivity: +842ms
+W/cr_CrashFileManager( 5204): /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Crash Reports does not exist or is not a directory
+W/SearchService( 2596): Abort, client detached.
+W/SearchService( 2596): Abort, client detached.
+I/chromium( 5235): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_media( 5204): Requires BLUETOOTH permission
+W/cr_MediaCodecUtil( 5204): HW encoder for video/avc is not available on this device.
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/TaskPersister( 1622): File error accessing recents directory (directory doesn't exist?).
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+W/audio_hw_generic( 1388): Not supplying enough data to HAL, expected position 155025 , only wrote 154800
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+W/LocalDisplayAdapter( 1622): Unable to find color mode 0, ignoring request.
+I/ActivityManager( 1622): Config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w802dp h368dp 440dpi nrml long land finger -keyb/v/h -nav/h appBounds=Rect(0, 0 - 2208, 1080) s.8}
+I/ActivityManager( 1622): Override config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w802dp h368dp 440dpi nrml long land finger -keyb/v/h -nav/h appBounds=Rect(0, 0 - 2208, 1080) s.8} for displayId=0
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+W/LocalDisplayAdapter( 1622): Unable to find color mode 0, ignoring request.
+I/ActivityManager( 1622): Config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w392dp h778dp 440dpi nrml long port finger -keyb/v/h -nav/h appBounds=Rect(0, 0 - 1080, 2208) s.9}
+I/ActivityManager( 1622): Override config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w392dp h778dp 440dpi nrml long port finger -keyb/v/h -nav/h appBounds=Rect(0, 0 - 1080, 2208) s.9} for displayId=0
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/SurfaceFlinger( 1404): Failed to find layer (BlackSurface#0) in layer parent (no-parent).
+E/SurfaceFlinger( 1404): Failed to find layer (BlackSurface#1) in layer parent (no-parent).
+E/SurfaceFlinger( 1404): Failed to find layer (BlackSurface#2) in layer parent (no-parent).
+E/SurfaceFlinger( 1404): Failed to find layer (BlackSurface#3) in layer parent (no-parent).
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+W/audio_hw_generic( 1388): Not supplying enough data to HAL, expected position 461108 , only wrote 308880
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+W/audio_hw_generic( 1388): Not supplying enough data to HAL, expected position 309032 , only wrote 308880
+E/memtrack( 1622): Couldn't load memtrack module
+W/android.os.Debug( 1622): failed to get memory consumption info: -1
+E/memtrack( 1622): Couldn't load memtrack module
+W/android.os.Debug( 1622): failed to get memory consumption info: -1
+W/LocalDisplayAdapter( 1622): Unable to find color mode 0, ignoring request.
+I/ActivityManager( 1622): Config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w802dp h368dp 440dpi nrml long land finger -keyb/v/h -nav/h appBounds=Rect(0, 0 - 2208, 1080) s.10}
+I/ActivityManager( 1622): Override config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w802dp h368dp 440dpi nrml long land finger -keyb/v/h -nav/h appBounds=Rect(0, 0 - 2208, 1080) s.10} for displayId=0
+W/Looper  ( 1622): Dispatch took 223ms on android.ui, h=Handler (com.android.server.policy.PhoneWindowManager$PolicyHandler) {cdc24e8} cb=android.database.ContentObserver$NotificationRunnable@c39e6ee msg=0
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+W/LocalDisplayAdapter( 1622): Unable to find color mode 0, ignoring request.
+I/ActivityManager( 1622): Config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w392dp h778dp 440dpi nrml long port finger -keyb/v/h -nav/h appBounds=Rect(0, 0 - 1080, 2208) s.11}
+I/ActivityManager( 1622): Override config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w392dp h778dp 440dpi nrml long port finger -keyb/v/h -nav/h appBounds=Rect(0, 0 - 1080, 2208) s.11} for displayId=0
+W/zygote64( 1622): Long monitor contention with owner ActivityManager (1651) at void com.android.server.am.ActivityStackSupervisor.handleDisplayChanged(int)(ActivityStackSupervisor.java:4031) waiters=2 in android.app.ContentProviderHolder com.android.server.am.ActivityManagerService.getContentProviderImpl(android.app.IApplicationThread, java.lang.String, android.os.IBinder, boolean, int) for 102ms
+W/Looper  ( 1622): Dispatch took 232ms on android.ui, h=Handler (com.android.server.policy.PhoneWindowManager$PolicyHandler) {cdc24e8} cb=android.database.ContentObserver$NotificationRunnable@2104dd msg=0
+W/audio_hw_generic( 1388): Not supplying enough data to HAL, expected position 615426 , only wrote 462960
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+W/InputEventReceiver( 5204): Attempted to finish an input event but the input event receiver has already been disposed.
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+W/UiObject2( 5204): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@33615; boundsInParent: Rect(0, 0 - 677, 44); boundsInScreen: Rect(221, 680 - 898, 724); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: /movie/silent-river/; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.khalsatorrent.cs3builder:id/tvUrl; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+W/audio_hw_generic( 1388): Not supplying enough data to HAL, expected position 463117 , only wrote 462960
+W/LocalDisplayAdapter( 1622): Unable to find color mode 0, ignoring request.
+I/ActivityManager( 1622): Config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w802dp h368dp 440dpi nrml long land finger -keyb/v/h -nav/h appBounds=Rect(0, 0 - 2208, 1080) s.12}
+I/ActivityManager( 1622): Override config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w802dp h368dp 440dpi nrml long land finger -keyb/v/h -nav/h appBounds=Rect(0, 0 - 2208, 1080) s.12} for displayId=0
+W/Looper  ( 1622): Dispatch took 248ms on android.ui, h=Handler (com.android.server.policy.PhoneWindowManager$PolicyHandler) {cdc24e8} cb=android.database.ContentObserver$NotificationRunnable@268ab05 msg=0
+W/audio_hw_generic( 1388): Not supplying enough data to HAL, expected position 770895 , only wrote 617760
+W/LocalDisplayAdapter( 1622): Unable to find color mode 0, ignoring request.
+I/ActivityManager( 1622): Config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w392dp h778dp 440dpi nrml long port finger -keyb/v/h -nav/h appBounds=Rect(0, 0 - 1080, 2208) s.13}
+I/ActivityManager( 1622): Override config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w392dp h778dp 440dpi nrml long port finger -keyb/v/h -nav/h appBounds=Rect(0, 0 - 1080, 2208) s.13} for displayId=0
+W/BroadcastQueue( 1622): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+W/BroadcastQueue( 1622): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+W/Looper  ( 1622): Dispatch took 231ms on android.ui, h=Handler (com.android.server.policy.PhoneWindowManager$PolicyHandler) {cdc24e8} cb=android.database.ContentObserver$NotificationRunnable@9c570b9 msg=0
+E/memtrack( 1622): Couldn't load memtrack module
+W/android.os.Debug( 1622): failed to get memory consumption info: -1
+W/InputEventReceiver( 5204): Attempted to finish an input event but the input event receiver has already been disposed.
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5204): glUtilsParamSize: unknow param 0x000085b5
+W/RippleUtils( 5204): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 5204): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/View    ( 5204): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 5204): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1622): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1622): java.lang.Throwable
+W/Binder  ( 1622): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1622): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1622): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1622): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1622): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1622): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1622): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1622): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1622): 	at android.os.Binder.execTransact(Binder.java:674)
+W/ktk     ( 1761): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+W/AutofillManager( 5204): Session -767895464 could not be restored
+W/RippleUtils( 5204): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 5204): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/View    ( 5204): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/View    ( 5204): dispatchProvideAutofillStructure(): not laid out, ignoring
+W/Binder  ( 1622): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1622): java.lang.Throwable
+W/Binder  ( 1622): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1622): 	at android.app.assist.AssistStructure$ParcelTransferReader.fetchData(AssistStructure.java:407)
+W/Binder  ( 1622): 	at android.app.assist.AssistStructure$ParcelTransferReader.go(AssistStructure.java:343)
+W/Binder  ( 1622): 	at android.app.assist.AssistStructure.ensureData(AssistStructure.java:2106)
+W/Binder  ( 1622): 	at com.android.server.autofill.Session$1.send(Session.java:200)
+W/Binder  ( 1622): 	at com.android.server.am.ActivityManagerService.reportAssistContextExtras(ActivityManagerService.java:13139)
+W/Binder  ( 1622): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2466)
+W/Binder  ( 1622): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+W/Binder  ( 1622): 	at android.os.Binder.execTransact(Binder.java:674)
+W/ktk     ( 1761): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+E/WorkerRegistryImpl( 2596): getWorker() is called after WorkerRegistry disposal.
+E/WorkerRegistryImpl( 2596): getWorker() is called after WorkerRegistry disposal.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag bindle_flags__bloblobber_blob to integer.
+W/PhenotypeToGsaConfigs( 2596): Can't format flag bindle_flags__velour_jar to integer.
+I/DeviceTest( 5204): g3 code kept: 'Wpmovies/CAPTURE_NOTES.md'
+W/RemoteFillService( 1622): Not handling { when=-2ms what=3 target=com.android.internal.os.HandlerCaller$MyHandler } as service for ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} is already destroyed
+W/SessionLifecycleManager( 2596): Handover failed. Creating new session controller.
+W/LocationOracle( 2596): No location history returned by ContextManager
+E/ActivityThread( 2596): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/ErrorReporter( 2596): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2596): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2596): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2596): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2596): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2596): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2596): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2596): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2596): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2596): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2596): 	... 9 more
+E/PlaceStateUpdater( 2596): Received no places
+E/PlaceStateUpdater( 2596): Received no places
+W/WindowManager( 1622): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@fe9f659
+I/ActivityManager( 1622): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: finished inst
+I/ActivityManager( 1622): Killing 5204:com.khalsatorrent.cs3builder/u0a77 (adj 0): stop com.khalsatorrent.cs3builder
+I/ActivityManager( 1622): Killing 5235:com.android.chrome:sandboxed_process0/u0a77i2 (adj 0): isolated not needed
+W/Binder  ( 1622): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1622): java.lang.Throwable
+W/Binder  ( 1622): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1622): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1622): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+W/ActivityManager( 1622): Unbind failed: could not find connection for android.os.BinderProxy@5b4731d
+E/KernelCpuSpeedReader( 1622): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/KernelUidCpuFreqTimeReader( 1622): Failed to read /proc/uid_time_in_state: java.io.FileNotFoundException: /proc/uid_time_in_state (No such file or directory)

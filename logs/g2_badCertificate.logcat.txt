@@ -1,0 +1,159 @@
+--------- beginning of main
+W/zygote64( 1622): failed to open /acct/uid_99000/pid_4902/cgroup.procs: No such file or directory
+W/ChimeraConfigurator( 2167): Error syncing flags: qoq: COMMIT_TIMEOUT
+W/zygote64( 2167): Long monitor contention with owner [com.google.android.gms.chimera.GmsIntentOperationService$ChimeraService-Executor] processing qlx for action com.google.android.chimera.container.REQUESTED_FEATURES_CHANGED (4417) at void java.lang.Thread.sleep(java.lang.Object, long, int)(Thread.java:-2) waiters=0 in boolean qmo.a(int, qmh, java.util.List, qmn) for 18.317s
+W/ChimeraConfigService( 2167): Retry attempt was throttled.
+--------- beginning of system
+E/TaskPersister( 1622): File error accessing recents directory (directory doesn't exist?).
+E/memtrack( 1622): Couldn't load memtrack module
+W/android.os.Debug( 1622): failed to get memory consumption info: -1
+E/ActivityThread( 2596): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/ErrorReporter( 2596): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2596): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2596): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2596): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2596): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2596): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2596): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2596): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2596): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2596): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2596): 	... 9 more
+E/memtrack( 1622): Couldn't load memtrack module
+W/android.os.Debug( 1622): failed to get memory consumption info: -1
+W/app_process( 5056): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1622): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: start instr
+W/zygote64( 5065): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1622): Start proc 5065:com.khalsatorrent.cs3builder/u0a77 for added application com.khalsatorrent.cs3builder
+W/System  ( 5065): ClassLoader referenced unknown path: 
+I/ActivityManager( 1622): START u0 {flg=0x10008000 cmp=com.khalsatorrent.cs3builder/.MainActivity} from uid 10077
+W/RippleUtils( 5065): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 5065): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/OpenGLRenderer( 2534): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+E/ContentStoreEUAS( 2596): Failed to commit the deferred actions
+I/chromium( 5065): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_ChildProcLH( 5065): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+E//system/bin/webview_zygote32( 5097): failed to make and chown /acct/uid_99001: Permission denied
+E/Zygote  ( 5097): createProcessGroup(99001, 0) failed: Permission denied
+W/ResourceType( 5065): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 5065): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+W//system/bin/webview_zygote32( 5097): Unexpected CPU variant for X86 using defaults: x86_64
+I/chromium( 5065): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+I/ActivityManager( 1622): Start proc 5097:com.android.chrome:sandboxed_process0/u0i1 for webview_service com.khalsatorrent.cs3builder/org.chromium.content.app.SandboxedProcessService0
+E/asset   ( 5120): setgid: Operation not permitted
+W/ActivityManager( 1622): Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+W/Vision  ( 2167): Request of optional module download of ocr failed.
+E/SurfaceFlinger( 1404): ro.sf.lcd_density must be defined as a build property
+I/ActivityManager( 1622): Displayed com.khalsatorrent.cs3builder/.MainActivity: +816ms
+W/cr_CrashFileManager( 5065): /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Crash Reports does not exist or is not a directory
+W/SurfaceFlinger( 1404): couldn't log to binary event log: overflow.
+W/SearchService( 2596): Abort, client detached.
+W/SearchService( 2596): Abort, client detached.
+I/chromium( 5097): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_MediaCodecUtil( 5065): HW encoder for video/avc is not available on this device.
+W/cr_media( 5065): Requires BLUETOOTH permission
+E/TaskPersister( 1622): File error accessing recents directory (directory doesn't exist?).
+E/FirebaseInstanceId( 4432): Token retrieval failed: INVALID_SENDER
+E/eglCodecCommon( 5065): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5065): glUtilsParamSize: unknow param 0x000085b5
+E/memtrack( 1622): Couldn't load memtrack module
+W/android.os.Debug( 1622): failed to get memory consumption info: -1
+E/memtrack( 1622): Couldn't load memtrack module
+W/android.os.Debug( 1622): failed to get memory consumption info: -1
+W/audio_hw_generic( 1388): Not supplying enough data to HAL, expected position 307542 , only wrote 154800
+I/DeviceTest( 5065): g2 captured: [https://lab.test/ 0 dom, https://lab.test/favicon.ico 0 image, https://lab.test/ 0 doc]
+E/eglCodecCommon( 5065): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5065): glUtilsParamSize: unknow param 0x000085b5
+E/memtrack( 1622): Couldn't load memtrack module
+W/android.os.Debug( 1622): failed to get memory consumption info: -1
+E/memtrack( 1622): Couldn't load memtrack module
+W/android.os.Debug( 1622): failed to get memory consumption info: -1
+W/SessionLifecycleManager( 2596): Handover failed. Creating new session controller.
+W/LocationOracle( 2596): No location history returned by ContextManager
+E/ActivityThread( 2596): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/ErrorReporter( 2596): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2596): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2596): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2596): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2596): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2596): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2596): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2596): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2596): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2596): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2596): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2596): 	... 9 more
+W/DeviceStateChecker( 2596): stopped because hotword detection is stopped but cancel is not called.
+E/PlaceStateUpdater( 2596): Received no places
+E/PlaceStateUpdater( 2596): Received no places
+W/Conscrypt( 1761): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1761): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1761): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/BeaconBle( 1761): Missing BluetoothAdapter [CONTEXT service_id=111 ]
+E/eglCodecCommon( 5065): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5065): glUtilsParamSize: unknow param 0x000085b5
+E/BeaconBle( 1761): Scan couldn't start for Places [CONTEXT service_id=111 ]
+W/Places  ( 1761): BLE failure while scanning - code 5
+W/Conscrypt( 1761): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1761): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1761): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/PlaceStateUpdater( 2596): Received no places
+W/LogUtils( 1761): [Places]: ?: getPlaceInfos (SLS) failure
+W/LogUtils( 1761): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1761): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1761): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1761): 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1761): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1761): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1761): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1761): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1761): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1761): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1761): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1761): 
+W/LogUtils( 1761): [CONTEXT service_id=253 ]
+W/LogUtils( 1761): [Places]: ?: Failed to download inference model weights SLS
+W/LogUtils( 1761): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1761): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1761): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1761): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1761): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1761): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1761): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1761): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1761): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1761): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1761): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1761): 
+W/LogUtils( 1761): [CONTEXT service_id=253 ]
+W/PlacesLogger( 1761): [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+W/WindowManager( 1622): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@cd941d5
+I/ActivityManager( 1622): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: finished inst
+I/ActivityManager( 1622): Killing 5065:com.khalsatorrent.cs3builder/u0a77 (adj 0): stop com.khalsatorrent.cs3builder
+I/ActivityManager( 1622): Killing 5097:com.android.chrome:sandboxed_process0/u0a77i1 (adj 0): isolated not needed
+W/Binder  ( 1622): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1622): java.lang.Throwable
+W/Binder  ( 1622): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1622): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1622): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+E/KernelCpuSpeedReader( 1622): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/KernelUidCpuFreqTimeReader( 1622): Failed to read /proc/uid_time_in_state: java.io.FileNotFoundException: /proc/uid_time_in_state (No such file or directory)
