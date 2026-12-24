@@ -1,0 +1,6 @@
+PASS c1_everyMenuEntry
+PASS c2_picker
+PASS c3_console
+PASS c4_longPressAndDownload
+PASS c5_fullscreenVideo
+PASS c6_pageDialogs

@@ -1,0 +1,332 @@
+--------- beginning of main
+W/app_process( 7313): Unexpected CPU variant for x86: x86_64.
+W/app_process( 7313): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+W/libc    ( 7313): Access denied finding property "ro.product.name_for_attestation"
+W/libc    ( 7313): Access denied finding property "ro.product.brand_for_attestation"
+W/libc    ( 7313): Access denied finding property "ro.product.model_for_attestation"
+W/main    ( 7313): type=1400 audit(0.0:78): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+--------- beginning of system
+I/ActivityManager(  520): Force stopping com.khalsatorrent.cs3builder appid=10192 user=0: start instr
+W/main    ( 7313): type=1400 audit(0.0:79): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+W/main    ( 7313): type=1400 audit(0.0:80): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+I/ActivityManager(  520): Start proc 7325:com.khalsatorrent.cs3builder/u0a192 for added application com.khalsatorrent.cs3builder
+W/rent.cs3builder( 7325): Unexpected CPU variant for x86: x86_64.
+W/rent.cs3builder( 7325): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+W/rent.cs3builder( 7325): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+W/rent.cs3builder( 7325): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*4168958247])
+W/rent.cs3builder( 7325): ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116])
+W/ziparchive( 7325): Unable to open '/data/app/~~gJsK6reMzUuYd7fOGzsMMg==/com.khalsatorrent.cs3builder.test-g7l_9zqIh9K8yX7U_ppoQQ==/base.dm': No such file or directory
+W/ziparchive( 7325): Unable to open '/data/app/~~gJsK6reMzUuYd7fOGzsMMg==/com.khalsatorrent.cs3builder.test-g7l_9zqIh9K8yX7U_ppoQQ==/base.dm': No such file or directory
+W/ziparchive( 7325): Unable to open '/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.dm': No such file or directory
+W/ziparchive( 7325): Unable to open '/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.dm': No such file or directory
+W/rent.cs3builder( 7325): ClassLoaderContext shared library size mismatch. Expected=2, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]#PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}};PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116:/system/framework/android.test.base.jar*836642756:/data/app/~~gJsK6reMzUuYd7fOGzsMMg==/com.khalsatorrent.cs3builder.test-g7l_9zqIh9K8yX7U_ppoQQ==/base.apk*870132460:/data/app/~~gJsK6reMzUuYd7fOGzsMMg==/com.khalsatorrent.cs3builder.test-g7l_9zqIh9K8yX7U_ppoQQ==/base.apk!classes2.dex*2619127012:/data/app/~~gJsK6reMzUuYd7fOGzsMMg==/com.khalsatorrent.cs3builder.test-g7l_9zqIh9K8yX7U_ppoQQ==/base.apk!classes3.dex*128868956:/data/app/~~gJsK6reMzUuYd7fOGzsMMg==/com.khalsatorrent.cs3builder.test-g7l_9zqIh9K8yX7U_ppoQQ==/base.apk!classes4.dex*1501372917:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk*2698085657:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes2.dex*1741271873:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes3.dex*1051782400:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes4.dex*3544323801:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes5.dex*1962135034:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes6.dex*2955603461:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes7.dex*2967143144:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes8.dex*895796187:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes9.dex*108000494:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes10.dex*472697081])
+W/rent.cs3builder( 7325): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]#PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}};PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116:/system/framework/android.test.base.jar*836642756:/data/app/~~gJsK6reMzUuYd7fOGzsMMg==/com.khalsatorrent.cs3builder.test-g7l_9zqIh9K8yX7U_ppoQQ==/base.apk*870132460:/data/app/~~gJsK6reMzUuYd7fOGzsMMg==/com.khalsatorrent.cs3builder.test-g7l_9zqIh9K8yX7U_ppoQQ==/base.apk!classes2.dex*2619127012:/data/app/~~gJsK6reMzUuYd7fOGzsMMg==/com.khalsatorrent.cs3builder.test-g7l_9zqIh9K8yX7U_ppoQQ==/base.apk!classes3.dex*128868956:/data/app/~~gJsK6reMzUuYd7fOGzsMMg==/com.khalsatorrent.cs3builder.test-g7l_9zqIh9K8yX7U_ppoQQ==/base.apk!classes4.dex*1501372917:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk*2698085657:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes2.dex*1741271873:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes3.dex*1051782400:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes4.dex*3544323801:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes5.dex*1962135034:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes6.dex*2955603461:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes7.dex*2967143144:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes8.dex*895796187:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes9.dex*108000494:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes10.dex*472697081])
+W/rent.cs3builder( 7325): ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]#PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}};PCL[/system/framework/android.test.runner.jar*4168958247:/system/framework/android.test.mock.jar*3186112116:/system/framework/android.test.base.jar*836642756:/data/app/~~gJsK6reMzUuYd7fOGzsMMg==/com.khalsatorrent.cs3builder.test-g7l_9zqIh9K8yX7U_ppoQQ==/base.apk*870132460:/data/app/~~gJsK6reMzUuYd7fOGzsMMg==/com.khalsatorrent.cs3builder.test-g7l_9zqIh9K8yX7U_ppoQQ==/base.apk!classes2.dex*2619127012:/data/app/~~gJsK6reMzUuYd7fOGzsMMg==/com.khalsatorrent.cs3builder.test-g7l_9zqIh9K8yX7U_ppoQQ==/base.apk!classes3.dex*128868956:/data/app/~~gJsK6reMzUuYd7fOGzsMMg==/com.khalsatorrent.cs3builder.test-g7l_9zqIh9K8yX7U_ppoQQ==/base.apk!classes4.dex*1501372917:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk*2698085657:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes2.dex*1741271873:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes3.dex*1051782400:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes4.dex*3544323801:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes5.dex*1962135034:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes6.dex*2955603461:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes7.dex*2967143144:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes8.dex*895796187:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes9.dex*108000494:/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.apk!classes10.dex*472697081])
+W/ziparchive( 7325): Unable to open '/data/app/~~gJsK6reMzUuYd7fOGzsMMg==/com.khalsatorrent.cs3builder.test-g7l_9zqIh9K8yX7U_ppoQQ==/base.dm': No such file or directory
+W/ziparchive( 7325): Unable to open '/data/app/~~gJsK6reMzUuYd7fOGzsMMg==/com.khalsatorrent.cs3builder.test-g7l_9zqIh9K8yX7U_ppoQQ==/base.dm': No such file or directory
+W/ziparchive( 7325): Unable to open '/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.dm': No such file or directory
+W/ziparchive( 7325): Unable to open '/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.dm': No such file or directory
+I/ActivityManager(  520): Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 7325
+W/Looper  (  839): Slow dispatch took 44ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@364332e m=0
+W/Looper  (  839): Slow delivery took 32ms wmshell.main h=android.os.Handler c=null m=16
+W/Looper  (  839): Drained
+W/WindowMagnificationMgr(  520): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+W/PageIndicator(  839): Total number of pages invalid: 0. Assuming 1 page.
+E/HwDetectorWithState( 1636): a: 3
+W/WindowMagnificationMgr(  520): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+W/system_server(  520): Long monitor contention with owner appscheduling.default (608) at void com.android.server.job.JobSchedulerService$JobHandler.handleMessage(android.os.Message)(JobSchedulerService.java:3305) waiters=0 in android.app.job.JobInfo com.android.server.job.JobSchedulerService.getPendingJob(int, java.lang.String, int) for 140ms
+W/Looper  (  520): Slow dispatch took 140ms main h=com.android.providers.settings.SettingsProvider$SettingsRegistry$MyHandler c=null m=2
+W/Looper  (  520): Slow dispatch took 115ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=com.android.server.accessibility.AccessibilityManagerService$$ExternalSyntheticLambda21@e1881e9 m=0
+W/Looper  (  520): Slow delivery took 256ms main h=android.os.Handler c=<recycled PooledLambda@b3a7e6e> m=0
+W/Looper  (  839): Slow dispatch took 116ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@293d61d m=0
+W/Looper  (  839): Slow delivery took 73ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.phone.PipController$$ExternalSyntheticLambda1@6ef27fb m=0
+W/Looper  (  520): Drained
+W/PageIndicator(  839): Total number of pages invalid: 0. Assuming 1 page.
+W/Looper  (  839): Drained
+W/rent.cs3builder( 7325): Verification of androidx.fragment.app.Fragment androidx.fragment.app.FragmentManager.findFragment(android.view.View) took 137.053ms (277.26 bytecodes/s) (2088B approximate peak alloc)
+W/rent.cs3builder( 7325): Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (unsupported, reflection, allowed)
+W/rent.cs3builder( 7325): Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+W/ziparchive( 7325): Unable to open '/data/app/~~vwSeijW4Oi4PQiFF7Tp-GQ==/com.google.android.trichromelibrary_567263637-HZahnDj90HwnY1OdAoKi3g==/TrichromeLibrary.dm': No such file or directory
+W/ziparchive( 7325): Unable to open '/data/app/~~vwSeijW4Oi4PQiFF7Tp-GQ==/com.google.android.trichromelibrary_567263637-HZahnDj90HwnY1OdAoKi3g==/TrichromeLibrary.dm': No such file or directory
+W/rent.cs3builder( 7325): Entry not found
+W/rent.cs3builder( 7325): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+W/rent.cs3builder( 7325): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+W/rent.cs3builder( 7325): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+W/rent.cs3builder( 7325): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+W/rent.cs3builder( 7325): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+W/UiDevice( 7325): Active window root not found.
+W/ocessService0:0( 7364): Unexpected CPU variant for x86: x86_64.
+W/ocessService0:0( 7364): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+E/ocessService0:0( 7364): Not starting debugger since process cannot load the jdwp agent.
+I/ActivityManager(  520): Start proc 7364:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {com.khalsatorrent.cs3builder/org.chromium.content.app.SandboxedProcessService0:0}
+W/ProcessStats(  520): Tracking association SourceState{74b0a1c com.google.android.googlequicksearchbox:search/10132 BTop #14719} whose proc state 2 is better than process ProcessState{649279f com.google.android.googlequicksearchbox:interactor/10132 pkg=com.google.android.googlequicksearchbox} proc state 4 (78 skipped)
+I/ActivityManager(  520): Flag disabled. Ignoring finishAttachApplication from uid: 99005. pid: 7364
+W/SystemServiceRegistry( 7364): No service published for: virtualdevice
+W/WindowOnBackDispatcher( 7325): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 7325): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+W/OpenGLRenderer( 7325): Unknown dataspace 0
+W/OpenGLRenderer( 7325): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+W/AccessibilityManagerService(  520):  wait for adding window timeout: 159
+W/ziparchive(  520): Unable to open '/data/app/~~jVZtGbEAAK45yMBaXHfPpw==/com.khalsatorrent.cs3builder-qvJ_BNdpD9KE_pIU5aR0eA==/base.dm': No such file or directory
+W/WindowOnBackDispatcher(  839): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@fe81f65
+W/InputManager-JNI(  520): Input channel object '117b296 Splash Screen com.khalsatorrent.cs3builder (client)' was disposed without first being removed with the input manager!
+E/TaskPersister(  520): File error accessing recents directory (directory doesn't exist?).
+W/FillResponseEventLogger(  520): Shouldn't be logging AutofillFillRequestReported again for same event
+W/PresentationStatsEventLogger(  520): Shouldn't be logging AutofillPresentationEventReported again for same event
+W/AutofillInlineSuggestionsRequestSession(  520): Never received an InlineSuggestionsRequest from the IME for 1073741824@53147591
+W/cr_media( 7325): BLUETOOTH_CONNECT permission is missing.
+W/cr_media( 7325): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+W/SystemServiceRegistry( 7364): No service published for: uimode
+W/WindowOnBackDispatcher(  839): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@37acec
+W/InputManager-JNI(  520): Input channel object '3141324 Toast (client)' was disposed without first being removed with the input manager!
+W/NotificationService(  520): Toast already killed. pkg=com.khalsatorrent.cs3builder token=android.os.BinderProxy@1c945b4
+E/chromium( 7364): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+E/chromium( 7364): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+W/OpenGLRenderer( 7313): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+W/WindowOnBackDispatcher( 7325): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@4c5970d
+W/InputManager-JNI(  520): Input channel object '73ff552 com.khalsatorrent.cs3builder/com.khalsatorrent.cs3builder.MainActivity (client)' was disposed without first being removed with the input manager!
+W/InputEventReceiver( 7325): Attempted to finish an input event but the input event receiver has already been disposed.
+W/InteractionController( 7325): Timed out waiting 1000ms for command and events.
+I/chromium( 7325): [INFO:CONSOLE(1)] "File chooser dialog can only be shown with a user activation.", source:  (1)
+W/System  ( 7313): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+W/System  ( 7313): java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+W/System  ( 7313): 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+W/System  ( 7313): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+W/System  ( 7313): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+W/System  ( 7313): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+W/System  ( 7313): java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+W/System  ( 7313): 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+W/System  ( 7313): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+W/System  ( 7313): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+W/rent.cs3builder( 7325): Accessing hidden method Landroid/view/MotionEvent;->setDisplayId(I)V (blocked,test-api, reflection, allowed)
+W/rent.cs3builder( 7325): Accessing hidden method Landroid/view/MotionEvent;->getEventTimeNano()J (unsupported, reflection, allowed)
+W/GestureController( 7325): Gestures took longer than expected (66ms >> 16ms), device might be in a busy state.
+E/Transition(  520): Trying to add a ready-group twice: Display{#0 state=ON size=1080x2340 ROTATION_0}
+I/ActivityManager(  520): Start proc 7441:com.google.android.providers.media.module:PhotoPicker/u0a175 for next-top-activity {com.google.android.providers.media.module/com.android.providers.media.photopicker.PhotoPickerGetContentActivity}
+W/ule:PhotoPicker( 7441): Unexpected CPU variant for x86: x86_64.
+W/ule:PhotoPicker( 7441): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+E/ule:PhotoPicker( 7441): Not starting debugger since process cannot load the jdwp agent.
+I/ActivityManager(  520): Flag disabled. Ignoring finishAttachApplication from uid: 10175. pid: 7441
+I/ActivityManager(  520): Start proc 7474:com.google.android.apps.docs/u0a153 for content provider {com.google.android.apps.docs/com.google.android.apps.docs.common.storagebackend.StorageBackendContentProvider}
+W/droid.apps.docs( 7474): Unexpected CPU variant for x86: x86_64.
+W/droid.apps.docs( 7474): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+E/droid.apps.docs( 7474): Not starting debugger since process cannot load the jdwp agent.
+W/droid.apps.docs( 7474): Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (max-target-o, reflection, denied)
+W/droid.apps.docs( 7474): Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+W/droid.apps.docs( 7474): Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+W/Primes  ( 7474): Primes not initialized, returning default (no-op) Primes instance which will ignore all calls. Please call Primes.initialize(...) before using any Primes API.
+W/Primes  ( 7474): qci: FULL
+W/Primes  ( 7474): 	at nkq.a(PG:1)
+W/Primes  ( 7474): 	at gkz.cU(PG:14)
+W/Primes  ( 7474): 	at rwm.cU(PG:1)
+W/Primes  ( 7474): 	at eqf.cU(PG:17)
+W/Primes  ( 7474): 	at rwm.cU(PG:1)
+W/Primes  ( 7474): 	at gdq.cU(PG:67)
+W/Primes  ( 7474): 	at rwm.cU(PG:1)
+W/Primes  ( 7474): 	at igo.provideInitializers(PG:9)
+W/Primes  ( 7474): 	at com.google.android.apps.docs.drive.inject.corecomponentfactory.CoreComponentFactoryImpl.getSingletonComponent(PG:4)
+W/Primes  ( 7474): 	at emc.onCreate(PG:10)
+W/Primes  ( 7474): 	at com.google.android.apps.docs.drive.DriveApplication.onCreate(PG:45)
+W/Primes  ( 7474): 	at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1316)
+W/Primes  ( 7474): 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6998)
+W/Primes  ( 7474): 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+W/Primes  ( 7474): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2236)
+W/Primes  ( 7474): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+W/Primes  ( 7474): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/Primes  ( 7474): 	at android.os.Looper.loop(Looper.java:294)
+W/Primes  ( 7474): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+W/Primes  ( 7474): 	at java.lang.reflect.Method.invoke(Native Method)
+W/Primes  ( 7474): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+W/Primes  ( 7474): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/CacheStorage( 7474): cache doesn't exist
+E/DocsApplication( 7474): from onCreate Completable for sending summary about blocked SyncRequests
+E/DocsApplication( 7474): java.lang.IllegalStateException
+E/DocsApplication( 7474): 	at eye.h(PG:7)
+E/DocsApplication( 7474): 	at emc.lambda$onCreate$4$com-google-android-apps-docs-DocsApplication(PG:36)
+E/DocsApplication( 7474): 	at dyd.run(PG:1)
+E/DocsApplication( 7474): 	at tbt.d(PG:3)
+E/DocsApplication( 7474): 	at szc.e(PG:1)
+E/DocsApplication( 7474): 	at tcc$a.run(PG:1)
+E/DocsApplication( 7474): 	at szn$a.run(PG:2)
+E/DocsApplication( 7474): 	at tgf.run(PG:2)
+E/DocsApplication( 7474): 	at tgf.call(PG:1)
+E/DocsApplication( 7474): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+E/DocsApplication( 7474): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+E/DocsApplication( 7474): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/DocsApplication( 7474): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/DocsApplication( 7474): 	at java.lang.Thread.run(Thread.java:1012)
+W/NativeCrashHandlerImpl( 7474): unable to load native_crash_handler_jni
+W/NativeCrashHandlerImpl( 7474): java.lang.UnsatisfiedLinkError: dlopen failed: library "libnative_crash_handler_jni.so" not found
+W/NativeCrashHandlerImpl( 7474): 	at java.lang.Runtime.loadLibrary0(Runtime.java:1082)
+W/NativeCrashHandlerImpl( 7474): 	at java.lang.Runtime.loadLibrary0(Runtime.java:1003)
+W/NativeCrashHandlerImpl( 7474): 	at java.lang.System.loadLibrary(System.java:1661)
+W/NativeCrashHandlerImpl( 7474): 	at com.google.android.libraries.performance.primes.metrics.crash.NativeCrashHandlerImpl.b(PG:2)
+W/NativeCrashHandlerImpl( 7474): 	at nnf.run(Unknown Source:4)
+W/NativeCrashHandlerImpl( 7474): 	at java.lang.Thread.run(Thread.java:1012)
+I/ActivityManager(  520): Flag disabled. Ignoring finishAttachApplication from uid: 10153. pid: 7474
+E/oid.documentsui( 3230): No package ID ff found for resource ID 0xffffffff.
+W/SelectionTracker( 3230): Setting gestureTooltypes is likely to result in unexpected behavior.
+E/oid.documentsui( 3230): No package ID ff found for resource ID 0xffffffff.
+W/RefreshTask( 3230): Failed to refresh
+W/RefreshTask( 3230): java.lang.NullPointerException: name
+W/RefreshTask( 3230): 	at java.util.Objects.requireNonNull(Objects.java:232)
+W/RefreshTask( 3230): 	at android.content.ContentResolver.acquireUnstableContentProviderClient(ContentResolver.java:2645)
+W/RefreshTask( 3230): 	at com.android.documentsui.DocumentsApplication.acquireUnstableProviderOrThrow(DocumentsApplication.java:86)
+W/RefreshTask( 3230): 	at com.android.documentsui.RefreshTask.run(RefreshTask.java:108)
+W/RefreshTask( 3230): 	at com.android.documentsui.RefreshTask.run(RefreshTask.java:43)
+W/RefreshTask( 3230): 	at com.android.documentsui.base.CheckedTask.doInBackground(CheckedTask.java:65)
+W/RefreshTask( 3230): 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+W/RefreshTask( 3230): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+W/RefreshTask( 3230): 	at com.android.documentsui.ProviderExecutor.run(ProviderExecutor.java:104)
+W/OpenGLRenderer( 3230): Unknown dataspace 0
+W/SystemServiceRegistry( 5209): No service published for: persistent_data_block
+W/AsyncTask( 3230): Exceeded ThreadPoolExecutor pool size
+W/AsyncTask( 3230): Exceeded ThreadPoolExecutor pool size
+W/AsyncTask( 3230): Exceeded ThreadPoolExecutor pool size
+W/AsyncTask( 3230): Exceeded ThreadPoolExecutor pool size
+W/AsyncTask( 3230): Exceeded ThreadPoolExecutor pool size
+W/AsyncTask( 3230): Exceeded ThreadPoolExecutor pool size
+W/AsyncTask( 3230): Exceeded ThreadPoolExecutor pool size
+W/AsyncTask( 3230): Exceeded ThreadPoolExecutor pool size
+W/AsyncTask( 3230): Exceeded ThreadPoolExecutor pool size
+W/AsyncTask( 3230): Exceeded ThreadPoolExecutor pool size
+W/AsyncTask( 3230): Exceeded ThreadPoolExecutor pool size
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.drive.directsharing.ChooserTargetService
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.drive.directsharing.ChooserTargetService
+E/oid.documentsui( 3230): No package ID ff found for resource ID 0xffffffff.
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.shared.documentcreation.WidgetDocumentCreatorActivity
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.shared.documentcreation.WidgetDocumentCreatorActivity
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.shared.documentcreation.ExternalDocumentCreatorActivity
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.shared.documentcreation.ExternalDocumentCreatorActivity
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.shared.widgets.NewDocumentWidgetActivity
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.shared.widgets.NewDocumentWidgetActivity
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.shared.export.FileContentProvider
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.shared.export.FileContentProvider
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.shared.copypaste.AndroidClipboardContentProvider
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.shared.copypaste.AndroidClipboardContentProvider
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.shared.copypaste.AndroidImageContentProvider
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.shared.copypaste.AndroidImageContentProvider
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.shared.inserttool.clipboard.InsertToolClipboardContentProvider
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.shared.inserttool.clipboard.InsertToolClipboardContentProvider
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.shared.inserttool.clipboard.InsertToolImageContentProvider
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.shared.inserttool.clipboard.InsertToolImageContentProvider
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.kix.conversion.KixOnlineImportActivity
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.kix.conversion.KixOnlineImportActivity
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.ritz.conversion.RitzOnlineImportActivity
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.ritz.conversion.RitzOnlineImportActivity
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.punch.conversion.PunchOnlineImportActivity
+W/gkg     ( 7474): (Possibly expected) - Error changing state for com.google.android.apps.docs.editors.punch.conversion.PunchOnlineImportActivity
+W/ServiceManagerCppClient(  400): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10099 pid=3230
+W/ServiceManagerCppClient(  400): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10099 pid=0
+W/ServiceManagerCppClient(  400): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10099 pid=3230
+W/ServiceManagerCppClient(  400): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10099 pid=3230
+W/ServiceManagerCppClient(  400): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10099 pid=0
+W/OpenGLRenderer( 3230): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+W/ServiceManagerCppClient(  520): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10099 pid=0
+W/ServiceManagerCppClient(  520): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10099 pid=0
+W/ServiceManagerCppClient(  520): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10099 pid=0
+E/oid.documentsui( 3230): No package ID ff found for resource ID 0xffffffff.
+E/oid.documentsui( 3230): No package ID ff found for resource ID 0xffffffff.
+E/OpenGLRenderer(  839): Unable to match the desired swap behavior.
+E/oid.documentsui( 3230): No package ID ff found for resource ID 0xffffffff.
+W/Looper  (  520): Slow dispatch took 140ms android.perm h=android.os.Handler c=com.android.internal.infra.ServiceConnector$Impl$$ExternalSyntheticLambda2@76b2691 m=0
+E/oid.documentsui( 3230): No package ID ff found for resource ID 0xffffffff.
+E/OpenGLRenderer(  839): Unable to match the desired swap behavior.
+W/Looper  (  839): Slow dispatch took 373ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@f54329b m=0
+W/Looper  (  839): Slow delivery took 335ms wmshell.main h=android.os.Handler c=null m=19
+W/Looper  (  839): Drained
+E/RoleControllerServiceImpl(  840): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+E/RoleControllerServiceImpl(  840): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+W/Role    (  840): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+W/Looper  (  839): Slow dispatch took 45ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@864c376 m=0
+E/system_server(  520): No package ID 7f found for resource ID 0x7f080305.
+E/system_server(  520): No package ID 7f found for resource ID 0x7f130689.
+E/system_server(  520): No package ID 7f found for resource ID 0x7f130689.
+E/system_server(  520): No package ID 7f found for resource ID 0x7f080301.
+E/system_server(  520): No package ID 7f found for resource ID 0x7f130687.
+E/system_server(  520): No package ID 7f found for resource ID 0x7f130687.
+E/system_server(  520): No package ID 7f found for resource ID 0x7f080303.
+E/system_server(  520): No package ID 7f found for resource ID 0x7f130688.
+E/system_server(  520): No package ID 7f found for resource ID 0x7f130688.
+W/ShortcutService(  520): Invalid tag 'capability' found at depth 2
+E/ShortcutService(  520): Ignoring excessive intent tag.
+W/ShortcutService(  520): Invalid tag 'parameter' found at depth 4
+W/ShortcutService(  520): Invalid tag 'capability' found at depth 2
+W/ShortcutService(  520): Invalid tag 'slice' found at depth 3
+W/ShortcutService(  520): Invalid tag 'url-template' found at depth 4
+W/ProcessStats(  520): Tracking association SourceState{45a37d com.google.android.gms.persistent/10131 BTop #14791} whose proc state 2 is better than process ProcessState{b271e4a com.google.android.gms/10131 pkg=com.google.android.gms} proc state 9 (25 skipped)
+W/ChimeraUtils( 5209): Module com.google.android.gms.nearby_en missing resource null(0)
+W/ChimeraUtils( 5209): Module com.google.android.gms.nearby_en missing resource null(0)
+W/System  ( 3434): A resource failed to call release. 
+W/System  ( 3434): A resource failed to call release. 
+W/System  ( 3434): A resource failed to call release. 
+W/System  ( 3434): A resource failed to call release. 
+W/System  ( 3434): A resource failed to call release. 
+W/System  ( 3434): A resource failed to call release. 
+W/System  ( 3434): A resource failed to call release. 
+W/System  ( 3434): A resource failed to call release. 
+W/System  ( 3434): A resource failed to call release. 
+W/AccessibilityManagerService(  520):  wait for adding window timeout: 159
+I/DeviceTest( 7325): c6 after choosing a file: com.google.android.documentsui
+W/WindowOnBackDispatcher( 7325): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 7325): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+E/OpenGLRenderer(  839): Unable to match the desired swap behavior.
+E/OpenGLRenderer(  839): Unable to match the desired swap behavior.
+W/Looper  (  839): Slow dispatch took 166ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@e62f88b m=0
+W/WindowOnBackDispatcher( 3230): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@4d16b77
+W/InputManager-JNI(  520): Input channel object 'e0793f8 com.google.android.documentsui/com.android.documentsui.picker.PickActivity (client)' was disposed without first being removed with the input manager!
+W/AppSearchIcing(  520): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+W/AccessibilityManagerService(  520):  wait for adding window timeout: 148
+W/PresentationStatsEventLogger(  520): Shouldn't be logging AutofillPresentationEventReported again for same event
+W/FillResponseEventLogger(  520): Shouldn't be logging AutofillFillRequestReported again for same event
+W/PresentationStatsEventLogger(  520): Shouldn't be logging AutofillPresentationEventReported again for same event
+W/AutofillInlineSuggestionsRequestSession(  520): Never received an InlineSuggestionsRequest from the IME for 1073741824@1430449634
+W/WindowOnBackDispatcher( 7325): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@e5232fc
+W/WindowMagnificationMgr(  520): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+W/DynamiteModule( 7474): Local module descriptor class for com.google.android.gms.providerinstaller.dynamite not found.
+I/ActivityManager(  520): Force stopping com.khalsatorrent.cs3builder appid=10192 user=0: finished inst
+W/Looper  (  839): Slow dispatch took 83ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@d76e51a m=0
+E/ActivityManager(  520): Unable to freeze binder for 7325: -11
+I/ActivityManager(  520): Killing 7325:com.khalsatorrent.cs3builder/u0a192 (adj 0): stop com.khalsatorrent.cs3builder due to finished inst
+I/ActivityManager(  520): Killing 7364:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i5 (adj 0): isolated not needed
+W/ActivityTaskManager(  520): Force removing ActivityRecord{4e7816c u0 com.khalsatorrent.cs3builder/.MainActivity t13 f}}: app died, no saved state
+W/InputManager-JNI(  520): Input channel object '241e519 com.khalsatorrent.cs3builder/com.khalsatorrent.cs3builder.MainActivity (client)' was disposed without first being removed with the input manager!
+W/WindowManager(  520): Failed looking up window session=Session{ff86692 7325:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.WindowManagerService.removeWindow:1974 com.android.server.wm.Session.remove:231 
+W/Looper  (  520): Slow dispatch took 125ms main h=com.android.server.notification.NotificationManagerService$WorkerHandler c=null m=7
+W/PageIndicator(  839): Total number of pages invalid: 0. Assuming 1 page.
+W/system_server(  520): Long monitor contention with owner binder:520_1E (2357) at void com.android.server.am.ActivityManagerService.finishInstrumentation(android.app.IApplicationThread, int, android.os.Bundle)(ActivityManagerService.java:15919) waiters=0 in android.content.Intent com.android.server.am.ActivityManagerService.registerReceiverWithFeature(android.app.IApplicationThread, java.lang.String, java.lang.String, java.lang.String, android.content.IIntentReceiver, android.content.IntentFilter, java.lang.String, int, int) for 123ms
+W/system_server(  520): Long monitor contention with owner binder:520_1E (2357) at void com.android.server.am.ActivityManagerService.finishInstrumentation(android.app.IApplicationThread, int, android.os.Bundle)(ActivityManagerService.java:15919) waiters=2 in boolean com.android.server.am.BroadcastQueueModernImpl.lambda$new$0(android.os.Message) for 122ms
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/hbox:interactor( 1636): Long monitor contention with owner Lite Thread #0 (2262) at com.google.common.util.concurrent.cw com.google.android.apps.gsa.nga.engine.v.a.p.b(com.google.android.apps.gsa.nga.engine.h.d, j$.util.function.Supplier)(PG:23) waiters=0 in void com.google.android.apps.gsa.nga.engine.v.a.i.run() for 269ms
+W/ActivityManager(  520): setHasOverlayUi called on unknown pid: 7325
+W/AccessibilityManagerService(  520):  wait for adding window timeout: 159
+W/Looper  (  839): Slow delivery took 87ms wmshell.main h=android.os.Handler c=null m=11

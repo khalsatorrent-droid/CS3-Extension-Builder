@@ -1,0 +1,500 @@
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 6014): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+W/UiDevice( 6014): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+W/UiDevice( 6014): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 6014): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+W/UiDevice( 6014): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+W/UiDevice( 6014): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+W/UiDevice( 6014): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+W/UiDevice( 6014): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+W/UiDevice( 6014): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+W/A       ( 1729): [Download] response code: 400
+W/UiObject2( 6014): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@3101ac; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 1518 - 1036, 1577); boundsInWindow: Rect(310, 1518 - 1036, 1577); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Show cookies for this site; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/title; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+W/GestureController( 6014): Gestures took longer than expected (75ms >> 16ms), device might be in a busy state.
+W/WindowOnBackDispatcher( 6014): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@676d47
+W/InputManager-JNI(  520): Input channel object '159b732 PopupWindow:591e56b (client)' was disposed without first being removed with the input manager!
+W/System  ( 6001): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+W/System  ( 6001): java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+W/System  ( 6001): 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+W/System  ( 6001): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+W/System  ( 6001): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+W/System  ( 6001): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+W/System  ( 6001): java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+W/System  ( 6001): 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+W/System  ( 6001): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+W/System  ( 6001): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+W/WindowOnBackDispatcher( 6014): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@5ecc17c
+W/InputManager-JNI(  520): Input channel object '2e38c20 com.khalsatorrent.cs3builder/com.khalsatorrent.cs3builder.MainActivity (client)' was disposed without first being removed with the input manager!
+W/InputEventReceiver( 6014): Attempted to finish an input event but the input event receiver has already been disposed.
+W/InteractionController( 6014): Timed out waiting 1000ms for command and events.
+W/Settings( 2863): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+W/Settings( 2863): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+W/GestureController( 6014): Gestures took longer than expected (56ms >> 16ms), device might be in a busy state.
+W/UiDevice( 6014): Timed out waiting 1000ms on the condition.
+W/UiDevice( 6014): java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms among: [EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 324250; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 0; ToIndex: 15; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 324391; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 1; ToIndex: 17; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_VIEW_SCROLLED; EventTime: 324391; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 1; ToIndex: 17; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: 0; ScrollDeltaY: 0; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 324738; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 4; ToIndex: 20; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_VIEW_SCROLLED; EventTime: 324738; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 4; ToIndex: 20; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: 0; ScrollDeltaY: 0; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 324838; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 6; ToIndex: 22; ScrollX
+W/UiDevice( 6014): : 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_VIEW_SCROLLED; EventTime: 324843; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 6; ToIndex: 22; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: 0; ScrollDeltaY: 0; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0]
+W/UiDevice( 6014): 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:1071)
+W/UiDevice( 6014): 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:220)
+W/UiDevice( 6014): 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:98)
+W/UiDevice( 6014): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:775)
+W/UiDevice( 6014): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:739)
+W/UiDevice( 6014): 	at com.khalsatorrent.cs3builder.Phone.menu(Phone.kt:140)
+W/UiDevice( 6014): 	at com.khalsatorrent.cs3builder.DeviceTest.c1_everyMenuEntry(DeviceTest.kt:282)
+W/UiDevice( 6014): 	at java.lang.reflect.Method.invoke(Native Method)
+W/UiDevice( 6014): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+W/UiDevice( 6014): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+W/UiDevice( 6014): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+W/UiDevice( 6014): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 6014): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+W/UiDevice( 6014): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+W/UiDevice( 6014): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 6014): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+W/UiDevice( 6014): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+W/UiDevice( 6014): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 6014): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+W/UiDevice( 6014): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+W/UiDevice( 6014): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+W/UiDevice( 6014): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+W/UiDevice( 6014): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+W/UiDevice( 6014): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+W/UiObject2( 6014): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@33b829; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 1914 - 1036, 1973); boundsInWindow: Rect(310, 1914 - 1036, 1973); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Saved selector picks; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/title; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+W/GestureController( 6014): Gestures took longer than expected (35ms >> 16ms), device might be in a busy state.
+W/WindowOnBackDispatcher( 6014): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@31b84ca
+W/InputManager-JNI(  520): Input channel object '10bdeac PopupWindow:1f67abe (client)' was disposed without first being removed with the input manager!
+W/GestureController( 6014): Gestures took longer than expected (60ms >> 16ms), device might be in a busy state.
+W/WindowOnBackDispatcher(  839): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@9c7adda
+W/InputManager-JNI(  520): Input channel object 'e522ba Toast (client)' was disposed without first being removed with the input manager!
+W/NotificationService(  520): Toast already killed. pkg=com.khalsatorrent.cs3builder token=android.os.BinderProxy@4be50d1
+W/PageIndicator(  839): Total number of pages invalid: 0. Assuming 1 page.
+W/JavaBinder(  520): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.input.InputManagerService$$ExternalSyntheticLambda7
+W/UiDevice( 6014): Timed out waiting 1000ms on the condition.
+W/UiDevice( 6014): java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms among: [EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 330789; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 0; ToIndex: 15; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 330952; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 2; ToIndex: 18; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_VIEW_SCROLLED; EventTime: 330952; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 2; ToIndex: 18; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: 0; ScrollDeltaY: 0; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 331195; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 6; ToIndex: 22; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_VIEW_SCROLLED; EventTime: 331196; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 6; ToIndex: 22; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: 0; ScrollDeltaY: 0; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 331295; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 6; ToIndex: 22; ScrollX
+W/UiDevice( 6014): : 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_VIEW_SCROLLED; EventTime: 331325; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 6; ToIndex: 22; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: 0; ScrollDeltaY: 0; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 331522; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 6; ToIndex: 22; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 331656; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 6; ToIndex: 22; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_VIEW_SCROLLED; EventTime: 331657; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 6; ToIndex: 22; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: 0; ScrollDeltaY: 0; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 331822; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 6; ToIndex: 22; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_VIEW_SCROLLED; EventTime: 331822; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeTe
+W/UiDevice( 6014): xt: null; FromIndex: 6; ToIndex: 22; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: 0; ScrollDeltaY: 0; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0]
+W/UiDevice( 6014): 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:1071)
+W/UiDevice( 6014): 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:220)
+W/UiDevice( 6014): 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:98)
+W/UiDevice( 6014): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:775)
+W/UiDevice( 6014): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:739)
+W/UiDevice( 6014): 	at com.khalsatorrent.cs3builder.Phone.menu(Phone.kt:140)
+W/UiDevice( 6014): 	at com.khalsatorrent.cs3builder.DeviceTest.c1_everyMenuEntry(DeviceTest.kt:282)
+W/UiDevice( 6014): 	at java.lang.reflect.Method.invoke(Native Method)
+W/UiDevice( 6014): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+W/UiDevice( 6014): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+W/UiDevice( 6014): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+W/UiDevice( 6014): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 6014): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+W/UiDevice( 6014): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+W/UiDevice( 6014): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 6014): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+W/UiDevice( 6014): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+W/UiDevice( 6014): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 6014): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+W/UiDevice( 6014): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+W/UiDevice( 6014): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+W/UiDevice( 6014): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+W/UiDevice( 6014): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+W/UiDevice( 6014): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+W/ProcessStats(  520): Tracking association SourceState{45a37d com.google.android.gms.persistent/10131 BFgs #13664} whose proc state 4 is better than process ProcessState{b271e4a com.google.android.gms/10131 pkg=com.google.android.gms} proc state 9 (0 skipped)
+W/UiObject2( 6014): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@3567de; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 1782 - 1036, 1841); boundsInWindow: Rect(310, 1782 - 1036, 1841); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Forward; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/title; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+W/GestureController( 6014): Gestures took longer than expected (53ms >> 16ms), device might be in a busy state.
+W/WindowOnBackDispatcher( 6014): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@576bcb0
+W/InputManager-JNI(  520): Input channel object '7aa56e3 PopupWindow:599e044 (client)' was disposed without first being removed with the input manager!
+W/GestureController( 6014): Gestures took longer than expected (62ms >> 16ms), device might be in a busy state.
+W/WindowOnBackDispatcher(  839): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@af9ac54
+W/InputManager-JNI(  520): Input channel object '196a822 Toast (client)' was disposed without first being removed with the input manager!
+W/NotificationService(  520): Toast already killed. pkg=com.khalsatorrent.cs3builder token=android.os.BinderProxy@faccb56
+W/UiObject2( 6014): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@37cbc3; boundsInParent: Rect(0, 0 - 594, 59); boundsInScreen: Rect(310, 1665 - 904, 1724); boundsInWindow: Rect(310, 1665 - 904, 1724); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Pause capture; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/title; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+W/GestureController( 6014): Gestures took longer than expected (54ms >> 16ms), device might be in a busy state.
+W/WindowOnBackDispatcher( 6014): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@8d6574
+W/InputManager-JNI(  520): Input channel object '30ab400 PopupWindow:f14e961 (client)' was disposed without first being removed with the input manager!
+W/GestureController( 6014): Gestures took longer than expected (70ms >> 16ms), device might be in a busy state.
+W/UiObject2( 6014): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@399d40; boundsInParent: Rect(0, 0 - 594, 59); boundsInScreen: Rect(310, 1665 - 904, 1724); boundsInWindow: Rect(310, 1665 - 904, 1724); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Pause capture; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/title; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+W/GestureController( 6014): Gestures took longer than expected (54ms >> 16ms), device might be in a busy state.
+W/WindowOnBackDispatcher( 6014): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b1a0a31
+W/InputManager-JNI(  520): Input channel object 'e64dc5c PopupWindow:353be4a (client)' was disposed without first being removed with the input manager!
+W/GestureController( 6014): Gestures took longer than expected (86ms >> 16ms), device might be in a busy state.
+E/WifiStaIfaceAidlImpl(  520): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+W/UiDevice( 6014): Timed out waiting 1000ms on the condition.
+W/UiDevice( 6014): java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms among: [EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 342167; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 0; ToIndex: 15; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 342345; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 2; ToIndex: 18; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_VIEW_SCROLLED; EventTime: 342346; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 2; ToIndex: 18; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: 0; ScrollDeltaY: 0; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 342602; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 6; ToIndex: 22; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_VIEW_SCROLLED; EventTime: 342602; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 6; ToIndex: 22; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: 0; ScrollDeltaY: 0; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0]
+W/UiDevice( 6014): 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:1071)
+W/UiDevice( 6014): 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:220)
+W/UiDevice( 6014): 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:98)
+W/UiDevice( 6014): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:775)
+W/UiDevice( 6014): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:739)
+W/UiDevice( 6014): 	at com.khalsatorrent.cs3builder.Phone.menu(Phone.kt:140)
+W/UiDevice( 6014): 	at com.khalsatorrent.cs3builder.DeviceTest.c1_everyMenuEntry(DeviceTest.kt:282)
+W/UiDevice( 6014): 	at java.lang.reflect.Method.invoke(Native Method)
+W/UiDevice( 6014): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+W/UiDevice( 6014): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+W/UiDevice( 6014): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+W/UiDevice( 6014): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 6014): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+W/UiDevice( 6014): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+W/UiDevice( 6014): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 6014): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+W/UiDevice( 6014): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+W/UiDevice( 6014): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 6014): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+W/UiDevice( 6014): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+W/UiDevice( 6014): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+W/UiDevice( 6014): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+W/UiDevice( 6014): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+W/UiDevice( 6014): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+W/UiObject2( 6014): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@3b6ebd; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 2178 - 1036, 2237); boundsInWindow: Rect(310, 2178 - 1036, 2237); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Clear cookies & site data; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/title; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+W/GestureController( 6014): Gestures took longer than expected (62ms >> 16ms), device might be in a busy state.
+W/WindowOnBackDispatcher( 6014): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@23e3b24
+W/InputManager-JNI(  520): Input channel object '485ed78 PopupWindow:5c29f78 (client)' was disposed without first being removed with the input manager!
+W/WindowOnBackDispatcher( 6014): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@d5bfdeb
+W/InputManager-JNI(  520): Input channel object '241c489 com.khalsatorrent.cs3builder/com.khalsatorrent.cs3builder.MainActivity (client)' was disposed without first being removed with the input manager!
+W/InputEventReceiver( 6014): Attempted to finish an input event but the input event receiver has already been disposed.
+W/InteractionController( 6014): Timed out waiting 1000ms for command and events.
+W/JobService( 2863): onNetworkChanged() not implemented in com.android.voicemail.impl.scheduling.TaskSchedulerJobService. Must override in a subclass.
+W/GestureController( 6014): Gestures took longer than expected (64ms >> 16ms), device might be in a busy state.
+E/GnssPsdsDownloader(  520): No Long-Term PSDS servers were specified in the GnssConfiguration
+W/UiObject2( 6014): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@3ce9e4; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 741 - 1036, 800); boundsInWindow: Rect(310, 741 - 1036, 800); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: 📤 Share page; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/title; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+W/GestureController( 6014): Gestures took longer than expected (58ms >> 16ms), device might be in a busy state.
+E/Transition(  520): Trying to add a ready-group twice: Display{#0 state=ON size=1080x2340 ROTATION_0}
+I/ActivityManager(  520): Start proc 6387:com.android.intentresolver/u0a92 for next-top-activity {com.android.intentresolver/com.android.intentresolver.ChooserActivity}
+W/WindowOnBackDispatcher( 6014): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@9964766
+W/.intentresolver( 6387): Unexpected CPU variant for x86: x86_64.
+W/.intentresolver( 6387): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+E/.intentresolver( 6387): Not starting debugger since process cannot load the jdwp agent.
+W/InputManager-JNI(  520): Input channel object 'dab9e8f PopupWindow:a110ccb (client)' was disposed without first being removed with the input manager!
+W/JobScheduler(  520): Job didn't exist in JobStore: 6a1e572 #u0a128/4 com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+W/TapAndPay( 5209): NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+W/TapAndPay( 5209): java.lang.NullPointerException: NfcAdapter is null
+W/TapAndPay( 5209): 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+W/TapAndPay( 5209): 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+W/TapAndPay( 5209): 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+W/TapAndPay( 5209): 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+W/TapAndPay( 5209): 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+W/TapAndPay( 5209): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+W/TapAndPay( 5209): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+W/TapAndPay( 5209): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+W/TapAndPay( 5209): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/TapAndPay( 5209): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/TapAndPay( 5209): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+W/TapAndPay( 5209): 	at java.lang.Thread.run(Thread.java:1012)
+I/ActivityManager(  520): Flag disabled. Ignoring finishAttachApplication from uid: 10092. pid: 6387
+W/ProcessStats(  520): Tracking association SourceState{a0cdc14 com.google.android.gms.persistent/10131 BFgs #13701} whose proc state 4 is better than process ProcessState{87cf9d com.google.android.gms.unstable/10131 pkg=com.google.android.gms} proc state 14 (71 skipped)
+W/ChooserActivity( 6387): Ignoring intent's EXTRA_TITLE, deprecated in P. You may wish to set a preview title by using EXTRA_TITLE property of the wrapped EXTRA_INTENT.
+W/libc    ( 3341): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 3341): Access denied finding property "service.adb.tls.port"
+W/binder:3341_A( 3341): type=1400 audit(0.0:64): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+W/binder:3341_A( 3341): type=1400 audit(0.0:65): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+W/OpenGLRenderer( 6387): Unknown dataspace 0
+W/System  ( 6001): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+W/System  ( 6001): java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+W/System  ( 6001): 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+W/System  ( 6001): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+W/System  ( 6001): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+W/System  ( 6001): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+W/System  ( 6001): java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+W/System  ( 6001): 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+W/System  ( 6001): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+W/System  ( 6001): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+W/ServiceManagerCppClient(  400): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10092 pid=0
+W/ServiceManagerCppClient(  400): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10092 pid=0
+W/ServiceManagerCppClient(  400): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10092 pid=0
+W/GmsUrlRequestImpl( 5209): Content-Type header is overwritten.
+W/OpenGLRenderer( 6387): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+W/GLSUser ( 5209): [AppCertManager] Exception while requesting key: 
+W/GLSUser ( 5209): java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+W/GLSUser ( 5209): 	at dlnv.s(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+W/GLSUser ( 5209): 	at dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+W/GLSUser ( 5209): 	at oub.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):78)
+W/GLSUser ( 5209): 	at otz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+W/GLSUser ( 5209): 	at otu.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+W/GLSUser ( 5209): 	at otx.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+W/GLSUser ( 5209): 	at lzq.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+W/GLSUser ( 5209): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+W/GLSUser ( 5209): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+W/GLSUser ( 5209): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+W/GLSUser ( 5209): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/GLSUser ( 5209): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/GLSUser ( 5209): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+W/GLSUser ( 5209): 	at java.lang.Thread.run(Thread.java:1012)
+W/GLSUser ( 5209): Caused by: avvw: Parse Proto Exception.
+W/GLSUser ( 5209): 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+W/GLSUser ( 5209): 	at avxk.onSucceeded(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+W/GLSUser ( 5209): 	at jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+W/GLSUser ( 5209): 	at ie.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+W/GLSUser ( 5209): 	... 6 more
+W/GLSUser ( 5209): Caused by: dzfz: Protocol message contained an invalid tag (zero).
+W/GLSUser ( 5209): 	at dzdb.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+W/GLSUser ( 5209): 	at dzha.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):47)
+W/GLSUser ( 5209): 	at dzha.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):45)
+W/GLSUser ( 5209): 	at dzfd.A(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+W/GLSUser ( 5209): 	at dzex.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+W/GLSUser ( 5209): 	at dzcx.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+W/GLSUser ( 5209): 	at dzcx.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+W/GLSUser ( 5209): 	at dzcx.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+W/GLSUser ( 5209): 	at avwn.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+W/GLSUser ( 5209): 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+W/GLSUser ( 5209): 	... 9 more
+W/View    ( 6387): requestLayout() improperly called by androidx.recyclerview.widget.RecyclerView{6f34cba VFED..... ......ID 0,0-1080,2149 #102047e android:id/resolver_list} during layout: running second layout pass
+W/ServiceManagerCppClient(  520): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10092 pid=0
+W/ServiceManagerCppClient(  520): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10092 pid=0
+W/ServiceManagerCppClient(  520): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10092 pid=0
+W/View    ( 6387): requestLayout() improperly called by androidx.constraintlayout.widget.ConstraintLayout{74edf7e V.E...... ......ID 44,111-1036,287 #7f080137 app:id/text_preview_layout} during second layout pass: posting in next frame
+W/OpenGLRenderer( 6387): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+W/WindowOnBackDispatcher( 6387): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@122497b
+W/InputManager-JNI(  520): Input channel object '6949c74 com.android.intentresolver/com.android.intentresolver.ChooserActivity (client)' was disposed without first being removed with the input manager!
+W/GestureController( 6014): Gestures took longer than expected (171ms >> 16ms), device might be in a busy state.
+W/UiObject2( 6014): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@3e68cc; boundsInParent: Rect(0, 0 - 726, 65); boundsInScreen: Rect(310, 342 - 1036, 407); boundsInWindow: Rect(310, 342 - 1036, 407); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: ＋ New tab; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/title; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+W/GestureController( 6014): Gestures took longer than expected (63ms >> 16ms), device might be in a busy state.
+W/WindowOnBackDispatcher( 6014): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@cc6eb51
+W/InputManager-JNI(  520): Input channel object 'b027a6c PopupWindow:a64b6d5 (client)' was disposed without first being removed with the input manager!
+W/GestureController( 6014): Gestures took longer than expected (68ms >> 16ms), device might be in a busy state.
+W/WindowOnBackDispatcher(  839): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@11326
+W/InputManager-JNI(  520): Input channel object '64376e9 Toast (client)' was disposed without first being removed with the input manager!
+W/NotificationService(  520): Toast already killed. pkg=com.khalsatorrent.cs3builder token=android.os.BinderProxy@9c95a82
+W/UiObject2( 6014): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@409462; boundsInParent: Rect(0, 0 - 726, 61); boundsInScreen: Rect(310, 740 - 1036, 801); boundsInWindow: Rect(310, 740 - 1036, 801); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: ✕ Close this tab; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/title; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+W/GestureController( 6014): Gestures took longer than expected (62ms >> 16ms), device might be in a busy state.
+W/WindowOnBackDispatcher( 6014): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@337328c
+W/InputManager-JNI(  520): Input channel object '72aec59 PopupWindow:c1b7060 (client)' was disposed without first being removed with the input manager!
+W/GestureController( 6014): Gestures took longer than expected (74ms >> 16ms), device might be in a busy state.
+W/UiDevice( 6014): Timed out waiting 1000ms on the condition.
+W/UiDevice( 6014): java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms among: [EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 359584; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 0; ToIndex: 15; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 359752; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 2; ToIndex: 18; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_VIEW_SCROLLED; EventTime: 359773; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 2; ToIndex: 18; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: 0; ScrollDeltaY: 0; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 360009; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 6; ToIndex: 22; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0, EventType: TYPE_VIEW_SCROLLED; EventTime: 360010; PackageName: com.khalsatorrent.cs3builder; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: [] [ ClassName: android.widget.ListView; Text: []; ContentDescription: null; ItemCount: 28; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: true; ImportantForAccessibility: true; AccessibilityDataSensitive: false; BeforeText: null; FromIndex: 6; ToIndex: 22; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: 0; ScrollDeltaY: 0; AddedCount: -1; RemovedCount: -1; ParcelableData: null; DisplayId: 0 ]; recordCount: 0]
+W/UiDevice( 6014): 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:1071)
+W/UiDevice( 6014): 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:220)
+W/UiDevice( 6014): 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:98)
+W/UiDevice( 6014): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:775)
+W/UiDevice( 6014): 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:739)
+W/UiDevice( 6014): 	at com.khalsatorrent.cs3builder.Phone.menu(Phone.kt:140)
+W/UiDevice( 6014): 	at com.khalsatorrent.cs3builder.DeviceTest.c1_everyMenuEntry(DeviceTest.kt:282)
+W/UiDevice( 6014): 	at java.lang.reflect.Method.invoke(Native Method)
+W/UiDevice( 6014): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+W/UiDevice( 6014): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+W/UiDevice( 6014): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+W/UiDevice( 6014): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 6014): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+W/UiDevice( 6014): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+W/UiDevice( 6014): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 6014): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+W/UiDevice( 6014): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+W/UiDevice( 6014): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+W/UiDevice( 6014): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+W/UiDevice( 6014): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+W/UiDevice( 6014): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+W/UiDevice( 6014): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+W/UiDevice( 6014): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+W/UiDevice( 6014): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+W/UiDevice( 6014): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)
+W/GestureController( 6014): Gestures took longer than expected (983ms >> 464ms), device might be in a busy state.
+W/UiObject2( 6014): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@42f485; boundsInParent: Rect(0, 0 - 726, 59); boundsInScreen: Rect(310, 2046 - 1036, 2105); boundsInWindow: Rect(310, 2046 - 1036, 2105); packageName: com.khalsatorrent.cs3builder; className: android.widget.TextView; text: Clear captured logs; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/title; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+W/GestureController( 6014): Gestures took longer than expected (63ms >> 16ms), device might be in a busy state.
+W/WindowOnBackDispatcher( 6014): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@8adae3d
+W/InputManager-JNI(  520): Input channel object '10fa2e8 PopupWindow:84f25a6 (client)' was disposed without first being removed with the input manager!
+W/ProcessStats(  520): Tracking association SourceState{74b0a1c com.google.android.googlequicksearchbox:search/10132 BTop #13724} whose proc state 2 is better than process ProcessState{649279f com.google.android.googlequicksearchbox:interactor/10132 pkg=com.google.android.googlequicksearchbox} proc state 4 (7 skipped)
+W/AppSearchIcing(  520): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+W/BcSmartspaceCard( 3434): No title view to update
+W/TextView( 3434): onProvideContentCaptureStructure(): calling assumeLayout()
+W/A       ( 1729): Didn't find the session (MAIN_FEED, true)
+W/A       ( 1729): Didn't find the session (MAIN_FEED, false)
+W/A       ( 1729): RenderableStreamDataSource#loadData - failed precheck
+W/A       ( 1729): DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@6ce6d5c)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.w.ap.invokeSuspend(PG:5)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.w.ap.invoke(PG:1)
+W/A       ( 1729): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1729): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.v.bb.f(PG:2)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.v.bb.d(PG:15)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.v.an.invokeSuspend(PG:1)
+W/A       ( 1729): 	at i.c.b.a.a.resumeWith(PG:4)
+W/A       ( 1729): 	at kotlinx.coroutines.bk.run(PG:14)
+W/A       ( 1729): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+W/A       ( 1729): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/A       ( 1729): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/A       ( 1729): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/A       ( 1729): 	at com.google.android.libraries.i.k.run(PG:2)
+W/A       ( 1729): 	at com.google.android.libraries.i.p.run(PG:4)
+W/A       ( 1729): 	at java.lang.Thread.run(Thread.java:1012)
+W/TextView( 3434): onProvideContentCaptureStructure(): calling assumeLayout()
+W/A       ( 1729): Fetch failed. Renderable stream failure reason: USER_SIGNED_OUT
+W/A       ( 1729): DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@6ce6d5c)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+W/A       ( 1729): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1729): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+W/A       ( 1729): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1729): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+W/A       ( 1729): 	at i.c.b.a.a.resumeWith(PG:4)
+W/A       ( 1729): 	at kotlinx.coroutines.bk.run(PG:14)
+W/A       ( 1729): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+W/A       ( 1729): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/A       ( 1729): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/A       ( 1729): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/A       ( 1729): 	at com.google.android.libraries.i.k.run(PG:2)
+W/A       ( 1729): 	at com.google.android.libraries.i.p.run(PG:4)
+W/A       ( 1729): 	at java.lang.Thread.run(Thread.java:1012)
+W/A       ( 1729): Failed RenderableStream callback; SubscriptionCallbacks#onError(Throwable) called.
+W/A       ( 1729): com.google.android.apps.search.googleapp.discover.v.i: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@6ce6d5c)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.v.ak.a(PG:1)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:17)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+W/A       ( 1729): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1729): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+W/A       ( 1729): 	at i.c.b.a.a.resumeWith(PG:4)
+W/A       ( 1729): 	at kotlinx.coroutines.bk.run(PG:14)
+W/A       ( 1729): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+W/A       ( 1729): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/A       ( 1729): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/A       ( 1729): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/A       ( 1729): 	at com.google.android.libraries.i.k.run(PG:2)
+W/A       ( 1729): 	at com.google.android.libraries.i.p.run(PG:4)
+W/A       ( 1729): 	at java.lang.Thread.run(Thread.java:1012)
+W/A       ( 1729): Caused by: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@6ce6d5c)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+W/A       ( 1729): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1729): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+W/A       ( 1729): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+W/A       ( 1729): 	... 13 more
+W/View    ( 1729): requestLayout() improperly called by android.widget.FrameLayout{d306b87 V.E...... ......ID 0,0-1080,550 #7f0b0fee app:id/googleapp_discover_header_container} during layout: running second layout pass
+W/system_server(  520): Long monitor contention with owner android.anim (541) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=0 in void com.android.server.wm.WindowManagerService$H.handleMessage(android.os.Message) for 126ms
+W/AccessibilityManagerService(  520):  wait for adding window timeout: 62
+W/Looper  (  839): Slow dispatch took 50ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@1eafb0 m=0
+W/Looper  (  839): Slow delivery took 52ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@8b89e29 m=0
+W/Looper  (  839): Drained
+W/Looper  (  839): Slow dispatch took 38ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.DisplayInsetsController$PerDisplay$DisplayWindowInsetsControllerImpl$$ExternalSyntheticLambda1@38205ae m=0
+W/AccessibilityManagerService(  520):  wait for adding window timeout: 63
+W/AutofillManagerServiceImpl(  520): cancelSessionLocked(): no session for 2041299157(10192)
+W/System  ( 3434): A resource failed to call release. 
+W/WindowMagnificationMgr(  520): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+I/ActivityManager(  520): Force stopping com.khalsatorrent.cs3builder appid=10192 user=0: finished inst
+E/ActivityManager(  520): Unable to freeze binder for 6014: -11
+I/ActivityManager(  520): Killing 6014:com.khalsatorrent.cs3builder/u0a192 (adj 0): stop com.khalsatorrent.cs3builder due to finished inst
+I/ActivityManager(  520): Killing 6064:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+W/ActivityTaskManager(  520): Force removing ActivityRecord{cfd44ce u0 com.khalsatorrent.cs3builder/.MainActivity t8 f}}: app died, no saved state
+W/InputManager-JNI(  520): Input channel object '92f46c8 com.khalsatorrent.cs3builder/com.khalsatorrent.cs3builder.MainActivity (client)' was disposed without first being removed with the input manager!
+W/OpenGLRenderer(  520): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/Looper  (  520): Slow dispatch took 190ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=com.android.server.accessibility.AccessibilityManagerService$$ExternalSyntheticLambda21@15459fd m=0
+W/Looper  (  839): Slow dispatch took 183ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@fb716dc m=0
+W/Looper  (  839): Slow delivery took 75ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.PinnedStackListenerForwarder$PinnedTaskListenerImpl$$ExternalSyntheticLambda1@413f3e5 m=0
+W/Looper  (  839): Drained
+W/system_server(  520): Long monitor contention with owner binder:520_15 (2203) at boolean com.android.server.am.ActivityManagerService.forceStopPackageLocked(java.lang.String, int, boolean, boolean, boolean, boolean, boolean, int, java.lang.String, int)(ActivityManagerService.java:4361) waiters=0 in boolean com.android.server.am.ActivityManagerService.isUidActive(int, java.lang.String) for 173ms
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1636): Disposing empty manager. Did you forgot to subscribe observables?
+W/Looper  (  520): Slow delivery took 224ms main h=com.android.providers.settings.SettingsProvider$SettingsRegistry$MyHandler c=null m=2
+W/PageIndicator(  839): Total number of pages invalid: 0. Assuming 1 page.
+W/AccessibilityManagerService(  520):  wait for adding window timeout: 12
+W/Looper  (  520): Drained
+W/system_server(  520): Long monitor contention with owner binder:520_15 (2203) at void com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied()(ActivityManagerService.java:1584) waiters=3 in boolean com.android.server.am.BroadcastQueueModernImpl.lambda$new$0(android.os.Message) for 150ms
+W/SystemServiceRegistry( 5209): No service published for: persistent_data_block
+W/KernelCpuProcStringReader(  520): File not found. It's normal if not implemented: /proc/uid_concurrent_policy_time
+W/A       ( 1636): Missing generator mapping for generator GENERATOR_CONTEXTUAL_SUGGESTIONS
+W/A       ( 1636): Missing generator mapping for generator GENERATOR_FRE_SUGGESTIONS_ON_TIMEOUT
+W/A       ( 1636): Missing generator mapping for generator GENERATOR_FRE_SUGGESTIONS_ON_INVOCATION
