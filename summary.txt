@@ -1,0 +1,12 @@
+FAIL a1_everyScreen  INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the app is no longer in front 	at org.junit.Assert.fail(Assert.java:89) 	at org.junit.Assert.assertTrue(Assert.java:42) 	at com.khalsatorrent.cs3builder.Phone.alive(Phone.kt:149) 
+PASS a2_captureAndGenerate
+PASS a5_darkMode
+PASS a6_bigText
+PASS a3_typedAddressAndBack
+PASS a4_errorPages
+PASS b1_popupsAndTabs
+PASS b2_turnAndRecreate
+PASS b3_crashedPage
+PASS b4_homeAndReturn
+PASS b5_hugeCapture
+PASS death

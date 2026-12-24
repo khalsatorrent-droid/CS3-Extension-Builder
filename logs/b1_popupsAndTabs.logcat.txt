@@ -1,0 +1,500 @@
+W/FillResponseEventLogger(  519): Shouldn't be logging AutofillFillRequestReported again for same event
+W/AutofillInlineSuggestionsRequestSession(  519): Never received an InlineSuggestionsRequest from the IME for 1073741824@1206032072
+W/ServiceConnector.Impl(  519): mayInterruptIfRunning not supported - ignoring
+W/WindowOnBackDispatcher( 6252): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@25a2cb1
+W/InputManager-JNI(  519): Input channel object 'fabd2be com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+W/WindowOnBackDispatcher( 6252): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 6252): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+W/PageIndicator( 6252): Total number of pages invalid: 0. Assuming 1 page.
+W/BcSmartspaceView( 6252): Current card is not present in the Adapter; cannot log.
+W/PageIndicator(  835): Total number of pages invalid: 0. Assuming 1 page.
+W/WindowOnBackDispatcher( 1719): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@e6bfe0d
+W/InputManager-JNI(  519): Input channel object '89cb0ed com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+E/DeviceConfig(  519): Parsing int failed for location_mode
+W/System  ( 6252): A resource failed to call release. 
+W/System  ( 6252): A resource failed to call release. 
+W/System  ( 6252): A resource failed to call release. 
+W/System  ( 6252): A resource failed to call release. 
+W/System  ( 6252): A resource failed to call release. 
+W/System  ( 6252): A resource failed to call release. 
+W/System  ( 6252): A resource failed to call release. 
+W/System  ( 6252): A resource failed to call release. 
+W/System  ( 6252): A resource failed to call release. 
+W/WindowOnBackDispatcher(  835): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@344662a
+W/InputManager-JNI(  519): Input channel object '4348999 Toast (client)' was disposed without first being removed with the input manager!
+W/NotificationService(  519): Toast already killed. pkg=com.khalsatorrent.cs3builder token=android.os.BinderProxy@baffc05
+I/DeviceTest( 7214): b1 tabs after a popup storm: 6 [http://lab.test/popstorm 100, null 0, null 0, null 0, null 0, null 0], in front: (no answer)
+W/System  ( 7202): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+W/System  ( 7202): java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+W/System  ( 7202): 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+W/System  ( 7202): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+W/System  ( 7202): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+W/System  ( 7202): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+W/System  ( 7202): java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+W/System  ( 7202): 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+W/System  ( 7202): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+W/System  ( 7202): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+I/DeviceTest( 7214): b1 tabs after tapping it: 6
+W/cr_AwContents( 7214): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 7214): java.lang.Throwable
+W/cr_AwContents( 7214): 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+W/cr_AwContents( 7214): 	at com.android.webview.chromium.WebViewChromium.getUrl(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:30)
+W/cr_AwContents( 7214): 	at android.webkit.WebView.getUrl(WebView.java:1270)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.showTabs(BrowserFragment.kt:1407)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.setupControls$lambda$27(BrowserFragment.kt:428)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.$r8$lambda$i86zYnwvYgDGYbV2NDYJ15WHnBg(Unknown Source:0)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment$$ExternalSyntheticLambda29.onClick(Unknown Source:2)
+W/cr_AwContents( 7214): 	at android.view.View.performClick(View.java:7659)
+W/cr_AwContents( 7214): 	at android.view.View.performClickInternal(View.java:7636)
+W/cr_AwContents( 7214): 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
+W/cr_AwContents( 7214): 	at android.view.View$PerformClick.run(View.java:30156)
+W/cr_AwContents( 7214): 	at android.os.Handler.handleCallback(Handler.java:958)
+W/cr_AwContents( 7214): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+W/cr_AwContents( 7214): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/cr_AwContents( 7214): 	at android.os.Looper.loop(Looper.java:294)
+W/cr_AwContents( 7214): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+W/cr_AwContents( 7214): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 7214): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+W/cr_AwContents( 7214): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/cr_AwContents( 7214): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 7214): java.lang.Throwable
+W/cr_AwContents( 7214): 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+W/cr_AwContents( 7214): 	at com.android.webview.chromium.WebViewChromium.getTitle(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:30)
+W/cr_AwContents( 7214): 	at android.webkit.WebView.getTitle(WebView.java:1302)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.showTabs(BrowserFragment.kt:1408)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.setupControls$lambda$27(BrowserFragment.kt:428)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.$r8$lambda$i86zYnwvYgDGYbV2NDYJ15WHnBg(Unknown Source:0)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment$$ExternalSyntheticLambda29.onClick(Unknown Source:2)
+W/cr_AwContents( 7214): 	at android.view.View.performClick(View.java:7659)
+W/cr_AwContents( 7214): 	at android.view.View.performClickInternal(View.java:7636)
+W/cr_AwContents( 7214): 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
+W/cr_AwContents( 7214): 	at android.view.View$PerformClick.run(View.java:30156)
+W/cr_AwContents( 7214): 	at android.os.Handler.handleCallback(Handler.java:958)
+W/cr_AwContents( 7214): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+W/cr_AwContents( 7214): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/cr_AwContents( 7214): 	at android.os.Looper.loop(Looper.java:294)
+W/cr_AwContents( 7214): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+W/cr_AwContents( 7214): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 7214): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+W/cr_AwContents( 7214): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/cr_AwContents( 7214): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 7214): java.lang.Throwable
+W/cr_AwContents( 7214): 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+W/cr_AwContents( 7214): 	at com.android.webview.chromium.WebViewChromium.getUrl(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:30)
+W/cr_AwContents( 7214): 	at android.webkit.WebView.getUrl(WebView.java:1270)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.showTabs(BrowserFragment.kt:1407)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.setupControls$lambda$27(BrowserFragment.kt:428)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.$r8$lambda$i86zYnwvYgDGYbV2NDYJ15WHnBg(Unknown Source:0)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment$$ExternalSyntheticLambda29.onClick(Unknown Source:2)
+W/cr_AwContents( 7214): 	at android.view.View.performClick(View.java:7659)
+W/cr_AwContents( 7214): 	at android.view.View.performClickInternal(View.java:7636)
+W/cr_AwContents( 7214): 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
+W/cr_AwContents( 7214): 	at android.view.View$PerformClick.run(View.java:30156)
+W/cr_AwContents( 7214): 	at android.os.Handler.handleCallback(Handler.java:958)
+W/cr_AwContents( 7214): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+W/cr_AwContents( 7214): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/cr_AwContents( 7214): 	at android.os.Looper.loop(Looper.java:294)
+W/cr_AwContents( 7214): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+W/cr_AwContents( 7214): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 7214): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+W/cr_AwContents( 7214): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/cr_AwContents( 7214): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 7214): java.lang.Throwable
+W/cr_AwContents( 7214): 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+W/cr_AwContents( 7214): 	at com.android.webview.chromium.WebViewChromium.getTitle(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:30)
+W/cr_AwContents( 7214): 	at android.webkit.WebView.getTitle(WebView.java:1302)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.showTabs(BrowserFragment.kt:1408)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.setupControls$lambda$27(BrowserFragment.kt:428)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.$r8$lambda$i86zYnwvYgDGYbV2NDYJ15WHnBg(Unknown Source:0)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment$$ExternalSyntheticLambda29.onClick(Unknown Source:2)
+W/cr_AwContents( 7214): 	at android.view.View.performClick(View.java:7659)
+W/cr_AwContents( 7214): 	at android.view.View.performClickInternal(View.java:7636)
+W/cr_AwContents( 7214): 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
+W/cr_AwContents( 7214): 	at android.view.View$PerformClick.run(View.java:30156)
+W/cr_AwContents( 7214): 	at android.os.Handler.handleCallback(Handler.java:958)
+W/cr_AwContents( 7214): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+W/cr_AwContents( 7214): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/cr_AwContents( 7214): 	at android.os.Looper.loop(Looper.java:294)
+W/cr_AwContents( 7214): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+W/cr_AwContents( 7214): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 7214): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+W/cr_AwContents( 7214): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/cr_AwContents( 7214): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 7214): java.lang.Throwable
+W/cr_AwContents( 7214): 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+W/cr_AwContents( 7214): 	at com.android.webview.chromium.WebViewChromium.getUrl(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:30)
+W/cr_AwContents( 7214): 	at android.webkit.WebView.getUrl(WebView.java:1270)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.showTabs(BrowserFragment.kt:1407)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.setupControls$lambda$27(BrowserFragment.kt:428)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.$r8$lambda$i86zYnwvYgDGYbV2NDYJ15WHnBg(Unknown Source:0)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment$$ExternalSyntheticLambda29.onClick(Unknown Source:2)
+W/cr_AwContents( 7214): 	at android.view.View.performClick(View.java:7659)
+W/cr_AwContents( 7214): 	at android.view.View.performClickInternal(View.java:7636)
+W/cr_AwContents( 7214): 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
+W/cr_AwContents( 7214): 	at android.view.View$PerformClick.run(View.java:30156)
+W/cr_AwContents( 7214): 	at android.os.Handler.handleCallback(Handler.java:958)
+W/cr_AwContents( 7214): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+W/cr_AwContents( 7214): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/cr_AwContents( 7214): 	at android.os.Looper.loop(Looper.java:294)
+W/cr_AwContents( 7214): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+W/cr_AwContents( 7214): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 7214): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+W/cr_AwContents( 7214): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/cr_AwContents( 7214): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 7214): java.lang.Throwable
+W/cr_AwContents( 7214): 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+W/cr_AwContents( 7214): 	at com.android.webview.chromium.WebViewChromium.getTitle(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:30)
+W/cr_AwContents( 7214): 	at android.webkit.WebView.getTitle(WebView.java:1302)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.showTabs(BrowserFragment.kt:1408)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.setupControls$lambda$27(BrowserFragment.kt:428)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.$r8$lambda$i86zYnwvYgDGYbV2NDYJ15WHnBg(Unknown Source:0)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment$$ExternalSyntheticLambda29.onClick(Unknown Source:2)
+W/cr_AwContents( 7214): 	at android.view.View.performClick(View.java:7659)
+W/cr_AwContents( 7214): 	at android.view.View.performClickInternal(View.java:7636)
+W/cr_AwContents( 7214): 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
+W/cr_AwContents( 7214): 	at android.view.View$PerformClick.run(View.java:30156)
+W/cr_AwContents( 7214): 	at android.os.Handler.handleCallback(Handler.java:958)
+W/cr_AwContents( 7214): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+W/cr_AwContents( 7214): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/cr_AwContents( 7214): 	at android.os.Looper.loop(Looper.java:294)
+W/cr_AwContents( 7214): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+W/cr_AwContents( 7214): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 7214): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+W/cr_AwContents( 7214): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/cr_AwContents( 7214): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 7214): java.lang.Throwable
+W/cr_AwContents( 7214): 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+W/cr_AwContents( 7214): 	at com.android.webview.chromium.WebViewChromium.getUrl(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:30)
+W/cr_AwContents( 7214): 	at android.webkit.WebView.getUrl(WebView.java:1270)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.showTabs(BrowserFragment.kt:1407)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.setupControls$lambda$27(BrowserFragment.kt:428)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.$r8$lambda$i86zYnwvYgDGYbV2NDYJ15WHnBg(Unknown Source:0)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment$$ExternalSyntheticLambda29.onClick(Unknown Source:2)
+W/cr_AwContents( 7214): 	at android.view.View.performClick(View.java:7659)
+W/cr_AwContents( 7214): 	at android.view.View.performClickInternal(View.java:7636)
+W/cr_AwContents( 7214): 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
+W/cr_AwContents( 7214): 	at android.view.View$PerformClick.run(View.java:30156)
+W/cr_AwContents( 7214): 	at android.os.Handler.handleCallback(Handler.java:958)
+W/cr_AwContents( 7214): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+W/cr_AwContents( 7214): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/cr_AwContents( 7214): 	at android.os.Looper.loop(Looper.java:294)
+W/cr_AwContents( 7214): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+W/cr_AwContents( 7214): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 7214): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+W/cr_AwContents( 7214): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/cr_AwContents( 7214): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 7214): java.lang.Throwable
+W/cr_AwContents( 7214): 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+W/cr_AwContents( 7214): 	at com.android.webview.chromium.WebViewChromium.getTitle(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:30)
+W/cr_AwContents( 7214): 	at android.webkit.WebView.getTitle(WebView.java:1302)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.showTabs(BrowserFragment.kt:1408)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.setupControls$lambda$27(BrowserFragment.kt:428)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.$r8$lambda$i86zYnwvYgDGYbV2NDYJ15WHnBg(Unknown Source:0)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment$$ExternalSyntheticLambda29.onClick(Unknown Source:2)
+W/cr_AwContents( 7214): 	at android.view.View.performClick(View.java:7659)
+W/cr_AwContents( 7214): 	at android.view.View.performClickInternal(View.java:7636)
+W/cr_AwContents( 7214): 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
+W/cr_AwContents( 7214): 	at android.view.View$PerformClick.run(View.java:30156)
+W/cr_AwContents( 7214): 	at android.os.Handler.handleCallback(Handler.java:958)
+W/cr_AwContents( 7214): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+W/cr_AwContents( 7214): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/cr_AwContents( 7214): 	at android.os.Looper.loop(Looper.java:294)
+W/cr_AwContents( 7214): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+W/cr_AwContents( 7214): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 7214): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+W/cr_AwContents( 7214): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/cr_AwContents( 7214): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 7214): java.lang.Throwable
+W/cr_AwContents( 7214): 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+W/cr_AwContents( 7214): 	at com.android.webview.chromium.WebViewChromium.getUrl(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:30)
+W/cr_AwContents( 7214): 	at android.webkit.WebView.getUrl(WebView.java:1270)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.showTabs(BrowserFragment.kt:1407)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.setupControls$lambda$27(BrowserFragment.kt:428)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.$r8$lambda$i86zYnwvYgDGYbV2NDYJ15WHnBg(Unknown Source:0)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment$$ExternalSyntheticLambda29.onClick(Unknown Source:2)
+W/cr_AwContents( 7214): 	at android.view.View.performClick(View.java:7659)
+W/cr_AwContents( 7214): 	at android.view.View.performClickInternal(View.java:7636)
+W/cr_AwContents( 7214): 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
+W/cr_AwContents( 7214): 	at android.view.View$PerformClick.run(View.java:30156)
+W/cr_AwContents( 7214): 	at android.os.Handler.handleCallback(Handler.java:958)
+W/cr_AwContents( 7214): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+W/cr_AwContents( 7214): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/cr_AwContents( 7214): 	at android.os.Looper.loop(Looper.java:294)
+W/cr_AwContents( 7214): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+W/cr_AwContents( 7214): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 7214): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+W/cr_AwContents( 7214): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/cr_AwContents( 7214): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 7214): java.lang.Throwable
+W/cr_AwContents( 7214): 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+W/cr_AwContents( 7214): 	at com.android.webview.chromium.WebViewChromium.getTitle(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:30)
+W/cr_AwContents( 7214): 	at android.webkit.WebView.getTitle(WebView.java:1302)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.showTabs(BrowserFragment.kt:1408)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.setupControls$lambda$27(BrowserFragment.kt:428)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.$r8$lambda$i86zYnwvYgDGYbV2NDYJ15WHnBg(Unknown Source:0)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment$$ExternalSyntheticLambda29.onClick(Unknown Source:2)
+W/cr_AwContents( 7214): 	at android.view.View.performClick(View.java:7659)
+W/cr_AwContents( 7214): 	at android.view.View.performClickInternal(View.java:7636)
+W/cr_AwContents( 7214): 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
+W/cr_AwContents( 7214): 	at android.view.View$PerformClick.run(View.java:30156)
+W/cr_AwContents( 7214): 	at android.os.Handler.handleCallback(Handler.java:958)
+W/cr_AwContents( 7214): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+W/cr_AwContents( 7214): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/cr_AwContents( 7214): 	at android.os.Looper.loop(Looper.java:294)
+W/cr_AwContents( 7214): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+W/cr_AwContents( 7214): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 7214): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+W/cr_AwContents( 7214): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/GestureController( 7214): Gestures took longer than expected (50ms >> 16ms), device might be in a busy state.
+W/System  ( 7202): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+W/System  ( 7202): java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+W/System  ( 7202): 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+W/System  ( 7202): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+W/System  ( 7202): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+W/System  ( 7202): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+W/System  ( 7202): java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+W/System  ( 7202): 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+W/System  ( 7202): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+W/System  ( 7202): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+W/GestureController( 7214): Gestures took longer than expected (55ms >> 16ms), device might be in a busy state.
+W/cr_AwContents( 7214): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 7214): java.lang.Throwable
+W/cr_AwContents( 7214): 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+W/cr_AwContents( 7214): 	at com.android.webview.chromium.WebViewChromium.stopLoading(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:26)
+W/cr_AwContents( 7214): 	at android.webkit.WebView.stopLoading(WebView.java:929)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.closeTab(BrowserFragment.kt:1392)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.showTabs$lambda$131(BrowserFragment.kt:1419)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.$r8$lambda$dMSX0b-5L5VwF37_iL949o0X5G4(Unknown Source:0)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment$$ExternalSyntheticLambda44.onClick(Unknown Source:2)
+W/cr_AwContents( 7214): 	at com.android.internal.app.AlertController$ButtonHandler.handleMessage(AlertController.java:175)
+W/cr_AwContents( 7214): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+W/cr_AwContents( 7214): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/cr_AwContents( 7214): 	at android.os.Looper.loop(Looper.java:294)
+W/cr_AwContents( 7214): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+W/cr_AwContents( 7214): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 7214): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+W/cr_AwContents( 7214): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/cr_AwContents( 7214): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 7214): java.lang.Throwable
+W/cr_AwContents( 7214): 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+W/cr_AwContents( 7214): 	at com.android.webview.chromium.WebViewChromium.stopLoading(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:26)
+W/cr_AwContents( 7214): 	at android.webkit.WebView.stopLoading(WebView.java:929)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.closeTab(BrowserFragment.kt:1392)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.showTabs$lambda$131(BrowserFragment.kt:1419)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.$r8$lambda$dMSX0b-5L5VwF37_iL949o0X5G4(Unknown Source:0)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment$$ExternalSyntheticLambda44.onClick(Unknown Source:2)
+W/cr_AwContents( 7214): 	at com.android.internal.app.AlertController$ButtonHandler.handleMessage(AlertController.java:175)
+W/cr_AwContents( 7214): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+W/cr_AwContents( 7214): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/cr_AwContents( 7214): 	at android.os.Looper.loop(Looper.java:294)
+W/cr_AwContents( 7214): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+W/cr_AwContents( 7214): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 7214): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+W/cr_AwContents( 7214): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/cr_AwContents( 7214): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 7214): java.lang.Throwable
+W/cr_AwContents( 7214): 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+W/cr_AwContents( 7214): 	at com.android.webview.chromium.WebViewChromium.stopLoading(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:26)
+W/cr_AwContents( 7214): 	at android.webkit.WebView.stopLoading(WebView.java:929)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.closeTab(BrowserFragment.kt:1392)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.showTabs$lambda$131(BrowserFragment.kt:1419)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.$r8$lambda$dMSX0b-5L5VwF37_iL949o0X5G4(Unknown Source:0)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment$$ExternalSyntheticLambda44.onClick(Unknown Source:2)
+W/cr_AwContents( 7214): 	at com.android.internal.app.AlertController$ButtonHandler.handleMessage(AlertController.java:175)
+W/cr_AwContents( 7214): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+W/cr_AwContents( 7214): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/cr_AwContents( 7214): 	at android.os.Looper.loop(Looper.java:294)
+W/cr_AwContents( 7214): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+W/cr_AwContents( 7214): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 7214): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+W/cr_AwContents( 7214): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/cr_AwContents( 7214): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 7214): java.lang.Throwable
+W/cr_AwContents( 7214): 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+W/cr_AwContents( 7214): 	at com.android.webview.chromium.WebViewChromium.stopLoading(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:26)
+W/cr_AwContents( 7214): 	at android.webkit.WebView.stopLoading(WebView.java:929)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.closeTab(BrowserFragment.kt:1392)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.showTabs$lambda$131(BrowserFragment.kt:1419)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.$r8$lambda$dMSX0b-5L5VwF37_iL949o0X5G4(Unknown Source:0)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment$$ExternalSyntheticLambda44.onClick(Unknown Source:2)
+W/cr_AwContents( 7214): 	at com.android.internal.app.AlertController$ButtonHandler.handleMessage(AlertController.java:175)
+W/cr_AwContents( 7214): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+W/cr_AwContents( 7214): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/cr_AwContents( 7214): 	at android.os.Looper.loop(Looper.java:294)
+W/cr_AwContents( 7214): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+W/cr_AwContents( 7214): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 7214): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+W/cr_AwContents( 7214): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/cr_AwContents( 7214): Application attempted to call on a destroyed WebView
+W/cr_AwContents( 7214): java.lang.Throwable
+W/cr_AwContents( 7214): 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+W/cr_AwContents( 7214): 	at com.android.webview.chromium.WebViewChromium.stopLoading(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:26)
+W/cr_AwContents( 7214): 	at android.webkit.WebView.stopLoading(WebView.java:929)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.closeTab(BrowserFragment.kt:1392)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.showTabs$lambda$131(BrowserFragment.kt:1419)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment.$r8$lambda$dMSX0b-5L5VwF37_iL949o0X5G4(Unknown Source:0)
+W/cr_AwContents( 7214): 	at com.khalsatorrent.cs3builder.ui.BrowserFragment$$ExternalSyntheticLambda44.onClick(Unknown Source:2)
+W/cr_AwContents( 7214): 	at com.android.internal.app.AlertController$ButtonHandler.handleMessage(AlertController.java:175)
+W/cr_AwContents( 7214): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+W/cr_AwContents( 7214): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/cr_AwContents( 7214): 	at android.os.Looper.loop(Looper.java:294)
+W/cr_AwContents( 7214): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+W/cr_AwContents( 7214): 	at java.lang.reflect.Method.invoke(Native Method)
+W/cr_AwContents( 7214): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+W/cr_AwContents( 7214): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+W/WindowOnBackDispatcher( 7214): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@a1bffa5
+W/InputManager-JNI(  519): Input channel object '793d780 com.khalsatorrent.cs3builder/com.khalsatorrent.cs3builder.MainActivity (client)' was disposed without first being removed with the input manager!
+E/A       ( 1719): disposing SearchServiceClient after timeout []
+W/ProcessStats(  519): Tracking association SourceState{bf8dc28 system/1000 BFgs #12469} whose proc state 4 is better than process ProcessState{7fa8c4f com.google.android.apps.messaging:rcs/10129 pkg=com.google.android.apps.messaging} proc state 14 (81 skipped)
+W/WindowOnBackDispatcher(  835): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c4abb9e
+W/InputManager-JNI(  519): Input channel object '9aa705b Toast (client)' was disposed without first being removed with the input manager!
+W/NotificationService(  519): Toast already killed. pkg=com.khalsatorrent.cs3builder token=android.os.BinderProxy@449520d
+I/DeviceTest( 7214): b1 tabs after a self closing popup: 1
+W/AppSearchIcing(  519): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+E/io.grpc.internal.z1( 6252): *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+E/io.grpc.internal.z1( 6252):     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+E/io.grpc.internal.z1( 6252): java.lang.RuntimeException: ManagedChannel allocation site
+E/io.grpc.internal.z1( 6252): 	at io.grpc.internal.y1.<init>(Unknown Source:20)
+E/io.grpc.internal.z1( 6252): 	at io.grpc.internal.z1.<init>(Unknown Source:9)
+E/io.grpc.internal.z1( 6252): 	at io.grpc.binder.d.a(Unknown Source:211)
+E/io.grpc.internal.z1( 6252): 	at com.google.android.apps.nexuslauncher.allapps.N0.d(Unknown Source:88)
+E/io.grpc.internal.z1( 6252): 	at com.google.android.apps.nexuslauncher.allapps.N0.c(Unknown Source:0)
+E/io.grpc.internal.z1( 6252): 	at com.google.android.apps.nexuslauncher.allapps.A0.run(Unknown Source:22)
+E/io.grpc.internal.z1( 6252): 	at com.android.launcher3.util.LooperExecutor.execute(Unknown Source:12)
+E/io.grpc.internal.z1( 6252): 	at com.google.android.apps.nexuslauncher.allapps.y0.apply(Unknown Source:34)
+E/io.grpc.internal.z1( 6252): 	at java.util.concurrent.CompletableFuture.uniExceptionally(CompletableFuture.java:966)
+E/io.grpc.internal.z1( 6252): 	at java.util.concurrent.CompletableFuture$UniExceptionally.tryFire(CompletableFuture.java:950)
+E/io.grpc.internal.z1( 6252): 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+E/io.grpc.internal.z1( 6252): 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+E/io.grpc.internal.z1( 6252): 	at com.google.android.apps.nexuslauncher.allapps.H0.onResult(Unknown Source:59)
+E/io.grpc.internal.z1( 6252): 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(SearchSessionUtil.java:129)
+E/io.grpc.internal.z1( 6252): 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$_nlk9WiPjSfaAsqKYmp0aPvSRC0(SearchSessionUtil.java:1)
+E/io.grpc.internal.z1( 6252): 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(R8$$SyntheticClass:13)
+E/io.grpc.internal.z1( 6252): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/io.grpc.internal.z1( 6252): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/io.grpc.internal.z1( 6252): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/io.grpc.internal.z1( 6252): 	at android.os.Looper.loop(Looper.java:294)
+E/io.grpc.internal.z1( 6252): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+W/BcSmartspaceCard( 6252): No title view to update
+W/TextView( 6252): onProvideContentCaptureStructure(): calling assumeLayout()
+W/TextView( 6252): onProvideContentCaptureStructure(): calling assumeLayout()
+W/A       ( 1719): Didn't find the session (MAIN_FEED, true)
+W/A       ( 1719): Didn't find the session (MAIN_FEED, false)
+W/Looper  (  835): Slow dispatch took 53ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.RemoteTransitionHandler$1$$ExternalSyntheticLambda0@9dd1681 m=0
+W/A       ( 1719): RenderableStreamDataSource#loadData - failed precheck
+W/A       ( 1719): DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@d52df42)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.w.ap.invokeSuspend(PG:5)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.w.ap.invoke(PG:1)
+W/A       ( 1719): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1719): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.v.bb.f(PG:2)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.v.bb.d(PG:15)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.v.an.invokeSuspend(PG:1)
+W/A       ( 1719): 	at i.c.b.a.a.resumeWith(PG:4)
+W/A       ( 1719): 	at kotlinx.coroutines.ea.mn(PG:6)
+W/A       ( 1719): 	at kotlinx.coroutines.a.resumeWith(PG:3)
+W/A       ( 1719): 	at i.c.b.a.a.resumeWith(PG:9)
+W/A       ( 1719): 	at kotlinx.coroutines.bk.run(PG:14)
+W/A       ( 1719): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+W/A       ( 1719): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/A       ( 1719): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/A       ( 1719): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/A       ( 1719): 	at com.google.android.libraries.i.k.run(PG:2)
+W/A       ( 1719): 	at com.google.android.libraries.i.p.run(PG:4)
+W/A       ( 1719): 	at java.lang.Thread.run(Thread.java:1012)
+W/A       ( 1719): Fetch failed. Renderable stream failure reason: USER_SIGNED_OUT
+W/A       ( 1719): DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@d52df42)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+W/A       ( 1719): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1719): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+W/A       ( 1719): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1719): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+W/A       ( 1719): 	at i.c.b.a.a.resumeWith(PG:4)
+W/A       ( 1719): 	at kotlinx.coroutines.bk.run(PG:14)
+W/A       ( 1719): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+W/A       ( 1719): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/A       ( 1719): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/A       ( 1719): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/A       ( 1719): 	at com.google.android.libraries.i.k.run(PG:2)
+W/A       ( 1719): 	at com.google.android.libraries.i.p.run(PG:4)
+W/A       ( 1719): 	at java.lang.Thread.run(Thread.java:1012)
+W/A       ( 1719): Failed RenderableStream callback; SubscriptionCallbacks#onError(Throwable) called.
+W/A       ( 1719): com.google.android.apps.search.googleapp.discover.v.i: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@d52df42)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.v.ak.a(PG:1)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:17)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+W/A       ( 1719): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1719): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+W/A       ( 1719): 	at i.c.b.a.a.resumeWith(PG:4)
+W/A       ( 1719): 	at kotlinx.coroutines.bk.run(PG:14)
+W/A       ( 1719): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+W/A       ( 1719): 	at com.google.android.libraries.i.ae.run(PG:1)
+W/A       ( 1719): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/A       ( 1719): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/A       ( 1719): 	at com.google.android.libraries.i.k.run(PG:2)
+W/A       ( 1719): 	at com.google.android.libraries.i.p.run(PG:4)
+W/A       ( 1719): 	at java.lang.Thread.run(Thread.java:1012)
+W/A       ( 1719): Caused by: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@d52df42)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+W/A       ( 1719): 	at kotlinx.coroutines.f.b.a(PG:1)
+W/A       ( 1719): 	at kotlinx.coroutines.m.a(PG:11)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+W/A       ( 1719): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+W/A       ( 1719): 	... 13 more
+W/View    ( 1719): requestLayout() improperly called by android.widget.FrameLayout{a6ad7ff V.E...... ......ID 0,0-1080,550 #7f0b0fee app:id/googleapp_discover_header_container} during layout: running second layout pass
+W/FillResponseEventLogger(  519): Shouldn't be logging AutofillFillRequestReported again for same event
+W/PresentationStatsEventLogger(  519): Shouldn't be logging AutofillPresentationEventReported again for same event
+W/AutofillInlineSuggestionsRequestSession(  519): Never received an InlineSuggestionsRequest from the IME for 1073741824@1981980860
+W/WindowMagnificationMgr(  519): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+I/ActivityManager(  519): Force stopping com.khalsatorrent.cs3builder appid=10192 user=0: finished inst
+W/PageIndicator(  835): Total number of pages invalid: 0. Assuming 1 page.
+E/ActivityManager(  519): Unable to freeze binder for 7214: -11
+I/ActivityManager(  519): Killing 7214:com.khalsatorrent.cs3builder/u0a192 (adj 0): stop com.khalsatorrent.cs3builder due to finished inst
+I/ActivityManager(  519): Killing 7258:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i6 (adj 0): isolated not needed
+W/ActivityTaskManager(  519): Force removing ActivityRecord{5293b3b u0 com.khalsatorrent.cs3builder/.MainActivity t15 f}}: app died, no saved state
+W/InputManager-JNI(  519): Input channel object '567c3de com.khalsatorrent.cs3builder/com.khalsatorrent.cs3builder.MainActivity (client)' was disposed without first being removed with the input manager!
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/A       ( 1613): Disposing empty manager. Did you forgot to subscribe observables?
+W/ActivityManager(  519): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+W/A       ( 1719): UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+W/SearchServiceCore( 1719): Abort, client detached.
+W/ActivityManager(  519): setHasOverlayUi called on unknown pid: 7214
+W/WindowManager(  519): Cannot find window which accessibility connection is added to
