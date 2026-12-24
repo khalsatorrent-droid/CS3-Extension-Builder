@@ -1,0 +1,10 @@
+s rowsapi: 99 requests, ✓Home ✓Search ✓Title ✓Play
+s graphsim: 44 requests, ✓Home ✓Search ✓Title ✓Play
+s dlesim: 30 requests, ✓Home ✓Search ✓Title ○Play
+s flixhqs: 36 requests, ✓Home ✓Search ✓Title ✓Play
+s wrapsim: 45 requests, ✓Home ✓Search ✓Title ○Play
+s embsim: 56 requests, ✓Home ✓Search ✓Title ✓Play
+s bolly: 72 requests, ✓Home ✓Search ✓Title ○Play
+s turk: 53 requests, ✓Home ✓Search ✓Title ✓Play
+s csr: 78 requests, ✓Home ✓Search ✓Title ✓Play
+s inertia: 104 requests, ✓Home ✓Search ✓Title ✓Play
