@@ -1,0 +1,158 @@
+--------- beginning of main
+W/app_process( 5147): Unexpected CPU variant for X86 using defaults: x86_64
+--------- beginning of system
+I/ActivityManager( 1616): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: start instr
+W/zygote64( 5156): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1616): Start proc 5156:com.khalsatorrent.cs3builder/u0a77 for added application com.khalsatorrent.cs3builder
+W/System  ( 5156): ClassLoader referenced unknown path: 
+I/ActivityManager( 1616): START u0 {flg=0x10008000 cmp=com.khalsatorrent.cs3builder/.MainActivity} from uid 10077
+E/ContentStoreEUAS( 2438): Failed to commit the deferred actions
+W/RippleUtils( 5156): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+W/RippleUtils( 5156): Use a non-transparent color for the default color as it will be used to finish ripple animations.
+E/cr_VariationsUtils( 5156): Failed reading seed file "/data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new": /data/user/0/com.khalsatorrent.cs3builder/app_webview/variations_seed_new (No such file or directory)
+I/chromium( 5156): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_ChildProcLH( 5156): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+E//system/bin/webview_zygote32( 5186): failed to make and chown /acct/uid_99002: Permission denied
+E/Zygote  ( 5186): createProcessGroup(99002, 0) failed: Permission denied
+W/ResourceType( 5156): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(243)
+W/ResourceType( 5156): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+W//system/bin/webview_zygote32( 5186): Unexpected CPU variant for X86 using defaults: x86_64
+I/chromium( 5156): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+I/ActivityManager( 1616): Start proc 5186:com.android.chrome:sandboxed_process0/u0i2 for webview_service com.khalsatorrent.cs3builder/org.chromium.content.app.SandboxedProcessService0
+E/asset   ( 5215): setgid: Operation not permitted
+E/SurfaceFlinger( 1411): ro.sf.lcd_density must be defined as a build property
+W/UiDevice( 5156): Active window root not found.
+I/ActivityManager( 1616): Displayed com.khalsatorrent.cs3builder/.MainActivity: +1s396ms
+W/cr_CrashFileManager( 5156): /data/user/0/com.khalsatorrent.cs3builder/cache/WebView/Crash Reports does not exist or is not a directory
+W/SurfaceFlinger( 1411): couldn't log to binary event log: overflow.
+W/SearchService( 2438): Abort, client detached.
+W/ChimeraConfigurator( 2193): Error syncing flags: qoq: COMMIT_TIMEOUT
+E/memtrack( 1616): Couldn't load memtrack module
+W/android.os.Debug( 1616): failed to get memory consumption info: -1
+W/ChimeraConfigService( 2193): Retry attempt was throttled.
+E/memtrack( 1616): Couldn't load memtrack module
+W/android.os.Debug( 1616): failed to get memory consumption info: -1
+I/chromium( 5186): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_media( 5156): Requires BLUETOOTH permission
+W/cr_MediaCodecUtil( 5156): HW encoder for video/avc is not available on this device.
+E/TaskPersister( 1616): File error accessing recents directory (directory doesn't exist?).
+E/eglCodecCommon( 5156): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5156): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5156): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5156): glUtilsParamSize: unknow param 0x000085b5
+E/memtrack( 1616): Couldn't load memtrack module
+W/android.os.Debug( 1616): failed to get memory consumption info: -1
+E/eglCodecCommon( 5156): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5156): glUtilsParamSize: unknow param 0x000085b5
+E/memtrack( 1616): Couldn't load memtrack module
+W/android.os.Debug( 1616): failed to get memory consumption info: -1
+I/chromium( 5156): [INFO:CONSOLE(9)] "The deviceorientation event is deprecated on insecure origins, and support will be removed in the future. You should consider switching your application to a secure origin, such as HTTPS. See https://goo.gl/rStTGz for more details.", source: http://spaapi.test/watch/1023801 (9)
+E/eglCodecCommon( 5156): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5156): glUtilsParamSize: unknow param 0x000085b5
+E/memtrack( 1616): Couldn't load memtrack module
+W/android.os.Debug( 1616): failed to get memory consumption info: -1
+E/memtrack( 1616): Couldn't load memtrack module
+W/android.os.Debug( 1616): failed to get memory consumption info: -1
+W/Vision  ( 2193): Request of optional module download of ocr failed.
+E/eglCodecCommon( 5156): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5156): glUtilsParamSize: unknow param 0x000085b5
+I/DeviceTest( 5156): s spaapi: 45 requests, ✓Home ✓Search ✓Title ✓Play
+W/SessionLifecycleManager( 2438): Handover failed. Creating new session controller.
+W/LocationOracle( 2438): No location history returned by ContextManager
+E/ActivityThread( 2438): Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+W/ErrorReporter( 2438): reportError [type: 211, code: 524300]: Error reading from input stream
+W/ErrorProcessor( 2438): onFatalError, processing error from engine(4)
+W/ErrorProcessor( 2438): com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+W/ErrorProcessor( 2438): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+W/ErrorProcessor( 2438): 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+W/ErrorProcessor( 2438): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+W/ErrorProcessor( 2438): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/ErrorProcessor( 2438): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+W/ErrorProcessor( 2438): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2438): 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+W/ErrorProcessor( 2438): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/ErrorProcessor( 2438): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/ErrorProcessor( 2438): 	at java.lang.Thread.run(Thread.java:764)
+W/ErrorProcessor( 2438): 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+W/ErrorProcessor( 2438): Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+W/ErrorProcessor( 2438): 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+W/ErrorProcessor( 2438): 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+W/ErrorProcessor( 2438): 	at java.io.InputStream.read(InputStream.java:101)
+W/ErrorProcessor( 2438): 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+W/ErrorProcessor( 2438): 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+W/ErrorProcessor( 2438): 	... 9 more
+E/PlaceStateUpdater( 2438): Received no places
+E/PlaceStateUpdater( 2438): Received no places
+E/cklt    ( 1784): *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+E/cklt    ( 1784):     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+E/cklt    ( 1784): java.lang.RuntimeException: ManagedChannel allocation site
+E/cklt    ( 1784): 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+E/cklt    ( 1784): 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+E/cklt    ( 1784): 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+E/cklt    ( 1784): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+E/cklt    ( 1784): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+E/cklt    ( 1784): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1784): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+E/cklt    ( 1784): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+E/cklt    ( 1784): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+E/cklt    ( 1784): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+E/cklt    ( 1784): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+E/cklt    ( 1784): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/cklt    ( 1784): 	at java.lang.Thread.run(Thread.java:764)
+E/BeaconBle( 1784): Missing BluetoothAdapter [CONTEXT service_id=111 ]
+W/Conscrypt( 1784): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1784): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1784): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/BeaconBle( 1784): Scan couldn't start for Places [CONTEXT service_id=111 ]
+W/Places  ( 1784): BLE failure while scanning - code 5
+W/Conscrypt( 1784): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1784): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+W/Conscrypt( 1784): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+E/eglCodecCommon( 5156): glUtilsParamSize: unknow param 0x000085b5
+E/eglCodecCommon( 5156): glUtilsParamSize: unknow param 0x000085b5
+E/PlaceStateUpdater( 2438): Received no places
+W/LogUtils( 1784): [Places]: ?: Failed to download inference model weights SLS
+W/LogUtils( 1784): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1784): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1784): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1784): 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1784): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1784): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1784): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1784): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1784): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1784): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1784): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1784): 
+W/LogUtils( 1784): [CONTEXT service_id=253 ]
+W/PlacesLogger( 1784): [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+W/LogUtils( 1784): [Places]: ?: getPlaceInfos (SLS) failure
+W/LogUtils( 1784): ckdr: NOT_FOUND: Requested entity was not found.
+W/LogUtils( 1784): 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+W/LogUtils( 1784): 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+W/LogUtils( 1784): 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1784): 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+W/LogUtils( 1784): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+W/LogUtils( 1784): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+W/LogUtils( 1784): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+W/LogUtils( 1784): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+W/LogUtils( 1784): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+W/LogUtils( 1784): 	at java.lang.Thread.run(Thread.java:764)
+W/LogUtils( 1784): 
+W/LogUtils( 1784): [CONTEXT service_id=253 ]
+W/WindowManager( 1616): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@1fc960
+I/ActivityManager( 1616): Force stopping com.khalsatorrent.cs3builder appid=10077 user=0: finished inst
+I/ActivityManager( 1616): Killing 5156:com.khalsatorrent.cs3builder/u0a77 (adj 0): stop com.khalsatorrent.cs3builder
+W/Binder  ( 1616): Outgoing transactions from this process must be FLAG_ONEWAY
+W/Binder  ( 1616): java.lang.Throwable
+W/Binder  ( 1616): 	at android.os.BinderProxy.transact(Binder.java:736)
+W/Binder  ( 1616): 	at android.app.IInstrumentationWatcher$Stub$Proxy.instrumentationFinished(IInstrumentationWatcher.java:160)
+W/Binder  ( 1616): 	at com.android.server.am.InstrumentationReporter$MyThread.run(InstrumentationReporter.java:86)
+I/ActivityManager( 1616): Killing 5186:com.android.chrome:sandboxed_process0/u0a77i2 (adj 0): isolated not needed
+E/KernelCpuSpeedReader( 1616): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/KernelUidCpuFreqTimeReader( 1616): Failed to read /proc/uid_time_in_state: java.io.FileNotFoundException: /proc/uid_time_in_state (No such file or directory)
+W/OpenGLRenderer( 2407): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+W/zygote64( 1616): failed to open /acct/uid_99002/pid_5186/cgroup.procs: No such file or directory
+W/ActivityManager( 1616): setHasOverlayUi called on unknown pid: 5156
+E/ConnectivityService( 1616): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=13, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+E/ConnectivityService( 1616): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=14, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
