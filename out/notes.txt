@@ -1,0 +1,11 @@
+e1 hls played=true
+e1 mp4 played=true
+e1 dash played=true
+e1 unnamed-hls played=true
+e1 kind-hls played=true
+e1 refused played=false
+e1 octet played=true
+f1 app: com.android.chrome
+f1 front: com.android.chrome
+f1 hosts: [optimizationguide-pa.googleapis.com SYSTEM, clientservices.googleapis.com SYSTEM]
+f1 after stop: 2 hosts, Chrome
